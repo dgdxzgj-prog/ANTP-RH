@@ -1,7 +1,7 @@
 # Month02 final freeze re-verification
 
 date_utc: 2026-12-17T09:37:28Z
-freeze_commit: FREEZE_COMMIT_PLACEHOLDER
+freeze_commit: 2412e5a49445a88462ac54f2613acf21a7b8df42
 lean_toolchain: leanprover/lean4:v4.37.0
 mathlib_rev: b19a33db3379b26e9dd8e640ee93c4f0548fca0a
 mathlib_short: b19a33db3379
@@ -74,7 +74,25 @@ stdout_bytes=0
 
 ## GitHub permalinks for this freeze (fill after push)
 
-- HilbertRepresentation: https://github.com/dgdxzgj-prog/ANTP-RH/blob/FREEZE_COMMIT_PLACEHOLDER/ATNP/Weil/HilbertRepresentation.lean
-- Positivity: https://github.com/dgdxzgj-prog/ANTP-RH/blob/FREEZE_COMMIT_PLACEHOLDER/ATNP/Weil/Positivity.lean
-- ATNP.lean: https://github.com/dgdxzgj-prog/ANTP-RH/blob/FREEZE_COMMIT_PLACEHOLDER/ATNP.lean
-- This log: https://github.com/dgdxzgj-prog/ANTP-RH/blob/FREEZE_COMMIT_PLACEHOLDER/Audit/logs/month02_freeze_reverify_summary.md
+- HilbertRepresentation: https://github.com/dgdxzgj-prog/ANTP-RH/blob/2412e5a49445a88462ac54f2613acf21a7b8df42/ATNP/Weil/HilbertRepresentation.lean
+- Positivity: https://github.com/dgdxzgj-prog/ANTP-RH/blob/2412e5a49445a88462ac54f2613acf21a7b8df42/ATNP/Weil/Positivity.lean
+- ATNP.lean: https://github.com/dgdxzgj-prog/ANTP-RH/blob/2412e5a49445a88462ac54f2613acf21a7b8df42/ATNP.lean
+- This log: https://github.com/dgdxzgj-prog/ANTP-RH/blob/2412e5a49445a88462ac54f2613acf21a7b8df42/Audit/logs/month02_freeze_reverify_summary.md
+
+## Post-bind confirmation on 2412e5a49445a88462ac54f2613acf21a7b8df42
+### git status --short
+ M Audit/Month02.md
+ M Audit/logs/month02_freeze_reverify_summary.md
+?? Audit/week01_review_og.jpg
+### git rev-parse HEAD
+2412e5a49445a88462ac54f2613acf21a7b8df42
+### git log -5 --oneline
+2412e5a Bind month-2 freeze evidence to a single Git snapshot.
+94883c8 Record re-verification commit SHA in Month02 audit.
+b94b7d0 Re-verify month-2 freeze against audit and archive evidence.
+3e1b091 Record freeze-revision commit SHA in Month02 audit docs.
+8ed8b74 Freeze month-2 B+ after audit: drop false marker, sync docs.
+### git grep ClassicalWeilQuadraticFormDefined -- ATNP
+(no matches)
+### git grep Nonemptiness is not proved -- ATNP
+(no matches)
