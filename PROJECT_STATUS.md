@@ -6,7 +6,7 @@
 |---|---|
 | Lean 工程初始化 | 完成 |
 | RH 基础形式化 | 完成 |
-| Lean 编译验证 | 完成。最近一次 `lake build` 成功（7519 个作业） |
+| Lean 编译验证 | 完成。最近一次 `lake build` 成功（7527 个作业） |
 | 数学定义初步审计 | 完成 |
 | Git 初始提交 | 完成。提交 `00574e4`，远程 `https://github.com/dgdxzgj-prog/ANTP-RH`（公开）。本机全局 `user.name` / `user.email` 仍未设置，提交使用了一次性作者信息 |
 | GitHub Actions | 整体未验收通过。`adfb121` 上 `lean-action` 步骤成功，工作流因 Pages 部署失败；Create Release 在 `00574e4` 因零哈希范围失败。待第二个月处理 |
@@ -34,4 +34,5 @@
 - 第二个月第 4 周（提前启动）：`ATNP/Weil/HilbertRepresentation.lean` 分层接口已交付；月末验收见 `Audit/Month02.md`，总评 **B+**。Weil 正性仍为 D。
 - **冻结修订（2026-12-17，审计 <https://chatgpt.com/s/t_6b23a6aa150481918f6ba5a89576f467>；复审 <https://chatgpt.com/s/t_6b23aa280d8c81918cab36ac9025cc11>；最终一致性 <https://chatgpt.com/s/t_6b23aca75454819181f32a84296bb4b0>）**：确认 `ATNP.lean` 已导入 `MellinTransform` 与 `HilbertRepresentation`；删除恒假状态标记 `ClassicalWeilQuadraticFormDefined`；同步 `Positivity.lean` 非空性注释；本机复验见 `Audit/logs/month02_freeze_reverify_summary.md`。经典 \(Q_W\) **尚未**立为 Lean 对象（见 P12）；Hilbert 表示存在性未证；RH 未证。月总评 **B+**。
 - **第三个月计划**（已写入）：[`第三个月开发计划.md`](第三个月开发计划.md)、[`Research/MonthlyPlans/Month03.md`](Research/MonthlyPlans/Month03.md)。依据 <https://chatgpt.com/s/t_6b23b1c448708191b530f175ed8ab906>。周期 **2027-01-20 – 2027-02-18**。主题：Weil 显式公式、零点和收敛与二次型构造（主线 80%）；阿代尔动力学仅预备（20%）。不承诺 RH / Weil 正性 / 表示存在。月末目标总评 B，优秀 B+。
+- **第三个月第 1 周（提前启动）**：`ATNP/Weil/ZeroSum.lean` 交付重数、非平凡高度截断有限性、草稿 `N(T)`、`ZeroSumFinite`；周报 `Research/WeeklyReports/Month03/Week01.md`。无限绝对收敛与 \(N(T)\) 渐近未证。
 - 公开仓库：`https://github.com/dgdxzgj-prog/ANTP-RH`。

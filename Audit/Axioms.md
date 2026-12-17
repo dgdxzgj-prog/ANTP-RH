@@ -37,6 +37,8 @@
 
 第二个月冻结修订（审计 <https://chatgpt.com/s/t_6b23a6aa150481918f6ba5a89576f467>）再次核对上述表示接口定理及 `WeilTestFunction.nonempty`、`nonzeroWeilTestFunction_ne_zero`、`normSquareRepresentation_implies_positive`、`zeroRealFunctional_isPositive`：仍是这三项标准公理。没有 `sorryAx`。
 
+第三个月第 1 周对 `one_le_zeroMultiplicity_of_nontrivialZero`、`nontrivialZerosImBounded_finite`、`infinite_trivialZeros_in_height_zero_slice`、`zeroCountingFunctionUnweighted_le_zeroCountingFunction`、`ZeroSumFinite.absConv_unweighted`、`zeroSumFinite_nontrivialImBounded_sum_of_nonpos`、`ZeroSumFinite.sum_empty` 的结果同样是这三项。没有 `sorryAx`。
+
 ## 三种审计证据（月度冻结说明）
 
 1. **定理级**：上表列出的定理已执行 `#print axioms`，结果为三项标准公理。

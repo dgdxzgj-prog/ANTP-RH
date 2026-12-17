@@ -128,6 +128,8 @@ Mathlib 里能对上的对象：
 
 **研究状态（非 Lean 定理）：** 仓库中尚无名为经典 Weil 二次型 \(Q_W\) 的正式定义。该缺口记在 `OpenProblems.md` 的 P12 与 `PROJECT_STATUS.md`，不得用恒假命题伪装成“已证明不存在”。
 
+第三个月第 1 周零点/重数对象见 `Research/Definitions/Month03_WeilQuadraticForm.md` 与 `ATNP/Weil/ZeroSum.lean`：`zeroMultiplicity`、`nontrivialZerosImBounded`、`zeroCountingFunction`、`ZeroSumFinite`。
+
 类型非空已由零元素证明（`WeilTestFunction.nonempty`）。Mathlib 提供典范 LF 拓扑实例。显式非零测试函数 `nonzeroWeilTestFunction` 已构造：中心在 `1` 的 `ContDiffBump`，支集落在 `[1/4,7/4]⊂(0,∞)`，并且在 `1` 处取值为 `1`。任意指定紧集上的一般非零构造、完备化与所需连续性仍未证明。
 
 `RealFunctional`（旧名 `TestQuadraticForm`）是 `WeilTestFunction → ℝ`。这个类型本身不构成二次型。二次型数据放在 `HermitianSesquilinearForm`：第一变元共轭线性，第二变元线性，并且 \(B(h,g)=\overline{B(g,h)}\)。已构造的只有零形式。Weil 显式公式没有被定义成这个结构的对角。`IsPositive` 在类型非空且存在非零测试函数之后不再是空真，但仍不是 Weil 正性。

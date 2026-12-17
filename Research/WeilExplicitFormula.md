@@ -47,11 +47,11 @@ T(\rho)=G(\rho)\,\overline{G(1-\overline{\rho})},\qquad G=\mathrm{testMellin}\,g
 
 ### 重数
 
-Mathlib `riemannZetaZeros` 是零点**集合**，不含代数重数。按重数求和需要额外数据结构；本周审计按集合计数理解，并标明这与经典带重数的 \(N(T)\) 有差距。
+Mathlib `riemannZetaZeros` 是零点**集合**，不含代数重数。Month 03 Week 01 在 `ATNP/Weil/ZeroSum.lean` 引入 `zeroMultiplicity`（`analyticOrderNatAt riemannZeta`）与有限加权和 `ZeroSumFinite`。集合和（`ZeroSumCandidate`）与带重数和仍严格分开；`toZeroSumCandidate` 丢弃权重。仅按虚部截断全体零点集因平凡零点而无限（`infinite_trivialZeros_in_height_zero_slice`）；非平凡高度截断 `nontrivialZerosImBounded` 已证有限。
 
 ### 计数估计
 
-经典无条件估计 \(N(T)=O(T\log T)\)（不依赖 RH）在 Mathlib `v4.37.0` **未**形式化。因此不能在 Lean 中无假设地写出
+草稿计数函数 `zeroCountingFunction`（约定 \(N(T)=\sum_{0<\operatorname{Im}\rho\le T}m_\rho\)）已定义。经典无条件估计 \(N(T)=O(T\log T)\)（不依赖 RH）在 Mathlib `v4.37.0` **仍未**形式化。因此不能在 Lean 中无假设地写出
 
 \[
 \sum_{\rho}|T(\rho)|<\infty.

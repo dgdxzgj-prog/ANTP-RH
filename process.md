@@ -170,4 +170,8 @@ ATNP-RH-002 已开始。`ATNP/Analysis/ZetaBasics.lean` 用 Mathlib 的半平面
 
 ## 第三个月计划
 
-对照 <https://chatgpt.com/s/t_6b23b1c448708191b530f175ed8ab906> 写成 `第三个月开发计划.md` 与 `Research/MonthlyPlans/Month03.md`。周期 2027-01-20 至 2027-02-18。主线：重数零点 → 绝对收敛 → 显式公式 → 正式 Weil 二次型候选；探索线仅阿代尔预备。不承诺 RH / 正性 / 表示存在。尚未开始 Lean 交付。
+对照 <https://chatgpt.com/s/t_6b23b1c448708191b530f175ed8ab906> 写成 `第三个月开发计划.md` 与 `Research/MonthlyPlans/Month03.md`。周期 2027-01-20 至 2027-02-18。主线：重数零点 → 绝对收敛 → 显式公式 → 正式 Weil 二次型候选；探索线仅阿代尔预备。不承诺 RH / 正性 / 表示存在。
+
+## 第三个月第 1 周
+
+提前启动（2026-12-17）。交付 `ATNP/Weil/ZeroSum.lean`：代数重数、非平凡高度截断有限性、草稿计数函数、有限加权零点和；审计写入 `Research/Definitions/Month03_WeilQuadraticForm.md` 与周报 `Month03/Week01.md`。禁止集合和冒充重数和、有限截断冒充无限收敛。`lake build` 7527 jobs。不声称 RH / 正性 / 无限绝对收敛。

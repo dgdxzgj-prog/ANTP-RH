@@ -51,6 +51,12 @@
 | `ATNP.exists_vertical_decay_bound` | 固定实部垂直快速衰减 | 无 | `mellin_eq_fourier` + Fourier 衰减 | A |
 | `ATNP.exists_uniform_vertical_decay_bound` | 有界实部区间一致垂直快速衰减 | 无 | Leibniz 控制 + Fourier 衰减 | A |
 | `ATNP.ZeroSumAbsConv.of_finite` | 有限零点集上配对项绝对可和 | 有限性 | `hasSum_fintype` | A |
+| `ATNP.one_le_zeroMultiplicity_of_nontrivialZero` | 非平凡零点代数重数 \(\ge 1\) | `NontrivialZero` | `analyticOrderNatAt`、恒等定理 | A |
+| `ATNP.nontrivialZerosImBounded_finite` | \(0<\operatorname{Im}\rho\le T\) 的非平凡零点有限 | 无 | 闭球紧 + `inter_riemannZetaZeros_finite` | A |
+| `ATNP.infinite_trivialZeros_in_height_zero_slice` | 实轴上的零点切片无限（平凡零点） | 无 | `riemannZeta_neg_two_mul_nat_add_one` | A |
+| `ATNP.zeroCountingFunctionUnweighted_le_zeroCountingFunction` | 集合计数 \(\le\) 带重数草稿 \(N(T)\) | 无 | 重数 \(\ge 1\) | A |
+| `ATNP.ZeroSumFinite.absConv_unweighted` | 有限加权和底层集合绝对可和 | 有限性 | `ZeroSumAbsConv.of_finite` | A |
+| `ATNP.zeroSumFinite_nontrivialImBounded_sum_of_nonpos` | 非正高度截断的有限和为 0 | \(T\le 0\) | 截断为空 | A |
 | `ATNP.LinearInnerRepresentation.normSquare_nonneg` | 线性表示的范数平方非负 | 无 | `sq_nonneg` | A。不是 Weil 正性 |
 | `ATNP.LinearInnerRepresentation.normSquare_eq_re_inner` | \(\|Vg\|^2=\mathrm{Re}\langle Vg,Vg\rangle\) | 无 | Mathlib 内积约定 | A |
 | `ATNP.normSquareRepresentation_implies_positive` | 同一个 `V` 对全部测试函数给出一次范数平方时，实值泛函非负 | 存在 `NormSquareRepresentation` | `sq_nonneg` | A |

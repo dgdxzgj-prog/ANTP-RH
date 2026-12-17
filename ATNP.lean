@@ -10,12 +10,13 @@ import ATNP.Physics.UnitaryFlow
 import ATNP.Weil.TestFunctions
 import ATNP.Weil.MellinTransform
 import ATNP.Weil.QuadraticForm
+import ATNP.Weil.ZeroSum
 import ATNP.Weil.Positivity
 import ATNP.Weil.HilbertRepresentation
 
 /-!
 # ATNP
 
-Root import for the month-1 and month-2 library.
+Root import for the month-1–3 library.
 The Weil imports do not assert positivity or the Riemann Hypothesis.
 -/

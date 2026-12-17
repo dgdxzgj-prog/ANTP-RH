@@ -90,3 +90,7 @@ C3 的发表反例改为精确计算：Bell 态互信息和为 2，去掉 \(|111
 ## 2026-12-17　第三个月研发计划
 
 对照 <https://chatgpt.com/s/t_6b23b1c448708191b530f175ed8ab906>。写入 `第三个月开发计划.md`（中文正式计划）与 `Research/MonthlyPlans/Month03.md`（可执行任务书）。周期 2027-01-20–2027-02-18。主题：Weil 显式公式、零点和收敛与二次型构造（80%）；阿代尔预备（20%）。目标月末 B / 优秀 B+。不承诺 RH、Weil 正性或 Hilbert 表示。OpenProblems 增加 P13；P11/P12 挂到第三月周次。
+
+## 2026-12-17　第三个月第 1 周
+
+按计划启动零点重数与有限截断。新建 `ATNP/Weil/ZeroSum.lean`：`zeroMultiplicity`、`nontrivialZerosImBounded_finite`、草稿 `zeroCountingFunction`、`ZeroSumFinite`；记录平凡零点使“仅按虚部截断全体零点”无限。`ATNP.lean` 已导入。`lake build` 成功，7527 个作业。公理仍是三项标准公理。无 `sorry`。周报：`Research/WeeklyReports/Month03/Week01.md`。不声称无限绝对收敛、\(N(T)\) 渐近、Weil 正性或 RH。
