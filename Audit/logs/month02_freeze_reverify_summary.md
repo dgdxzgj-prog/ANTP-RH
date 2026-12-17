@@ -1,7 +1,7 @@
 # Month02 final freeze re-verification
 
 date_utc: 2026-12-17T09:37:28Z
-freeze_commit: 2412e5a49445a88462ac54f2613acf21a7b8df42
+freeze_commit: fcfcec167612ec93199df52865ab78883852a8d5
 lean_toolchain: leanprover/lean4:v4.37.0
 mathlib_rev: b19a33db3379b26e9dd8e640ee93c4f0548fca0a
 mathlib_short: b19a33db3379
@@ -74,10 +74,10 @@ stdout_bytes=0
 
 ## GitHub permalinks for this freeze (fill after push)
 
-- HilbertRepresentation: https://github.com/dgdxzgj-prog/ANTP-RH/blob/2412e5a49445a88462ac54f2613acf21a7b8df42/ATNP/Weil/HilbertRepresentation.lean
-- Positivity: https://github.com/dgdxzgj-prog/ANTP-RH/blob/2412e5a49445a88462ac54f2613acf21a7b8df42/ATNP/Weil/Positivity.lean
-- ATNP.lean: https://github.com/dgdxzgj-prog/ANTP-RH/blob/2412e5a49445a88462ac54f2613acf21a7b8df42/ATNP.lean
-- This log: https://github.com/dgdxzgj-prog/ANTP-RH/blob/2412e5a49445a88462ac54f2613acf21a7b8df42/Audit/logs/month02_freeze_reverify_summary.md
+- HilbertRepresentation: https://github.com/dgdxzgj-prog/ANTP-RH/blob/fcfcec167612ec93199df52865ab78883852a8d5/ATNP/Weil/HilbertRepresentation.lean
+- Positivity: https://github.com/dgdxzgj-prog/ANTP-RH/blob/fcfcec167612ec93199df52865ab78883852a8d5/ATNP/Weil/Positivity.lean
+- ATNP.lean: https://github.com/dgdxzgj-prog/ANTP-RH/blob/fcfcec167612ec93199df52865ab78883852a8d5/ATNP.lean
+- This log: https://github.com/dgdxzgj-prog/ANTP-RH/blob/fcfcec167612ec93199df52865ab78883852a8d5/Audit/logs/month02_freeze_reverify_summary.md
 
 ## Post-bind confirmation on 2412e5a49445a88462ac54f2613acf21a7b8df42
 ### git status --short
@@ -103,3 +103,17 @@ ATNP/Weil source for P0 greps unchanged since 8ed8b74/b94b7d0; package commit on
 ### final git grep
 (no matches)
 (no matches)
+
+
+## Authoritative tip note
+
+Primary freeze evidence package tip at write time: `fcfcec167612ec93199df52865ab78883852a8d5`.
+P0 Lean sources unchanged since `8ed8b74` (marker removed) and `b94b7d0` (Positivity comment).
+Re-check on any later tip:
+
+```
+git grep -n ClassicalWeilQuadraticFormDefined -- ATNP
+git grep -n "Nonemptiness is not proved" -- ATNP
+```
+
+Both must be empty.
