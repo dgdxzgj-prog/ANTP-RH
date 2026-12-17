@@ -11,6 +11,7 @@ import ATNP.Weil.TestFunctions
 import ATNP.Weil.MellinTransform
 import ATNP.Weil.QuadraticForm
 import ATNP.Weil.Positivity
+import ATNP.Weil.HilbertRepresentation
 
 /-!
 # ATNP

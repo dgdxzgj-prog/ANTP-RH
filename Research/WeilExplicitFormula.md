@@ -92,7 +92,8 @@ Mathlib `riemannZetaZeros` 是零点**集合**，不含代数重数。按重数�
 | 存在非零元素 | A | `nonzeroWeilTestFunction` / `exists_nonzero_WeilTestFunction`。支集 ⊆ `[1/4,7/4]` |
 | Mellin 绝对收敛 | A | `testMellinConvergent_*` |
 | Mellin 整性 | A | `entire_testMellin` / `differentiable_testMellin` |
-| 垂直快速衰减 | A | `exists_vertical_decay_bound`（固定实部） |
+| 垂直快速衰减 | A | `exists_vertical_decay_bound`（固定实部）；`exists_uniform_vertical_decay_bound`（区间一致） |
+| Hilbert 表示接口 | A（接口） | `LinearInnerRepresentation`；Weil 表示存在仍为 D |
 | 任意指定紧集上的一般非零构造 | D | 本仓库只给了一个显式例子；未证明对每个紧集 `K⊂(0,∞)` 都存在支集落在 `K` 中的非零测试函数 |
 | 完备化与所需连续性 | D | 有拓扑实例 ≠ 已证明完备性或所需连续性 |
 

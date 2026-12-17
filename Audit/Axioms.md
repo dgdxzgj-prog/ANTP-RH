@@ -33,6 +33,8 @@
 
 第二个月第 3 周对 `WeilTestFunction.differentiable_testMellin`、`entire_testMellin`、`hasDerivAt_testMellin`、`testMellin_eq_logIntegral`、`mellinLogPullback_contDiff`、`mellinLogPullback_hasCompactSupport`、`exists_vertical_decay_bound`、`testMellin_vertical_eq_fourier`、`ZeroSumAbsConv.of_finite`、`trivialZeroSumCandidate_sum` 的结果同样是这三项。没有 `sorryAx`。
 
+第二个月第 3 周修订与第 4 周对 `exists_uniform_vertical_decay_bound`、`LinearInnerRepresentation.normSquare_nonneg`、`LinearInnerRepresentation.normSquare_eq_re_inner`、`zero_represents_zeroFunctional`、`RepresentsByNormSquare.isPositive`、`zero_hilbert_represents_zeroFunctional` 的结果同样是这三项。没有 `sorryAx`。`WeilNormSquareRepresentationExists` 与 `ClassicalWeilQuadraticFormDefined` 是 `Prop`；后者为 `False`，前者对 Weil 型没有证明项。
+
 ## 三种审计证据（月度冻结说明）
 
 1. **定理级**：上表列出的定理已执行 `#print axioms`，结果为三项标准公理。

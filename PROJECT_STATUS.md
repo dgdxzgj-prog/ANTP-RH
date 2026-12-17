@@ -6,7 +6,7 @@
 |---|---|
 | Lean 工程初始化 | 完成 |
 | RH 基础形式化 | 完成 |
-| Lean 编译验证 | 完成。最近一次 `lake build` 成功（7517 个作业） |
+| Lean 编译验证 | 完成。最近一次 `lake build` 成功（7519 个作业） |
 | 数学定义初步审计 | 完成 |
 | Git 初始提交 | 完成。提交 `00574e4`，远程 `https://github.com/dgdxzgj-prog/ANTP-RH`（公开）。本机全局 `user.name` / `user.email` 仍未设置，提交使用了一次性作者信息 |
 | GitHub Actions | 整体未验收通过。`adfb121` 上 `lean-action` 步骤成功，工作流因 Pages 部署失败；Create Release 在 `00574e4` 因零哈希范围失败。待第二个月处理 |
@@ -30,6 +30,7 @@
 - 第一月已冻结：总评 **B**。
 - 第二个月第 1 周（提前完成）：显式非零测试函数 `nonzeroWeilTestFunction` 已编译（等级 A）。不代表第二个月整体为 A。
 - 第二个月第 2 周：验收冻结 **A**（P0/P1）。全纯性交第 3 周。
-- 第二个月第 3 周（提前启动）：`entire_testMellin`、`exists_vertical_decay_bound`、`ZeroSumCandidate` 已交付。无限零点绝对收敛未证。Weil 正性仍为 D。
-- 下一步：Hilbert 表示接口、项目级公理审计、CI。
+- 第二个月第 3 周（提前启动，审计后 **B+**）：源码定位已写入周报；`entire_testMellin`、`exists_vertical_decay_bound`、`exists_uniform_vertical_decay_bound`、`ZeroSumCandidate` 已交付。无限零点绝对收敛未证。
+- 第二个月第 4 周（提前启动）：`ATNP/Weil/HilbertRepresentation.lean` 分层接口已交付；月末验收见 `Audit/Month02.md`，总评 **B+**。Weil 正性仍为 D。
+- 下一步：形式化 \(N(T)\)、无限零点和、经典 Weil 公式与表示存在性；项目级公理闭包；CI。
 - 公开仓库：`https://github.com/dgdxzgj-prog/ANTP-RH`。

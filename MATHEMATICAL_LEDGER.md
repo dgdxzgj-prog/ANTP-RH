@@ -49,7 +49,10 @@
 | `ATNP.entire_testMellin` / `differentiable_testMellin` | Mellin 变换为整函数 | 无 | Mathlib Big-O 可微 + 紧支消逝 | A |
 | `ATNP.testMellin_eq_logIntegral` | \(G(s)=\int e^{su}h(u)\,du\) | 无 | 换元 \(t=e^u\) | A |
 | `ATNP.exists_vertical_decay_bound` | 固定实部垂直快速衰减 | 无 | `mellin_eq_fourier` + Fourier 衰减 | A |
+| `ATNP.exists_uniform_vertical_decay_bound` | 有界实部区间一致垂直快速衰减 | 无 | Leibniz 控制 + Fourier 衰减 | A |
 | `ATNP.ZeroSumAbsConv.of_finite` | 有限零点集上配对项绝对可和 | 有限性 | `hasSum_fintype` | A |
+| `ATNP.LinearInnerRepresentation.normSquare_nonneg` | 线性表示的范数平方非负 | 无 | `sq_nonneg` | A。不是 Weil 正性 |
+| `ATNP.LinearInnerRepresentation.normSquare_eq_re_inner` | \(\|Vg\|^2=\mathrm{Re}\langle Vg,Vg\rangle\) | 无 | Mathlib 内积约定 | A |
 | `ATNP.normSquareRepresentation_implies_positive` | 同一个 `V` 对全部测试函数给出一次范数平方时，实值泛函非负 | 存在 `NormSquareRepresentation` | `sq_nonneg` | A |
 | `ATNP.WeilTestFunction.tsupport_subset_positiveRay` | 拓扑支集落在 `(0, ∞)` | `g` 属于 `WeilTestFunction` | `TestFunction.tsupport_subset` | A |
 | `ATNP.HermitianSesquilinearForm.diagonal_im_eq_zero` | Hermitian 半双线性形式的对角元虚部为 0 | 结构中的 `hermitian` 场 | `RCLike.conj_eq_iff_im` | A |
@@ -82,7 +85,8 @@
 | 任意指定紧集上的一般非零构造 | 未证明，等级 D。本月只给一个显式例子 |
 | 完备化与所需连续性 | 未证明，等级 D |
 | `testMellin` 的绝对收敛 | 已证明（任意 `WeilTestFunction`、任意 `s`），等级 A。见 `testMellinConvergent_*` |
-| `testMellin` 的整性 / 垂直衰减 | 已证明，等级 A。见 `entire_testMellin`、`exists_vertical_decay_bound` |
+| `testMellin` 的整性 / 垂直衰减 | 已证明，等级 A。见 `entire_testMellin`、`exists_vertical_decay_bound`、`exists_uniform_vertical_decay_bound` |
+| Hilbert 表示接口 | 已建立分层接口，等级 A。Weil 型表示存在仍为 D。见 `ATNP/Weil/HilbertRepresentation.lean` |
 | `testMellin` 的反演和像空间 | 未证明，等级 D |
 | 无限零点配对和的绝对收敛 | 未证明（缺形式化 \(N(T)\)），等级 D。有限情形 A |
 | Weil 型的 `HermitianSesquilinearForm` | 未构造，等级 D。零形式已经构造 |

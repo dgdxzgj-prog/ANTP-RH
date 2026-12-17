@@ -135,8 +135,9 @@ Mathlib `v4.37.0` 里没有 Weil 显式公式定理。测试函数类型已经�
 |---|---|---|
 | 测试函数 | Mathlib `TestFunction`，别名 `WeilTestFunction`。显式非零例子 `nonzeroWeilTestFunction`（`ContDiffBump` → `ofRealCLM`） | 类型、零元非空、典范拓扑、显式非零均已接上。一般指定支集构造仍缺 |
 | Mellin 绝对收敛 | `ATNP.Weil.MellinTransform`：`testMellinConvergent_*`、线性 | 任意 `WeilTestFunction`、任意固定 `s` 已证 |
-| Mellin 整性与垂直衰减 | `entire_testMellin`、`exists_vertical_decay_bound`、`mellin_eq_fourier` | 已证。反演仍缺 |
+| Mellin 整性与垂直衰减 | `entire_testMellin`、`exists_vertical_decay_bound`、`exists_uniform_vertical_decay_bound`、`mellin_eq_fourier` | 已证。反演仍缺 |
 | 零点和候选 | `ZeroSumCandidate` + `absConv`；有限情形 `ZeroSumAbsConv.of_finite` | 无限和缺形式化 \(N(T)\) |
+| Hilbert 表示接口 | `LinearInnerRepresentation` / `HilbertInnerRepresentation`；`normSquare_nonneg` | 接口 A。Weil 型表示存在 D |
 | 实值泛函 | `RealFunctional`。半双线性法则在 `HermitianSesquilinearForm`，目前只有零形式 | 接口已编译。Weil 对角未构造 |
 | Mellin 变换 | `Mathlib.Analysis.MellinTransform`；`LSeries/MellinEqDirichlet.lean`；`LSeries/AbstractFuncEq.lean` 的 `WeakFEPair`、`StrongFEPair` | 这是 zeta 函数方程的基础设施，不是显式公式 |
 | 素数幂项 | 未接到公式上 | 缺口 |

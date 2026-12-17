@@ -155,3 +155,5 @@ ATNP-RH-002 已开始。`ATNP/Analysis/ZetaBasics.lean` 用 Mathlib 的半平面
 ## 第二个月第 3 周
 
 对照 <https://chatgpt.com/s/t_6b2391c6f218819196f9c8d86a981b47> 修订主题：整性、垂直衰减、零点和审计。交付 `entire_testMellin`、`exists_vertical_decay_bound`、`ZeroSumCandidate`；审计写入 `WeilExplicitFormula.md`。不声称 Weil 正性或 RH。周报在 `Research/WeeklyReports/Month02/Week03.md`。`lake build` 成功，7517 个作业。
+
+对照 <https://chatgpt.com/s/t_6b239fcab96c8191b39734b50337e043>：Week03 验收改为 **B+**；补源码定位与一致衰减 `exists_uniform_vertical_decay_bound`。第 4 周交付 `ATNP/Weil/HilbertRepresentation.lean` 与 `Month02/Week04.md`；月末 `Audit/Month02.md` 总评 **B+**。`lake build` 成功，7519 个作业。

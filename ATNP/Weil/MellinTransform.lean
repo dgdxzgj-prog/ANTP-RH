@@ -8,6 +8,8 @@ public import Mathlib.Analysis.Calculus.Deriv.Support
 public import Mathlib.Analysis.Asymptotics.Lemmas
 public import Mathlib.Analysis.MellinInversion
 public import Mathlib.Analysis.Fourier.FourierTransformDeriv
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.MeasureTheory.Function.LocallyIntegrable
 public import Mathlib.MeasureTheory.Function.JacobianOneDim
 
@@ -24,9 +26,18 @@ Every `WeilTestFunction` has compact support inside `(0, ∞)`, hence is bounded
 extends by zero to a continuous compactly supported function on `ℝ` and is therefore
 integrable.
 
-Month-2 week 3 adds: entire dependence on `s`, the log-coordinate pullback, and vertical
-rapid decay via the Mathlib identification with a Fourier transform. Holomorphy does not
-assert Weil positivity or RH.
+## Month 02 · Week 02–03 source map
+
+| Topic | Theorems (this file) |
+|---|---|
+| Absolute convergence / linearity | `testMellinConvergent`, `testMellin_linear` |
+| Entirety | `differentiable_testMellin`, `hasDerivAt_testMellin`, `entire_testMellin` |
+| Log pullback | `mellinLogPullback`, `testMellin_eq_logIntegral` |
+| Fixed-σ vertical decay | `testMellin_vertical_eq_fourier`, `exists_vertical_decay_bound` |
+| Uniform strip decay | `exists_uniform_vertical_decay_bound` |
+
+These results do not assert Weil positivity or RH. Fixed-σ decay is weaker than
+uniform decay on a compact real-part interval; both are recorded explicitly.
 -/
 
 namespace ATNP
@@ -374,5 +385,263 @@ theorem exists_vertical_decay_bound (g : WeilTestFunction) (σ : ℝ) (n : ℕ) 
   rw [hEq]
   refine (le_mul_inv_iff₀ hpos).2 ?_
   simpa [φ, mul_comm] using bound
+
+/-! ## Uniform vertical decay on a compact real-part interval -/
+
+/-- Base factor `u ↦ g(e^{-u})`; topological support independent of the real part `σ`. -/
+noncomputable def mellinFourierBase (g : WeilTestFunction) : ℝ → ℂ :=
+  fun u => g (Real.exp (-u))
+
+theorem mellinFourierKernel_eq_mul (g : WeilTestFunction) (σ : ℝ) :
+    mellinFourierKernel g σ =
+      (fun u => Complex.ofReal (Real.exp (-σ * u))) * mellinFourierBase g := by
+  ext u
+  change (Real.exp (-σ * u) : ℂ) * g (Real.exp (-u)) =
+    Complex.ofReal (Real.exp (-σ * u)) * mellinFourierBase g u
+  rfl
+
+theorem mellinFourierBase_hasCompactSupport (g : WeilTestFunction) :
+    HasCompactSupport (mellinFourierBase g) := by
+  have h := mellinFourierKernel_hasCompactSupport g 0
+  have heq : mellinFourierKernel g 0 = mellinFourierBase g := by
+    ext u
+    simp [mellinFourierKernel, mellinFourierBase, Real.exp_zero]
+  simpa [heq] using h
+
+theorem mellinFourierBase_contDiff (g : WeilTestFunction) :
+    ContDiff ℝ weilContDiffOrder (mellinFourierBase g) := by
+  change ContDiff ℝ weilContDiffOrder (⇑g ∘ fun u : ℝ => Real.exp (-u))
+  exact g.contDiff.comp (Real.contDiff_exp.comp contDiff_neg)
+
+/-- On a compact real-part interval the exponential weight is maximized at an endpoint. -/
+theorem rexp_neg_mul_le_endpoint_max {σ_lo σ_hi σ u : ℝ} (hσ : σ ∈ Icc σ_lo σ_hi) :
+    Real.exp (-σ * u) ≤ max (Real.exp (-σ_lo * u)) (Real.exp (-σ_hi * u)) := by
+  have hmono := Real.exp_monotone
+  rcases le_total u 0 with hu | hu
+  · -- u ≤ 0 ⇒ weight decreases as σ decreases; max at σ_hi
+    have hσu : -σ * u ≤ -σ_hi * u := by nlinarith [hσ.2, hu]
+    exact (hmono hσu).trans (le_max_right _ _)
+  · -- u ≥ 0 ⇒ weight decreases as σ increases; max at σ_lo
+    have hσu : -σ * u ≤ -σ_lo * u := by nlinarith [hσ.1, hu]
+    exact (hmono hσu).trans (le_max_left _ _)
+
+private theorem iteratedDeriv_ofReal_exp_neg_mul (σ : ℝ) (k : ℕ) (x : ℝ) :
+    iteratedDeriv (𝕜 := ℝ) (F := ℂ) k
+        (fun t : ℝ => Complex.ofReal (Real.exp (-σ * t))) x =
+      Complex.ofReal ((-σ) ^ k * Real.exp (-σ * x)) := by
+  induction k generalizing x with
+  | zero =>
+      simp [iteratedDeriv_zero]
+  | succ k ih =>
+      rw [iteratedDeriv_succ]
+      have hderiv_eq :
+          deriv (𝕜 := ℝ)
+              (iteratedDeriv (𝕜 := ℝ) (F := ℂ) k
+                (fun t => Complex.ofReal (Real.exp (-σ * t)))) x =
+            deriv (𝕜 := ℝ)
+              (fun t => Complex.ofReal ((-σ) ^ k * Real.exp (-σ * t))) x :=
+        EventuallyEq.deriv_eq (Eventually.of_forall fun t => ih t)
+      rw [hderiv_eq]
+      have hmul : HasDerivAt (fun t : ℝ => (-σ) * t) (-σ) x := by
+        convert (hasDerivAt_id x).const_mul (-σ) using 1
+        · ext; rfl
+        · ring
+      have hexp : HasDerivAt (fun t : ℝ => Real.exp (-σ * t))
+          ((-σ) * Real.exp (-σ * x)) x := by
+        have h := (Real.hasDerivAt_exp ((-σ) * x)).comp x hmul
+        convert h using 1
+        · ext t; simp [Function.comp_apply]
+        · ring
+      have hreal : HasDerivAt (fun t : ℝ => (-σ) ^ k * Real.exp (-σ * t))
+          ((-σ) ^ (k + 1) * Real.exp (-σ * x)) x := by
+        convert hexp.const_mul ((-σ) ^ k) using 1
+        ring
+      exact (Complex.ofRealCLM.hasFDerivAt.comp_hasDerivAt x hreal).deriv
+
+private theorem abs_mem_Icc_le_max_abs {σ_lo σ_hi σ : ℝ} (hσ : σ ∈ Icc σ_lo σ_hi) :
+    |σ| ≤ max |σ_lo| |σ_hi| :=
+  abs_le_max_abs_abs hσ.1 hσ.2
+
+private theorem norm_iteratedDeriv_mellinFourierKernel_le
+    (g : WeilTestFunction) {σ_lo σ_hi σ : ℝ} (hσ : σ ∈ Icc σ_lo σ_hi) (n : ℕ) (u : ℝ) :
+    ‖iteratedDeriv (𝕜 := ℝ) (F := ℂ) n (mellinFourierKernel g σ) u‖ ≤
+      ∑ i ∈ Finset.range (n + 1),
+        (n.choose i : ℝ) * (max |σ_lo| |σ_hi|) ^ i *
+          max (Real.exp (-σ_lo * u)) (Real.exp (-σ_hi * u)) *
+            ‖iteratedDeriv (𝕜 := ℝ) (F := ℂ) (n - i) (mellinFourierBase g) u‖ := by
+  set f : ℝ → ℂ := fun t => Complex.ofReal (Real.exp (-σ * t))
+  set ψ := mellinFourierBase g
+  have hf : ContDiff ℝ n f :=
+    (contDiff_ofReal_rexp_neg_mul σ).of_le (le_weilContDiffOrder n)
+  have hψ : ContDiff ℝ n ψ :=
+    (mellinFourierBase_contDiff g).of_le (le_weilContDiffOrder n)
+  have hprod :
+      iteratedDeriv (𝕜 := ℝ) (F := ℂ) n (mellinFourierKernel g σ) u =
+        ∑ i ∈ Finset.range (n + 1),
+          (n.choose i : ℂ) *
+            iteratedDeriv (𝕜 := ℝ) (F := ℂ) i f u *
+              iteratedDeriv (𝕜 := ℝ) (F := ℂ) (n - i) ψ u := by
+    rw [mellinFourierKernel_eq_mul g σ]
+    exact iteratedDeriv_mul (x := u) hf.contDiffAt hψ.contDiffAt
+  have hσabs := abs_mem_Icc_le_max_abs hσ
+  have hterm (i : ℕ) :
+      ‖(n.choose i : ℂ) *
+          iteratedDeriv (𝕜 := ℝ) (F := ℂ) i f u *
+            iteratedDeriv (𝕜 := ℝ) (F := ℂ) (n - i) ψ u‖ ≤
+        (n.choose i : ℝ) * (max |σ_lo| |σ_hi|) ^ i *
+          max (Real.exp (-σ_lo * u)) (Real.exp (-σ_hi * u)) *
+            ‖iteratedDeriv (𝕜 := ℝ) (F := ℂ) (n - i) ψ u‖ := by
+    have hnorm_f :
+        ‖iteratedDeriv (𝕜 := ℝ) (F := ℂ) i f u‖ = |σ| ^ i * Real.exp (-σ * u) := by
+      simp only [f, iteratedDeriv_ofReal_exp_neg_mul, Complex.norm_real, Real.norm_eq_abs,
+        abs_mul, abs_pow, abs_neg, Real.abs_exp]
+    have hnorm_prod :
+        ‖(n.choose i : ℂ) *
+            iteratedDeriv (𝕜 := ℝ) (F := ℂ) i f u *
+              iteratedDeriv (𝕜 := ℝ) (F := ℂ) (n - i) ψ u‖ =
+          (n.choose i : ℝ) * (‖iteratedDeriv (𝕜 := ℝ) (F := ℂ) i f u‖ *
+            ‖iteratedDeriv (𝕜 := ℝ) (F := ℂ) (n - i) ψ u‖) := by
+      rw [norm_mul, norm_mul, Complex.norm_natCast, mul_assoc]
+    rw [hnorm_prod, hnorm_f, ← mul_assoc]
+    refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg _)
+    rw [mul_assoc]
+    refine mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg _)
+    exact mul_le_mul
+      (pow_le_pow_left₀ (abs_nonneg _) hσabs i)
+      (rexp_neg_mul_le_endpoint_max hσ)
+      (Real.exp_nonneg _)
+      (by positivity)
+  calc
+    ‖iteratedDeriv (𝕜 := ℝ) (F := ℂ) n (mellinFourierKernel g σ) u‖
+        = ‖∑ i ∈ Finset.range (n + 1),
+            (n.choose i : ℂ) *
+              iteratedDeriv (𝕜 := ℝ) (F := ℂ) i f u *
+                iteratedDeriv (𝕜 := ℝ) (F := ℂ) (n - i) ψ u‖ := by rw [hprod]
+    _ ≤ ∑ i ∈ Finset.range (n + 1),
+          ‖(n.choose i : ℂ) *
+              iteratedDeriv (𝕜 := ℝ) (F := ℂ) i f u *
+                iteratedDeriv (𝕜 := ℝ) (F := ℂ) (n - i) ψ u‖ :=
+        norm_sum_le _ _
+    _ ≤ _ := Finset.sum_le_sum fun i _ => hterm i
+
+/-- Pointwise Leibniz majorant used in the uniform decay constant. -/
+noncomputable def uniformDerivMajorant
+    (g : WeilTestFunction) (σ_lo σ_hi : ℝ) (n : ℕ) (u : ℝ) : ℝ :=
+  ∑ i ∈ Finset.range (n + 1),
+    (n.choose i : ℝ) * (max |σ_lo| |σ_hi|) ^ i *
+      max (Real.exp (-σ_lo * u)) (Real.exp (-σ_hi * u)) *
+        ‖iteratedDeriv (𝕜 := ℝ) (F := ℂ) (n - i) (mellinFourierBase g) u‖
+
+/-- Explicit uniform majorant for the Fourier decay constant on `Icc σ_lo σ_hi`. -/
+noncomputable def uniformVerticalDecayConstant
+    (g : WeilTestFunction) (σ_lo σ_hi : ℝ) (n : ℕ) : ℝ :=
+  (∫ u, max (Real.exp (-σ_lo * u)) (Real.exp (-σ_hi * u)) * ‖mellinFourierBase g u‖) +
+    ((2 * π) ^ n)⁻¹ * ∫ u, uniformDerivMajorant g σ_lo σ_hi n u
+
+private theorem continuous_uniform_weight (σ_lo σ_hi : ℝ) :
+    Continuous fun u : ℝ => max (Real.exp (-σ_lo * u)) (Real.exp (-σ_hi * u)) :=
+  (Real.continuous_exp.comp (continuous_const.mul continuous_id)).max
+    (Real.continuous_exp.comp (continuous_const.mul continuous_id))
+
+private theorem integrable_uniform_weight_mul_iteratedDeriv
+    (g : WeilTestFunction) (σ_lo σ_hi : ℝ) (k : ℕ) :
+    Integrable fun u : ℝ =>
+      max (Real.exp (-σ_lo * u)) (Real.exp (-σ_hi * u)) *
+        ‖iteratedDeriv (𝕜 := ℝ) (F := ℂ) k (mellinFourierBase g) u‖ := by
+  have hsupp :
+      HasCompactSupport
+        (iteratedDeriv (𝕜 := ℝ) (F := ℂ) k (mellinFourierBase g)) :=
+    hasCompactSupport_iteratedDeriv_real (mellinFourierBase_hasCompactSupport g) k
+  have hk : ContDiff ℝ k (mellinFourierBase g) :=
+    (mellinFourierBase_contDiff g).of_le (le_weilContDiffOrder k)
+  have hcont : Continuous fun u : ℝ =>
+      max (Real.exp (-σ_lo * u)) (Real.exp (-σ_hi * u)) *
+        ‖iteratedDeriv (𝕜 := ℝ) (F := ℂ) k (mellinFourierBase g) u‖ :=
+    (continuous_uniform_weight σ_lo σ_hi).mul
+      (hk.continuous_iteratedDeriv k (by exact_mod_cast le_rfl)).norm
+  refine hcont.integrable_of_hasCompactSupport ?_
+  refine HasCompactSupport.intro hsupp fun u hu => ?_
+  have :
+      iteratedDeriv (𝕜 := ℝ) (F := ℂ) k (mellinFourierBase g) u = 0 :=
+    image_eq_zero_of_notMem_tsupport hu
+  simp [this]
+
+private theorem integrable_uniformDerivMajorant
+    (g : WeilTestFunction) (σ_lo σ_hi : ℝ) (n : ℕ) :
+    Integrable (uniformDerivMajorant g σ_lo σ_hi n) := by
+  change Integrable fun u =>
+    ∑ i ∈ Finset.range (n + 1),
+      (n.choose i : ℝ) * (max |σ_lo| |σ_hi|) ^ i *
+        max (Real.exp (-σ_lo * u)) (Real.exp (-σ_hi * u)) *
+          ‖iteratedDeriv (𝕜 := ℝ) (F := ℂ) (n - i) (mellinFourierBase g) u‖
+  refine integrable_finsetSum (Finset.range (n + 1)) fun i _ => ?_
+  have h := integrable_uniform_weight_mul_iteratedDeriv g σ_lo σ_hi (n - i)
+  simpa [mul_assoc] using h.const_mul ((n.choose i : ℝ) * (max |σ_lo| |σ_hi|) ^ i)
+
+private theorem norm_mellinFourierKernel_eq
+    (g : WeilTestFunction) (σ u : ℝ) :
+    ‖mellinFourierKernel g σ u‖ =
+      Real.exp (-σ * u) * ‖mellinFourierBase g u‖ := by
+  simp only [mellinFourierKernel, mellinFourierBase, norm_smul, Real.norm_eq_abs]
+  rw [abs_of_nonneg (Real.exp_nonneg _)]
+
+/-- Uniform vertical rapid decay: one constant works for every real part in `[σ_lo, σ_hi]`.
+This is the strip estimate needed to control pairing terms
+`G(ρ) conj(G(1 - conj ρ))` whose real parts may differ. -/
+theorem exists_uniform_vertical_decay_bound
+    (g : WeilTestFunction) (σ_lo σ_hi : ℝ) (n : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ σ ∈ Icc σ_lo σ_hi, ∀ t : ℝ,
+      ‖testMellin g (σ + t * I)‖ ≤ C * (1 + |t / (2 * π)| ^ n)⁻¹ := by
+  refine ⟨uniformVerticalDecayConstant g σ_lo σ_hi n, ?_, ?_⟩
+  · have h0 : 0 ≤
+        ∫ u, max (Real.exp (-σ_lo * u)) (Real.exp (-σ_hi * u)) * ‖mellinFourierBase g u‖ :=
+      integral_nonneg fun _ =>
+        mul_nonneg (le_max_of_le_left (Real.exp_nonneg _)) (norm_nonneg _)
+    have hn : 0 ≤ ∫ u, uniformDerivMajorant g σ_lo σ_hi n u :=
+      integral_nonneg fun _ => Finset.sum_nonneg fun _ _ => by positivity
+    exact add_nonneg h0 (mul_nonneg (by positivity) hn)
+  intro σ hσ t
+  set φ := mellinFourierKernel g σ
+  have hφ : ContDiff ℝ n φ :=
+    (mellinFourierKernel_contDiff g σ).of_le (le_weilContDiffOrder n)
+  have hint : ∀ k ≤ n, Integrable (iteratedDeriv (𝕜 := ℝ) (F := ℂ) k φ) := fun k _ =>
+    integrable_iteratedDeriv_mellinFourierKernel g σ k
+  have bound := Real.one_add_pow_mul_norm_fourier_le hφ hint (t / (2 * π))
+  have hpos : 0 < 1 + |t / (2 * π)| ^ n := by positivity
+  have h0 :
+      (∫ v, ‖φ v‖) ≤
+        ∫ u, max (Real.exp (-σ_lo * u)) (Real.exp (-σ_hi * u)) *
+          ‖mellinFourierBase g u‖ := by
+    refine integral_mono_of_nonneg
+      (Eventually.of_forall fun _ => norm_nonneg _)
+      (integrable_uniform_weight_mul_iteratedDeriv g σ_lo σ_hi 0)
+      (Eventually.of_forall fun u => ?_)
+    dsimp only
+    rw [show ‖φ u‖ = ‖mellinFourierKernel g σ u‖ from rfl, norm_mellinFourierKernel_eq]
+    exact mul_le_mul_of_nonneg_right (rexp_neg_mul_le_endpoint_max hσ) (norm_nonneg _)
+  have hn :
+      (∫ v, ‖iteratedDeriv (𝕜 := ℝ) (F := ℂ) n φ v‖) ≤
+        ∫ u, uniformDerivMajorant g σ_lo σ_hi n u := by
+    refine integral_mono_of_nonneg
+      (Eventually.of_forall fun _ => norm_nonneg _)
+      (integrable_uniformDerivMajorant g σ_lo σ_hi n)
+      (Eventually.of_forall fun u => ?_)
+    simpa [uniformDerivMajorant, φ] using
+      norm_iteratedDeriv_mellinFourierKernel_le g hσ n u
+  have hC :
+      (∫ v, ‖φ v‖) + ((2 * π) ^ n)⁻¹ * ∫ v, ‖iteratedDeriv (𝕜 := ℝ) (F := ℂ) n φ v‖ ≤
+        uniformVerticalDecayConstant g σ_lo σ_hi n := by
+    change _ ≤
+      (∫ u, max (Real.exp (-σ_lo * u)) (Real.exp (-σ_hi * u)) * ‖mellinFourierBase g u‖) +
+        ((2 * π) ^ n)⁻¹ * ∫ u, uniformDerivMajorant g σ_lo σ_hi n u
+    gcongr
+  have hEq := testMellin_vertical_eq_fourier g σ t
+  rw [hEq]
+  refine (le_mul_inv_iff₀ hpos).2 ?_
+  have : (1 + |t / (2 * π)| ^ n) * ‖𝓕 φ (t / (2 * π))‖ ≤
+      uniformVerticalDecayConstant g σ_lo σ_hi n :=
+    bound.trans (by simpa [φ] using hC)
+  convert this using 1
+  ring
 
 end ATNP
