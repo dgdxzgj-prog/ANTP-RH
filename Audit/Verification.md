@@ -62,6 +62,17 @@ Already decompressed 9211 file(s)
 
 这三项是 Lean 的标准公理。输出里没有 `sorryAx`，也没有项目自定义公理。`addition_comm` 在 `LeanBasics` 模块内是私有声明，外部 `#print axioms` 看不到它；该文件已通过 `lake build`。
 
+## GitHub Actions（月度审核修订）
+
+公开仓库推送后，Actions 已实际触发。状态与本机 `lake build` 分开记录。
+
+| 运行 | 工作流 | 结论 | 说明 |
+|---|---|---|---|
+| [49992613827](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/49992613827) | Create Release | failure | `Add Lean release tag` 退出码 128。日志：`Invalid revision range 0000000..00574e4`。首次推送时 `BEFORE` 为零哈希。不是 Lean 编译失败 |
+| [49992613796](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/49992613796) 等 | Lean Action CI | 推送后已触发；截至月度审核修订时尚未写入成功完成的验收记录 | 与本机 7513 jobs 成功是不同证据 |
+
+因此「工作流存在，没有运行记录」已过时。正确表述是：已触发多个运行；Lean Action CI 尚未成功验收；Create Release 失败，原因待单独处理。
+
 ## 持续集成文件
 
 `lake new math` 带入了 `.github/workflows/lean_action_ci.yml`。本周没有远程仓库，没有运行 GitHub Actions。

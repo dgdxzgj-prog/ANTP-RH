@@ -2,7 +2,7 @@
 
 状态：第 4 周计划中的定义、接口、有限实验和反例搜索已完成。Weil 正性没有被证明。  
 任务：Weil 二次型与有限素数张量网络。  
-日期：2026-12-17。  
+日期：2026-12-17（实际执行日；对照计划中的 Day 22–30 任务清单，不是日历上的 2027-01-11–01-19）。  
 第一周验收仍是 **B**。第 3 周整周仍是 **B**。黎曼猜想没有被证明。
 
 ## 日表
@@ -17,7 +17,7 @@
 | 27 实验 1 | 完成。\(S=\{2,3,5\}\)，维数 8，乘积态熵为 0 | `Experiment01.md` |
 | 28 实验 2 | 完成。Bell 态单点熵 1、1、0，联合熵 0，互信息 2 | `Experiment02.md` |
 | 29 实验 3 | 完成。C3、C4 被反例否定，与 Weil 型分开存放 | `Experiment03.md`，`Conjectures.md` |
-| 30 月报 | 完成。验收表每行都写了证据。Git 初始提交仍因缺少作者身份而没有执行 | `Audit/Month01.md` |
+| 30 月报 | 完成阶段性月报。当时 Git 尚未提交；其后已推送，见文末修订 | `Audit/Month01.md` |
 
 ## 已编译的接口
 
@@ -53,4 +53,10 @@
 
 ## 构建
 
-审核修订后 `lake build`：`Build completed successfully (7513 jobs)`。工具链仍是 Lean `v4.37.0`，Mathlib `v4.37.0`。没有提交 Git。
+审核修订后 `lake build`：`Build completed successfully (7513 jobs)`。工具链仍是 Lean `v4.37.0`，Mathlib `v4.37.0`。
+
+## 后续修订（Git 与月度审核）
+
+写作本周报时，Git 初始提交尚未执行。其后已推送到公开仓库 `https://github.com/dgdxzgj-prog/ANTP-RH`，初始提交为 `00574e4`。本段用于消除与 `RESEARCH_LOG.md` 的表面矛盾：周报正文中「没有提交 Git」只描述写作当时的状态。
+
+月度审核 <https://chatgpt.com/s/t_6b2386cde3f4819188d55be2e5df470a> 要求：本周任务完成不等于日历 Day 30 已到。`Audit/Month01.md` 现记为提前完成的阶段性验收。GitHub Actions 已触发；Lean Action CI 尚未成功验收；Create Release 在首次推送时因零哈希修订范围失败（退出码 128），不是 Lean 编译失败。

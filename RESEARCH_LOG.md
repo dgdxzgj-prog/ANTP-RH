@@ -55,4 +55,8 @@ C3 的发表反例改为精确计算：Bell 态互信息和为 2，去掉 \(|111
 
 ## 2026-12-17　上传 GitHub
 
-用 `gh` 创建公开仓库 `dgdxzgj-prog/ANTP-RH`，并推送初始提交 `00574e4`。提交作者使用一次性 `-c user.name` / `-c user.email`，没有改写本机全局 `git config`。`.lake` 与 `__pycache__` 未纳入版本库。GitHub Actions 工作流已随仓库上传，尚未验收运行结果。
+用 `gh` 创建公开仓库 `dgdxzgj-prog/ANTP-RH`，并推送初始提交 `00574e4`。提交作者使用一次性 `-c user.name` / `-c user.email`，没有改写本机全局 `git config`。`.lake` 与 `__pycache__` 未纳入版本库。GitHub Actions 已触发；Lean Action CI 尚未成功验收；Create Release 首次推送失败。
+
+## 2026-12-17　第一个月验收审核修订
+
+对照 <https://chatgpt.com/s/t_6b2386cde3f4819188d55be2e5df470a>。总评保持 **B**，性质改为提前完成的阶段性验收。开发计划升为 v1.2，写明实际执行日是 2026-12-17，原定日历 2026-12-21 至 2027-01-19 仍作任务对照。验收表收紧：工程管理 / 自伴 / 审计 / 报告为 B，Weil 为 D，若干项为 A。CI 表述改为已触发但未成功验收；Create Release 失败定位到零哈希修订范围。`Week04.md` 补上 Git 推送后的修订说明。本日志仍是阶段条目，不是日历每日记录。
