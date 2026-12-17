@@ -39,6 +39,10 @@
 | `ATNP.WeilTestFunction.zero_of_nonpos` | 测试函数在非正实数上为 0 | `g` 属于 `WeilTestFunction` | `TestFunction.zero_on_compl` | A |
 | `ATNP.WeilTestFunction.nonempty` | 测试函数类型非空 | 无 | 零元素 | A。不是非零测试函数存在 |
 | `ATNP.WeilTestFunction.coe_zero` | 零测试函数逐点为 0 | 无 | 定义 | A |
+| `ATNP.nonzeroWeilTestFunction_ne_zero` | 显式 bump 测试函数非零 | 无 | `ContDiffBump`，中心 `1` | A |
+| `ATNP.exists_nonzero_WeilTestFunction` | 存在非零 Weil 测试函数 | 无 | 上一行 | A |
+| `ATNP.exists_pos_ne_zero_nonzeroWeilTestFunction` | 存在 \(x>0\) 使 \(g(x)\ne 0\) | 无 | 在 `1` 处值为 `1` | A |
+| `ATNP.nonzeroWeilTestFunction_tsupport_away_from_zero` | 拓扑支集上 \(x\ge 1/4\) | 无 | 闭球 `[1/4,7/4]` | A |
 | `ATNP.normSquareRepresentation_implies_positive` | 同一个 `V` 对全部测试函数给出一次范数平方时，实值泛函非负 | 存在 `NormSquareRepresentation` | `sq_nonneg` | A |
 | `ATNP.WeilTestFunction.tsupport_subset_positiveRay` | 拓扑支集落在 `(0, ∞)` | `g` 属于 `WeilTestFunction` | `TestFunction.tsupport_subset` | A |
 | `ATNP.HermitianSesquilinearForm.diagonal_im_eq_zero` | Hermitian 半双线性形式的对角元虚部为 0 | 结构中的 `hermitian` 场 | `RCLike.conj_eq_iff_im` | A |
@@ -67,7 +71,8 @@
 | \(\mathcal V\) 使 \(Q_W(g)=\|\mathcal V g\|^2\) | 未证明，等级 D。见 C2 |
 | `WeilTestFunction` 类型非空 | 已证明（零元素），等级 A |
 | Mathlib 典范 LF 拓扑实例 | 已有，等级 A（基础设施） |
-| 非零测试函数、指定支集非零构造 | 未证明，等级 D |
+| 非零测试函数存在 | 已证明（显式 bump），等级 A。见 `exists_nonzero_WeilTestFunction` |
+| 任意指定紧集上的一般非零构造 | 未证明，等级 D。本月只给一个显式例子 |
 | 完备化与所需连续性 | 未证明，等级 D |
 | `testMellin` 的收敛、全纯性、反演和像空间 | 未证明，等级 D。`testMellinConvergent` 没有证明项 |
 | Weil 型的 `HermitianSesquilinearForm` | 未构造，等级 D。零形式已经构造 |

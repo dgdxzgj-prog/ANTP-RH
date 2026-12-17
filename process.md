@@ -143,3 +143,7 @@ ATNP-RH-002 已开始。`ATNP/Analysis/ZetaBasics.lean` 用 Mathlib 的半平面
 ## 第一月第二次修订与第二月计划
 
 对照 <https://chatgpt.com/s/t_6b23898aabc481919870bb9e8fd8ebac> 纠正测试函数非空与拓扑状态，收紧公理审计范围表述，并冻结 `Audit/Month01.md`（仍为 B）。按 <https://chatgpt.com/s/t_6b238b1be9108191951addee2318e2bd> 写成 `第二个月开发计划.md`。`lake build` 仍成功（7513 jobs）。
+
+## 第二个月第 1 周
+
+构造 `nonzeroWeilTestFunction`：中心 `1` 的实 bump，复值化后装入 `WeilTestFunction`。已证明非零、支集 ⊆ `[1/4,7/4]`。周报在 `Research/WeeklyReports/Month02/Week01.md`。`lake build` 成功，7513 个作业。Mellin 收敛尚未证明。

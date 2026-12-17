@@ -27,6 +27,8 @@
 
 月度第二轮修订后又核对了 `WeilTestFunction.nonempty`、`WeilTestFunction.coe_zero`。结果仍是这三项。
 
+第二个月第 1 周对 `nonzeroWeilTestFunction_ne_zero`、`exists_nonzero_WeilTestFunction`、`exists_pos_ne_zero_nonzeroWeilTestFunction`、`nonzeroWeilTestFunction_tsupport_away_from_zero`、`standardComplexBump_contDiff` 的结果同样是这三项。没有 `sorryAx`。
+
 ## 三种审计证据（月度冻结说明）
 
 1. **定理级**：上表列出的定理已执行 `#print axioms`，结果为三项标准公理。

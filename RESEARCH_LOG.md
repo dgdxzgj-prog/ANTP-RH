@@ -66,3 +66,7 @@ C3 的发表反例改为精确计算：Bell 态互信息和为 2，去掉 \(|111
 对照 <https://chatgpt.com/s/t_6b23898aabc481919870bb9e8fd8ebac>。总评保持 **B**，不升级。明确验收发生在原定日历窗口开始之前。Lean 补上 `WeilTestFunction.nonempty` 与拓扑实例；非零测试函数仍为 D。公理审计分成定理级 / 项目级 / 数学独立性三层。第二周状态改为「原验收有条件通过；后续已补 `classicalXi`」。CI 记录 SHA：`adfb121` 上 `lean-action` 成功、Pages 失败。`Audit/Month01.md` 冻结。
 
 按 <https://chatgpt.com/s/t_6b238b1be9108191951addee2318e2bd> 写好 `第二个月开发计划.md`：周期 2026-12-21 至 2027-01-19；P0 为非零测试函数、Mellin 收敛、Weil 型定义与 CI；P1 为复内积表示接口。不承诺 Weil 正性或 RH。
+
+## 2026-12-17　第二个月第 1 周
+
+按计划构造显式非零 Weil 测试函数。使用中心在 `1`、半径 `1/2` 与 `3/4` 的 `ContDiffBump`，复值化为 `nonzeroWeilTestFunction`。已证明非零、在 `1` 处为 `1`、拓扑支集落在 `[1/4,7/4]` 且远离 `0`。`lake build` 成功，7513 个作业。公理仍是三项标准公理。没有 `sorry`。`testMellinConvergent` 留到第 2 周。周报：`Research/WeeklyReports/Month02/Week01.md`。

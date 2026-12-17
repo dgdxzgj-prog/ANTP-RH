@@ -133,7 +133,7 @@ Mathlib `v4.37.0` 里没有 Weil 显式公式定理。测试函数类型已经�
 
 | 对象 | Mathlib 里能引用的邻近材料 | 状态 |
 |---|---|---|
-| 测试函数 | Mathlib `TestFunction`，本仓库别名 `WeilTestFunction`。载体是 `ℝ → ℂ`，支集在 `(0, ∞)` | 类型已接上。非空、非零、指定支集和拓扑都未证明。零点求和的收敛仍缺 |
+| 测试函数 | Mathlib `TestFunction`，别名 `WeilTestFunction`。显式非零例子 `nonzeroWeilTestFunction`（`ContDiffBump` → `ofRealCLM`） | 类型、零元非空、典范拓扑、显式非零均已接上。一般指定支集构造与 Mellin 收敛仍缺 |
 | 实值泛函 | `RealFunctional`。半双线性法则在 `HermitianSesquilinearForm`，目前只有零形式 | 接口已编译。Weil 对角未构造 |
 | Mellin 变换 | `Mathlib.Analysis.MellinTransform`；`LSeries/MellinEqDirichlet.lean`；`LSeries/AbstractFuncEq.lean` 的 `WeakFEPair`、`StrongFEPair` | 这是 zeta 函数方程的基础设施，不是显式公式 |
 | 素数幂项 | 未接到公式上 | 缺口 |

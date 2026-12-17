@@ -49,8 +49,8 @@ Q_W(g)=\sum_{\rho} G(\rho)\overline{G(1-\overline{\rho})}.
 |---|---|---|
 | 类型非空 | A | `WeilTestFunction.nonempty`，由零元素构造 |
 | Mathlib 典范 LF 拓扑 | A | `WeilTestFunction.instTopologicalSpace`，引用 Mathlib 实例 |
-| 存在非零元素 | D | 项目尚未构造并证明 |
-| 存在指定紧支集的非零元素 | D | Mathlib 有 `exists_contDiff_tsupport_subset`，尚未接到 `WeilTestFunction` |
+| 存在非零元素 | A | `nonzeroWeilTestFunction` / `exists_nonzero_WeilTestFunction`。支集 ⊆ `[1/4,7/4]` |
+| 任意指定紧集上的一般非零构造 | D | 本仓库只给了一个显式例子；未证明对每个紧集 `K⊂(0,∞)` 都存在支集落在 `K` 中的非零测试函数 |
 | 完备化与所需连续性 | D | 有拓扑实例 ≠ 已证明完备性或所需连续性 |
 
 类型非空不等于存在非零测试函数。`IsPositive` 在有零元素后不再是空真，但仍不是 Weil 正性。

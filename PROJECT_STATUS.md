@@ -27,6 +27,7 @@
 - Mathlib 没有 Stone 定理的可用形式化。Berry–Keating 算子的定义域和本质自伴性未证明。
 - 第 4 周已把测试函数定为 Mathlib 在 `(0, ∞)` 上的 `TestFunction`，载体是 `ℝ → ℂ`，变换定为 `mellin`。`RealFunctional` 是实值泛函接口。`HermitianSesquilinearForm` 只有零形式。完整显式公式、Weil 正性和 \(\mathcal V\) 的等级是 D。
 - 有限素数集合 \(\{2,3,5\}\) 上的三个张量网络实验已计算。C3、C4 由精确反例否定，范围只是这个 8 维模型。实验不作为 Weil 正性的证据。
-- 第一月已冻结：总评 **B**。类型非空与典范拓扑已纠正为 A；非零测试函数与 Mellin 收敛仍为 D；Weil 正性为 D。
-- 下一步按 `第二个月开发计划.md`：非零测试函数、Mellin 绝对收敛、Weil 型严格定义、复内积表示接口，以及 CI / 项目级公理审计。
+- 第一月已冻结：总评 **B**。
+- 第二个月第 1 周：显式非零测试函数 `nonzeroWeilTestFunction` 已编译（等级 A）。`testMellinConvergent` 仍未证明。Weil 正性仍为 D。
+- 下一步：第 2 周 Mellin 绝对收敛；其后 Weil 型严格定义、复内积表示接口，以及 CI / 项目级公理审计。
 - 公开仓库：`https://github.com/dgdxzgj-prog/ANTP-RH`。
