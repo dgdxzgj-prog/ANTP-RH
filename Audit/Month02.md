@@ -9,7 +9,8 @@
 - Week03/Week04 任务书：<https://chatgpt.com/s/t_6b239fcab96c8191b39734b50337e043>
 - Week03 主题修订：<https://chatgpt.com/s/t_6b2391c6f218819196f9c8d86a981b47>
 - 第二月计划建议：<https://chatgpt.com/s/t_6b238b1be9108191951addee2318e2bd>
-- **冻结前修订审计**：<https://chatgpt.com/s/t_6b23a6aa150481918f6ba5a89576f467>
+- 冻结前修订审计：<https://chatgpt.com/s/t_6b23a6aa150481918f6ba5a89576f467>
+- **冻结证据复审**：<https://chatgpt.com/s/t_6b23aa280d8c81918cab36ac9025cc11>
 
 第一月冻结验收仍为 **B**（`Audit/Month01.md`）。  
 总评 **B+（阶段性通过）**。不升级为全面通过，不升为 A。  
@@ -43,26 +44,38 @@
 | Hilbert 表示接口 | `ATNP/Weil/HilbertRepresentation.lean` |
 | 根导入 | `ATNP.lean`（含 `MellinTransform`、`HilbertRepresentation`） |
 
-## 冻结修订（P0，审计 t_6b23a6aa）
+## 冻结修订（P0）
 
-| 项 | 处理 |
-|---|---|
-| 根模块导入 | 已确认 `ATNP.lean` 导入 `ATNP.Weil.MellinTransform` 与 `ATNP.Weil.HilbertRepresentation`；`lake build` / 根模块编译通过 |
-| 恒假状态标记 | 已删除 `ClassicalWeilQuadraticFormDefined := False`；状态改记研究文档（P12 等） |
-| `Positivity.lean` 注释 | 已改为：类型非空与显式非零均已证明；仍非 Weil 正性 |
-| Week04 周报 | 已增加本审计修订记录；周综合改为 **B+**（接口 A） |
+| 项 | 处理 | 当前源码证据 |
+|---|---|---|
+| 根模块导入 | 保留 `import ATNP.Weil.MellinTransform` 与 `import ATNP.Weil.HilbertRepresentation` | `ATNP.lean` 第 11、14 行 |
+| 恒假状态标记 | **已删除** `ClassicalWeilQuadraticFormDefined` / `classicalWeilQuadraticForm_not_defined` | `ATNP/` 内无该标识符；状态改记 P12 / `PROJECT_STATUS.md` |
+| `Positivity.lean` 注释 | **已更新**：类型非空与显式非零已构造；`IsPositive` ≠ 经典 Weil 正性 | 文件头注释；无 “Nonemptiness is not proved” |
+| Week04 周报 | 周综合 **B+**（接口 A）；含冻结修订记录 | `Research/WeeklyReports/Month02/Week04.md` |
+
+### 复审说明（审计 t_6b23aa28）
+
+复审曾指出：月报表称冻结修订已完成，但当时可见的 master 仍含恒假标记与过期注释。  
+对应源码修订已在提交 `8ed8b74` 合入并推送；本复审回合再次核对 **当前 HEAD**，三项 P0 均与验收表一致，故可将冻结修订标为**全部完成**。
+
+不把接口定义、有限集合求和或候选公式表述成经典 Weil 定理已证明。
 
 ## 公理与构建
 
 | 项 | 状态 |
 |---|---|
-| 本机 `lake build` | 成功，**7519** 个作业（冻结修订后复验） |
+| 本机 `lake build` | 成功，**7519** 个作业（复审复验） |
+| `lake env lean ATNP.lean` | 退出码 0，无额外输出 |
 | Lean / Mathlib | `v4.37.0` / `v4.37.0`（`b19a33db3379`） |
-| 定理级 `#print axioms` | 本月关键定理均为 `propext`、`Classical.choice`、`Quot.sound`；无 `sorryAx` |
+| 定理级 `#print axioms` | 关键定理均为 `propext`、`Classical.choice`、`Quot.sound`；无 `sorryAx` |
+| `ATNP/` 的 `sorry` / 新增 `axiom` | 无 |
 | 项目级依赖闭包 | 仍未穷尽（与 Month01 相同边界） |
 | 数学独立性 | 仍未证明仓库不以 RH 为隐藏前提 |
 | GitHub Actions 整体 | 仍未验收通过 |
-| 冻结修订 Git commit | `8ed8b74`（已推送） |
+| 冻结修订 Git commit | 源码修订 `8ed8b74`；SHA 入表 `3e1b091`；**本复审提交见推送后 HEAD** |
+| 复验日志 | `Audit/logs/month02_freeze_reverify_summary.md`（本机复验摘要；**不是**外部审阅者的独立复验） |
+
+**证据边界：** 上表构建与公理结果为本机复验记录。外部审阅若未在同一环境重跑 `lake build` / `#print axioms`，不得记为“外部独立复验通过”。定理级检查不代替项目级传递依赖闭包。
 
 ## 已证明（本月新增，摘要）
 
@@ -91,6 +104,6 @@
 **B+：阶段性通过。不升级为全面通过。**
 
 四周建议等级：Week01 A · Week02 A · Week03 B+ · Week04 B+。  
-完成冻结修订后正式归档。第三月建议集中形式化经典显式公式与正式 \(Q_W\)，而非继续堆叠抽象接口。
+冻结修订已与当前源码对齐并复验后归档。第三月建议集中形式化经典显式公式与正式 \(Q_W\)，而非继续堆叠抽象接口。
 
 RH：未证明。Weil 正性：未证明。\(Q_W=\|Vg\|^2\)：未建立。
