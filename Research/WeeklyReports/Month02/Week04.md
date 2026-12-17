@@ -78,7 +78,7 @@ Week03 周报已按审计改为 **B+**，并写入精确路径。一致衰减本
 4. **重新审计**：`lake build` 7519 jobs；关键定理 `#print axioms` 仅三项标准公理；无 `sorry`。
 
 对应源码：`ATNP.lean`、`ATNP/Weil/HilbertRepresentation.lean`、`ATNP/Weil/Positivity.lean`。  
-Git commit：见本修订提交（推送后记入 `Audit/Month02.md`）。
+Git commit：`8ed8b74`（已推送 `origin/master`）。
 
 ## 边界
 
