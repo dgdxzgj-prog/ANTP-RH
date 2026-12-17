@@ -1,7 +1,7 @@
 # Month02 final freeze re-verification
 
 date_utc: 2026-12-17T09:37:28Z
-freeze_commit: fcfcec167612ec93199df52865ab78883852a8d5
+freeze_commit: c290cff577cfeec24d1996d419f7b9da283df0ef
 lean_toolchain: leanprover/lean4:v4.37.0
 mathlib_rev: b19a33db3379b26e9dd8e640ee93c4f0548fca0a
 mathlib_short: b19a33db3379
@@ -74,10 +74,10 @@ stdout_bytes=0
 
 ## GitHub permalinks for this freeze (fill after push)
 
-- HilbertRepresentation: https://github.com/dgdxzgj-prog/ANTP-RH/blob/fcfcec167612ec93199df52865ab78883852a8d5/ATNP/Weil/HilbertRepresentation.lean
-- Positivity: https://github.com/dgdxzgj-prog/ANTP-RH/blob/fcfcec167612ec93199df52865ab78883852a8d5/ATNP/Weil/Positivity.lean
-- ATNP.lean: https://github.com/dgdxzgj-prog/ANTP-RH/blob/fcfcec167612ec93199df52865ab78883852a8d5/ATNP.lean
-- This log: https://github.com/dgdxzgj-prog/ANTP-RH/blob/fcfcec167612ec93199df52865ab78883852a8d5/Audit/logs/month02_freeze_reverify_summary.md
+- HilbertRepresentation: https://github.com/dgdxzgj-prog/ANTP-RH/blob/c290cff577cfeec24d1996d419f7b9da283df0ef/ATNP/Weil/HilbertRepresentation.lean
+- Positivity: https://github.com/dgdxzgj-prog/ANTP-RH/blob/c290cff577cfeec24d1996d419f7b9da283df0ef/ATNP/Weil/Positivity.lean
+- ATNP.lean: https://github.com/dgdxzgj-prog/ANTP-RH/blob/c290cff577cfeec24d1996d419f7b9da283df0ef/ATNP.lean
+- This log: https://github.com/dgdxzgj-prog/ANTP-RH/blob/c290cff577cfeec24d1996d419f7b9da283df0ef/Audit/logs/month02_freeze_reverify_summary.md
 
 ## Post-bind confirmation on 2412e5a49445a88462ac54f2613acf21a7b8df42
 ### git status --short
