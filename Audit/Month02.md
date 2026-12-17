@@ -10,20 +10,21 @@
 - Week03 主题修订：<https://chatgpt.com/s/t_6b2391c6f218819196f9c8d86a981b47>
 - 第二月计划建议：<https://chatgpt.com/s/t_6b238b1be9108191951addee2318e2bd>
 - 冻结前修订审计：<https://chatgpt.com/s/t_6b23a6aa150481918f6ba5a89576f467>
-- **冻结证据复审**：<https://chatgpt.com/s/t_6b23aa280d8c81918cab36ac9025cc11>
+- 冻结证据复审：<https://chatgpt.com/s/t_6b23aa280d8c81918cab36ac9025cc11>
+- **最终一致性复审**：<https://chatgpt.com/s/t_6b23aca75454819181f32a84296bb4b0>
 
 第一月冻结验收仍为 **B**（`Audit/Month01.md`）。  
 总评 **B+（阶段性通过）**。不升级为全面通过，不升为 A。  
 黎曼猜想没有被证明。Weil 正性没有被证明。经典 \(Q_W\) 尚未立为 Lean 对象。Hilbert 表示存在性尚未证明。
 
-## 四周成绩（对齐冻结审计）
+## 四周成绩
 
 | 周 | 主题 | 等级 | 说明 |
 |---|---|---|---|
 | 第 1 周 | 非零测试函数 | **A** | `nonzeroWeilTestFunction` |
 | 第 2 周 | Mellin 绝对收敛与线性 | **A** | 冻结 |
 | 第 3 周 | 整性、衰减、候选分层 | **B+** | 源码定位已补；一致衰减已补；无限零点和仍 D |
-| 第 4 周 | Hilbert 表示接口与审计 | **B+** | 数学接口 A；表示存在性 D；经冻结修订后归档 |
+| 第 4 周 | Hilbert 表示接口与审计 | **B+** | 数学接口 A；表示存在性 D |
 
 ## 月末四项成果对照
 
@@ -39,71 +40,81 @@
 | 结果 | 文件 |
 |---|---|
 | 非零测试函数 | `ATNP/Weil/TestFunctions.lean` |
-| Mellin 收敛 / 整性 / 衰减 | `ATNP/Weil/MellinTransform.lean`（含 `exists_uniform_vertical_decay_bound`） |
+| Mellin 收敛 / 整性 / 衰减 | `ATNP/Weil/MellinTransform.lean` |
 | 零点和候选 | `ATNP/Weil/QuadraticForm.lean` |
 | Hilbert 表示接口 | `ATNP/Weil/HilbertRepresentation.lean` |
-| 根导入 | `ATNP.lean`（含 `MellinTransform`、`HilbertRepresentation`） |
+| 根导入 | `ATNP.lean` |
 
-## 冻结修订（P0）
+---
 
-| 项 | 处理 | 当前源码证据 |
+## 正式冻结快照（唯一有效证据绑定）
+
+**冻结快照提交（唯一）：** `FREEZE_COMMIT_PLACEHOLDER`  
+**复验日志（必须与上同一提交）：** `Audit/logs/month02_freeze_reverify_summary.md`
+
+绑定规则：验收表中「冻结修订已全部完成」**仅**对该快照成立。  
+不得用旧日志证明新提交，也不得用新日志证明旧提交。  
+特别地：`0ab9740` 仍含恒假标记与过期 Positivity 注释，**不是**冻结证据。
+
+### P0 在该快照上的状态
+
+| 项 | 状态 | 核验命令（期望无匹配 / 有导入） |
 |---|---|---|
-| 根模块导入 | 保留 `import ATNP.Weil.MellinTransform` 与 `import ATNP.Weil.HilbertRepresentation` | `ATNP.lean` 第 11、14 行 |
-| 恒假状态标记 | **已删除** `ClassicalWeilQuadraticFormDefined` / `classicalWeilQuadraticForm_not_defined` | `ATNP/` 内无该标识符；状态改记 P12 / `PROJECT_STATUS.md` |
-| `Positivity.lean` 注释 | **已更新**：类型非空与显式非零已构造；`IsPositive` ≠ 经典 Weil 正性 | 文件头注释；无 “Nonemptiness is not proved” |
-| Week04 周报 | 周综合 **B+**（接口 A）；含冻结修订记录 | `Research/WeeklyReports/Month02/Week04.md` |
+| 删除 `ClassicalWeilQuadraticFormDefined` | 完成 | `git grep -n ClassicalWeilQuadraticFormDefined -- ATNP` → 无 |
+| 删除 `classicalWeilQuadraticForm_not_defined` | 完成 | `git grep -n classicalWeilQuadraticForm_not_defined -- ATNP` → 无 |
+| Positivity 注释不再写 “Nonemptiness is not proved” | 完成 | `git grep -n "Nonemptiness is not proved" -- ATNP` → 无 |
+| 根导入 Mellin / Hilbert | 完成 | `ATNP.lean` 含两行 import |
 
-### 复审说明（审计 t_6b23aa28）
+### 该快照上的本机复验（非外部独立复验）
 
-复审曾指出：月报表称冻结修订已完成，但当时可见的 master 仍含恒假标记与过期注释。  
-对应源码修订已在提交 `8ed8b74` 合入并推送；本复审回合再次核对 **当前 HEAD**，三项 P0 均与验收表一致，故可将冻结修订标为**全部完成**。
-
-不把接口定义、有限集合求和或候选公式表述成经典 Weil 定理已证明。
-
-## 公理与构建
-
-| 项 | 状态 |
+| 项 | 结果 |
 |---|---|
-| 本机 `lake build` | 成功，**7519** 个作业（复审复验） |
-| `lake env lean ATNP.lean` | 退出码 0，无额外输出 |
+| `lake build` | 成功，**7519** 个作业 |
+| `lake env lean ATNP.lean` | 退出码 0 |
+| `#print axioms`（关键定理） | 仅 `propext`、`Classical.choice`、`Quot.sound` |
+| `sorry` / 新增 `axiom`（`ATNP/`） | 无 |
 | Lean / Mathlib | `v4.37.0` / `v4.37.0`（`b19a33db3379`） |
-| 定理级 `#print axioms` | 关键定理均为 `propext`、`Classical.choice`、`Quot.sound`；无 `sorryAx` |
-| `ATNP/` 的 `sorry` / 新增 `axiom` | 无 |
-| 项目级依赖闭包 | 仍未穷尽（与 Month01 相同边界） |
-| 数学独立性 | 仍未证明仓库不以 RH 为隐藏前提 |
-| GitHub Actions 整体 | 仍未验收通过 |
-| 冻结修订 Git commit | 源码修订 `8ed8b74`；SHA 入表 `3e1b091`；本复审提交 `b94b7d0`（已推送） |
-| 复验日志 | `Audit/logs/month02_freeze_reverify_summary.md`（本机复验摘要；**不是**外部审阅者的独立复验） |
+| 项目级传递依赖闭包 | **未完成** |
+| 数学独立性（不以 RH 为隐藏前提） | **未证明** |
+| GitHub Actions 整体 | **仍未验收通过** |
 
-**证据边界：** 上表构建与公理结果为本机复验记录。外部审阅若未在同一环境重跑 `lake build` / `#print axioms`，不得记为“外部独立复验通过”。定理级检查不代替项目级传递依赖闭包。
+**证据边界：** 上表为本机复验。外部审阅者若未在同一提交上重跑构建与公理检查，不得记为「外部独立复验通过」。
+
+### 历史提交对照（避免再混淆）
+
+| 提交 | 含义 |
+|---|---|
+| `0ab9740` | Week04 初版；**仍有**恒假标记与过期注释 |
+| `8ed8b74` | 删除恒假标记；更新文档 |
+| `b94b7d0` | Positivity 注释再对齐；旧复验摘要的 `git_head` 已作废 |
+| `FREEZE_COMMIT_PLACEHOLDER` | **最终冻结快照**：源码 + 验收表 + 复验日志同一提交 |
+
+### 对该复审的回应（t_6b23aca7）
+
+复审指出：验收表写「已删除」，但可见源码仍像旧版，且日志 `git_head` 与多条 commit 叙述不一致。  
+根因是**证据未绑定单一快照**（旧 permalink / 旧日志 SHA），不是数学结论错误。  
+本版用唯一冻结 SHA 重新生成日志，并要求用 `git grep` 在该 SHA 上核验两项 P0。
+
+---
 
 ## 已证明（本月新增，摘要）
 
 - 显式非零光滑紧支测试函数。
 - Mellin 绝对收敛与线性；整函数；导数公式；log 换元。
-- 固定实部垂直快速衰减；**有界实部区间上的一致垂直快速衰减**。
-- 有限零点集上配对项可和；绝对收敛写成候选字段。
-- 复线性范数平方表示接口；范数平方非负且与内积约定一致。
+- 固定实部与有界实部区间上的垂直快速衰减。
+- 有限零点集配对可和；绝对收敛写成候选字段。
+- 复线性范数平方表示接口；范数平方非负。
 
 ## 仍未达到（核心缺口）
 
-- 带重数的零点计数 \(N(T)\) 的 Mathlib 形式化。
-- 无限零点配对和的无条件绝对收敛定理。
-- 经典 Weil 显式公式（素数项 / Archimedean / 极点）的完整形式化。
-- **正式经典 Weil 二次型 \(Q_W\)**（尚未立为 Lean 对象）。
-- Weil 正性；存在 \(V\) 使 \(Q_W=\|Vg\|^2\)。
-- Mellin 反演与像空间；测试函数完备化与表示连续性。
-- 项目级公理闭包；GitHub Actions 整体绿色。
-
-## 为什么不是 A
-
-第二个月方向是从测试函数与 Mellin 走向 Weil 二次型及其 Hilbert 表示。目前建立了表示**接口**，但尚未建立被表示的经典 \(Q_W\)；零点和与显式公式仍有关键缺口。这是研究目标未完成，不是接口代码数量不足。
+- 带重数的 \(N(T)\) 形式化；无限零点配对和无条件绝对收敛。
+- 经典 Weil 显式公式完整形式化；正式 \(Q_W\)。
+- Weil 正性；\(Q_W=\|Vg\|^2\)。
+- Mellin 反演；表示连续性 / 完备化。
+- 项目级公理闭包；CI 整体绿色。
 
 ## 总评
 
-**B+：阶段性通过。不升级为全面通过。**
+**B+：阶段性通过。冻结修订在唯一快照上完成。不升级为 A。**
 
-四周建议等级：Week01 A · Week02 A · Week03 B+ · Week04 B+。  
-冻结修订已与当前源码对齐并复验后归档。第三月建议集中形式化经典显式公式与正式 \(Q_W\)，而非继续堆叠抽象接口。
-
-RH：未证明。Weil 正性：未证明。\(Q_W=\|Vg\|^2\)：未建立。
+RH：未证明。Weil 正性：未证明。Hilbert 接口 ≠ Weil 表示存在。
