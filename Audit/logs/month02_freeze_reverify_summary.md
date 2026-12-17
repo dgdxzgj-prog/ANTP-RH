@@ -1,7 +1,7 @@
 # Month02 final freeze re-verification
 
 date_utc: 2026-12-17T09:38:53Z
-evidence_tip: 275ee5a15dd41869a598ecc7e4415e82d92f259d
+evidence_tip: f9516102431cad28dcd7c26b5df69fd6ea7644ff
 lean_toolchain: leanprover/lean4:v4.37.0
 mathlib_rev: b19a33db3379b26e9dd8e640ee93c4f0548fca0a
 
@@ -66,3 +66,5 @@ https://github.com/dgdxzgj-prog/ANTP-RH/blob/master/ATNP/Weil/Positivity.lean
 https://github.com/dgdxzgj-prog/ANTP-RH/blob/master/ATNP.lean
 
 Use `master` tip or pin to the commit SHA of this file.
+
+Note: evidence_tip is stamped in a follow-up commit; if it differs from HEAD by one SHA-stamp commit, run git grep on HEAD.
