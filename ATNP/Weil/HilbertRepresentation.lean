@@ -137,18 +137,16 @@ theorem zero_hilbert_represents_zeroFunctional :
 
 /-! ## Connection status with Weil / candidate forms
 
-As of Month 02 week 4:
+As of Month 02 week 4 (and the freeze revision of 2026-12-17):
 
 * `ZeroSumCandidate` / `ExplicitFormulaCandidate` are **candidates**, not a formal `Q_W`;
 * no definition in this repository is named as the classical Weil quadratic form;
 * therefore `WeilNormSquareRepresentationExists` is not instantiated for a Weil form;
 * constructing the zero map and calling it a Weil representation is forbidden by project rules.
+
+The research status “classical Weil quadratic form not yet established” is recorded in
+`PROJECT_STATUS.md`, `Research/OpenProblems.md` (P12), and `Research/Definitions.md`.
+It is **not** encoded as a Lean proposition set to `False`.
 -/
-
-/-- Documentation marker: classical Weil quadratic form is not yet a Lean object here. -/
-def ClassicalWeilQuadraticFormDefined : Prop := False
-
-theorem classicalWeilQuadraticForm_not_defined :
-    ¬ ClassicalWeilQuadraticFormDefined := fun h => h
 
 end ATNP

@@ -10,7 +10,7 @@
 | 变换 | `testMellin` = Mathlib `mellin`，积分核为 \(t^{s-1}\) |
 | 实值泛函 | `RealFunctional`，旧名 `TestQuadraticForm`。类型是 `WeilTestFunction → ℝ`，本身不包含二次性 |
 | 半双线性数据 | `HermitianSesquilinearForm`。已构造零形式。Weil 公式没有装进这个结构 |
-| 正性 | `IsPositive Q := ∀ g, 0 ≤ Q g`。零泛函已证明。Weil 型未证明。测试函数非空也未证明，因此不能把空真读成正性 |
+| 正性 | `IsPositive Q := ∀ g, 0 ≤ Q g`。零泛函已证明。类型非空与显式非零测试函数均已证明，故非空真。Weil 型正性仍未证明 |
 | 范数平方表示 | `NormSquareRepresentation` 要求同一个 `V` 对每一个 `g` 满足 `Q g = ‖V g‖²`。右边是一次范数平方，没有减项，也没有无穷级数。零泛函有零表示。Weil 型的表示没有被断言 |
 
 `AbstractFuncEq` 的弱 FE 对和强 FE 对给出 Mellin 变换的函数方程。它们是函数方程的基础设施。

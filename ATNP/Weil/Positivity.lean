@@ -7,9 +7,13 @@ public import ATNP.Weil.QuadraticForm
 /-!
 # Positivity as a property
 
-`IsPositive Q` says `∀ g, 0 ≤ Q g`. If `WeilTestFunction` were empty, this statement would
-hold for every `Q` with no mathematical content. Nonemptiness is not proved in this
-repository, so `IsPositive` is not read as Weil positivity.
+`IsPositive Q` says `∀ g, 0 ≤ Q g`.
+
+The type `WeilTestFunction` is nonempty (`WeilTestFunction.nonempty`, via the zero element).
+An explicit nonzero test function `nonzeroWeilTestFunction` has also been constructed
+(Month 02 week 1). So `IsPositive` is no longer an empty-truth statement about an empty
+domain. It is still **not** Weil positivity: nonnegativity of an arbitrary real functional
+is unrelated to the classical Weil quadratic form, which is not yet a Lean object here.
 
 `normSquareRepresentation_implies_positive` assumes a `NormSquareRepresentation`. That
 hypothesis already contains `∀ g, Q g = ‖V g‖²`. The proof rewrites each value as one

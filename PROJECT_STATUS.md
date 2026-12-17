@@ -32,5 +32,6 @@
 - 第二个月第 2 周：验收冻结 **A**（P0/P1）。全纯性交第 3 周。
 - 第二个月第 3 周（提前启动，审计后 **B+**）：源码定位已写入周报；`entire_testMellin`、`exists_vertical_decay_bound`、`exists_uniform_vertical_decay_bound`、`ZeroSumCandidate` 已交付。无限零点绝对收敛未证。
 - 第二个月第 4 周（提前启动）：`ATNP/Weil/HilbertRepresentation.lean` 分层接口已交付；月末验收见 `Audit/Month02.md`，总评 **B+**。Weil 正性仍为 D。
-- 下一步：形式化 \(N(T)\)、无限零点和、经典 Weil 公式与表示存在性；项目级公理闭包；CI。
+- **冻结修订（2026-12-17，审计 <https://chatgpt.com/s/t_6b23a6aa150481918f6ba5a89576f467>）**：确认 `ATNP.lean` 已导入 `MellinTransform` 与 `HilbertRepresentation`；删除恒假状态标记 `ClassicalWeilQuadraticFormDefined`；同步 `Positivity.lean` 非空性注释。经典 \(Q_W\) **尚未**立为 Lean 对象（见 P12）；Hilbert 表示存在性未证；RH 未证。
+- 下一步（第三月建议方向）：形式化带重数零点计数 \(N(T)\)、无限零点和、经典 Weil 显式公式与正式 \(Q_W\)；暂不把 \(Q_W=\|Vg\|^2\) 作为必须完成项；项目级公理闭包；CI。
 - 公开仓库：`https://github.com/dgdxzgj-prog/ANTP-RH`。

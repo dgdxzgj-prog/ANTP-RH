@@ -10,7 +10,7 @@
 | P6 | Weil 显式公式 | 未证明。测试函数与 `mellin` 约定已写在 `Research/WeilExplicitFormula.md`。素数项、Archimedean 项和零点求和仍缺条件。没有写成 Lean 等式 |
 | P10 | 非零 `WeilTestFunction` 与 `testMellinConvergent` | 非零构造、绝对收敛、整性、固定/一致垂直衰减均已证明。反演与像空间仍开放。无限零点配对和缺形式化 \(N(T)\) |
 | P11 | 零点计数 \(N(T)=O(T\log T)\) 的 Mathlib 形式化 | 未开始。需要后才能把配对零点和写成无条件绝对收敛定理 |
-| P12 | 经典 Weil 二次型 \(Q_W\) 与 Hilbert 表示存在性 | 分层接口已有（`LinearInnerRepresentation`）；`WeilNormSquareRepresentationExists` 未对任何 Weil 候选实例化 |
+| P12 | 经典 Weil 二次型 \(Q_W\) 与 Hilbert 表示存在性 | **经典 \(Q_W\) 尚未立为 Lean 对象**（研究状态，非 Lean 恒假命题）。分层接口已有（`LinearInnerRepresentation` / `HilbertInnerRepresentation`）；`WeilNormSquareRepresentationExists` 未对任何 Weil 候选实例化；表示连续性与完备化未证 |
 | P7 | \(t\mapsto\operatorname{classicalXi}(1/2+it)\) 是否取实值 | 未证明。偶对称 `Xi_neg` 不推出实值，也不推出 RH |
 | P8 | Stone 定理 | Mathlib `v4.37.0` 未找到强连续酉群生成元的形式化。不作为公理 |
 | P9 | Berry–Keating 算子的定义域、本质自伴性和谱 | 未证明。见 `Research/Definitions.md`。实谱不会自动等于黎曼零点虚部 |

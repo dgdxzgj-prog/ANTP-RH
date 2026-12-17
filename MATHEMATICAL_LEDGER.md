@@ -87,6 +87,7 @@
 | `testMellin` 的绝对收敛 | 已证明（任意 `WeilTestFunction`、任意 `s`），等级 A。见 `testMellinConvergent_*` |
 | `testMellin` 的整性 / 垂直衰减 | 已证明，等级 A。见 `entire_testMellin`、`exists_vertical_decay_bound`、`exists_uniform_vertical_decay_bound` |
 | Hilbert 表示接口 | 已建立分层接口，等级 A。Weil 型表示存在仍为 D。见 `ATNP/Weil/HilbertRepresentation.lean` |
+| 经典 Weil 二次型 \(Q_W\) | **尚未**立为 Lean 对象（研究状态 / P12）。不得用恒假命题伪装 |
 | `testMellin` 的反演和像空间 | 未证明，等级 D |
 | 无限零点配对和的绝对收敛 | 未证明（缺形式化 \(N(T)\)），等级 D。有限情形 A |
 | Weil 型的 `HermitianSesquilinearForm` | 未构造，等级 D。零形式已经构造 |

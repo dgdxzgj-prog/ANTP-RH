@@ -33,7 +33,9 @@
 
 第二个月第 3 周对 `WeilTestFunction.differentiable_testMellin`、`entire_testMellin`、`hasDerivAt_testMellin`、`testMellin_eq_logIntegral`、`mellinLogPullback_contDiff`、`mellinLogPullback_hasCompactSupport`、`exists_vertical_decay_bound`、`testMellin_vertical_eq_fourier`、`ZeroSumAbsConv.of_finite`、`trivialZeroSumCandidate_sum` 的结果同样是这三项。没有 `sorryAx`。
 
-第二个月第 3 周修订与第 4 周对 `exists_uniform_vertical_decay_bound`、`LinearInnerRepresentation.normSquare_nonneg`、`LinearInnerRepresentation.normSquare_eq_re_inner`、`zero_represents_zeroFunctional`、`RepresentsByNormSquare.isPositive`、`zero_hilbert_represents_zeroFunctional` 的结果同样是这三项。没有 `sorryAx`。`WeilNormSquareRepresentationExists` 与 `ClassicalWeilQuadraticFormDefined` 是 `Prop`；后者为 `False`，前者对 Weil 型没有证明项。
+第二个月第 3 周修订与第 4 周对 `exists_uniform_vertical_decay_bound`、`LinearInnerRepresentation.normSquare_nonneg`、`LinearInnerRepresentation.normSquare_eq_re_inner`、`zero_represents_zeroFunctional`、`RepresentsByNormSquare.isPositive`、`zero_hilbert_represents_zeroFunctional` 的结果同样是这三项。没有 `sorryAx`。`WeilNormSquareRepresentationExists` 是未对 Weil 型实例化的 `Prop`。恒假标记 `ClassicalWeilQuadraticFormDefined` 已按冻结审计删除；经典 \(Q_W\) 尚未建立改记研究文档（P12）。
+
+第二个月冻结修订（审计 <https://chatgpt.com/s/t_6b23a6aa150481918f6ba5a89576f467>）再次核对上述表示接口定理及 `WeilTestFunction.nonempty`、`nonzeroWeilTestFunction_ne_zero`、`normSquareRepresentation_implies_positive`、`zeroRealFunctional_isPositive`：仍是这三项标准公理。没有 `sorryAx`。
 
 ## 三种审计证据（月度冻结说明）
 
