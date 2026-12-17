@@ -18,7 +18,7 @@
 | Lean 基础练习 | 完成。`ATNP/Basic/LeanBasics.lean` 已编译，内容是语言练习 |
 | 形式化 RH 命题 | 完成。使用 Mathlib 的 `riemannZeta`，没有另造 zeta |
 | 证明审计 | 完成。见 `Audit/Assumptions.md` |
-| Git 初始提交 | 其后已完成。提交 `00574e4` 已推送到 `https://github.com/dgdxzgj-prog/ANTP-RH`（私有） |
+| Git 初始提交 | 其后已完成。提交 `00574e4` 已推送到 `https://github.com/dgdxzgj-prog/ANTP-RH`（公开） |
 
 接受的 Lean 文件中没有 `sorry`。本周没有修改 `lean-toolchain` 和 Mathlib 版本，也没有从源码重编 Mathlib。
 

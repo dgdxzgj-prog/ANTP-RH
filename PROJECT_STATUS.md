@@ -8,7 +8,7 @@
 | RH 基础形式化 | 完成 |
 | Lean 编译验证 | 完成。最近一次 `lake build` 成功（7513 个作业） |
 | 数学定义初步审计 | 完成 |
-| Git 初始提交 | 完成。提交 `00574e4`，远程 `https://github.com/dgdxzgj-prog/ANTP-RH`（私有）。本机全局 `user.name` / `user.email` 仍未设置，提交使用了一次性作者信息 |
+| Git 初始提交 | 完成。提交 `00574e4`，远程 `https://github.com/dgdxzgj-prog/ANTP-RH`（公开）。本机全局 `user.name` / `user.email` 仍未设置，提交使用了一次性作者信息 |
 | GitHub Actions | 未验收。工作流存在，没有运行记录 |
 | 外部证明审计 | 结构笔记已写。证明未编译、未逐行审计。OpenAI 源码未能核对 |
 
@@ -25,4 +25,4 @@
 - Mathlib 没有 Stone 定理的可用形式化。Berry–Keating 算子的定义域和本质自伴性未证明。
 - 第 4 周已把测试函数定为 Mathlib 在 `(0, ∞)` 上的 `TestFunction`，载体是 `ℝ → ℂ`，变换定为 `mellin`。`RealFunctional` 是实值泛函接口。`HermitianSesquilinearForm` 只有零形式。完整显式公式、Weil 正性和 \(\mathcal V\) 的等级是 D。
 - 有限素数集合 \(\{2,3,5\}\) 上的三个张量网络实验已计算。C3、C4 由精确反例否定，范围只是这个 8 维模型。实验不作为 Weil 正性的证据。
-- 月度验收见 `Audit/Month01.md`，已按第四周审核修订。代码已推送到 GitHub 私有仓库 `dgdxzgj-prog/ANTP-RH`。
+- 月度验收见 `Audit/Month01.md`，已按第四周审核修订。代码已推送到 GitHub 公开仓库 `dgdxzgj-prog/ANTP-RH`。

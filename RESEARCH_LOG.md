@@ -55,4 +55,4 @@ C3 的发表反例改为精确计算：Bell 态互信息和为 2，去掉 \(|111
 
 ## 2026-12-17　上传 GitHub
 
-用 `gh` 创建私有仓库 `dgdxzgj-prog/ANTP-RH`，并推送初始提交 `00574e4`。提交作者使用一次性 `-c user.name` / `-c user.email`，没有改写本机全局 `git config`。`.lake` 与 `__pycache__` 未纳入版本库。GitHub Actions 工作流已随仓库上传，尚未验收运行结果。
+用 `gh` 创建公开仓库 `dgdxzgj-prog/ANTP-RH`，并推送初始提交 `00574e4`。提交作者使用一次性 `-c user.name` / `-c user.email`，没有改写本机全局 `git config`。`.lake` 与 `__pycache__` 未纳入版本库。GitHub Actions 工作流已随仓库上传，尚未验收运行结果。
