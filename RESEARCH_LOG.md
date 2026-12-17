@@ -51,4 +51,8 @@ Mathlib `RiemannZeta.lean` 中已经有：
 
 `zero_of_nonpos` 现写明是 `ℝ → ℂ` 在 \((-\infty,0]\) 上的零延拓。`TestQuadraticForm` 改记为 `RealFunctional`。`HermitianSesquilinearForm` 记录半双线性法则，并证明对角元虚部为 0；已构造的是零形式。`NormSquareRepresentation` 的等式对每一个测试函数使用一次范数平方。零泛函的表示和非负性已证明，并标明不是 Weil 型。
 
-C3 的发表反例改为精确计算：Bell 态互信息和为 2，去掉 \(|111\rangle\) 的等权叠加满足 \(3S<2\)。C3、C4 的 E 只否定这两个全称命题。Weil 显式公式、正性和 \(\mathcal V\) 改记为 D。有限网络不作为正性证据。`lake build` 仍是 7513 个作业。月度验收表已更新。没有提交 Git。
+C3 的发表反例改为精确计算：Bell 态互信息和为 2，去掉 \(|111\rangle\) 的等权叠加满足 \(3S<2\)。C3、C4 的 E 只否定这两个全称命题。Weil 显式公式、正性和 \(\mathcal V\) 改记为 D。有限网络不作为正性证据。`lake build` 仍是 7513 个作业。月度验收表已更新。
+
+## 2026-12-17　上传 GitHub
+
+用 `gh` 创建私有仓库 `dgdxzgj-prog/ANTP-RH`，并推送初始提交 `00574e4`。提交作者使用一次性 `-c user.name` / `-c user.email`，没有改写本机全局 `git config`。`.lake` 与 `__pycache__` 未纳入版本库。GitHub Actions 工作流已随仓库上传，尚未验收运行结果。

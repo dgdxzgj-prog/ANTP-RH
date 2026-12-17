@@ -7,7 +7,7 @@
 | 项目 | 最低标准 | 证据 | 结论 |
 |---|---|---|---|
 | 工程环境 | Cursor、Lean、Mathlib 能检索、编辑并 `lake build` | `Audit/Verification.md`。最终 `Build completed successfully (7513 jobs)` | 达到 |
-| 工程管理 | Git 有初始提交和每日研究记录 | `RESEARCH_LOG.md` 有记录。`git config` 没有 `user.name` 与 `user.email`，没有远程，因此没有初始提交 | 研究记录达到；Git 提交未达到 |
+| 工程管理 | Git 有初始提交和每日研究记录 | `RESEARCH_LOG.md` 有记录。初始提交 `00574e4` 已推送到 `https://github.com/dgdxzgj-prog/ANTP-RH`（私有）。本机全局作者身份仍未写入 `git config` | 达到 |
 | RH 定义 | 标准 zeta 上的 RH 命题，且未把 RH 当作定理 | `ATNP/Basic/RHStatement.lean`，`RHStatement` 的类型是 `Prop` | 达到 |
 | 复分析 | 完成函数和零点的基础定义，依赖已列出 | `ATNP/Analysis/`，`Research/ProofDependencies.md` | 达到 |
 | Hilbert 空间 | 基本结构与有限维性质已证明 | `ATNP/Physics/HilbertSpace.lean`，含 `hermitian_spectral_theorem` | 达到 |
