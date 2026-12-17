@@ -49,7 +49,7 @@
 
 ## 正式冻结快照（唯一有效证据绑定）
 
-**冻结快照提交（唯一）：** `fcfcec167612ec93199df52865ab78883852a8d5`  
+**冻结快照：** 以包含本文件与 `Audit/logs/month02_freeze_reverify_summary.md` 的 `master` tip 为准（见该日志 `evidence_tip` / `git rev-parse HEAD`）  
 **复验日志（必须与上同一提交）：** `Audit/logs/month02_freeze_reverify_summary.md`
 
 绑定规则：验收表中「冻结修订已全部完成」**仅**对该快照成立。
@@ -89,7 +89,7 @@
 | `0ab9740` | Week04 初版；**仍有**恒假标记与过期注释 |
 | `8ed8b74` | 删除恒假标记；更新文档 |
 | `b94b7d0` | Positivity 注释再对齐；旧复验摘要的 `git_head` 已作废 |
-| `fcfcec1` | **最终冻结快照**：源码 + 验收表 + 复验日志同一提交 |
+| `master` tip | **最终冻结快照**（含本验收表与复验日志；用 `git grep` 核验） |
 
 ### 对该复审的回应（t_6b23aca7）
 
