@@ -6,7 +6,7 @@
 |---|---|
 | Lean 工程初始化 | 完成 |
 | RH 基础形式化 | 完成 |
-| Lean 编译验证 | 完成。最近一次 `lake build` 成功（7513 个作业） |
+| Lean 编译验证 | 完成。最近一次 `lake build` 成功（7515 个作业） |
 | 数学定义初步审计 | 完成 |
 | Git 初始提交 | 完成。提交 `00574e4`，远程 `https://github.com/dgdxzgj-prog/ANTP-RH`（公开）。本机全局 `user.name` / `user.email` 仍未设置，提交使用了一次性作者信息 |
 | GitHub Actions | 整体未验收通过。`adfb121` 上 `lean-action` 步骤成功，工作流因 Pages 部署失败；Create Release 在 `00574e4` 因零哈希范围失败。待第二个月处理 |
@@ -28,6 +28,7 @@
 - 第 4 周已把测试函数定为 Mathlib 在 `(0, ∞)` 上的 `TestFunction`，载体是 `ℝ → ℂ`，变换定为 `mellin`。`RealFunctional` 是实值泛函接口。`HermitianSesquilinearForm` 只有零形式。完整显式公式、Weil 正性和 \(\mathcal V\) 的等级是 D。
 - 有限素数集合 \(\{2,3,5\}\) 上的三个张量网络实验已计算。C3、C4 由精确反例否定，范围只是这个 8 维模型。实验不作为 Weil 正性的证据。
 - 第一月已冻结：总评 **B**。
-- 第二个月第 1 周：显式非零测试函数 `nonzeroWeilTestFunction` 已编译（等级 A）。`testMellinConvergent` 仍未证明。Weil 正性仍为 D。
-- 下一步：第 2 周 Mellin 绝对收敛；其后 Weil 型严格定义、复内积表示接口，以及 CI / 项目级公理审计。
+- 第二个月第 1 周（提前完成）：显式非零测试函数 `nonzeroWeilTestFunction` 已编译（等级 A）。不代表第二个月整体为 A。
+- 第二个月第 2 周（提前启动）：`testMellinConvergent_nonzeroWeilTestFunction` 与一般 `WeilTestFunction.testMellinConvergent` 已证明（等级 A）；线性 `testMellin_linear` 已证明。全纯性未证。Weil 正性仍为 D。
+- 下一步：Weil 型严格定义、复内积表示接口，以及 CI / 项目级公理审计。
 - 公开仓库：`https://github.com/dgdxzgj-prog/ANTP-RH`。

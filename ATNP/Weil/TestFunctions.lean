@@ -165,7 +165,8 @@ theorem exists_nonzero_WeilTestFunction : ∃ g : WeilTestFunction, g ≠ 0 :=
 noncomputable def testMellin (g : WeilTestFunction) (s : ℂ) : ℂ :=
   mellin (fun x => g x) s
 
-/-- Convergence of `testMellin g s`. No theorem in this repository produces a witness. -/
+/-- Convergence of `testMellin g s`, i.e. Mathlib `MellinConvergent`.
+Witnesses are proved in `ATNP.Weil.MellinTransform`. -/
 def testMellinConvergent (g : WeilTestFunction) (s : ℂ) : Prop :=
   MellinConvergent (fun x => g x) s
 

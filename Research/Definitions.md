@@ -122,9 +122,9 @@ Mathlib 里能对上的对象：
 \operatorname{mellin}(f)(s)=\int_{t>0} t^{s-1}\cdot f(t)\,dt.
 \]
 
-`testMellin` 只是把 `WeilTestFunction` 送进这个积分。`testMellinConvergent` 是 `MellinConvergent` 的别名，没有证明项。连续性、全纯性、反演和像空间都没有证明。
+`testMellin` 只是把 `WeilTestFunction` 送进这个积分。`testMellinConvergent` 是 `MellinConvergent` 的别名。对任意 `WeilTestFunction` 与任意固定 `s : ℂ`，绝对收敛已在 `ATNP/Weil/MellinTransform.lean` 证明；对 `s` 的连续性、全纯性、反演和像空间都没有证明。
 
-类型非空已由零元素证明（`WeilTestFunction.nonempty`）。Mathlib 提供典范 LF 拓扑实例。显式非零测试函数 `nonzeroWeilTestFunction` 已构造：中心在 `1` 的 `ContDiffBump`，支集落在 `[1/4,7/4]⊂(0,∞)`，并且在 `1` 处取值为 `1`。任意指定紧集上的一般非零构造、完备化与所需连续性仍未证明。`testMellinConvergent` 仍未证明。
+类型非空已由零元素证明（`WeilTestFunction.nonempty`）。Mathlib 提供典范 LF 拓扑实例。显式非零测试函数 `nonzeroWeilTestFunction` 已构造：中心在 `1` 的 `ContDiffBump`，支集落在 `[1/4,7/4]⊂(0,∞)`，并且在 `1` 处取值为 `1`。任意指定紧集上的一般非零构造、完备化与所需连续性仍未证明。
 
 `RealFunctional`（旧名 `TestQuadraticForm`）是 `WeilTestFunction → ℝ`。这个类型本身不构成二次型。二次型数据放在 `HermitianSesquilinearForm`：第一变元共轭线性，第二变元线性，并且 \(B(h,g)=\overline{B(g,h)}\)。已构造的只有零形式。Weil 显式公式没有被定义成这个结构的对角。
 

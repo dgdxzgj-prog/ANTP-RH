@@ -8,7 +8,7 @@
 | P4 | 现有 AI + Lean 证明的模块结构 | 结构笔记已写入 `Research/ResearchRoadmap.md`。该仓库没有在本项目中编译，证明没有逐行审计 |
 | P5 | 逐点 `xi` 与经典整函数 | 已分开。`classicalXi` 由 `Λ₀` 定义，`differentiable_classicalXi` 与 `classicalXi_one_sub` 已证明。二者在开临界带相等，在 `s=0` 和 `s=1` 不相等 |
 | P6 | Weil 显式公式 | 未证明。测试函数与 `mellin` 约定已写在 `Research/WeilExplicitFormula.md`。素数项、Archimedean 项和零点求和仍缺条件。没有写成 Lean 等式 |
-| P10 | 非零 `WeilTestFunction` 与 `testMellinConvergent` | 非零构造已由 `nonzeroWeilTestFunction` 证明。`testMellinConvergent` 仍未证明，列入第二个月第 2 周 P0 |
+| P10 | 非零 `WeilTestFunction` 与 `testMellinConvergent` | 非零构造已由 `nonzeroWeilTestFunction` 证明。绝对收敛已由 `testMellinConvergent_nonzeroWeilTestFunction` / `WeilTestFunction.testMellinConvergent` 证明（第二个月第 2 周）。全纯性、反演仍开放 |
 | P7 | \(t\mapsto\operatorname{classicalXi}(1/2+it)\) 是否取实值 | 未证明。偶对称 `Xi_neg` 不推出实值，也不推出 RH |
 | P8 | Stone 定理 | Mathlib `v4.37.0` 未找到强连续酉群生成元的形式化。不作为公理 |
 | P9 | Berry–Keating 算子的定义域、本质自伴性和谱 | 未证明。见 `Research/Definitions.md`。实谱不会自动等于黎曼零点虚部 |

@@ -69,4 +69,6 @@ C3 的发表反例改为精确计算：Bell 态互信息和为 2，去掉 \(|111
 
 ## 2026-12-17　第二个月第 1 周
 
-按计划构造显式非零 Weil 测试函数。使用中心在 `1`、半径 `1/2` 与 `3/4` 的 `ContDiffBump`，复值化为 `nonzeroWeilTestFunction`。已证明非零、在 `1` 处为 `1`、拓扑支集落在 `[1/4,7/4]` 且远离 `0`。`lake build` 成功，7513 个作业。公理仍是三项标准公理。没有 `sorry`。`testMellinConvergent` 留到第 2 周。周报：`Research/WeeklyReports/Month02/Week01.md`。
+按计划构造显式非零 Weil 测试函数。使用中心在 `1`、半径 `1/2` 与 `3/4` 的 `ContDiffBump`，复值化为 `nonzeroWeilTestFunction`。已证明非零、在 `1` 处为 `1`、拓扑支集落在 `[1/4,7/4]` 且远离 `0`。`lake build` 成功，7513 个作业。公理仍是三项标准公理。没有 `sorry`。周报：`Research/WeeklyReports/Month02/Week01.md`。
+
+对照 <https://chatgpt.com/s/t_6b238f4bed1c8191b7a180d6b20db7ec>：第一周记为「提前完成」，保留边界（周任务 A ≠ 月整体 A；审核未独立复现）。随即启动第 2 周：在 `ATNP/Weil/MellinTransform.lean` 证明 `testMellinConvergent_nonzeroWeilTestFunction`（P0）与一般 `WeilTestFunction.testMellinConvergent`，以及线性 `testMellin_linear`（P1）。全纯性未做。`lake build` 成功，7515 个作业。公理仍是三项标准公理。周报：`Research/WeeklyReports/Month02/Week02.md`。

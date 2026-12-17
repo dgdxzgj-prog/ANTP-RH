@@ -146,4 +146,8 @@ ATNP-RH-002 已开始。`ATNP/Analysis/ZetaBasics.lean` 用 Mathlib 的半平面
 
 ## 第二个月第 1 周
 
-构造 `nonzeroWeilTestFunction`：中心 `1` 的实 bump，复值化后装入 `WeilTestFunction`。已证明非零、支集 ⊆ `[1/4,7/4]`。周报在 `Research/WeeklyReports/Month02/Week01.md`。`lake build` 成功，7513 个作业。Mellin 收敛尚未证明。
+对照 <https://chatgpt.com/s/t_6b238f4bed1c8191b7a180d6b20db7ec>：记为**提前完成**（2026-12-17，早于计划窗口 2026-12-21–12-27）。构造 `nonzeroWeilTestFunction`：中心 `1` 的实 bump，复值化后装入 `WeilTestFunction`。已证明非零、支集 ⊆ `[1/4,7/4]`。周报在 `Research/WeeklyReports/Month02/Week01.md`。等级 A 仅指本周核心任务，不代表第二个月整体为 A。审核证据为仓库报告，未独立复现。
+
+## 第二个月第 2 周
+
+按同一审核意见启动 Mellin 绝对收敛。源码 `ATNP/Weil/MellinTransform.lean`：先证支集正下界 ⇒ 被积函数连续紧支 ⇒ `MellinConvergent`；P0 验收定理 `testMellinConvergent_nonzeroWeilTestFunction`；P1 线性 `testMellin_linear`。全纯性未证。不声称 Weil 正性或 RH。周报在 `Research/WeeklyReports/Month02/Week02.md`。`lake build` 成功，7515 个作业。
