@@ -9,8 +9,9 @@
 | P5 | 逐点 `xi` 与经典整函数 | 已分开。`classicalXi` 由 `Λ₀` 定义，`differentiable_classicalXi` 与 `classicalXi_one_sub` 已证明。二者在开临界带相等，在 `s=0` 和 `s=1` 不相等 |
 | P6 | Weil 显式公式 | 未证明。测试函数与 `mellin` 约定已写在 `Research/WeilExplicitFormula.md`。素数项、Archimedean 项和零点求和仍缺条件。没有写成 Lean 等式 |
 | P10 | 非零 `WeilTestFunction` 与 `testMellinConvergent` | 非零构造、绝对收敛、整性、固定/一致垂直衰减均已证明。反演与像空间仍开放。无限零点配对和缺形式化 \(N(T)\) |
-| P11 | 零点计数 \(N(T)=O(T\log T)\) 的 Mathlib 形式化 | 未开始。需要后才能把配对零点和写成无条件绝对收敛定理 |
-| P12 | 经典 Weil 二次型 \(Q_W\) 与 Hilbert 表示存在性 | **经典 \(Q_W\) 尚未立为 Lean 对象**（研究状态，非 Lean 恒假命题）。分层接口已有（`LinearInnerRepresentation` / `HilbertInnerRepresentation`）；`WeilNormSquareRepresentationExists` 未对任何 Weil 候选实例化；表示连续性与完备化未证 |
+| P11 | 零点计数 \(N(T)=O(T\log T)\) 的 Mathlib 形式化 | **Month 03 Week 1–2 主线**。可先以显式假设 + 抽象绝对收敛定理推进；完整无条件形式化可为 B/D |
+| P12 | 经典 Weil 二次型 \(Q_W\) 与 Hilbert 表示存在性 | **Month 03 Week 3–4 主线**：选定文献版本、各项显式公式、正式候选 \(Q_W\) 与截断收敛。表示存在性 / 正性仍非本月必须项。接口已有；`WeilNormSquareRepresentationExists` 未实例化 |
+| P13 | 阿代尔缩放动力学与 Stone 前置 | **Month 03 探索线（20%）**：预备报告；完整无界自伴理论与「谱=零点」不在本月范围 |
 | P7 | \(t\mapsto\operatorname{classicalXi}(1/2+it)\) 是否取实值 | 未证明。偶对称 `Xi_neg` 不推出实值，也不推出 RH |
 | P8 | Stone 定理 | Mathlib `v4.37.0` 未找到强连续酉群生成元的形式化。不作为公理 |
 | P9 | Berry–Keating 算子的定义域、本质自伴性和谱 | 未证明。见 `Research/Definitions.md`。实谱不会自动等于黎曼零点虚部 |

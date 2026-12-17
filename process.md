@@ -167,3 +167,7 @@ ATNP-RH-002 已开始。`ATNP/Analysis/ZetaBasics.lean` 用 Mathlib 的半平面
 ## 第二个月最终冻结一致性
 
 对照 <https://chatgpt.com/s/t_6b23aca75454819181f32a84296bb4b0>：源码侧两项 P0 早已删除；问题在验收证据未绑定同一提交。现以唯一冻结快照重写 `Audit/Month02.md` 与 `Audit/logs/month02_freeze_reverify_summary.md`。月总评 **B+**，不升 A。
+
+## 第三个月计划
+
+对照 <https://chatgpt.com/s/t_6b23b1c448708191b530f175ed8ab906> 写成 `第三个月开发计划.md` 与 `Research/MonthlyPlans/Month03.md`。周期 2027-01-20 至 2027-02-18。主线：重数零点 → 绝对收敛 → 显式公式 → 正式 Weil 二次型候选；探索线仅阿代尔预备。不承诺 RH / 正性 / 表示存在。尚未开始 Lean 交付。
