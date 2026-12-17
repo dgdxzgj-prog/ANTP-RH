@@ -46,6 +46,10 @@
 | `ATNP.testMellinConvergent_nonzeroWeilTestFunction` | 显式非零测试函数对任意 `s` Mellin 绝对收敛 | 无 | 支集远离 0 + 连续紧支可积 | A |
 | `ATNP.WeilTestFunction.testMellinConvergent` | 任意 Weil 测试函数对任意 `s` Mellin 绝对收敛 | 无 | 同上 | A |
 | `ATNP.testMellin_add` / `testMellin_smul` / `testMellin_linear` | 固定 `s` 时对测试函数线性 | 无 | `integral_add`、`mellin_const_smul` | A |
+| `ATNP.entire_testMellin` / `differentiable_testMellin` | Mellin 变换为整函数 | 无 | Mathlib Big-O 可微 + 紧支消逝 | A |
+| `ATNP.testMellin_eq_logIntegral` | \(G(s)=\int e^{su}h(u)\,du\) | 无 | 换元 \(t=e^u\) | A |
+| `ATNP.exists_vertical_decay_bound` | 固定实部垂直快速衰减 | 无 | `mellin_eq_fourier` + Fourier 衰减 | A |
+| `ATNP.ZeroSumAbsConv.of_finite` | 有限零点集上配对项绝对可和 | 有限性 | `hasSum_fintype` | A |
 | `ATNP.normSquareRepresentation_implies_positive` | 同一个 `V` 对全部测试函数给出一次范数平方时，实值泛函非负 | 存在 `NormSquareRepresentation` | `sq_nonneg` | A |
 | `ATNP.WeilTestFunction.tsupport_subset_positiveRay` | 拓扑支集落在 `(0, ∞)` | `g` 属于 `WeilTestFunction` | `TestFunction.tsupport_subset` | A |
 | `ATNP.HermitianSesquilinearForm.diagonal_im_eq_zero` | Hermitian 半双线性形式的对角元虚部为 0 | 结构中的 `hermitian` 场 | `RCLike.conj_eq_iff_im` | A |
@@ -78,7 +82,9 @@
 | 任意指定紧集上的一般非零构造 | 未证明，等级 D。本月只给一个显式例子 |
 | 完备化与所需连续性 | 未证明，等级 D |
 | `testMellin` 的绝对收敛 | 已证明（任意 `WeilTestFunction`、任意 `s`），等级 A。见 `testMellinConvergent_*` |
-| `testMellin` 的全纯性、反演和像空间 | 未证明，等级 D |
+| `testMellin` 的整性 / 垂直衰减 | 已证明，等级 A。见 `entire_testMellin`、`exists_vertical_decay_bound` |
+| `testMellin` 的反演和像空间 | 未证明，等级 D |
+| 无限零点配对和的绝对收敛 | 未证明（缺形式化 \(N(T)\)），等级 D。有限情形 A |
 | Weil 型的 `HermitianSesquilinearForm` | 未构造，等级 D。零形式已经构造 |
 | Stone 定理 | Mathlib 中未找到。见 P8 |
 | Berry–Keating 的本质自伴性 | 未证明。见 P9 |

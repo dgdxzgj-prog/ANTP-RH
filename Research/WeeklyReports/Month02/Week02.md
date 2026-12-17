@@ -1,10 +1,11 @@
 # Month 02 · Week 02
 
-状态：第 2 周 P0（具体非零测试函数的 Mellin 绝对收敛）与 P1（线性）已完成。  
+状态：**验收冻结 · A 通过**（对照审核 <https://chatgpt.com/s/t_6b2391c6f218819196f9c8d86a981b47>）。  
 实际执行日期：2026-12-17（相对计划窗口 2026-12-28–2027-01-03 为提前启动）。  
-第一月验收仍冻结为 **B**。黎曼猜想没有被证明。Weil 正性没有被证明。Mellin 变换对 `s` 的全纯性未证明。
+第一月验收仍冻结为 **B**。黎曼猜想没有被证明。Weil 正性没有被证明。
 
-审核依据：本仓库 Lean 源码、`lake build` 与 `#print axioms` 记录。本报告不声称外部审核方已独立复现。
+验收边界：本等级仅代表第 2 周已设定的 P0、P1，**不代表**第二个月整体等级。  
+证据分层：仓库报告与源码审查支持通过；审核方未在本地独立运行 `lake build`，7515 jobs 为报告记录的构建结果。
 
 ## Mathlib 检索
 
@@ -43,22 +44,25 @@
 
 `#print axioms` 均为 `propext`、`Classical.choice`、`Quot.sound`。无 `sorry`。无新增 axiom。
 
-## 未做 / 边界
+## 未做 / 边界（交第 3 周）
 
 | 陈述 | 状态 |
 |---|---|
-| `s ↦ testMellin g s` 全纯 / 整性 | 未证明（拓展，非硬性目标） |
+| `s ↦ testMellin g s` 全纯 / 整性 | 留给第 3 周 P0 |
+| 垂直方向快速衰减 | 留给第 3 周 P0 |
 | Mellin 反演、像空间 | 未证明 |
 | Weil 二次型 / 正性 | 未证明，仍为 D |
 | RH | 未证明 |
-| “任意测试函数的一切 Mellin 性质” | 本周只证明绝对收敛与线性 |
 
 ## 构建
 
-`lake build`：`Build completed successfully (7515 jobs)`。
+`lake build`：`Build completed successfully (7515 jobs)`（报告记录）。
 
-## 等级
+## 等级（冻结）
 
 - P0（`testMellinConvergent_nonzeroWeilTestFunction`）：**A**
 - P1（线性）：**A**
-- 一般 `WeilTestFunction.testMellinConvergent`：一并达到 A；不据此声称第二个月整体为 A，也不声称 Weil 正性或 RH。
+- 一般 `WeilTestFunction.testMellinConvergent`：一并达到 A
+- 公理审计（报告所列）：**A\***（未独立复现完整项目依赖闭包）
+
+不据此声称第二个月整体为 A，也不声称 Weil 正性或 RH。

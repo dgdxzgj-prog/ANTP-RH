@@ -28,12 +28,52 @@ Q_W(g)=\sum_{\rho} G(\rho)\overline{G(1-\overline{\rho})}.
 | 项 | 状态 | 说明 |
 |---|---|---|
 | 测试函数空间 | 已核对 | 采用 Mathlib 的紧支 \(C^\infty\) 测试函数，支集在 `(0, ∞)` |
-| Mellin 约定 | 积分核已核对；解析性质仍缺 | 与 `mellin` 的积分核 \(t^{s-1}\) 一致。收敛、对 \(s\) 的连续性或全纯性、反演、像空间都没有证明。符号和 \(2\pi\) 归一化若与某本参考书不同，尚未逐条对照 |
-| 零点项的形状 | 仍缺条件 | 简化式写出了配对 \(G(\rho)\overline{G(1-\overline\rho)}\)。`riemannZetaZeros` 只是闭的离散集合，没有重数、没有求和次序、没有可和性 |
+| Mellin 约定 | 积分核已核对；整性与垂直衰减已证 | 与 `mellin` 的积分核 \(t^{s-1}\) 一致。绝对收敛、整函数、固定实部垂直快速衰减已在 `MellinTransform.lean` 证明。反演与像空间仍缺。符号和 \(2\pi\) 归一化若与某本参考书不同，尚未逐条对照 |
+| 零点项的形状 | 仍缺条件 | 简化式写出了配对 \(G(\rho)\overline{G(1-\overline\rho)}\)。`riemannZetaZeros` 只是闭的离散集合，没有重数、没有求和次序。候选接口见 `ZeroSumCandidate` |
 | 素数幂项 | 仍缺条件 | 显式公式中的 \(\sum_{p,k}(\log p)\,p^{-k/2}(g(p^k)+g(p^{-k}))\) 一类项被简化式丢掉。系数的符号、\(p^{-k/2}\) 的位置和 \(g\) 与 \(G\) 哪一个进入求和，都还没有选定 |
 | Archimedean 项 | 仍缺条件 | 有 `Gammaℝ`，没有 \(\Gamma'/\Gamma\) 或相应的积分项 |
 | \(s=0\) 与 \(s=1\) 的贡献 | 仍缺条件 | 完整公式通常还有极点或边界项。简化式没有这一项 |
-| 零点求和的收敛 | 仍缺条件 | 紧支光滑使支集内的素数幂有限，这只在系数写定之后才让素数项成为有限和。零点求和的衰减没有证明 |
+| 零点求和的收敛 | 审计完成；无限和未证 | 见下节。有限零点集：`ZeroSumAbsConv.of_finite`。无限和需要形式化的 \(N(T)\) 估计 |
+
+## 零点和收敛审计（Month 02 · Week 03）
+
+### 求和项
+
+候选配对项（Lean：`zeroPairTerm`）：
+
+\[
+T(\rho)=G(\rho)\,\overline{G(1-\overline{\rho})},\qquad G=\mathrm{testMellin}\,g.
+\]
+
+### 重数
+
+Mathlib `riemannZetaZeros` 是零点**集合**，不含代数重数。按重数求和需要额外数据结构；本周审计按集合计数理解，并标明这与经典带重数的 \(N(T)\) 有差距。
+
+### 计数估计
+
+经典无条件估计 \(N(T)=O(T\log T)\)（不依赖 RH）在 Mathlib `v4.37.0` **未**形式化。因此不能在 Lean 中无假设地写出
+
+\[
+\sum_{\rho}|T(\rho)|<\infty.
+\]
+
+### 与垂直衰减的配合
+
+已证：对固定 \(\sigma\) 与任意 \(N\)，
+
+\[
+|G(\sigma+it)|\le C_N\bigl(1+|t/(2\pi)|\bigr)^{-N}.
+\]
+
+若再假设零点虚部计数 \(O(T\log T)\)，取 \(N\ge 3\) 即可用比较判别法得到配对项绝对收敛。该合成步骤留作带假设的后续定理；**本周不**把条件收敛或未证计数写成绝对收敛定理。
+
+### 是否依赖 RH
+
+上述经典计数与垂直衰减路线**不**依赖 RH。RH 会加强零点实部信息，但不是本审计的前提。
+
+### 候选对象边界
+
+`ZeroSumCandidate` / `ExplicitFormulaCandidate` 是带 `absConv` 字段的接口。它们**不是**已建立的经典 Weil 二次型，也不蕴含正性。
 
 研发方案把适当测试函数上的 Weil 正性当作与黎曼猜想等价的经典准则。该等价的证明没有在本仓库核对。在上表的「仍缺条件」补上之前，简化式的非负也不记成这条准则。
 
@@ -50,7 +90,9 @@ Q_W(g)=\sum_{\rho} G(\rho)\overline{G(1-\overline{\rho})}.
 | 类型非空 | A | `WeilTestFunction.nonempty`，由零元素构造 |
 | Mathlib 典范 LF 拓扑 | A | `WeilTestFunction.instTopologicalSpace`，引用 Mathlib 实例 |
 | 存在非零元素 | A | `nonzeroWeilTestFunction` / `exists_nonzero_WeilTestFunction`。支集 ⊆ `[1/4,7/4]` |
-| Mellin 绝对收敛 | A | `testMellinConvergent_nonzeroWeilTestFunction`；一般 `WeilTestFunction.testMellinConvergent`。全纯性未证 |
+| Mellin 绝对收敛 | A | `testMellinConvergent_*` |
+| Mellin 整性 | A | `entire_testMellin` / `differentiable_testMellin` |
+| 垂直快速衰减 | A | `exists_vertical_decay_bound`（固定实部） |
 | 任意指定紧集上的一般非零构造 | D | 本仓库只给了一个显式例子；未证明对每个紧集 `K⊂(0,∞)` 都存在支集落在 `K` 中的非零测试函数 |
 | 完备化与所需连续性 | D | 有拓扑实例 ≠ 已证明完备性或所需连续性 |
 

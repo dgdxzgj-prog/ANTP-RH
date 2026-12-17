@@ -2,7 +2,14 @@ module
 
 public import ATNP.Weil.TestFunctions
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Support
+public import Mathlib.Analysis.Asymptotics.Lemmas
+public import Mathlib.Analysis.MellinInversion
+public import Mathlib.Analysis.Fourier.FourierTransformDeriv
 public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import Mathlib.MeasureTheory.Function.JacobianOneDim
 
 @[expose] public section
 
@@ -15,13 +22,17 @@ public import Mathlib.MeasureTheory.Function.LocallyIntegrable
 Every `WeilTestFunction` has compact support inside `(0, ∞)`, hence is bounded away from
 `0`. On that support the map `t ↦ (t : ℂ)^(s-1)` is continuous, so the Mellin integrand
 extends by zero to a continuous compactly supported function on `ℝ` and is therefore
-integrable. Holomorphy of `s ↦ testMellin g s` is not proved here.
+integrable.
+
+Month-2 week 3 adds: entire dependence on `s`, the log-coordinate pullback, and vertical
+rapid decay via the Mathlib identification with a Fourier transform. Holomorphy does not
+assert Weil positivity or RH.
 -/
 
 namespace ATNP
 
-open Complex MeasureTheory Set
-open scoped Topology
+open Complex MeasureTheory Set Filter Asymptotics Real
+open scoped Topology FourierTransform
 
 /-- Lower bound for points of the topological support of a Weil test function.
 Compact subsets of `(0, ∞)` stay a positive distance from `0`. -/
@@ -138,5 +149,230 @@ theorem testMellin_smul (c : ℂ) (g : WeilTestFunction) (s : ℂ) :
 theorem testMellin_linear (a b : ℂ) (g h : WeilTestFunction) (s : ℂ) :
     testMellin (a • g + b • h) s = a * testMellin g s + b * testMellin h s := by
   rw [testMellin_add, testMellin_smul, testMellin_smul]
+
+/-! ## Entirety and log-coordinate pullback (Month 02 · Week 03 P0-1) -/
+
+/-! ## Entirety and log-coordinate pullback (Month 02 · Week 03 P0-1) -/
+
+theorem WeilTestFunction.exists_le_of_mem_tsupport (g : WeilTestFunction) :
+    ∃ M : ℝ, ∀ x ∈ tsupport (⇑g), x ≤ M := by
+  by_cases hne : (tsupport (⇑g)).Nonempty
+  · obtain ⟨x, hx, hmax⟩ :=
+      g.hasCompactSupport.exists_isMaxOn hne continuous_id.continuousOn
+    exact ⟨x, fun y hy => hmax hy⟩
+  · exact ⟨0, fun x hx => (hne ⟨x, hx⟩).elim⟩
+
+theorem WeilTestFunction.eventuallyEq_zero_atTop (g : WeilTestFunction) :
+    (⇑g : ℝ → ℂ) =ᶠ[atTop] 0 := by
+  obtain ⟨M, hM⟩ := g.exists_le_of_mem_tsupport
+  filter_upwards [eventually_gt_atTop (max M 1)] with t ht
+  refine image_eq_zero_of_notMem_tsupport ?_
+  intro hmem
+  linarith [hM t hmem, (le_max_left M (1 : ℝ)).trans_lt ht]
+
+theorem WeilTestFunction.eventuallyEq_zero_nhdsWithin_zero (g : WeilTestFunction) :
+    (⇑g : ℝ → ℂ) =ᶠ[nhdsWithin (0 : ℝ) (Ioi 0)] 0 := by
+  obtain ⟨ε, hε, hlb⟩ := g.exists_pos_le_of_mem_tsupport
+  have hmem : ∀ᶠ t in nhdsWithin (0 : ℝ) (Ioi 0), t < ε :=
+    eventually_nhdsWithin_of_eventually_nhds (eventually_lt_nhds hε)
+  filter_upwards [hmem, self_mem_nhdsWithin] with t ht _ht0
+  refine image_eq_zero_of_notMem_tsupport ?_
+  intro hts
+  linarith [hlb t hts]
+
+theorem WeilTestFunction.isBigO_rpow_atTop (g : WeilTestFunction) (a : ℝ) :
+    (⇑g : ℝ → ℂ) =O[atTop] (fun t : ℝ => t ^ (-a)) :=
+  g.eventuallyEq_zero_atTop.trans_isBigO (isBigO_zero _ _)
+
+theorem WeilTestFunction.isBigO_rpow_nhdsWithin_zero (g : WeilTestFunction) (b : ℝ) :
+    (⇑g : ℝ → ℂ) =O[nhdsWithin (0 : ℝ) (Ioi 0)] (fun t : ℝ => t ^ (-b)) :=
+  g.eventuallyEq_zero_nhdsWithin_zero.trans_isBigO (isBigO_zero _ _)
+
+theorem WeilTestFunction.locallyIntegrableOn_Ioi (g : WeilTestFunction) :
+    LocallyIntegrableOn (⇑g) (Ioi 0) :=
+  g.continuous.locallyIntegrable.locallyIntegrableOn _
+
+theorem WeilTestFunction.differentiable_testMellin (g : WeilTestFunction) :
+    Differentiable ℂ (testMellin g) := by
+  intro s
+  refine mellin_differentiableAt_of_isBigO_rpow
+    (a := s.re + 1) (b := s.re - 1)
+    g.locallyIntegrableOn_Ioi
+    (g.isBigO_rpow_atTop (s.re + 1))
+    (by linarith)
+    (g.isBigO_rpow_nhdsWithin_zero (s.re - 1))
+    (by linarith)
+
+theorem WeilTestFunction.hasDerivAt_testMellin (g : WeilTestFunction) (s : ℂ) :
+    HasDerivAt (testMellin g) (mellin (fun t => Real.log t • g t) s) s :=
+  (mellin_hasDerivAt_of_isBigO_rpow
+    (a := s.re + 1) (b := s.re - 1)
+    g.locallyIntegrableOn_Ioi
+    (g.isBigO_rpow_atTop (s.re + 1))
+    (by linarith)
+    (g.isBigO_rpow_nhdsWithin_zero (s.re - 1))
+    (by linarith)).2
+
+theorem entire_testMellin (g : WeilTestFunction) :
+    Differentiable ℂ (testMellin g) :=
+  g.differentiable_testMellin
+
+theorem differentiable_testMellin_nonzeroWeilTestFunction :
+    Differentiable ℂ (testMellin nonzeroWeilTestFunction) :=
+  entire_testMellin _
+
+abbrev weilContDiffOrder : WithTop ℕ∞ := ↑(⊤ : ℕ∞)
+
+noncomputable def mellinLogPullback (g : WeilTestFunction) (u : ℝ) : ℂ :=
+  g (Real.exp u)
+
+theorem mellinLogPullback_contDiff (g : WeilTestFunction) :
+    ContDiff ℝ weilContDiffOrder (mellinLogPullback g) := by
+  change ContDiff ℝ weilContDiffOrder (⇑g ∘ Real.exp)
+  exact g.contDiff.comp Real.contDiff_exp
+
+theorem mellinLogPullback_hasCompactSupport (g : WeilTestFunction) :
+    HasCompactSupport (mellinLogPullback g) := by
+  have hpos : tsupport (⇑g) ⊆ Ioi 0 := g.tsupport_subset_positiveRay
+  have hclog : ContinuousOn Real.log (tsupport (⇑g)) :=
+    continuousOn_log.mono fun x hx => ne_of_gt (mem_Ioi.mp (hpos hx))
+  have hK : IsCompact (Real.log '' tsupport (⇑g)) :=
+    g.hasCompactSupport.image_of_continuousOn hclog
+  refine HasCompactSupport.intro hK ?_
+  intro u hu
+  change g (Real.exp u) = 0
+  refine image_eq_zero_of_notMem_tsupport ?_
+  intro hmem
+  exact hu ⟨Real.exp u, hmem, Real.log_exp u⟩
+
+private theorem rexp_pos_deriv (x : ℝ) (_ : x ∈ (univ : Set ℝ)) :
+    HasDerivWithinAt Real.exp (Real.exp x) univ x :=
+  (Real.hasDerivAt_exp x).hasDerivWithinAt
+
+private theorem rexp_image_univ : Real.exp '' (univ : Set ℝ) = Ioi 0 := by
+  rw [image_univ, Real.range_exp]
+
+private theorem rexp_injOn_univ : (univ : Set ℝ).InjOn Real.exp :=
+  Real.exp_injective.injOn
+
+theorem testMellin_eq_logIntegral (g : WeilTestFunction) (s : ℂ) :
+    testMellin g s = ∫ u : ℝ, cexp (s * u) • mellinLogPullback g u := by
+  simp only [testMellin, mellin, mellinLogPullback]
+  rw [← rexp_image_univ,
+    integral_image_eq_integral_abs_deriv_smul (F := ℂ)
+      MeasurableSet.univ rexp_pos_deriv rexp_injOn_univ
+      (fun t : ℝ => (t : ℂ) ^ (s - 1) • g t),
+    Measure.restrict_univ]
+  refine integral_congr_ae (Eventually.of_forall fun u => ?_)
+  have hpos : 0 < Real.exp u := Real.exp_pos u
+  have hx0 : (Real.exp u : ℂ) ≠ 0 := ofReal_ne_zero.mpr hpos.ne'
+  simp only [Real.abs_exp, smul_eq_mul]
+  have hpow :
+      (Real.exp u : ℂ) ^ (s - 1) * (Real.exp u : ℂ) = (Real.exp u : ℂ) ^ s := by
+    calc
+      (Real.exp u : ℂ) ^ (s - 1) * (Real.exp u : ℂ)
+          = (Real.exp u : ℂ) ^ (s - 1) * (Real.exp u : ℂ) ^ (1 : ℂ) := by
+            simp [cpow_one]
+      _ = (Real.exp u : ℂ) ^ ((s - 1) + 1) := (cpow_add _ _ hx0).symm
+      _ = (Real.exp u : ℂ) ^ s := by ring_nf
+  calc
+    Real.exp u * ((Real.exp u : ℂ) ^ (s - 1) * g (Real.exp u))
+        = ((Real.exp u : ℂ) ^ (s - 1) * Real.exp u) * g (Real.exp u) := by ring
+    _ = (Real.exp u : ℂ) ^ s * g (Real.exp u) := by rw [hpow]
+    _ = cexp (Complex.log (Real.exp u) * s) * g (Real.exp u) := by
+          rw [cpow_def_of_ne_zero hx0]
+    _ = cexp ((Real.log (Real.exp u) : ℂ) * s) * g (Real.exp u) := by
+          rw [← Complex.ofReal_log hpos.le]
+    _ = cexp ((u : ℂ) * s) * g (Real.exp u) := by
+          simp [Real.log_exp]
+    _ = cexp (s * u) * g (Real.exp u) := by
+          rw [mul_comm (u : ℂ) s]
+
+/-! ## Vertical rapid decay (Month 02 · Week 03 P0-2) -/
+
+noncomputable def mellinFourierKernel (g : WeilTestFunction) (σ : ℝ) : ℝ → ℂ :=
+  fun u => Real.exp (-σ * u) • g (Real.exp (-u))
+
+theorem mellinFourierKernel_hasCompactSupport (g : WeilTestFunction) (σ : ℝ) :
+    HasCompactSupport (mellinFourierKernel g σ) := by
+  have hbase : HasCompactSupport (fun u : ℝ => g (Real.exp (-u))) := by
+    have hK : IsCompact ((fun u : ℝ => -u) '' tsupport (mellinLogPullback g)) :=
+      (mellinLogPullback_hasCompactSupport g).image continuous_neg
+    refine HasCompactSupport.intro hK ?_
+    intro u hu
+    have : mellinLogPullback g (-u) = 0 := by
+      refine image_eq_zero_of_notMem_tsupport ?_
+      intro hmem
+      exact hu ⟨-u, hmem, by simp⟩
+    simpa [mellinLogPullback] using this
+  have heq : mellinFourierKernel g σ =
+      (fun u : ℝ => (Real.exp (-σ * u) : ℂ)) * fun u => g (Real.exp (-u)) := by
+    ext u; rfl
+  rw [heq]
+  exact hbase.mul_left
+
+theorem contDiff_rexp_neg_mul (σ : ℝ) :
+    ContDiff ℝ weilContDiffOrder (fun u : ℝ => Real.exp (-σ * u)) :=
+  Real.contDiff_exp.comp <|
+    ContDiff.const_smul (-σ)
+      (contDiff_id : ContDiff ℝ weilContDiffOrder (id : ℝ → ℝ))
+
+theorem contDiff_ofReal_rexp_neg_mul (σ : ℝ) :
+    ContDiff ℝ weilContDiffOrder (fun u : ℝ => (Real.exp (-σ * u) : ℂ)) :=
+  Complex.ofRealCLM.contDiff.comp (contDiff_rexp_neg_mul σ)
+
+theorem mellinFourierKernel_contDiff (g : WeilTestFunction) (σ : ℝ) :
+    ContDiff ℝ weilContDiffOrder (mellinFourierKernel g σ) := by
+  have hg : ContDiff ℝ weilContDiffOrder (fun u : ℝ => g (Real.exp (-u))) :=
+    g.contDiff.comp (Real.contDiff_exp.comp contDiff_neg)
+  exact (contDiff_ofReal_rexp_neg_mul σ).smul hg
+
+theorem hasCompactSupport_iteratedDeriv_real {f : ℝ → ℂ}
+    (hf : HasCompactSupport f) (n : ℕ) :
+    HasCompactSupport (iteratedDeriv n f) := by
+  induction n with
+  | zero => simpa [iteratedDeriv_zero] using hf
+  | succ n ih => simpa [iteratedDeriv_succ] using ih.deriv
+
+private theorem le_weilContDiffOrder (n : ℕ) :
+    (n : WithTop ℕ∞) ≤ weilContDiffOrder := by
+  change (n : WithTop ℕ∞) ≤ ↑(⊤ : ℕ∞)
+  exact_mod_cast (le_top : (n : ℕ∞) ≤ ⊤)
+
+theorem integrable_iteratedDeriv_mellinFourierKernel
+    (g : WeilTestFunction) (σ : ℝ) (n : ℕ) :
+    Integrable (iteratedDeriv n (mellinFourierKernel g σ)) := by
+  have hn : ContDiff ℝ n (mellinFourierKernel g σ) :=
+    (mellinFourierKernel_contDiff g σ).of_le (le_weilContDiffOrder n)
+  have hcont : Continuous (iteratedDeriv n (mellinFourierKernel g σ)) :=
+    hn.continuous_iteratedDeriv n (by exact_mod_cast le_rfl)
+  exact hcont.integrable_of_hasCompactSupport
+    (hasCompactSupport_iteratedDeriv_real
+      (mellinFourierKernel_hasCompactSupport g σ) n)
+
+theorem testMellin_vertical_eq_fourier (g : WeilTestFunction) (σ t : ℝ) :
+    testMellin g (σ + t * I) =
+      𝓕 (mellinFourierKernel g σ) (t / (2 * π)) := by
+  have h := mellin_eq_fourier (fun x : ℝ => (g : ℝ → ℂ) x) (s := (σ : ℂ) + t * I)
+  simp only [testMellin, add_re, ofReal_re, mul_re, I_re, ofReal_im, I_im, mul_zero,
+    sub_zero, add_zero, add_im, mul_im, mul_one, zero_add] at h ⊢
+  exact h
+
+theorem exists_vertical_decay_bound (g : WeilTestFunction) (σ : ℝ) (n : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ t : ℝ,
+      ‖testMellin g (σ + t * I)‖ ≤ C * (1 + |t / (2 * π)| ^ n)⁻¹ := by
+  set φ := mellinFourierKernel g σ
+  have hφ : ContDiff ℝ n φ :=
+    (mellinFourierKernel_contDiff g σ).of_le (le_weilContDiffOrder n)
+  have hint : ∀ k ≤ n, Integrable (iteratedDeriv k φ) := fun k _ =>
+    integrable_iteratedDeriv_mellinFourierKernel g σ k
+  refine
+    ⟨(∫ v, ‖φ v‖) + ((2 * π) ^ n)⁻¹ * ∫ v, ‖iteratedDeriv n φ v‖, by positivity, fun t => ?_⟩
+  have hEq := testMellin_vertical_eq_fourier g σ t
+  have bound := Real.one_add_pow_mul_norm_fourier_le hφ hint (t / (2 * π))
+  have hpos : 0 < 1 + |t / (2 * π)| ^ n := by positivity
+  rw [hEq]
+  refine (le_mul_inv_iff₀ hpos).2 ?_
+  simpa [φ, mul_comm] using bound
 
 end ATNP

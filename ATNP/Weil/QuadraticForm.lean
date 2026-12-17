@@ -1,33 +1,31 @@
 module
 
-public import ATNP.Weil.TestFunctions
+public import ATNP.Weil.MellinTransform
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Analysis.RCLike.Basic
 
 @[expose] public section
 
 /-!
-# Real functionals and sesquilinear data
+# Real functionals, sesquilinear data, and Weil candidates
 
 `RealFunctional` is any map from `WeilTestFunction` to `ℝ`. The older name
 `TestQuadraticForm` is an abbreviation for this type. A function of that type is not,
 by itself, a quadratic form.
 
 `HermitianSesquilinearForm` records the algebraic laws that would make a diagonal
-real functional come from a Hermitian sesquilinear form: additive in each argument,
-conjugate-linear in the first, linear in the second, and `B h g = star (B g h)`.
-No field supplies the Weil explicit formula. The zero form is constructed so that the
-structure is inhabited; its diagonal is the zero functional, not a Weil form.
+real functional come from a Hermitian sesquilinear form. The zero form is constructed
+so that the structure is inhabited; its diagonal is the zero functional, not a Weil form.
 
-`NormSquareRepresentation` says that one map `V` satisfies `Q g = ‖V g‖²` for every
-test function `g`. The right-hand side is a single norm square. It has no signed
-coefficient and no infinite series. `HasNormSquareRepresentation` is the existence of
-some such `V`, still quantified as `∀ g` inside the representation. It is not the
-weaker statement “for each `g` there exists a vector”. Neither statement is proved for
-a form built from `riemannZeta`.
+Month-2 week 3 adds layered **candidates** for zero-sum and explicit-formula shapes.
+They are not the classical Weil quadratic form. Absolute convergence of the zero sum is
+an explicit hypothesis (`AbsConv`), not a theorem of this repository. No field asserts
+RH or Weil positivity.
 -/
 
 namespace ATNP
+
+open Complex
 
 /-- Any real-valued map on the working test-function type. -/
 abbrev RealFunctional := WeilTestFunction → ℝ
@@ -90,5 +88,67 @@ theorem zeroRealFunctional_hasNormSquare :
   refine ⟨ℂ, inferInstance, ⟨⟨fun _ => (0 : ℂ), ?_⟩⟩⟩
   intro g
   simp [norm_zero]
+
+/-! ## Month 02 · Week 03 candidates (not classical Weil forms) -/
+
+/-- Pairing term \(G(\rho)\overline{G(1-\overline{\rho})}\) at a single complex point. -/
+noncomputable def zeroPairTerm (G : ℂ → ℂ) (ρ : ℂ) : ℂ :=
+  G ρ * star (G (1 - star ρ))
+
+/-- Absolute convergence hypothesis for a countable family of pairing terms.
+This is an assumption, not a proved statement about zeta zeros. -/
+def ZeroSumAbsConv (G : ℂ → ℂ) (zeros : Set ℂ) : Prop :=
+  Summable fun ρ : zeros => ‖zeroPairTerm G ρ.val‖
+
+/-- Candidate zero-sum data: a test function, its Mellin transform as `G`, a zero set,
+and an explicit absolute-convergence hypothesis. This is **not** a classical Weil form. -/
+structure ZeroSumCandidate where
+  g : WeilTestFunction
+  /-- Mellin transform used as \(G\). -/
+  G : ℂ → ℂ := testMellin g
+  /-- Working zero set (e.g. a subset of `riemannZetaZeros`). No multiplicity data. -/
+  zeros : Set ℂ
+  /-- Absolute convergence of pairing terms — required before any sum is formed. -/
+  absConv : ZeroSumAbsConv G zeros
+
+/-- Formal sum of pairing terms under the candidate's absolute-convergence hypothesis. -/
+noncomputable def ZeroSumCandidate.sum (Z : ZeroSumCandidate) : ℂ :=
+  ∑' ρ : Z.zeros, zeroPairTerm Z.G ρ.val
+
+/-- The absolute-convergence hypothesis implies the pairing norms are summable.
+This does not identify the sum with any classical Weil expression. -/
+theorem ZeroSumCandidate.summable_norm (Z : ZeroSumCandidate) :
+    Summable fun ρ : Z.zeros => ‖zeroPairTerm Z.G ρ.val‖ :=
+  Z.absConv
+
+/-- Finite zero sets always give absolute convergence of pairing terms.
+The infinite case with \(N(T)=O(T\log T)\) plus vertical decay is audited in
+`Research/WeilExplicitFormula.md` and is not a theorem of Mathlib `v4.37.0`. -/
+theorem ZeroSumAbsConv.of_finite (G : ℂ → ℂ) (zeros : Set ℂ) (hfin : zeros.Finite) :
+    ZeroSumAbsConv G zeros := by
+  have : Fintype zeros := hfin.fintype
+  exact (hasSum_fintype (fun ρ : zeros => ‖zeroPairTerm G ρ.val‖)).summable
+
+/-- Explicit-formula candidate placeholder: records that prime-power and Archimedean
+contributions are still missing. Not a classical Weil quadratic form. -/
+structure ExplicitFormulaCandidate where
+  zeroPart : ZeroSumCandidate
+  /-- Prime-power contribution — not constructed in this repository. -/
+  hasPrimePowerTerm : Bool := false
+  /-- Archimedean / Gamma contribution — not constructed in this repository. -/
+  hasArchimedeanTerm : Bool := false
+  /-- Contributions at `s = 0` and `s = 1` — not constructed. -/
+  hasPoleBoundaryTerm : Bool := false
+
+/-- Sanity: the zero functional's trivial candidate on the empty zero set converges. -/
+noncomputable def trivialZeroSumCandidate : ZeroSumCandidate where
+  g := 0
+  G := fun _ => 0
+  zeros := ∅
+  absConv := ZeroSumAbsConv.of_finite _ _ Set.finite_empty
+
+theorem trivialZeroSumCandidate_sum :
+    trivialZeroSumCandidate.sum = 0 := by
+  simp [ZeroSumCandidate.sum, trivialZeroSumCandidate, tsum_empty]
 
 end ATNP

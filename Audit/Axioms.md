@@ -31,6 +31,8 @@
 
 第二个月第 2 周对 `WeilTestFunction.testMellinConvergent`、`testMellinConvergent_nonzeroWeilTestFunction`、`testMellin_add`、`testMellin_smul`、`testMellin_linear`、`continuous_mellinIntegrand_of_vanishes_below`、`WeilTestFunction.exists_pos_le_of_mem_tsupport` 的结果同样是这三项。没有 `sorryAx`。
 
+第二个月第 3 周对 `WeilTestFunction.differentiable_testMellin`、`entire_testMellin`、`hasDerivAt_testMellin`、`testMellin_eq_logIntegral`、`mellinLogPullback_contDiff`、`mellinLogPullback_hasCompactSupport`、`exists_vertical_decay_bound`、`testMellin_vertical_eq_fourier`、`ZeroSumAbsConv.of_finite`、`trivialZeroSumCandidate_sum` 的结果同样是这三项。没有 `sorryAx`。
+
 ## 三种审计证据（月度冻结说明）
 
 1. **定理级**：上表列出的定理已执行 `#print axioms`，结果为三项标准公理。

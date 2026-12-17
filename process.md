@@ -150,4 +150,8 @@ ATNP-RH-002 已开始。`ATNP/Analysis/ZetaBasics.lean` 用 Mathlib 的半平面
 
 ## 第二个月第 2 周
 
-按同一审核意见启动 Mellin 绝对收敛。源码 `ATNP/Weil/MellinTransform.lean`：先证支集正下界 ⇒ 被积函数连续紧支 ⇒ `MellinConvergent`；P0 验收定理 `testMellinConvergent_nonzeroWeilTestFunction`；P1 线性 `testMellin_linear`。全纯性未证。不声称 Weil 正性或 RH。周报在 `Research/WeeklyReports/Month02/Week02.md`。`lake build` 成功，7515 个作业。
+按同一审核意见启动 Mellin 绝对收敛。源码 `ATNP/Weil/MellinTransform.lean`：先证支集正下界 ⇒ 被积函数连续紧支 ⇒ `MellinConvergent`；P0 验收定理 `testMellinConvergent_nonzeroWeilTestFunction`；P1 线性 `testMellin_linear`。全纯性未证。不声称 Weil 正性或 RH。周报在 `Research/WeeklyReports/Month02/Week02.md`。`lake build` 成功，7515 个作业。验收按后续审核冻结为 **A**。
+
+## 第二个月第 3 周
+
+对照 <https://chatgpt.com/s/t_6b2391c6f218819196f9c8d86a981b47> 修订主题：整性、垂直衰减、零点和审计。交付 `entire_testMellin`、`exists_vertical_decay_bound`、`ZeroSumCandidate`；审计写入 `WeilExplicitFormula.md`。不声称 Weil 正性或 RH。周报在 `Research/WeeklyReports/Month02/Week03.md`。`lake build` 成功，7517 个作业。
