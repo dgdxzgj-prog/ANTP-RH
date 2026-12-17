@@ -1,0 +1,25 @@
+---
+description: ATNP-RH project architecture and toolchain rules
+alwaysApply: true
+---
+
+# Project architecture
+
+- Cursor Agent is the only code-execution tool.
+- ChatGPT designs mathematical tasks and reviews reasoning.
+- Lean 4 and Mathlib check proofs.
+- A person decides whether a formal statement is the intended mathematical statement.
+- Git records code and research notes.
+
+# Toolchain
+
+- Do not change `lean-toolchain` or the Mathlib revision unless the reason is written in `PROJECT_STATUS.md` and a person confirms it.
+- The pinned revision is Mathlib `v4.37.0`.
+- Run complex tasks in Plan mode before editing files.
+
+# Layout
+
+- Accepted proofs live under `ATNP/`.
+- Conjectures live in `Research/Conjectures.md`.
+- Gaps live in `Research/OpenProblems.md`.
+- Experiments live in `Experiments/` and are not imported as proofs.

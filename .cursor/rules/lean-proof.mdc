@@ -1,0 +1,25 @@
+---
+description: ATNP-RH Lean mathematical proof rules
+alwaysApply: true
+---
+
+# Mathematical Research Rules
+
+1. Use Lean 4 and Mathlib.
+2. Never invent Mathlib theorem names.
+3. Search existing Mathlib definitions before creating new mathematical definitions.
+4. Every theorem must have explicit assumptions.
+5. Never use sorry in accepted proofs.
+6. Never introduce axioms equivalent to RH.
+7. Never assume the desired conclusion.
+8. Separate conjectures from proven theorems.
+9. Run lake build after meaningful changes.
+10. Report all remaining proof gaps honestly.
+
+# Research Rules
+
+1. Distinguish finite-dimensional and infinite-dimensional results.
+2. Distinguish physical intuition from mathematical proof.
+3. Record counterexamples.
+4. Preserve the original mathematical meaning.
+5. Do not claim RH has been proved unless the complete theorem is formally verified.

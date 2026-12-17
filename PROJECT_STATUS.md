@@ -1,0 +1,28 @@
+# 项目状态
+
+第一周研究状态：**B，部分通过**。已通过编译的 Lean 证明保持不变。
+
+| 项目 | 状态 |
+|---|---|
+| Lean 工程初始化 | 完成 |
+| RH 基础形式化 | 完成 |
+| Lean 编译验证 | 完成。最近一次 `lake build` 成功（7513 个作业） |
+| 数学定义初步审计 | 完成 |
+| Git 初始提交 | 待完成。缺少 `user.name` 与 `user.email`，没有远程 |
+| GitHub Actions | 未验收。工作流存在，没有运行记录 |
+| 外部证明审计 | 结构笔记已写。证明未编译、未逐行审计。OpenAI 源码未能核对 |
+
+工具链仍是 Lean `v4.37.0`，Mathlib `v4.37.0`（`b19a33db3379`）。
+
+第一周等级不因后续进展而改动。第二周审核为有条件通过；整函数对象已用 `classicalXi` 补上，Weil、外部证明和 Git 仍未完成。
+
+当前数学状态：
+
+- `RHStatement` 与 Mathlib 的 `RiemannHypothesis` 等价。两个命题都还没有被证明。
+- `xi` 是逐点乘积。`classicalXi` 由整函数 `Λ₀` 写成 \(\frac12 s(s-1)\Lambda_0(s)+\frac12\)，并且对所有 `s` 满足函数方程。二者在 `s=0` 和 `s=1` 不相等，在开临界带上相等。
+- `Xi_neg` 只给出偶对称，不推出黎曼猜想。
+- 有限维复欧氏空间、Hermitian 矩阵的实特征值、有限维谱定理 `hermitian_spectral_theorem`，以及 \(U(t)=\exp(-itH)\) 已在 `ATNP/Physics/` 中编译。这不给出黎曼零点的虚部。
+- Mathlib 没有 Stone 定理的可用形式化。Berry–Keating 算子的定义域和本质自伴性未证明。
+- 第 4 周已把测试函数定为 Mathlib 在 `(0, ∞)` 上的 `TestFunction`，载体是 `ℝ → ℂ`，变换定为 `mellin`。`RealFunctional` 是实值泛函接口。`HermitianSesquilinearForm` 只有零形式。完整显式公式、Weil 正性和 \(\mathcal V\) 的等级是 D。
+- 有限素数集合 \(\{2,3,5\}\) 上的三个张量网络实验已计算。C3、C4 由精确反例否定，范围只是这个 8 维模型。实验不作为 Weil 正性的证据。
+- 月度验收见 `Audit/Month01.md`，已按第四周审核修订。Git 初始提交仍未执行。

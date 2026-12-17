@@ -1,0 +1,25 @@
+---
+description: ATNP-RH research recording rules
+alwaysApply: true
+---
+
+# Recording
+
+- Daily conclusions go to `RESEARCH_LOG.md`.
+- Proved theorems go to `MATHEMATICAL_LEDGER.md` with assumptions and dependencies.
+- Conjectures go to `Research/Conjectures.md`, not into Lean `theorem` declarations.
+- Open gaps go to `Research/OpenProblems.md`.
+- Build results go to `Audit/Verification.md`.
+- Project stage goes to `PROJECT_STATUS.md`.
+
+# Audit labels
+
+Classify each checked item as exactly one of:
+
+- A. Mathematics is correct and Lean verification passed.
+- B. The idea is reasonable and not yet proved.
+- C. Lean accepts the code, but the mathematical definition is wrong.
+- D. The proof has a gap.
+- E. A counterexample was found.
+
+Give a reason for each item. Do not replace the itemized result with a single overall verdict.

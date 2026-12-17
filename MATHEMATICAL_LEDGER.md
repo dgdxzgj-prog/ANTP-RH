@@ -1,0 +1,78 @@
+# 数学账本
+
+工具链：Lean `v4.37.0`，Mathlib `v4.37.0`。
+
+## 已证明
+
+| 定理 | 结论 | 假设 | 依赖 | 审计 |
+|---|---|---|---|---|
+| `ATNP.one_half_on_criticalLine` | 复数 `1 / 2` 满足 `CriticalLine` | 无 | `CriticalLine` 的定义 | A |
+| `ATNP.mathlib_RH_implies_RHStatement` | Mathlib 的 `RiemannHypothesis` 推出 `RHStatement` | `RiemannHypothesis` | `riemannZeta`、临界带定义、复数实部运算 | A |
+| `ATNP.trivialZero_outside_strip` | \(-2(n+1)\) 是 zeta 零点，且不是 `NontrivialZero` | 无 | `riemannZeta_neg_two_mul_nat_add_one` | A |
+| `ATNP.RHStatement_implies_RiemannHypothesis` | 临界带表述推出 Mathlib 表述 | `RHStatement` | `riemannZeta_ne_zero_of_one_le_re`，`riemannZeta_eq_zero_iff_of_re_nonpos` | A |
+| `ATNP.RHStatement_iff_RiemannHypothesis` | 两种 RH 命题等价 | 无 | 上一行与 `mathlib_RH_implies_RHStatement` | A |
+| `ATNP.zeta_dirichletSeries_of_one_lt_re` | \(\zeta\) 在 `1 < Re s` 等于 Dirichlet 级数 | `1 < s.re` | `zeta_eq_tsum_one_div_nat_cpow` | A |
+| `ATNP.zeta_differentiableAt_off_one` | `s ≠ 1` 时 zeta 可微 | `s ≠ 1` | `differentiableAt_riemannZeta` | A |
+| `ATNP.riemannZeta_one_sub_applicable_of_strip` | zeta 函数方程的侧条件在开临界带成立 | `0 < Re s < 1` | 实部 | A |
+| `ATNP.riemannZeta_one_sub_of_strip` | 开临界带中的 zeta 函数方程 | `0 < Re s < 1` | `riemannZeta_one_sub` | A |
+| `ATNP.completedRiemannZeta_eq_Gammaℝ_mul_zeta` | \(\Lambda=\Gamma_{\mathbb R}\zeta\) | `s ≠ 0` 且 `Gammaℝ s ≠ 0` | `riemannZeta_def_of_ne_zero` | A |
+| `ATNP.xi_eq_half_mul_completedRiemannZeta` | \(\xi=\frac12 s(s-1)\Lambda\) | 同上 | 上一行 | A |
+| `ATNP.xi_eq_half_mul_completedRiemannZeta₀` | 再写成 \(\Lambda_0-1/s-1/(1-s)\) | 同上 | `completedRiemannZeta_eq` | A |
+| `ATNP.xi_one_sub` | \(\xi(1-s)=\xi(s)\) | `s ≠ 0`、`s ≠ 1`，两端 `Gammaℝ` 非零 | `completedRiemannZeta_one_sub` | A |
+| `ATNP.xi_one_sub_of_strip` | 开临界带中的同一方程 | `0 < Re s < 1` | `Gammaℝ_ne_zero_of_re_pos` | A |
+| `ATNP.xi_eq_zero_iff_riemannZeta_eq_zero_of_strip` | 开临界带中 \(\xi\) 与 \(\zeta\) 同时为零 | `0 < Re s < 1` | `Gammaℝ_ne_zero_of_re_pos` | A |
+| `ATNP.nontrivialZero_one_sub` | 非平凡零点关于 `s ↦ 1-s` 对称 | `NontrivialZero s` | 上面两条 | A |
+| `ATNP.not_nontrivialZero_zero` | `s = 0` 不是非平凡零点 | 无 | 开临界带定义 | A |
+| `ATNP.not_nontrivialZero_one` | `s = 1` 不是非平凡零点 | 无 | 开临界带定义 | A |
+| `ATNP.not_nontrivialZero_of_Gammaℝ_eq_zero` | `Gammaℝ` 的零点不是非平凡零点 | `Gammaℝ s = 0` | `Gammaℝ_ne_zero_of_re_pos` | A |
+| `ATNP.Gammaℝ_eq_zero_at_trivialZero` | 平凡零点处 `Gammaℝ = 0` | 无 | `Gammaℝ_eq_zero_iff` | A |
+| `ATNP.Xi_neg` | \(\Xi(-t)=\Xi(t)\) | 无 | `xi_one_sub_of_strip` | A |
+| `ATNP.Xi_eq_zero_iff_riemannZeta_eq_zero` | 临界线上 \(\Xi(t)=0\leftrightarrow\zeta(1/2+it)=0\) | 无 | 开临界带零点对应 | A |
+| `ATNP.differentiable_classicalXi` | `classicalXi` 在全平面复可微 | 无 | `differentiable_completedZeta₀` | A |
+| `ATNP.classicalXi_one_sub` | \(\operatorname{classicalXi}(1-s)=\operatorname{classicalXi}(s)\) | 无 | `completedRiemannZeta₀_one_sub` | A |
+| `ATNP.xi_eq_classicalXi` | 逐点 `xi` 等于 `classicalXi` | `s ≠ 0`、`s ≠ 1`、`Gammaℝ s ≠ 0` | `xi_eq_half_mul_completedRiemannZeta₀` | A |
+| `ATNP.xi_ne_classicalXi_zero` | 二者在 `s=0` 不相等 | 无 | 直接计算 | A |
+| `ATNP.xi_ne_classicalXi_one` | 二者在 `s=1` 不相等 | 无 | 直接计算 | A |
+| `ATNP.classicalXi_eq_xi_on_critical_line` | 临界线上两条定义一致 | 无 | 开临界带等式 | A |
+| `ATNP.hermitian_eigenvalue_conj_eq` | Hermitian 矩阵的特征值共轭不变 | 矩阵 Hermitian，且 \(\mu\) 是特征值 | `LinearMap.IsSymmetric.conj_eigenvalue_eq_self` | A |
+| `ATNP.hermitian_spectral_theorem` | Hermitian 矩阵酉对角化为实特征值对角阵 | 矩阵 Hermitian，有限 `Fin n` | `Matrix.IsHermitian.spectral_theorem` | A |
+| `ATNP.WeilTestFunction.zero_of_nonpos` | 测试函数在非正实数上为 0 | `g` 属于 `WeilTestFunction` | `TestFunction.zero_on_compl` | A |
+| `ATNP.normSquareRepresentation_implies_positive` | 同一个 `V` 对全部测试函数给出一次范数平方时，实值泛函非负 | 存在 `NormSquareRepresentation` | `sq_nonneg` | A |
+| `ATNP.WeilTestFunction.tsupport_subset_positiveRay` | 拓扑支集落在 `(0, ∞)` | `g` 属于 `WeilTestFunction` | `TestFunction.tsupport_subset` | A |
+| `ATNP.HermitianSesquilinearForm.diagonal_im_eq_zero` | Hermitian 半双线性形式的对角元虚部为 0 | 结构中的 `hermitian` 场 | `RCLike.conj_eq_iff_im` | A |
+| `ATNP.zeroRealFunctional_hasNormSquare` | 零泛函等于零映射的范数平方 | 无 | `norm_zero` | A。这是零泛函，不是 Weil 型 |
+| `ATNP.zeroRealFunctional_isPositive` | 零泛函非负 | 无 | `le_rfl` | A。平凡，不是 Weil 正性 |
+| `ATNP.unitaryFlow_mem_unitary` | \(U(t)=\exp(-itH)\) 为酉元 | `H` Hermitian，有限矩阵 | `exp_mem_unitary_of_mem_skewAdjoint` | A |
+| `ATNP.unitaryFlow_add` | \(U(t+s)=U(t)U(s)\) | 有限矩阵 | `exp_add_of_commute` | A |
+| `ATNP.continuous_unitaryFlow` | \(t\mapsto U(t)\) 在 L2 算子范数下连续 | 有限矩阵 | `exp_continuous` | A |
+| `ATNP.symmetric_on_complete_space_continuous` | 全空间对称算子在完备空间上连续 | 算子定义在全空间 | `IsSymmetric.continuous` | A |
+
+上表定理的 `#print axioms` 结果都是 `propext`、`Classical.choice`、`Quot.sound`。这些定理不证明黎曼猜想。
+
+`ATNP/Basic/LeanBasics.lean` 中的 `addition_comm`、`identity_function` 等是练习，不是研究内容。
+
+## 未证明
+
+| 条目 | 状态 |
+|---|---|
+| `RHStatement` | 命题已写好，没有证明项 |
+| Mathlib 的 `RiemannHypothesis` | 仍是 `Prop` |
+| `RHStatement → RiemannHypothesis` | 已证明，见 `RHStatement_implies_RiemannHypothesis`。黎曼猜想本身仍未证明 |
+| 逐点 `xi` 在极点处等于 `classicalXi` | 已否定。`xi 0 = 0`，`classicalXi 0 = 1/2`，`s=1` 同样 |
+| \(t\mapsto\operatorname{classicalXi}(1/2+it)\) 取实值 | 未证明。见 P7 |
+| Weil 显式公式 | 未证明。见 P6。测试函数空间和 `mellin` 约定已登记；素数项、Archimedean 项、零点求和仍缺条件 |
+| `IsPositive` 对 Weil 型成立 | 未证明，等级 D。零泛函的非负已证明，且标明是零泛函 |
+| \(\mathcal V\) 使 \(Q_W(g)=\|\mathcal V g\|^2\) | 未证明，等级 D。见 C2 |
+| `WeilTestFunction` 非空 | 未证明，等级 D |
+| 非零测试函数、指定支集、空间的拓扑或完备化 | 未证明，等级 D。见 `WeilExplicitFormula.md` 的四层表 |
+| `testMellin` 的收敛、全纯性、反演和像空间 | 未证明，等级 D。`testMellinConvergent` 没有证明项 |
+| Weil 型的 `HermitianSesquilinearForm` | 未构造，等级 D。零形式已经构造 |
+| Stone 定理 | Mathlib 中未找到。见 P8 |
+| Berry–Keating 的本质自伴性 | 未证明。见 P9 |
+| `riemannZeta_one_sub` 的余弦因子在开临界带非零 | 未证明。零点对称没有使用它 |
+| C3：该 8 维空间上，边集真包含则互信息和严格增大 | 已否定，等级 E。精确反例是 Bell 态与去掉 \(|111\rangle\) 的等权叠加。浮点扫描不是证明 |
+| C4：该 8 维空间上，子系统越大熵越大 | 已否定，等级 E。Bell 态单点熵 1、两体熵 0 |
+
+## 失败路径
+
+第 1 周没有被反例否定的猜想。编译失败过的证明草稿已改成现在的实部计算，没有保留 `sorry`。

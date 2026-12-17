@@ -1,0 +1,19 @@
+name = "ATNP"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["ATNP"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+linter.style.header = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0"
+
+[[lean_lib]]
+name = "ATNP"

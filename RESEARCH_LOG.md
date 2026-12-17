@@ -1,0 +1,54 @@
+# 研究日志
+
+## 2026-12-17　第 1 周
+
+环境里已有 elan、Lake 和 Git。默认稳定版会解析到 Lean `v4.37.0`，Mathlib 官方工具链也是这一版，因此工程锁定 `v4.37.0`，没有再升级 elan。
+
+Mathlib `RiemannZeta.lean` 中已经有：
+
+- `riemannZeta`
+- `RiemannHypothesis`
+- `completedRiemannZeta` 与 `completedRiemannZeta₀`
+- `completedRiemannZeta_one_sub`、`completedRiemannZeta₀_one_sub`、`riemannZeta_one_sub`
+
+决定直接引用这些名称。研发方案里的 \(\xi\) 与 Mathlib 的 \(\Lambda\) 规范化不同，本周不新写完成函数。
+
+`RHStatement` 采用开临界带表述。另证明了 Mathlib 表述能推出它。反向需要排除临界带外的非平凡零点，留到后面。
+
+`lake build` 最终成功。审计见 `Audit/Assumptions.md`。
+
+## 2026-12-17　第一周收尾与 ATNP-RH-002
+
+收尾时没有 Git 作者身份，也没有远程，因此没有提交。GitHub Actions 读过工作流文件，没有运行，记为未验收。第一周保持 B。
+
+第二周开始时读了 `Nonvanishing.lean`。Mathlib 已有 \(\operatorname{Re}s\ge 1\) 无零点，以及 \(\operatorname{Re}s\le 0\) 时零点恰好是平凡零点。据此在 `ATNP/Analysis/ZetaBasics.lean` 证明了 `RHStatement` 与 `RiemannHypothesis` 等价。没有把这个等价写成黎曼猜想的证明。当时还没有定义 \(\xi\)。`lake build` 成功，7495 个作业。
+
+## 2026-12-17　第 2 周完成
+
+`ATNP/Analysis/CompletedZeta.lean` 用 Mathlib 的 `Gammaℝ` 和 `riemannZeta` 定义 `xi` 与 `Xi`。在 `s ≠ 0` 且 `Gammaℝ s ≠ 0` 时证明 \(\xi(s)=\frac12 s(s-1)\Lambda(s)\)，并由此得到开临界带中的 \(\xi(1-s)=\xi(s)\) 和非平凡零点对称。平凡零点处 `Gammaℝ` 为 0，该恒等式不适用。
+
+没有证明 `xi` 是整函数，没有写 Weil 显式公式，也没有编译 `leanprover-community/riemann-hypothesis`。OpenAI 的相关源码未能核对。
+
+`lake build` 成功，7497 个作业。新定理的公理仍是 `propext`、`Classical.choice`、`Quot.sound`。没有 `sorry`。没有提交 Git。
+
+## 2026-12-17　第二周审核补充与第 3 周
+
+审核要求区分逐点 `xi` 和经典整函数。`classicalXi` 用整函数 `Λ₀` 定义为 `(1/2) s (s-1) Λ₀(s) + 1/2`，不是 `xi` 的改名。已证明它复可微、对所有 `s` 满足函数方程，在开临界带等于 `xi`，在 `s=0` 和 `s=1` 与 `xi` 不相等。
+
+第 3 周引用 Mathlib 的有限维复欧氏空间、Hermitian 矩阵的实特征值和 \(U(t)=\exp(-itH)\)。Stone 定理在 Mathlib 中未找到。Berry–Keating 只写了定义域和谱类型的未知项。`lake build` 成功，7503 个作业。没有提交 Git。
+
+## 2026-12-17　第三周审核补充与第 4 周
+
+对照 Mathlib 源码补上有限维谱定理 `hermitian_spectral_theorem`，并写下特征值共轭、实谱成员和酉对角化这三层。内积第一变元共轭线性。矩阵指数保持为正向构造。Stone 定理仍未找到。
+
+第 4 周把测试函数接到 Mathlib 的 `TestFunction`，支集限制在 `(0, ∞)`，Mellin 变换使用 `mellin`。素数项、Archimedean 项和零点求和仍缺条件。`ATNP/Weil/` 只提供接口。`normSquareRepresentation_implies_positive` 证明表示推出非负，不提供表示，也不推出黎曼猜想。
+
+有限网络取素数 2、3、5，每个局部空间维数 2。三个实验的熵和互信息由脚本算出。C3、C4 在写明的范围内被反例否定。最终 `lake build` 成功，7513 个作业。公理仍是三项标准公理。Git 仍无作者身份，没有提交。月度验收写在 `Audit/Month01.md`。
+
+## 2026-12-17　第四周审核修订
+
+审核把整周定为 B，并要求核对测试函数的定义域、实值泛函与二次型的差别、范数平方表示的量词，以及 C3、C4 反例的精确性和全称范围。
+
+`zero_of_nonpos` 现写明是 `ℝ → ℂ` 在 \((-\infty,0]\) 上的零延拓。`TestQuadraticForm` 改记为 `RealFunctional`。`HermitianSesquilinearForm` 记录半双线性法则，并证明对角元虚部为 0；已构造的是零形式。`NormSquareRepresentation` 的等式对每一个测试函数使用一次范数平方。零泛函的表示和非负性已证明，并标明不是 Weil 型。
+
+C3 的发表反例改为精确计算：Bell 态互信息和为 2，去掉 \(|111\rangle\) 的等权叠加满足 \(3S<2\)。C3、C4 的 E 只否定这两个全称命题。Weil 显式公式、正性和 \(\mathcal V\) 改记为 D。有限网络不作为正性证据。`lake build` 仍是 7513 个作业。月度验收表已更新。没有提交 Git。

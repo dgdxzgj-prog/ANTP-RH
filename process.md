@@ -1,0 +1,137 @@
+# ATNP-RH 研发过程
+
+## 第 1 周完成结果
+
+日期：2026-12-17。  
+阶段：第 1 周基础设施与黎曼猜想命题形式化。第 2 周尚未开始。  
+黎曼猜想没有被证明。`RHStatement` 只是命题。
+
+### 完成情况
+
+| 计划任务 | 结果 |
+|---|---|
+| 建立 Lean 4 + Mathlib 工程 | 完成。工程在当前仓库根目录，包名 `ATNP` |
+| 固定工具链 | 完成。Lean `v4.37.0`，Mathlib `v4.37.0`（`b19a33db3379b26e9dd8e640ee93c4f0548fca0a`） |
+| Mathlib 缓存与 `lake build` | 完成。缓存 9211 个文件已解开；`lake build` 成功，6615 个作业 |
+| Cursor 项目规则 | 完成。`.cursor/rules/` 下有 `project.mdc`、`lean-proof.mdc`、`research.mdc` |
+| 研究记录库 | 完成。`Research/`、`Audit/`、`PROJECT_STATUS.md`、`MATHEMATICAL_LEDGER.md`、`RESEARCH_LOG.md` |
+| Lean 基础练习 | 完成。`ATNP/Basic/LeanBasics.lean` 已编译，内容是语言练习 |
+| 形式化 RH 命题 | 完成。使用 Mathlib 的 `riemannZeta`，没有另造 zeta |
+| 证明审计 | 完成。见 `Audit/Assumptions.md` |
+| Git 初始提交 | 未完成。文件已暂存，仓库没有配置作者身份，因此还没有提交 |
+
+接受的 Lean 文件中没有 `sorry`。本周没有修改 `lean-toolchain` 和 Mathlib 版本，也没有从源码重编 Mathlib。
+
+### 环境
+
+| 项目 | 值 |
+|---|---|
+| Lean | `4.37.0`，提交 `8ace68f13a4e75a6379035dc8cb6366221ca8c1d` |
+| Lake | `5.0.0-src+8ace68f` |
+| 工具链 | `leanprover/lean4:v4.37.0` |
+| Mathlib | `v4.37.0`，修订 `b19a33db3379b26e9dd8e640ee93c4f0548fca0a` |
+
+`lake exe cache get` 的结果是缓存已经解开，没有新文件要下载。`RiemannZeta.olean` 存在。
+
+`.github/workflows/lean_action_ci.yml` 来自官方 `lake new math` 模板。本周没有远程仓库，没有运行 GitHub Actions。
+
+### 数学结果
+
+Mathlib 的 `Mathlib/NumberTheory/LSeries/RiemannZeta.lean` 中已有这些对象，本周只引用、不重写：
+
+- `riemannZeta`
+- `RiemannHypothesis`
+- `completedRiemannZeta`
+- `completedRiemannZeta₀`
+- `completedRiemannZeta_one_sub`
+- `completedRiemannZeta₀_one_sub`
+- `riemannZeta_one_sub`
+
+研发方案中的 \(\xi\) 与 Mathlib 的 `completedRiemannZeta`（\(\Lambda\)）规范化不同。本周没有新写完成函数。
+
+本仓库定义在 `ATNP/Basic/Definitions.lean`：
+
+- `CriticalLine s`：`s.re = 1 / 2`。
+- `NontrivialZero s`：`riemannZeta s = 0` 且 `0 < s.re < 1`。
+- `RHStatement`：开临界带中的每个零点都在临界线上。
+
+Mathlib 的 `RiemannHypothesis` 更宽：它要求每个零点在排除平凡零点 `-2(n+1)` 和 `s = 1` 之后，实部都等于 `1 / 2`。
+
+### 已证明的定理
+
+| 定理 | 结论 | 假设 | 审计 |
+|---|---|---|---|
+| `one_half_on_criticalLine` | 复数 `1 / 2` 在临界线上 | 无 | A |
+| `mathlib_RH_implies_RHStatement` | Mathlib 的 `RiemannHypothesis` 推出 `RHStatement` | `RiemannHypothesis` | A |
+
+第二条只说明强表述能推出临界带表述。它不证明这两个命题中的任何一个。
+
+`#print axioms` 的结果：
+
+```text
+'ATNP.mathlib_RH_implies_RHStatement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.one_half_on_criticalLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+没有 `sorryAx`，也没有项目自定义公理。
+
+### 未完成的数学问题
+
+- P1：`RHStatement` 推回 Mathlib 的 `RiemannHypothesis`。需要排除临界带外的非平凡零点。
+- P2：\(\xi\) 与 `completedRiemannZeta`、`completedRiemannZeta₀` 的对应关系。
+- P4：尚未阅读 `leanprover-community/riemann-hypothesis` 的源码。Alpöge–Claude 与 OpenAI 的形式化证明本周没有审计结论。
+
+本周没有新增物理猜想，也没有把 \(Q_W(g)=\|\mathcal V g\|^2\) 写入猜想表。
+
+### 证据文件
+
+- 周报：`Research/WeeklyReports/Week01.md`
+- 构建记录：`Audit/Verification.md`
+- 审计：`Audit/Assumptions.md`、`Audit/Axioms.md`
+- 定义与依赖：`Research/Definitions.md`、`Research/ProofDependencies.md`
+- 账本与状态：`MATHEMATICAL_LEDGER.md`、`PROJECT_STATUS.md`、`RESEARCH_LOG.md`
+
+### 下一步
+
+第 2 周 Day 8：研究 zeta 的定义域，确认要引用的 Mathlib 定理全名，再开始 `ATNP/Analysis/ZetaBasics.lean`。
+
+## 第一周收尾与第二周启动
+
+日期：2026-12-17。第一周验收维持 **B**。没有改已编译的第一周证明，也没有改工具链。
+
+收尾结果：
+
+- Git：`master` 上没有提交。暂存 29 个文件。`user.name` 和 `user.email` 都未配置，所以没有提交，也没有编造身份。没有远程。
+- CI：`lean_action_ci.yml` 没有写死版本，远程执行时会读 `lean-toolchain` 和 `lake-manifest.json`。本机没有 `act`，仓库没有远程，工作流没有运行。状态改为**未验收**。
+
+ATNP-RH-002 已开始。`ATNP/Analysis/ZetaBasics.lean` 用 Mathlib 的半平面定理证明了 `RHStatement` 与 `RiemannHypothesis` 等价。当时的 `lake build` 成功，7495 个作业。黎曼猜想仍未证明。
+
+## 第 2 周完成结果
+
+日期：2026-12-17。第一周验收仍是 **B**。
+
+`ATNP/Analysis/CompletedZeta.lean` 定义 `xi` 与 `Xi`，并证明开临界带中的函数方程和零点对应。`ZetaBasics.lean` 补上 Dirichlet 级数接口，以及 `riemannZeta_one_sub` 在开临界带可用。最终 `lake build` 成功，7497 个作业。没有 `sorry`。
+
+五个问题的回答、Weil 显式公式的缺口，以及外部仓库只读到结构、没有编译，都写在 `Research/WeeklyReports/Week02.md`。Git 仍未提交，GitHub Actions 仍未验收。黎曼猜想没有被证明。
+
+## 第二周审核补充
+
+审核结论是有条件通过。随后补上 `classicalXi`，用 `Λ₀` 写出整函数，并证明它和逐点 `xi` 在 `s=0`、`s=1` 不相等。第一周等级仍是 B。Weil 显式公式改写到 `Research/WeilExplicitFormula.md`。
+
+## 第 3 周
+
+`ATNP/Physics/HilbertSpace.lean` 与 `UnitaryFlow.lean` 已编译。有限维 Hermitian 矩阵的特征值共轭不变，\(U(t)=\exp(-itH)\) 是范数连续的酉群。Mathlib 没有 Stone 定理。Berry–Keating 的定义域和本质自伴性未证明。当时 `lake build` 成功，7503 个作业。周报是 `Research/WeeklyReports/Week03.md`。
+
+## 第三周审核补充
+
+审核要求把特征值共轭、实谱和酉对角化分开，并核对内积约定与酉元成员关系。已加入 `hermitian_spectral_theorem`，它引用 Mathlib 的 `Matrix.IsHermitian.spectral_theorem`。Berry–Keating 仍是候选，Stone 定理仍缺失。整周等级维持 B。第一周等级维持 B。
+
+## 第 4 周
+
+测试函数使用 Mathlib 在 `(0, ∞)` 上的 `TestFunction`，变换使用 `mellin`。`ATNP/Weil/TestFunctions.lean`、`QuadraticForm.lean`、`Positivity.lean` 已编译。正性没有被证明。\(\mathcal V\) 的存在记为 C2。
+
+三个有限网络实验在 `Experiments/FiniteNetworks/`。素数集合是 \(\{2,3,5\}\)，总维数 8。C3 与 C4 有反例。月度验收在 `Audit/Month01.md`。最终 `lake build` 成功，7513 个作业。Git 仍未提交，持续集成仍未验收。黎曼猜想没有被证明。
+
+## 第四周审核修订
+
+按审核意见把实值泛函和半双线性形式分开，写明范数平方表示的全称量词，并把 C3 的反例改成不依赖浮点阈值的证明。Weil 正性、显式公式和 \(\mathcal V\) 的等级改为 D。第四周整体仍是 B。`Audit/Month01.md` 的验收表已按这次证据更新。再次 `lake build` 成功，7513 个作业。
