@@ -138,4 +138,8 @@ ATNP-RH-002 已开始。`ATNP/Analysis/ZetaBasics.lean` 用 Mathlib 的半平面
 
 ## 第一个月验收审核修订
 
-对照 <https://chatgpt.com/s/t_6b2386cde3f4819188d55be2e5df470a>：月度总评 **B**，记为提前完成的阶段性验收；开发计划 v1.2 记录实际执行周期；CI 改为已触发但未成功验收；Create Release 失败原因写入 `Audit/Verification.md`；`Week04.md` 补上 Git 后续修订。Weil 行保持 D。黎曼猜想没有被证明。
+对照 <https://chatgpt.com/s/t_6b2386cde3f4819188d55be2e5df470a>：月度总评 **B**，记为提前完成的阶段性验收；开发计划记录实际执行周期；CI 改为已触发但未成功验收；Create Release 失败原因写入 `Audit/Verification.md`；`Week04.md` 补上 Git 后续修订。Weil 行保持 D。黎曼猜想没有被证明。
+
+## 第一月第二次修订与第二月计划
+
+对照 <https://chatgpt.com/s/t_6b23898aabc481919870bb9e8fd8ebac> 纠正测试函数非空与拓扑状态，收紧公理审计范围表述，并冻结 `Audit/Month01.md`（仍为 B）。按 <https://chatgpt.com/s/t_6b238b1be9108191951addee2318e2bd> 写成 `第二个月开发计划.md`。`lake build` 仍成功（7513 jobs）。

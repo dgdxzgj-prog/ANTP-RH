@@ -37,6 +37,8 @@
 | `ATNP.hermitian_eigenvalue_conj_eq` | Hermitian 矩阵的特征值共轭不变 | 矩阵 Hermitian，且 \(\mu\) 是特征值 | `LinearMap.IsSymmetric.conj_eigenvalue_eq_self` | A |
 | `ATNP.hermitian_spectral_theorem` | Hermitian 矩阵酉对角化为实特征值对角阵 | 矩阵 Hermitian，有限 `Fin n` | `Matrix.IsHermitian.spectral_theorem` | A |
 | `ATNP.WeilTestFunction.zero_of_nonpos` | 测试函数在非正实数上为 0 | `g` 属于 `WeilTestFunction` | `TestFunction.zero_on_compl` | A |
+| `ATNP.WeilTestFunction.nonempty` | 测试函数类型非空 | 无 | 零元素 | A。不是非零测试函数存在 |
+| `ATNP.WeilTestFunction.coe_zero` | 零测试函数逐点为 0 | 无 | 定义 | A |
 | `ATNP.normSquareRepresentation_implies_positive` | 同一个 `V` 对全部测试函数给出一次范数平方时，实值泛函非负 | 存在 `NormSquareRepresentation` | `sq_nonneg` | A |
 | `ATNP.WeilTestFunction.tsupport_subset_positiveRay` | 拓扑支集落在 `(0, ∞)` | `g` 属于 `WeilTestFunction` | `TestFunction.tsupport_subset` | A |
 | `ATNP.HermitianSesquilinearForm.diagonal_im_eq_zero` | Hermitian 半双线性形式的对角元虚部为 0 | 结构中的 `hermitian` 场 | `RCLike.conj_eq_iff_im` | A |
@@ -63,8 +65,10 @@
 | Weil 显式公式 | 未证明。见 P6。测试函数空间和 `mellin` 约定已登记；素数项、Archimedean 项、零点求和仍缺条件 |
 | `IsPositive` 对 Weil 型成立 | 未证明，等级 D。零泛函的非负已证明，且标明是零泛函 |
 | \(\mathcal V\) 使 \(Q_W(g)=\|\mathcal V g\|^2\) | 未证明，等级 D。见 C2 |
-| `WeilTestFunction` 非空 | 未证明，等级 D |
-| 非零测试函数、指定支集、空间的拓扑或完备化 | 未证明，等级 D。见 `WeilExplicitFormula.md` 的四层表 |
+| `WeilTestFunction` 类型非空 | 已证明（零元素），等级 A |
+| Mathlib 典范 LF 拓扑实例 | 已有，等级 A（基础设施） |
+| 非零测试函数、指定支集非零构造 | 未证明，等级 D |
+| 完备化与所需连续性 | 未证明，等级 D |
 | `testMellin` 的收敛、全纯性、反演和像空间 | 未证明，等级 D。`testMellinConvergent` 没有证明项 |
 | Weil 型的 `HermitianSesquilinearForm` | 未构造，等级 D。零形式已经构造 |
 | Stone 定理 | Mathlib 中未找到。见 P8 |

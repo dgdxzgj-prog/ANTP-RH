@@ -66,12 +66,13 @@ Already decompressed 9211 file(s)
 
 公开仓库推送后，Actions 已实际触发。状态与本机 `lake build` 分开记录。
 
-| 运行 | 工作流 | 结论 | 说明 |
-|---|---|---|---|
-| [49992613827](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/49992613827) | Create Release | failure | `Add Lean release tag` 退出码 128。日志：`Invalid revision range 0000000..00574e4`。首次推送时 `BEFORE` 为零哈希。不是 Lean 编译失败 |
-| [49992613796](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/49992613796) 等 | Lean Action CI | 推送后已触发；截至月度审核修订时尚未写入成功完成的验收记录 | 与本机 7513 jobs 成功是不同证据 |
+| 运行 | SHA | 工作流 | 结论 | 说明 |
+|---|---|---|---|---|
+| [49992613827](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/49992613827) | `00574e4` | Create Release | failure | `Add Lean release tag` 退出码 128。`Invalid revision range 0000000..00574e4`。首次推送零哈希。不是 Lean 编译失败 |
+| [49992783570](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/49992783570) | `adfb121` | Lean Action CI | failure（整体） | `leanprover/lean-action@v1` 步骤 **success**；`docgen-action` 因 GitHub Pages 未启用导致部署 404。整体未绿 |
+| 其他 push 运行 | 见 Actions 页 | Lean Action CI | 进行中或未整体通过 | 不以本机成功代替 CI 成功 |
 
-因此「工作流存在，没有运行记录」已过时。正确表述是：已触发多个运行；Lean Action CI 尚未成功验收；Create Release 失败，原因待单独处理。
+正确表述：已触发多个运行并记录 SHA；`lean-action` 步骤在 `adfb121` 上成功；整条 Lean Action CI 工作流因 Pages 未通过；Create Release 失败待单独处理。
 
 ## 持续集成文件
 

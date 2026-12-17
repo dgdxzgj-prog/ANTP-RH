@@ -31,7 +31,8 @@
 | `IsPositive` | `∀ g, 0 ≤ Q g` | 对 Weil 型为 D。零泛函为 A，且是平凡的 |
 | `normSquareRepresentation_implies_positive` | 同一个 `V` 对全部 `g` 给出一次范数平方，则泛函非负 | A |
 | `HasNormSquareRepresentation` | 存在这样一个 `V` | 零泛函为 A；Weil 型为 D |
-| `WeilTestFunction` 非空、非零、指定支集、拓扑 | 四层都未证明 | D |
+| 类型非空（零元素）与典范 LF 拓扑实例 | 已记录；不等于非零测试函数 | A |
+| 非零测试函数、指定支集非零、完备化与连续性 | 未证明 | D |
 
 `#print axioms` 对 `zero_of_nonpos`、`tsupport_subset_positiveRay`、`diagonal_im_eq_zero`、`normSquareRepresentation_implies_positive`、`zeroRealFunctional_hasNormSquare`、`zeroRealFunctional_isPositive` 的结果都是 `propext`、`Classical.choice`、`Quot.sound`。
 

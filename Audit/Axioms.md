@@ -24,3 +24,13 @@
 第 3 周补充和第 4 周对 `hermitian_spectral_theorem`、`WeilTestFunction.zero_of_nonpos`、`normSquareRepresentation_implies_positive` 的结果同样是这三项。没有新增公理。`IsPositive` 与 `HasNormSquareRepresentation` 是 `Prop`。后者对 Weil 型没有证明项；零泛函的证明项是 `zeroRealFunctional_hasNormSquare`。
 
 第四周审核修订后又核对了 `tsupport_subset_positiveRay`、`diagonal_im_eq_zero`、`zeroRealFunctional_hasNormSquare`、`zeroRealFunctional_isPositive`。结果仍是这三项，没有 `sorryAx`。
+
+月度第二轮修订后又核对了 `WeilTestFunction.nonempty`、`WeilTestFunction.coe_zero`。结果仍是这三项。
+
+## 三种审计证据（月度冻结说明）
+
+1. **定理级**：上表列出的定理已执行 `#print axioms`，结果为三项标准公理。
+2. **项目级**：尚未对主分支全部项目定理及其依赖闭包做穷尽检查。`rg sorry` / 关键词搜 `axiom` 不能代替传递闭包。
+3. **数学独立性**：尚未证明整个仓库不以 RH 或其等价命题作为隐藏前提。`RHStatement` 与 `RiemannHypothesis` 仍是未证明的 `Prop`；等价定理不是独立性证明。
+
+因此：被检查定理没有额外公理，不等于项目级审计完成，也不等于数学独立性已证明。

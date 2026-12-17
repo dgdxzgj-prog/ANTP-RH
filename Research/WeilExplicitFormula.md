@@ -43,16 +43,17 @@ Q_W(g)=\sum_{\rho} G(\rho)\overline{G(1-\overline{\rho})}.
 
 `normSquareRepresentation_implies_positive` 对任意实值泛函成立：若同一个 `V` 对每一个测试函数满足 `Q g = ‖V g‖²`，则 `Q` 非负。证明是 `sq_nonneg`。它不构造 \(\mathcal V\)，也不推出黎曼猜想。零泛函满足这个条件，已由 `zeroRealFunctional_hasNormSquare` 和 `zeroRealFunctional_isPositive` 记录。零泛函不是 Weil 型。
 
-## 测试函数非空的四层
+## 测试函数的五层状态
 
-| 层次 | 状态 |
-|---|---|
-| `WeilTestFunction` 非空 | 未证明 |
-| 存在非零元素 | 未证明 |
-| 存在支集落在指定紧子集中的非零元素 | 未证明。Mathlib 有 `exists_contDiff_tsupport_subset`，本仓库没有把它接到 `WeilTestFunction` |
-| 该空间上的拓扑或完备化 | 未证明 |
+| 层次 | 等级 | 状态 |
+|---|---|---|
+| 类型非空 | A | `WeilTestFunction.nonempty`，由零元素构造 |
+| Mathlib 典范 LF 拓扑 | A | `WeilTestFunction.instTopologicalSpace`，引用 Mathlib 实例 |
+| 存在非零元素 | D | 项目尚未构造并证明 |
+| 存在指定紧支集的非零元素 | D | Mathlib 有 `exists_contDiff_tsupport_subset`，尚未接到 `WeilTestFunction` |
+| 完备化与所需连续性 | D | 有拓扑实例 ≠ 已证明完备性或所需连续性 |
 
-在第一层补上之前，`IsPositive` 的全称量词可能没有元素可代入。因此它不被读成正性定理。
+类型非空不等于存在非零测试函数。`IsPositive` 在有零元素后不再是空真，但仍不是 Weil 正性。
 
 ## 与有限张量网络的边界
 

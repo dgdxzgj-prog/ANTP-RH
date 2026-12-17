@@ -22,7 +22,12 @@ carrier type.
 `testMellin` is Mathlib's `mellin`: `∫_{t > 0} t^(s - 1) • f(t) dt`.
 Naming this integral does not prove `MellinConvergent`, continuity or holomorphy in `s`,
 an inversion formula, or a description of the image. This file does not define a Weil
-explicit formula, and it does not prove that `WeilTestFunction` is nonempty.
+explicit formula.
+
+`Nonempty` is immediate from the zero test function. That fact is not existence of a
+nonzero test function. Mathlib already supplies the canonical LF topology on
+`TestFunction`; this file records the instance and does not prove completeness of
+that topology or continuity of maps on it.
 -/
 
 namespace ATNP
@@ -35,6 +40,19 @@ def positiveRay : TopologicalSpace.Opens ℝ :=
 
 `⊤ : ℕ∞` is infinite continuous differentiability. It is not the analytic class `ω`. -/
 abbrev WeilTestFunction := _root_.TestFunction positiveRay ℂ ⊤
+
+/-- Type nonempty via the zero element. This is not existence of a nonzero test function. -/
+theorem WeilTestFunction.nonempty : Nonempty WeilTestFunction :=
+  ⟨0⟩
+
+/-- The zero test function is the zero map. -/
+theorem WeilTestFunction.coe_zero (x : ℝ) : (0 : WeilTestFunction) x = 0 :=
+  rfl
+
+/-- Mathlib's canonical topology on the test-function space (LF topology). -/
+noncomputable instance WeilTestFunction.instTopologicalSpace :
+    TopologicalSpace WeilTestFunction :=
+  inferInstance
 
 theorem WeilTestFunction.tsupport_subset_positiveRay (g : WeilTestFunction) :
     tsupport (⇑g) ⊆ (positiveRay : Set ℝ) :=

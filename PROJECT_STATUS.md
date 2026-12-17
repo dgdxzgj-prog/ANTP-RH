@@ -9,7 +9,9 @@
 | Lean 编译验证 | 完成。最近一次 `lake build` 成功（7513 个作业） |
 | 数学定义初步审计 | 完成 |
 | Git 初始提交 | 完成。提交 `00574e4`，远程 `https://github.com/dgdxzgj-prog/ANTP-RH`（公开）。本机全局 `user.name` / `user.email` 仍未设置，提交使用了一次性作者信息 |
-| GitHub Actions | 未验收通过。已触发多个运行。Lean Action CI 尚未取得成功完成的验收记录；独立 Create Release 失败（首次推送零哈希范围，退出码 128），原因已记录，待单独处理 |
+| GitHub Actions | 整体未验收通过。`adfb121` 上 `lean-action` 步骤成功，工作流因 Pages 部署失败；Create Release 在 `00574e4` 因零哈希范围失败。待第二个月处理 |
+| 第一月验收 | 冻结为 **B**（日历窗口开始前的阶段性验收）。见 `Audit/Month01.md` |
+| 第二个月计划 | 已写入 `第二个月开发计划.md`。周期 2026-12-21 至 2027-01-19 |
 | 外部证明审计 | 结构笔记已写。证明未编译、未逐行审计。OpenAI 源码未能核对 |
 
 工具链仍是 Lean `v4.37.0`，Mathlib `v4.37.0`（`b19a33db3379`）。
@@ -25,4 +27,6 @@
 - Mathlib 没有 Stone 定理的可用形式化。Berry–Keating 算子的定义域和本质自伴性未证明。
 - 第 4 周已把测试函数定为 Mathlib 在 `(0, ∞)` 上的 `TestFunction`，载体是 `ℝ → ℂ`，变换定为 `mellin`。`RealFunctional` 是实值泛函接口。`HermitianSesquilinearForm` 只有零形式。完整显式公式、Weil 正性和 \(\mathcal V\) 的等级是 D。
 - 有限素数集合 \(\{2,3,5\}\) 上的三个张量网络实验已计算。C3、C4 由精确反例否定，范围只是这个 8 维模型。实验不作为 Weil 正性的证据。
-- 月度验收见 `Audit/Month01.md`：总评 **B**，是提前完成的阶段性验收，不是日历 30 天结束。Weil 行为 D。代码在公开仓库 `https://github.com/dgdxzgj-prog/ANTP-RH`。
+- 第一月已冻结：总评 **B**。类型非空与典范拓扑已纠正为 A；非零测试函数与 Mellin 收敛仍为 D；Weil 正性为 D。
+- 下一步按 `第二个月开发计划.md`：非零测试函数、Mellin 绝对收敛、Weil 型严格定义、复内积表示接口，以及 CI / 项目级公理审计。
+- 公开仓库：`https://github.com/dgdxzgj-prog/ANTP-RH`。

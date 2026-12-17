@@ -124,6 +124,8 @@ Mathlib 里能对上的对象：
 
 `testMellin` 只是把 `WeilTestFunction` 送进这个积分。`testMellinConvergent` 是 `MellinConvergent` 的别名，没有证明项。连续性、全纯性、反演和像空间都没有证明。
 
+类型非空已由零元素证明（`WeilTestFunction.nonempty`）。Mathlib 提供典范 LF 拓扑实例。非零测试函数、指定支集非零构造、完备化与所需连续性仍未证明。
+
 `RealFunctional`（旧名 `TestQuadraticForm`）是 `WeilTestFunction → ℝ`。这个类型本身不构成二次型。二次型数据放在 `HermitianSesquilinearForm`：第一变元共轭线性，第二变元线性，并且 \(B(h,g)=\overline{B(g,h)}\)。已构造的只有零形式。Weil 显式公式没有被定义成这个结构的对角。
 
 研发方案里的简化形状
