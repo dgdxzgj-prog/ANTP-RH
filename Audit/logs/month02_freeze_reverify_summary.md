@@ -1,7 +1,7 @@
 # Month02 final freeze re-verification
 
 date_utc: 2026-12-17T09:38:53Z
-evidence_tip: 8d0872e54c80ad221104f15a5e8d7e82fcc95aca
+evidence_tip: 275ee5a15dd41869a598ecc7e4415e82d92f259d
 lean_toolchain: leanprover/lean4:v4.37.0
 mathlib_rev: b19a33db3379b26e9dd8e640ee93c4f0548fca0a
 
