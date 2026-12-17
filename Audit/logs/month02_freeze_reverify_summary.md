@@ -96,3 +96,10 @@ b94b7d0 Re-verify month-2 freeze against audit and archive evidence.
 (no matches)
 ### git grep Nonemptiness is not proved -- ATNP
 (no matches)
+
+## Evidence-package commit
+freeze_commit (evidence package): df4a6f5053a6104f6f10a74f6d6f931c7d72120a
+ATNP/Weil source for P0 greps unchanged since 8ed8b74/b94b7d0; package commit only binds docs+log.
+### final git grep
+(no matches)
+(no matches)
