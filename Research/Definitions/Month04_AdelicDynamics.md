@@ -1,6 +1,6 @@
 # Month 04 · 阿代尔动力学数学笔记
 
-本文件按周增补。§1 对应 W1（局部 \(p\)-进数与阿代尔环）。Lean 引用格式为 `文件路径 :: 声明名`。
+本文件按周增补。§1 对应 W1（局部 \(p\)-进数与阿代尔环），§2 对应 W2，§3 对应 W3。Lean 引用格式为 `文件路径 :: 声明名`。
 
 ## §1 局部 \(p\)-进数与 \(\mathbb Q\) 的阿代尔环
 
@@ -156,6 +156,62 @@ Lean：`ATNP/Physics/UnitaryDilation.lean :: logCoordEquiv`（酉同构）、`lo
 
 Mathlib v4.37.0 没有 `MeasurableSpace ℚ_[p]` 实例（在整个 Mathlib 源码中检索不到；`Mathlib/NumberTheory/Padics/Measure/` 讲的是 \(p\)-进**分布** `AbstractMeasure X R E := C(X, R) →L[R] E`，不是测度论意义上的测度）。`ℚ_[p]` 是局部紧的（`ProperSpace`）。
 
-`ATNP/Physics/AdelicMeasure.lean :: exists_padic_addHaar`：对 `ℚ_[p]` 上**任意**满足 `BorelSpace` 的可测结构（以实例参数给出），存在加法 Haar 测度 \(\mu\)，且 \(\mu(\mathbb Z_p)=1\)。其中 \(\mathbb Z_p\) 就是闭单位球（`padicUnitBall_eq`）。这里的实例参数是对可测结构的选择（Borel σ-代数是唯一的），不是数学假设。
+`ATNP/Physics/AdelicMeasure.lean :: exists_padic_addHaar`：对 `ℚ_[p]` 的给定（范数）拓扑，在与之兼容的 `MeasurableSpace`、`BorelSpace` 实例下（以实例参数给出，即可测结构就是该拓扑的 Borel σ-代数），存在加法 Haar 测度 \(\mu\)，且 \(\mu(\mathbb Z_p)=1\)。其中 \(\mathbb Z_p\) 就是闭单位球（`padicUnitBall_eq`）。定理不是对与拓扑无关的任意可测结构成立；`BorelSpace` 把可测结构钉死为 Borel σ-代数，所以实例参数只是对这一唯一结构的选取，不是额外的数学假设。（W3 按 Week02 审核修订措辞。）
 
 这只是局部结果。阿代尔环 \(\mathbb A_{\mathbb Q}\) 上的乘积 Haar 测度、阿代尔类空间上的商测度都**没有**构造，见 P14、P15。
+
+## §3 强连续性与生成元（W3）
+
+### 3.1 强连续性
+
+**定理（Lean 无条件）。** 对每个 \(\varphi\in L^2(\mathbb R,du)\)，\(t\mapsto T_t\varphi\) 连续；对每个 \(f\in L^2(\mathbb R_{>0},dx/x)\)，\(t\mapsto U_tf\) 连续。特别地 \(\|U_tf-f\|_2\to0\)（\(t\to0\)）。
+
+| 结论 | Lean |
+|---|---|
+| \(t\mapsto T_t\varphi\) 连续，全部 \(\varphi\in L^2(\mathbb R)\) | `ATNP/Physics/StrongContinuity.lean :: continuous_translation_apply` |
+| \(\|T_t\varphi-\varphi\|\to0\) | `ATNP/Physics/StrongContinuity.lean :: tendsto_translation_sub_zero` |
+| \(U_tf=V^{-1}T_tVf\) | `ATNP/Physics/StrongContinuity.lean :: expCoord_logCoord_dilation` |
+| \(t\mapsto U_tf\) 连续，全部 \(f\in L^2(dx/x)\) | `ATNP/Physics/StrongContinuity.lean :: continuous_dilation_apply` |
+| \(\|U_tf-f\|\to0\) | `ATNP/Physics/StrongContinuity.lean :: tendsto_dilation_sub_zero` |
+
+**证明路线。** 平移 \(\sigma_t(u)=u-t\) 打包为 \(\texttt{shiftMap}:\mathbb R\to C(\mathbb R,\mathbb R)\)（`ContinuousMap.curry`，紧开拓扑下关于 \(t\) 连续）。Mathlib 的 `MeasureTheory.Lp.compMeasurePreserving_continuous` 断言 \((g,\sigma)\mapsto g\circ\sigma\) 在 \(L^p(\nu)\times\{\sigma\in C(X,Y):\sigma\text{ 保测}\}\) 上联合连续；它的证明正是「简单函数在 \(L^p\) 中稠密（`Lp.simpleFunc.dense`）+ 每个 \(g\mapsto g\circ\sigma\) 是等距（`Lp.isometry_compMeasurePreserving`）」。因此稠密逼近与等距控制误差都在这个 Mathlib 定理内部完成，结论直接对整个 \(L^p\) 成立，本仓库没有「先对测试函数证明再推广」的步骤。
+
+前提逐条核对（\(X=Y=\mathbb R\)，\(\mu=\nu=\) Lebesgue，\(p=2\)），全部由实例给出，`#synth` 实测：
+
+| 前提 | 实例 |
+|---|---|
+| `R1Space ℝ` | `instR1Space` |
+| `BorelSpace ℝ` | `Real.borelSpace` |
+| `μ.InnerRegularCompactLTTop` | `Measure.Regular.instInnerRegularCompactLTTop`，由 `Measure.Regular.of_sigmaCompactSpace_of_isLocallyFiniteMeasure` 给出 `Regular volume` |
+| `IsLocallyFiniteMeasure ν` | `Real.locallyFinite_volume` |
+| `Fact (1 ≤ 2)`，\(p\ne\infty\) | 实例；`ENNReal.ofNat_ne_top` |
+| \(\sigma_t\) 保测 | `MeasureTheory.measurePreserving_sub_right` |
+
+**为什么不直接对 \(dx/x\) 用。** 前提 `IsLocallyFiniteMeasure ν` 对 \(\nu=\texttt{multHaar}\)（作为 \(\mathbb R\) 上的测度）不成立：\(\texttt{multHaar}((0,\varepsilon))=\mathrm{vol}((-\infty,\log\varepsilon))=\infty\)，而 \(0\) 的任一邻域都包含某个 \((0,\varepsilon)\)。Lean：`ATNP/Physics/StrongContinuity.lean :: multHaar_Ioo_zero_eq_top`、`not_isLocallyFiniteMeasure_multHaar`。所以先在 \(L^2(\mathbb R,du)\) 上证明，再经酉同构 \(V\)（`logCoordEquiv`）搬回：\(t\mapsto U_tf=V^{-1}(T_t(Vf))\) 是连续映射 \(V^{-1}\) 与连续映射 \(t\mapsto T_t(Vf)\) 的复合。
+
+### 3.2 生成元：定义与已证性质
+
+抽象接口 `ATNP/Physics/StoneGenerator.lean :: StronglyContinuousUnitaryGroup`：有界算子族 \(U_t\)，满足 \(U_0=I\)、\(U_{t+s}=U_tU_s\)、\(\langle U_tv,w\rangle=\langle v,U_{-t}w\rangle\)、\(t\mapsto U_tv\) 连续。这是一组**性质**；平移群与缩放群的实例 `translationGroup`、`dilationGroup` 的每个字段都由已证定理填充（`translation_add`、`inner_translation`、`continuous_translation_apply` 等），不是假设。
+
+生成元 `generator`（类型 `E →ₗ.[ℂ] E`，即 Mathlib `LinearPMap`）：
+\[
+D(H)=\Big\{v:\ \lim_{t\to0,\,t\ne0}\frac{U_tv-v}{t}\ \text{存在}\Big\},\qquad Hv=i\lim_{t\to0}\frac{U_tv-v}{t}.
+\]
+与本月约定 \(U_t=e^{-itH}\) 一致：形式上 \(\frac{d}{dt}U_tv|_{t=0}=-iHv\)（`tendsto_diffQuot_generator`：差商 \(\to-iHv\)）。
+
+| 性质 | 状态 | Lean（`ATNP/Physics/StoneGenerator.lean`） |
+|---|---|---|
+| \(D(H)\) 是子空间，\(H\) 线性 | 已证 | `StronglyContinuousUnitaryGroup.domain`、`derivative`、`generator` |
+| 差商 \(\to w\) 蕴含 \(v\in D(H)\) 且 \(Hv=iw\) | 已证 | `StronglyContinuousUnitaryGroup.generator_eq_of_tendsto` |
+| **对称**：\(\langle Hv,w\rangle=\langle v,Hw\rangle\)（\(v,w\in D(H)\)） | 已证 | `StronglyContinuousUnitaryGroup.generator_isFormalAdjoint`；`dilationGroup_generator_isFormalAdjoint` |
+| Check：平凡群 \(U_t=I\) 的生成元在全空间上为 \(0\) | 已证 | `StronglyContinuousUnitaryGroup.generator_trivial` |
+| \(D(H)\) 稠密 | **未证** | — |
+| \(H\) 闭、自伴；\(U_t=e^{-itH}\) | **未证** | — |
+
+对称性的证明：\(\big\langle\frac{U_tv-v}{t},w\big\rangle=-\big\langle v,\frac{U_{-t}w-w}{-t}\big\rangle\)（`inner_diffQuot`，只用 \(U_t^*=U_{-t}\)），取 \(t\to0\)：左边 \(\to\langle-iHv,w\rangle=i\langle Hv,w\rangle\)（Mathlib 内积第一个变元共轭线性），右边 \(\to-\langle v,-iHw\rangle=i\langle v,Hw\rangle\)。
+
+### 3.3 形式生成元与自伴生成元
+
+- **形式生成元** \(-i\,d/du\)（乘法坐标下 \(-i\,x\,d/dx\)）：一个微分表达式，没有指定定义域。本仓库**没有**证明 \(C_c^\infty(\mathbb R)\subseteq D(H)\)，也没有证明在其上 \(H=-i\,d/du\)；期望的 \(D(H)=H^1(\mathbb R)\) 未证（P19）。
+- **生成元** `translationGroup.generator`、`dilationGroup.generator`：上面定义的 `LinearPMap`，对称性已证。
+- **自伴生成元**：Stone 定理断言上述生成元稠定且自伴。Mathlib `v4.37.0` 没有 Stone 定理；本周只把这一结论写成**未证**的 `Prop` `ATNP/Physics/StoneGenerator.lean :: StronglyContinuousUnitaryGroup.StoneGeneratorStatement`（\(D(H)\) 稠密 \(\wedge\) `IsSelfAdjoint H`）。它不是公理，也没有对任何群证明；唯一用到它的定理 `generator_isClosed_of_stone` 把它作为显式假设。\(U_t=e^{-itH}\) 需要无界自伴算子的函数演算，Mathlib 没有，因此不写陈述（P18）。

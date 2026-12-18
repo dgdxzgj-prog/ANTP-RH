@@ -1,6 +1,6 @@
 # Month 04 · Week 02：\(L^2(\mathbb R_{>0},dx/x)\) 与幺正缩放群
 
-状态：**已提交，等待独立审核**。最终评级以审核为准；Week01 审核评级 A− 不变。  
+状态：**独立审核 <https://chatgpt.com/s/t_6b24d74aeec8819190b58a357314f345> 评 A−，通过并冻结**（无 P0）。审核要求的措辞修订在第 3 周完成，见 §10；修订不改动任何定理与评级。Week01 审核评级 A− 不变。  
 实际执行日期：2026-12-18（计划窗口 2027-02-26 – 03-04，**提前启动**）。  
 任务单：[`Research/MonthlyPlans/Month04_Week02.md`](../../MonthlyPlans/Month04_Week02.md)（依据月计划第 2 周与 Week01 审核 <https://chatgpt.com/s/t_6b24d0dd3ea481919e0523e8b5fc03fe> 附带的任务单）。  
 本周只研究 \(\mathbb R_{>0}\) 上的实数模型。没有构造阿代尔环、阿代尔类空间或伊代尔类群上的测度或动力学；没有证明强连续性（第 3 周）；与 RH、Weil 正性、显式公式无直接推论。
@@ -13,7 +13,7 @@
 | CI | [run 50240509284](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50240509284)：success，`headSha` = `9f20d552463de9988eba5b335c8055e402f12476` |
 | 构建日志 | [`Week02-verify.log`](Week02-verify.log)：在 `9f20d55` 的干净工作树上运行 `./scripts/verify_month04.sh` 的完整输出（首行打印该 SHA） |
 
-`verify_month04.sh` 通过：52 个声明（W1 的 23 个 + W2 的 29 个），全部只依赖 `[propext, Classical.choice, Quot.sound]`。`verify_month03.sh` 回归通过。
+`verify_month04.sh` 通过：`scripts/Month04Axioms.lean` **列出的** 52 个声明（W1 的 23 个 + W2 的 29 个）全部只依赖 `[propext, Classical.choice, Quot.sound]`。这是对脚本所列声明的检查，不是全仓库所有定理的传递依赖审计。`verify_month03.sh` 回归通过。
 
 ## 1. 数学对象
 
@@ -38,7 +38,7 @@ Lean 实现：`multHaar := Measure.map Real.exp volume`，是 \(\mathbb R\) 上�
 | `ATNP/Physics/AdelicMeasure.lean :: measurePreserving_mul_left_multHaar` | \(c>0\) 时 \(x\mapsto cx\) 保 \(dx/x\) | **T1** |
 | `ATNP/Physics/AdelicMeasure.lean :: measurePreserving_exp_multHaar`、`measurePreserving_log_multHaar` | 对数坐标两个方向保测 | T3 |
 | `ATNP/Physics/AdelicMeasure.lean :: padicUnitBall_eq` | `ℚ_[p]` 的闭单位球就是 `ℤ_[p]` | T4 |
-| `ATNP/Physics/AdelicMeasure.lean :: exists_padic_addHaar` | 任意 Borel 可测结构下，`ℚ_[p]` 上存在加法 Haar 测度且 \(\mu(\mathbb Z_p)=1\) | T4 |
+| `ATNP/Physics/AdelicMeasure.lean :: exists_padic_addHaar` | 对 `ℚ_[p]` 的给定（范数）拓扑，在与之兼容的 `MeasurableSpace`、`BorelSpace` 实例下，存在加法 Haar 测度且 \(\mu(\mathbb Z_p)=1\) | T4 |
 
 ### `ATNP/Physics/UnitaryDilation.lean`
 
@@ -46,7 +46,7 @@ Lean 实现：`multHaar := Measure.map Real.exp volume`，是 \(\mathbb R\) 上�
 |---|---|---|
 | `ATNP/Physics/UnitaryDilation.lean :: dilation` | \(U_t\)，类型 `L2mult →ₗᵢ[ℂ] L2mult`（复线性、等距） | **T2** |
 | `ATNP/Physics/UnitaryDilation.lean :: coeFn_dilation` | \(U_tf=f(e^{-t}\cdot)\) a.e. | T2 |
-| `ATNP/Physics/UnitaryDilation.lean :: norm_dilation`、`inner_dilation` | \(\|U_tf\|=\|f\|\)；\(\langle U_tf,U_tg\rangle=\langle f,g\rangle\) | T2 |
+| `ATNP/Physics/UnitaryDilation.lean :: norm_dilation`、`inner_dilation` | \(L^2\) 范数保持 \(\|U_tf\|_{L^2(dx/x)}=\|f\|_{L^2(dx/x)}\)（不是逐点 \(\lvert U_tf(x)\rvert=\lvert f(x)\rvert\)）；\(\langle U_tf,U_tg\rangle=\langle f,g\rangle\) | T2 |
 | `ATNP/Physics/UnitaryDilation.lean :: dilation_zero` | \(U_0=I\) | T2 |
 | `ATNP/Physics/UnitaryDilation.lean :: dilation_add` | \(U_{t+s}=U_tU_s\) | T2 |
 | `ATNP/Physics/UnitaryDilation.lean :: dilation_neg_dilation`、`dilation_dilation_neg` | \(U_{-t}U_t=U_tU_{-t}=I\) | T2 |
@@ -55,7 +55,7 @@ Lean 实现：`multHaar := Measure.map Real.exp volume`，是 \(\mathbb R\) 上�
 | `ATNP/Physics/UnitaryDilation.lean :: dilationHom` | 群同态 \(\mathbb R\to\mathcal U(L^2(\mathbb R_{>0},dx/x))\) | **T2** |
 | `ATNP/Physics/UnitaryDilation.lean :: translation`、`coeFn_translation`、`translation_zero`、`translation_add` | 平移群 \(T_t\) | T3 |
 | `ATNP/Physics/UnitaryDilation.lean :: logCoord_expCoord`、`expCoord_logCoord` | \(f\mapsto f\circ\exp\) 与 \(\varphi\mapsto\varphi\circ\log\) 互逆 | T3 |
-| `ATNP/Physics/UnitaryDilation.lean :: logCoordEquiv` | 酉同构 \(L^2(\mathbb R_{>0},dx/x)\cong L^2(\mathbb R,du)\) | **T3** |
+| `ATNP/Physics/UnitaryDilation.lean :: logCoordEquiv` | \(L^2(\mathbb R_{>0},dx/x)\cong L^2(\mathbb R,du)\)：复 Hilbert 空间之间的满射线性等距同构（类型 `≃ₗᵢ[ℂ]`），因而保内积，是酉算子 | **T3** |
 | `ATNP/Physics/UnitaryDilation.lean :: logCoord_dilation`、`dilation_eq_conj` | \(VU_t=T_tV\)，\(U_t=V^{-1}T_tV\) | **T3** |
 
 **幺正性是实际证明的。** `dilationUnitary t` 是把已证的线性等距同构 `dilationEquiv t`（线性、保范、逆为 \(U_{-t}\)）经 Mathlib 的 `Unitary.linearIsometryEquiv` 送进 `unitary (L² →L[ℂ] L²)`，不是带 `unitary` 字段的结构体。群律 `dilationUnitary_add` 与 `dilationHom` 都在这个 unitary 群里成立。
@@ -70,7 +70,7 @@ Lean 实现：`multHaar := Measure.map Real.exp volume`，是 \(\mathbb R\) 上�
 
 - `lake build` 成功；`AdelicMeasure.lean`、`UnitaryDilation.lean` 独立编译成功，无警告。
 - 根模块 `ATNP.lean` 新增 `import ATNP.Physics.AdelicMeasure`、`import ATNP.Physics.UnitaryDilation`，`lake env lean ATNP.lean` 成功。
-- `scripts/Month04Axioms.lean` 新增 29 条 `#print axioms`；合计 52 条，全部三项标准公理；脚本核对条数一致。
+- `scripts/Month04Axioms.lean` 新增 29 条 `#print axioms`；合计 52 条，全部三项标准公理；脚本核对条数一致。范围只限这 52 个列出的声明。
 - 无 `sorry`，无 `axiom`。
 
 ## 5. 文件名说明
@@ -130,3 +130,14 @@ P13 更新为：实数模型上的幺正缩放群已完成，强连续性与生�
 ## CI
 
 代码提交 `9f20d55` 的 [run 50240509284](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50240509284) 结论 success；`Root module, sources, and axiom audit (Month 03)` 与 `(Month 04)` 两步均 success。本周报所在的文档提交不改 Lean 源码。
+
+## 10. 审核后修订（第 3 周完成）
+
+依据 Week02 审核 <https://chatgpt.com/s/t_6b24d74aeec8819190b58a357314f345>（A−，无 P0）。只改措辞，不改定理。
+
+| 优先级 | 审核项 | 修订 |
+|---|---|---|
+| P1 | `exists_padic_addHaar` 的「任意 Borel 可测结构」过宽 | §2 表格改为「对给定拓扑，在与之兼容的 `MeasurableSpace`、`BorelSpace` 实例下」；`Research/Definitions/Month04_AdelicDynamics.md` §2.5 同步 |
+| P1 | `norm_dilation` 易被读成逐点绝对值不变 | §2 表格写明是 \(L^2(dx/x)\) 范数保持 |
+| P2 | `logCoordEquiv` 称为酉同构 | §2 表格补充：复 Hilbert 空间之间的满射线性等距同构，因而是酉算子 |
+| — | 「52 个声明全部三项标准公理」 | 证据绑定段与 §4 限定为脚本列出的声明，不是全仓库传递依赖审计 |

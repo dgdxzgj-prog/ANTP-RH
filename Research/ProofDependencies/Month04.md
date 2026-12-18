@@ -2,7 +2,7 @@
 
 状态词：**已证**（Lean 无条件定理，三项标准公理）／**条件**（Lean 中以假设形式出现）／**候选**（已定义，性质未证）／**未证**／**实数模型**（只在 \(\mathbb R_{>0}\) 上）／**阿代尔结论**（在 `AdeleRing ℤ ℚ` 上）。
 
-## 节点总表（W2 结束时）
+## 节点总表（W3 结束时）
 
 | 节点 | 内容 | 状态 | 依据 |
 |---|---|---|---|
@@ -11,9 +11,9 @@
 | M4-03 | 阿代尔空间测度研究 | **部分 · 局部结论**：\(\mathbb R_{>0}\) 上 \(dx/x\) 已证；\(\mathbb Q_p\) 上 Haar 测度在 Borel 结构下存在；\(\mathbb A_{\mathbb Q}\) 与类空间上的测度未证（P14、P15） | `ATNP/Physics/AdelicMeasure.lean` |
 | M4-04 | \(L^2(\mathbb R_{>0},dx/x)\) 模型 | **已证 · 实数模型** | `ATNP/Physics/AdelicMeasure.lean`、`ATNP/Physics/UnitaryDilation.lean :: logCoordEquiv` |
 | M4-05 | 幺正缩放群 | **已证 · 实数模型** | `ATNP/Physics/UnitaryDilation.lean :: dilationHom` |
-| M4-06 | 强连续性 | 未证（W3） | — |
-| M4-07 | Stone 适用性审计 | 未开始（W3）；Mathlib 无 Stone 定理 | `Research/AdelicPrep/Month04_MathlibSurvey.md` §2.4 |
-| M4-08 | 生成元 \(H=-i\,d/du\) | 未证（W3） | — |
+| M4-06 | 强连续性 | **已证 · 实数模型**（整个 \(L^2(\mathbb R)\) 与 \(L^2(\mathbb R_{>0},dx/x)\)） | `ATNP/Physics/StrongContinuity.lean :: continuous_translation_apply`、`continuous_dilation_apply` |
+| M4-07 | Stone 适用性审计 | **完成（审计）**：Mathlib 无 Stone 定理；结论写成未证 `Prop` `StoneGeneratorStatement`，不是公理 | `Research/AdelicPrep/Month04_MathlibSurvey.md` §5；`ATNP/Physics/StoneGenerator.lean` |
+| M4-08 | 生成元 | **部分**：`LinearPMap` 生成元与对称性已证；定义域稠密、自伴、与 \(-i\,d/du\) 的等同**未证**（P18、P19） | `ATNP/Physics/StoneGenerator.lean :: generator_isFormalAdjoint` |
 | M4-09 | Mellin–Fourier 桥接 | 未证（W4） | — |
 | M4-10 | 阿代尔环上的缩放作用；类空间分层 | 未证（W4）；类空间本身不定义（P14） | — |
 | M4-11 | 月末审计 | 未开始 | — |
@@ -102,3 +102,40 @@ ProperSpace ℚ_[p] + IsUltrametricDist.isOpen_closedBall
 ```
 
 W2 的节点都只涉及 \(\mathbb R_{>0}\) 与单个 \(\mathbb Q_p\)，与 RH、Weil 正性无关。
+
+## Week 03
+
+```
+ContinuousMap.curry ((t, u) ↦ u - t)
+  └─ shiftMap : C(ℝ, C(ℝ, ℝ))          (measurePreserving_sub_right)
+       └─ continuous_translation_apply   t ↦ T_t φ continuous, every φ ∈ L²(ℝ)
+            (Continuous.compMeasurePreservingLp ← Lp.compMeasurePreserving_continuous:
+             Lp.simpleFunc.dense + Lp.isometry_compMeasurePreserving;
+             instances R1Space ℝ, BorelSpace ℝ, Regular volume, IsLocallyFiniteMeasure volume)
+            ├─ tendsto_translation_sub_zero
+            └─ expCoord_logCoord_dilation  U_t f = V⁻¹ T_t V f   (logCoord_dilation, expCoord_logCoord)
+                 └─ continuous_dilation_apply   (expCoord.continuous ∘ ·)
+                      ├─ tendsto_dilation_sub_zero
+                      └─ continuous_dilationUnitary_apply
+
+multHaar_Ioo_zero_eq_top   (Real.volume_Iio)
+  └─ not_isLocallyFiniteMeasure_multHaar   (why the Mathlib theorem is not applied to dx/x)
+
+StronglyContinuousUnitaryGroup E   (op, map_zero, map_add, inner_map, continuous_apply)
+  ├─ norm_map
+  ├─ diffQuot ─ diffQuot_add / diffQuot_smul
+  │    └─ domain : Submodule ℂ E
+  │         └─ derivative (limUnder; tendsto_nhds_unique)
+  │              └─ generator : E →ₗ.[ℂ] E,  H v = i · lim (U_t v - v)/t
+  │                   ├─ tendsto_diffQuot_generator / generator_eq_of_tendsto
+  │                   ├─ generator_isFormalAdjoint   (inner_diffQuot, tendsto_neg_nhdsNE_zero)
+  │                   └─ generator_trivial            (Check)
+  └─ StoneGeneratorStatement := Dense D(H) ∧ IsSelfAdjoint H      [UNPROVED Prop, not an axiom]
+       └─ generator_isClosed_of_stone                              [conditional]
+
+translation_add / inner_translation / continuous_translation_apply ─ translationGroup
+dilation_add / inner_dilation_neg / continuous_dilation_apply     ─ dilationGroup
+  └─ dilationGroup_generator_isFormalAdjoint / translationGroup_generator_isFormalAdjoint
+```
+
+W3 的节点都只涉及 \(\mathbb R\) 与 \(\mathbb R_{>0}\) 上的实数模型，与 RH、Weil 正性、显式公式无关；没有任何节点依赖 `StoneGeneratorStatement`，除了显式以它为假设的 `generator_isClosed_of_stone`。

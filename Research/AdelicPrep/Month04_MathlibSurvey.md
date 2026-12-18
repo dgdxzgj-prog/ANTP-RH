@@ -72,8 +72,8 @@
 | `ATNP/Physics/Adeles.lean` | W1 | 已建；T6、T7 并入此文件，不另建文件 |
 | `ATNP/Physics/AdelicMeasure.lean` | W2 | 按计划 |
 | `ATNP/Physics/UnitaryDilation.lean` | W2 | 按计划 |
-| `ATNP/Physics/StrongContinuity.lean` | W3 | 按计划；若很短，可并入 `UnitaryDilation.lean`，届时在周报说明 |
-| `ATNP/Physics/StoneGenerator.lean` | W3 | 按计划 |
+| `ATNP/Physics/StrongContinuity.lean` | W3 | 已建 |
+| `ATNP/Physics/StoneGenerator.lean` | W3 | 已建 |
 | `ATNP/Physics/MellinDynamics.lean` | W4 | 按计划 |
 
 ## 4. W2 增补（均在 `scripts/Month04MathlibSurvey.lean` 中 `#check`）
@@ -89,3 +89,26 @@
 | 第 3 周预备 | `MeasureTheory.Lp.compMeasurePreserving_continuous`（强连续性的候选工具；前提待 W3 逐条核对） |
 
 Mathlib 没有现成的 \(\mathbb R_{>0}\) 上 `dx/x` 测度（只有 `Measure.volumeIoiPow`，其密度是 \(x^n\)，不是 \(x^{-1}\)），所以 W2 自建 `multHaar`。
+
+## 5. W3：强连续性与 Stone（均在 `scripts/Month04MathlibSurvey.lean` 中 `#check`）
+
+文件路径相对于 `.lake/packages/mathlib/`。假设照抄声明签名，未凭名称推测。
+
+| 声明 | 文件 | 全部假设 | 结论 | 本周用法 |
+|---|---|---|---|---|
+| `MeasureTheory.Lp.compMeasurePreserving_continuous` | `Mathlib/MeasureTheory/Function/LpSpace/ContinuousCompMeasurePreserving.lean` | `X`、`Y`：`TopologicalSpace`、`MeasurableSpace`、`BorelSpace`、`R1Space`；`μ.InnerRegularCompactLTTop`；`IsLocallyFiniteMeasure ν`；`E` 赋范加法群；`Fact (1 ≤ p)`；`hp : p ≠ ∞` | `(g, f) ↦ compMeasurePreserving f g` 在 `Lp E p ν × {f : C(X, Y) // MeasurePreserving f μ ν}` 上连续 | 核心工具；经下一行调用 |
+| `Continuous.compMeasurePreservingLp` | 同上 | 同上，另加 `hf : Continuous f`（`Z → Lp`）、`hg : Continuous g`（`Z → C(X, Y)`）、`∀ z, MeasurePreserving (g z) μ ν` | `z ↦ compMeasurePreserving (g z) _ (f z)` 连续 | `continuous_translation_apply`（`f` 取常值） |
+| `MeasureTheory.Lp.simpleFunc.dense` | `Mathlib/MeasureTheory/Function/SimpleFuncDenseLp.lean` | `Fact (1 ≤ p)`，`p ≠ ∞` | 简单函数在 `Lp E p μ` 中稠密 | 上面定理证明内部的稠密性来源；本仓库不直接调用 |
+| `MeasureTheory.Lp.isometry_compMeasurePreserving` | `Mathlib/MeasureTheory/Function/LpSpace/Basic.lean` | `Fact (1 ≤ p)`，`f` 保测 | `compMeasurePreserving f` 是等距 | 上面定理证明内部的误差控制；本仓库不直接调用 |
+| `MeasureTheory.Lp.boundedContinuousFunction_dense` | `Mathlib/MeasureTheory/Function/ContinuousMapDense.lean` | `BorelSpace α`、`NormalSpace α`、`SecondCountableTopologyEither α E`、`NormedSpace ℝ E`、`Fact (1 ≤ p)`、`p ≠ ∞`、`μ.WeaklyRegular` | 有界连续函数在 `Lp` 中稠密 | 调研：任务单要求的「连续函数稠密」；本周路线未用 |
+| `MeasureTheory.MemLp.exists_hasCompactSupport_eLpNorm_sub_le` | 同上 | `BorelSpace`、`R1Space`、`WeaklyLocallyCompactSpace α`、`μ.Regular`、`NormedSpace ℝ E`、`p ≠ ∞`、`MemLp f p μ`、`ε ≠ 0` | 存在连续紧支撑 `g` 使 `eLpNorm (f - g) p μ ≤ ε` | 调研：连续紧支撑函数稠密；本周路线未用 |
+| `ContinuousMap.curry` | `Mathlib/Topology/CompactOpen.lean` | 拓扑空间 | `C(X × Y, Z) → C(X, C(Y, Z))` | `shiftMap` |
+| `MeasureTheory.Measure.finiteAt_nhds` | `Mathlib/MeasureTheory/Measure/Typeclasses/Finite.lean` | `IsLocallyFiniteMeasure μ` | `μ.FiniteAtFilter (𝓝 x)` | `not_isLocallyFiniteMeasure_multHaar`（反证） |
+| `Real.volume_Iio` | `Mathlib/MeasureTheory/Measure/Lebesgue/Basic.lean` | — | `volume (Iio a) = ∞` | `multHaar_Ioo_zero_eq_top` |
+| `tendsto_iff_norm_sub_tendsto_zero` | `Mathlib/Analysis/Normed/Group/Continuity.lean` | 赋范群 | `f → a` 当且仅当 `‖f - a‖ → 0` | `tendsto_dilation_sub_zero` |
+| `tendsto_nhds_limUnder`、`tendsto_nhds_unique` | `Mathlib/Topology/Basic.lean`、`Mathlib/Topology/Separation/Hausdorff.lean` | 前者要求极限存在；后者要求 `T2Space` 与 `NeBot` | 极限存在则 `limUnder` 是极限；极限唯一 | `derivative` 的定义与线性性 |
+| `LinearPMap.IsFormalAdjoint`、`IsFormalAdjoint.le_adjoint`、`LinearPMap.adjoint_isFormalAdjoint`、`IsSelfAdjoint.isClosed` | `Mathlib/Analysis/InnerProductSpace/LinearPMap.lean` | `le_adjoint`、`adjoint_isFormalAdjoint` 要求 `CompleteSpace` 与**定义域稠密** | 形式伴随 / 伴随的极大性 / 自伴蕴含闭 | 对称性用 `IsFormalAdjoint`；`le_adjoint` 因稠密性未证而**未用** |
+
+`#synth` 实测（`volume : Measure ℝ`）：`InnerRegularCompactLTTop` ← `Measure.Regular.instInnerRegularCompactLTTop`；`Regular` ← `Measure.Regular.of_sigmaCompactSpace_of_isLocallyFiniteMeasure`；`IsLocallyFiniteMeasure` ← `Real.locallyFinite_volume`；`R1Space ℝ` ← `instR1Space`；`BorelSpace ℝ` ← `Real.borelSpace`。
+
+**Stone 缺口复核（W3）。** 在 Mathlib 源码中检索 `StronglyContinuous`、`C0Semigroup`、`infinitesimal generator`、`Stone's theorem`、`OneParameter`：无命中。Mathlib 没有强连续半群 / 酉群及其生成元的理论，也没有无界自伴算子的函数演算。本仓库的 `ATNP/Physics/UnitaryFlow.lean` 只处理有限维矩阵（生成元有界），与本周无界生成元不重复。

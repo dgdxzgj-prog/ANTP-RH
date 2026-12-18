@@ -203,3 +203,7 @@ ATNP-RH-002 已开始。`ATNP/Analysis/ZetaBasics.lean` 用 Mathlib 的半平面
 ## 第四个月第 2 周
 
 Week01 审核 <https://chatgpt.com/s/t_6b24d0dd3ea481919e0523e8b5fc03fe> 评 **A−**，通过。按审核附带任务单写 `Research/MonthlyPlans/Month04_Week02.md` 并执行（提前启动 2026-12-18）：`ATNP/Physics/AdelicMeasure.lean`（`multHaar = exp_* du`，等于 \(\mathbf 1_{x>0}dx/x\)，缩放不变；\(\mathbb Q_p\) Haar 测度存在于任意 Borel 结构下）；`ATNP/Physics/UnitaryDilation.lean`（`dilation`、`dilationEquiv`、`dilationUnitary`、`dilationHom`、`translation`、`logCoordEquiv`、`logCoord_dilation`）。审核补充项：`Adeles.lean` 注明范数来源；P14 写明非 Hausdorff 进入 Lean 前须澄清的四项；\(12/35\) 回归表做成 Lean `example`。新开放问题 P15–P17。本周完成后停止，等待审核。
+
+## 第四个月第 3 周
+
+Week02 审核 <https://chatgpt.com/s/t_6b24d74aeec8819190b58a357314f345> 评 **A−**，通过并冻结。按审核附带任务单写 `Research/MonthlyPlans/Month04_Week03.md` 并执行（提前启动 2026-12-18）：`ATNP/Physics/StrongContinuity.lean`（整个 \(L^2\) 上平移 / 缩放群强连续；\(dx/x\) 不局部有限）；`ATNP/Physics/StoneGenerator.lean`（强连续酉群接口、`LinearPMap` 生成元、对称性、未证 `StoneGeneratorStatement`）。Week02 周报按审核修订四处措辞。`verify_month04.sh` 新增 W3 导入、关键声明、逐模块编译，以及「`StoneGeneratorStatement` 未被无条件断言」检查。新开放问题 P18、P19。本周完成后停止，等待审核。
