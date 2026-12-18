@@ -94,3 +94,9 @@ C3 的发表反例改为精确计算：Bell 态互信息和为 2，去掉 \(|111
 ## 2026-12-17　第三个月第 1 周
 
 按计划启动零点重数与有限截断。新建 `ATNP/Weil/ZeroSum.lean`：`zeroMultiplicity`、`nontrivialZerosImBounded_finite`、草稿 `zeroCountingFunction`、`ZeroSumFinite`；记录平凡零点使“仅按虚部截断全体零点”无限。`ATNP.lean` 已导入。`lake build` 成功，7527 个作业。公理仍是三项标准公理。无 `sorry`。周报：`Research/WeeklyReports/Month03/Week01.md`。不声称无限绝对收敛、\(N(T)\) 渐近、Weil 正性或 RH。
+
+## 2026-12-18　第三个月第 1 周审核修订与第 2 周
+
+对照 <https://chatgpt.com/s/t_6b2487b5fd0481919238c94db53283f3>：Week01 评为 **B**。P0 称 `ATNP.lean` 未导入 `ZeroSum`；核对 `8ba4ac8` 第 13 行已有该导入，审核读到的是旧快照。本次补做 `lake env lean ATNP.lean` 独立编译。P1：新增 `ZeroSumWeightedAbsConv`（有限集已证）、`ZeroSumFinite.absConv_weighted`、保留权重的 `MultiplicityZeroSum`。P2：周报行号按代码提交 `81562bb` 重排。
+
+第 2 周：新建 `ATNP/Weil/ZeroSumConvergence.lean`。抽象定理 `weightedSummable_of_countingBound_of_decay`（\(d\) 次计数 + \(d+2\) 阶衰减 ⇒ 加权绝对可和）不依赖 RH。`rapidDecayOn_zeroPairTerm_testMellin` 用第二月一致衰减同时控制 \(G(\rho)\) 与 \(G(1-\overline\rho)\)。条件定理 `nontrivialZeroSum_weightedAbsConv_of_countingBound` 的唯一前提是未证的 `NontrivialZeroCountingBound`。`lake build` 7529 个作业。三项标准公理。无 `sorry`。

@@ -26,6 +26,26 @@ N(T)=\sum_{\substack{\rho\\ 0<\operatorname{Im}\rho\le T}} m_\rho.
 
 负虚部未计入。仅按 \(|\operatorname{Im}|\) 截断全体 `riemannZetaZeros` 因平凡零点而**无限**（`infinite_trivialZeros_in_height_zero_slice`）。
 
+### Week 01 审核修订新增
+
+| 名称 | 含义 | 状态 |
+|---|---|---|
+| `ZeroSumWeightedAbsConv G Z w` | \(\sum_{\rho\in Z} w(\rho)\lVert G(\rho)\overline{G(1-\overline\rho)}\rVert<\infty\) | 命题；有限集已证 |
+| `MultiplicityZeroSum` | 零点集 + 权重 + `G` + 加权绝对收敛字段；`sum` 为 `tsum` | 保留重数的无限和接口 |
+
+## Week 02 · 收敛
+
+来源：`ATNP/Weil/ZeroSumConvergence.lean`。
+
+| 名称 | 含义 | 状态 |
+|---|---|---|
+| `WeightedCountingBound Z w C d` | 落在 \(\lvert\operatorname{Im}\rvert\le n\) 内的任意有限片，总权重 \(\le C(n+1)^d\) | 抽象假设 |
+| `RapidDecayOn Z F K m` | \(\lVert F\rho\rVert(1+\lvert\operatorname{Im}\rho\rvert)^m\le K\) | 抽象假设 |
+| `nontrivialZeroSet` | \(\{\rho\mid\texttt{NontrivialZero}\ \rho\}\) | 定义 |
+| `NontrivialZeroCountingBound C d` | `WeightedCountingBound nontrivialZeroSet zeroMultiplicity C d` | **未证假设**；经典 RvM 蕴含 \(d=2\)，未形式化 |
+
+计数按 \(\lvert\operatorname{Im}\rho\rvert\le n\) 取（正负虚部都计入），与 Week 01 只计正虚部的 `zeroCountingFunction` 不同。两者的关系（大约相差两倍）尚未写成定理。
+
 ### 明确非声明
 
 - 集合和 ≠ 带重数和。

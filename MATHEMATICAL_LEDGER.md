@@ -57,6 +57,12 @@
 | `ATNP.zeroCountingFunctionUnweighted_le_zeroCountingFunction` | 集合计数 \(\le\) 带重数草稿 \(N(T)\) | 无 | 重数 \(\ge 1\) | A |
 | `ATNP.ZeroSumFinite.absConv_unweighted` | 有限加权和底层集合绝对可和 | 有限性 | `ZeroSumAbsConv.of_finite` | A |
 | `ATNP.zeroSumFinite_nontrivialImBounded_sum_of_nonpos` | 非正高度截断的有限和为 0 | \(T\le 0\) | 截断为空 | A |
+| `ATNP.ZeroSumWeightedAbsConv.of_finite` | 有限集上加权配对项绝对可和 | 有限性 | `hasSum_fintype` | A。仅有限集 |
+| `ATNP.ZeroSumFinite.absConv_weighted` | `ZeroSumFinite` 按自身权重绝对可和 | 无 | 上一行 | A |
+| `ATNP.MultiplicityZeroSum.summable` | 加权绝对收敛 ⇒ 加权复项可和 | 结构字段 `weightedAbsConv` | `Summable.of_norm` | A |
+| `ATNP.weightedSummable_of_countingBound_of_decay` | 计数界（\(d\) 次）+ \(d+2\) 阶衰减 ⇒ 加权绝对可和 | `WeightedCountingBound`、`RapidDecayOn`、\(C,K\ge0\) | 单位壳层 + `summable_of_sum_le` + p 级数 | A。不依赖 RH |
+| `ATNP.rapidDecayOn_zeroPairTerm_testMellin` | 实部在 \([0,1]\) 时 Mellin 配对项任意阶衰减 | 实部条件 | `exists_uniform_vertical_decay_bound`（两因子） | A |
+| `ATNP.nontrivialZeroSum_weightedAbsConv_of_countingBound` | 全体非平凡零点带重数配对和绝对收敛 | **`NontrivialZeroCountingBound C d`（未证）** | 上两行 | B。条件定理 |
 | `ATNP.LinearInnerRepresentation.normSquare_nonneg` | 线性表示的范数平方非负 | 无 | `sq_nonneg` | A。不是 Weil 正性 |
 | `ATNP.LinearInnerRepresentation.normSquare_eq_re_inner` | \(\|Vg\|^2=\mathrm{Re}\langle Vg,Vg\rangle\) | 无 | Mathlib 内积约定 | A |
 | `ATNP.normSquareRepresentation_implies_positive` | 同一个 `V` 对全部测试函数给出一次范数平方时，实值泛函非负 | 存在 `NormSquareRepresentation` | `sq_nonneg` | A |

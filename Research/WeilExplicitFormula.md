@@ -65,7 +65,9 @@ Mathlib `riemannZetaZeros` 是零点**集合**，不含代数重数。Month 03 W
 |G(\sigma+it)|\le C_N\bigl(1+|t/(2\pi)|\bigr)^{-N}.
 \]
 
-若再假设零点虚部计数 \(O(T\log T)\)，取 \(N\ge 3\) 即可用比较判别法得到配对项绝对收敛。该合成步骤留作带假设的后续定理；**本周不**把条件收敛或未证计数写成绝对收敛定理。
+若再假设零点虚部计数 \(O(T\log T)\)，取 \(N\ge 3\) 即可用比较判别法得到配对项绝对收敛。
+
+**Month 03 Week 02 更新：** 这一合成步骤已写成 Lean 条件定理 `nontrivialZeroSum_weightedAbsConv_of_countingBound`（`ATNP/Weil/ZeroSumConvergence.lean`）。它带重数，并且两个配对因子都用一致衰减控制。唯一前提是多项式计数界 `NontrivialZeroCountingBound C d`，该前提未证明。抽象部分 `weightedSummable_of_countingBound_of_decay` 是无条件定理。
 
 ### 是否依赖 RH
 

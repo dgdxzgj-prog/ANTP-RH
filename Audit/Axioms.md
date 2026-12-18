@@ -39,6 +39,8 @@
 
 第三个月第 1 周对 `one_le_zeroMultiplicity_of_nontrivialZero`、`nontrivialZerosImBounded_finite`、`infinite_trivialZeros_in_height_zero_slice`、`zeroCountingFunctionUnweighted_le_zeroCountingFunction`、`ZeroSumFinite.absConv_unweighted`、`zeroSumFinite_nontrivialImBounded_sum_of_nonpos`、`ZeroSumFinite.sum_empty` 的结果同样是这三项。没有 `sorryAx`。
 
+第三个月第 1 周审核修订与第 2 周（代码提交 `81562bb`）对 `ZeroSumWeightedAbsConv.of_finite`、`ZeroSumFinite.absConv_weighted`、`ZeroSumFinite.sum_eq_tsum`、`MultiplicityZeroSum.summable`、`ZeroSumFinite.toMultiplicityZeroSum_sum`、`weightedSummable_of_countingBound_of_decay`、`ZeroSumWeightedAbsConv.of_countingBound_of_decay`、`WeightedCountingBound.of_finite`、`rapidDecayOn_zeroPairTerm_testMellin`、`nontrivialZeroSum_weightedAbsConv_of_countingBound` 的结果同样是这三项。`NontrivialZeroCountingBound` 是作为定理参数出现的 `Prop`，不是 axiom。
+
 ## 三种审计证据（月度冻结说明）
 
 1. **定理级**：上表列出的定理已执行 `#print axioms`，结果为三项标准公理。

@@ -175,3 +175,9 @@ ATNP-RH-002 已开始。`ATNP/Analysis/ZetaBasics.lean` 用 Mathlib 的半平面
 ## 第三个月第 1 周
 
 提前启动（2026-12-17）。交付 `ATNP/Weil/ZeroSum.lean`：代数重数、非平凡高度截断有限性、草稿计数函数、有限加权零点和；审计写入 `Research/Definitions/Month03_WeilQuadraticForm.md` 与周报 `Month03/Week01.md`。禁止集合和冒充重数和、有限截断冒充无限收敛。`lake build` 7527 jobs。不声称 RH / 正性 / 无限绝对收敛。
+
+审核 <https://chatgpt.com/s/t_6b2487b5fd0481919238c94db53283f3> 评 **B**。修订：补加权有限绝对可和与 `MultiplicityZeroSum`；根导入在 `8ba4ac8` 已存在（审核读到旧快照），补独立根编译；行号按 `81562bb` 更新。
+
+## 第三个月第 2 周
+
+提前启动（2026-12-18）。`ATNP/Weil/ZeroSumConvergence.lean`：抽象绝对收敛定理（不依赖 RH）、Mellin 配对两因子衰减、条件 zeta 桥接（前提 `NontrivialZeroCountingBound` 未证）。周报 `Month03/Week02.md`。`lake build` 7529 jobs。
