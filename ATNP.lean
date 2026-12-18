@@ -11,6 +11,7 @@ import ATNP.Weil.TestFunctions
 import ATNP.Weil.MellinTransform
 import ATNP.Weil.QuadraticForm
 import ATNP.Weil.ZeroSum
+import ATNP.Weil.ZeroSumConvergence
 import ATNP.Weil.Positivity
 import ATNP.Weil.HilbertRepresentation
 

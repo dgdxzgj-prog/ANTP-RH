@@ -213,6 +213,40 @@ theorem ZeroSumFinite.absConv_unweighted (Z : ZeroSumFinite) :
     ZeroSumAbsConv Z.G Z.zeros :=
   ZeroSumAbsConv.of_finite Z.G Z.zeros Z.finite
 
+/-- Weighted absolute convergence:
+\(\sum_{\rho\in Z} w(\rho)\,\|G(\rho)\overline{G(1-\overline\rho)}\|<\infty\).
+For multiplicity weights this is the hypothesis a multiplicity-aware zero sum needs.
+It is an assumption unless proved for a specific `zeros`. -/
+def ZeroSumWeightedAbsConv (G : ℂ → ℂ) (zeros : Set ℂ) (weight : ℂ → ℕ) : Prop :=
+  Summable fun ρ : zeros => (weight ρ.val : ℝ) * ‖zeroPairTerm G ρ.val‖
+
+/-- On a finite zero set every weighted family is absolutely summable.
+This is a finite statement, not convergence of the infinite zero sum. -/
+theorem ZeroSumWeightedAbsConv.of_finite (G : ℂ → ℂ) (zeros : Set ℂ) (weight : ℂ → ℕ)
+    (hfin : zeros.Finite) : ZeroSumWeightedAbsConv G zeros weight := by
+  have : Fintype zeros := hfin.fintype
+  exact (hasSum_fintype
+    (fun ρ : zeros => (weight ρ.val : ℝ) * ‖zeroPairTerm G ρ.val‖)).summable
+
+/-- Weighted terms have norm `weight * ‖pair‖`, so weighted absolute convergence is
+summability of the norms of the weighted complex terms. -/
+lemma norm_weighted_zeroPairTerm (G : ℂ → ℂ) (weight : ℂ → ℕ) (ρ : ℂ) :
+    ‖(weight ρ : ℂ) * zeroPairTerm G ρ‖ = (weight ρ : ℝ) * ‖zeroPairTerm G ρ‖ := by
+  rw [norm_mul, Complex.norm_natCast]
+
+/-- Finite weighted absolute summability for a `ZeroSumFinite` (uses `Z.weight`). -/
+theorem ZeroSumFinite.absConv_weighted (Z : ZeroSumFinite) :
+    ZeroSumWeightedAbsConv Z.G Z.zeros Z.weight :=
+  ZeroSumWeightedAbsConv.of_finite Z.G Z.zeros Z.weight Z.finite
+
+/-- The finite weighted sum equals the `tsum` over the subtype. -/
+theorem ZeroSumFinite.sum_eq_tsum (Z : ZeroSumFinite) :
+    Z.sum = ∑' ρ : Z.zeros, (Z.weight ρ.val : ℂ) * zeroPairTerm Z.G ρ.val := by
+  have : Fintype Z.zeros := Z.finite.fintype
+  rw [tsum_fintype, ZeroSumFinite.sum]
+  exact (Finset.sum_subtype Z.finite.toFinset (fun _ => Z.finite.mem_toFinset)
+    (fun ρ => (Z.weight ρ : ℂ) * zeroPairTerm Z.G ρ))
+
 /-- Height truncation of nontrivial zeros with multiplicity weights.
 Existence of this object is **not** infinite absolute convergence. -/
 noncomputable def zeroSumFinite_nontrivialImBounded (g : WeilTestFunction) (T : ℝ) :
@@ -236,8 +270,48 @@ theorem zeroSumFinite_nontrivialImBounded_sum_of_nonpos (g : WeilTestFunction) {
   simp [ZeroSumFinite.sum, zeroSumFinite_nontrivialImBounded,
     nontrivialZerosImBounded_eq_empty_of_nonpos hT]
 
+/-! ## Multiplicity-aware (possibly infinite) zero sums -/
+
+/-- Multiplicity-aware zero-sum data: zero set, weight (e.g. `zeroMultiplicity`), Mellin
+transform `G`, and an explicit **weighted** absolute-convergence hypothesis.
+
+This is the interface the infinite zero sum should use. Unlike `ZeroSumCandidate` it
+keeps the weights. Inhabiting it for all nontrivial zeta zeros requires a proof of
+`weightedAbsConv`; see `ATNP.Weil.ZeroSumConvergence` for the conditional route. -/
+structure MultiplicityZeroSum where
+  g : WeilTestFunction
+  G : ℂ → ℂ := testMellin g
+  zeros : Set ℂ
+  weight : ℂ → ℕ
+  weightedAbsConv : ZeroSumWeightedAbsConv G zeros weight
+
+/-- \(\sum_{\rho} w(\rho)\,G(\rho)\overline{G(1-\overline\rho)}\) as a `tsum`. -/
+noncomputable def MultiplicityZeroSum.sum (Z : MultiplicityZeroSum) : ℂ :=
+  ∑' ρ : Z.zeros, (Z.weight ρ.val : ℂ) * zeroPairTerm Z.G ρ.val
+
+/-- The weighted complex terms are summable (absolute convergence ⇒ convergence). -/
+theorem MultiplicityZeroSum.summable (Z : MultiplicityZeroSum) :
+    Summable fun ρ : Z.zeros => (Z.weight ρ.val : ℂ) * zeroPairTerm Z.G ρ.val := by
+  have h : Summable fun ρ : Z.zeros => (Z.weight ρ.val : ℝ) * ‖zeroPairTerm Z.G ρ.val‖ :=
+    Z.weightedAbsConv
+  exact Summable.of_norm (h.congr fun ρ => (norm_weighted_zeroPairTerm _ _ _).symm)
+
+/-- A finite weighted sum is a `MultiplicityZeroSum` with the same value; weights kept. -/
+noncomputable def ZeroSumFinite.toMultiplicityZeroSum (Z : ZeroSumFinite) :
+    MultiplicityZeroSum where
+  g := Z.g
+  G := Z.G
+  zeros := Z.zeros
+  weight := Z.weight
+  weightedAbsConv := Z.absConv_weighted
+
+theorem ZeroSumFinite.toMultiplicityZeroSum_sum (Z : ZeroSumFinite) :
+    Z.toMultiplicityZeroSum.sum = Z.sum :=
+  (Z.sum_eq_tsum).symm
+
 /-- Bridge: every `ZeroSumFinite` gives a `ZeroSumCandidate` via the unweighted set
-sum and `of_finite`. Multiplicity weights are discarded — set sum ≠ multiplicity sum. -/
+sum and `of_finite`. Multiplicity weights are discarded — set sum ≠ multiplicity sum.
+Use `toMultiplicityZeroSum` when weights must be kept. -/
 noncomputable def ZeroSumFinite.toZeroSumCandidate (Z : ZeroSumFinite) : ZeroSumCandidate where
   g := Z.g
   G := Z.G
