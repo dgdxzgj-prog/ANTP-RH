@@ -1,0 +1,63 @@
+import ATNP
+import Mathlib.MeasureTheory.Function.LpSpace.ContinuousCompMeasurePreserving
+import Mathlib.Analysis.Fourier.LpSpace
+import Mathlib.Analysis.InnerProductSpace.LinearPMap
+import Mathlib.Analysis.MellinInversion
+
+/-! Month 04 Mathlib survey: every name cited in
+`Research/AdelicPrep/Month04_MathlibSurvey.md` is checked here.
+Run: `lake env lean scripts/Month04MathlibSurvey.lean`. -/
+open NumberField IsDedekindDomain MeasureTheory
+#check @Padic
+#check @PadicInt
+#check @Padic.norm_p
+#check @Padic.norm_p_zpow
+#check @padicNorm.padicNorm_p_of_prime
+#check @Padic.nonarchimedean
+#check @PadicInt.nonarchimedean
+#check @IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm
+#check @Padic.complete'
+#check @PadicInt.isUnit_iff
+#check @PadicInt.mem_nonunits
+#check @Padic.eq_padicNorm
+#check @Padic.norm_rat_le_one
+#check @Padic.norm_int_le_one
+#check @NumberField.AdeleRing
+#check @NumberField.InfiniteAdeleRing
+#check @IsDedekindDomain.FiniteAdeleRing
+#check @FiniteAdeleRing.cofinite_mem_adicCompletionIntegers
+#check @FiniteAdeleRing.algebraMap_apply
+#check @FiniteAdeleRing.norm_eq_finprod_of_isUnit
+#check @FiniteAdeleRing.coe_norm_eq_inv_abs_norm
+#check @Rat.HeightOneSpectrum.primesEquiv
+#check @Rat.HeightOneSpectrum.span_natGenerator
+#check @Rat.HeightOneSpectrum.adicCompletion.padicEquiv
+#check @Rat.HeightOneSpectrum.adicCompletionIntegers.padicIntEquiv
+#check @Padic.adicCompletionEquiv
+#check @PadicInt.coe_adicCompletionIntegersEquiv_symm_apply
+#check @NumberField.AdeleRing.algebraMap_injective
+#check @NumberField.AdeleRing.norm_def
+#check @NumberField.AdeleRing.norm_algebraMap_eq_one_of_ne_zero
+#check @NumberField.InfiniteAdeleRing.coe_norm_eq_abs_norm
+#check @NumberField.prod_abs_eq_one
+#check @NumberField.IdeleClassGroup
+#check @NumberField.FinitePlace.norm_embedding
+#check @NumberField.HeightOneSpectrum.adicAbv_def
+#check @IsDedekindDomain.HeightOneSpectrum.intValuation_singleton
+#check @IsDedekindDomain.HeightOneSpectrum.adicAbv_coe_eq_one_iff
+#check @Ideal.absNorm_span_singleton
+#check @Rat.AbsoluteValue.padic
+#check @Rat.AbsoluteValue.padic_eq_padicNorm
+#check @Rat.AbsoluteValue.eq_on_nat_iff_eq
+#check @Rat.infinitePlace
+#check @Rat.isReal_infinitePlace
+#check @NumberField.InfinitePlace.Completion.ringEquivRealOfIsReal
+#check @RingEquiv.piUnique
+#check @MeasureTheory.Lp.compMeasurePreservingₗᵢ
+#check @Filter.Tendsto.compMeasurePreservingLp
+#check @MeasureTheory.Lp.norm_fourier_eq
+#check @mellin_eq_fourier
+#check @LinearPMap.adjoint
+#check @LinearPMap.isSelfAdjoint_def
+#check @IsSelfAdjoint.isClosed
+#check @IsSelfAdjoint.dense_domain

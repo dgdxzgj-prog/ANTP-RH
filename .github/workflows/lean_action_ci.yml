@@ -17,3 +17,5 @@ jobs:
       - uses: leanprover/lean-action@v1
       - name: Root module, sources, and axiom audit (Month 03)
         run: ./scripts/verify_month03.sh
+      - name: Root module, sources, and axiom audit (Month 04)
+        run: ./scripts/verify_month04.sh

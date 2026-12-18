@@ -7,6 +7,8 @@ import ATNP.Analysis.ZetaBasics
 import ATNP.Analysis.CompletedZeta
 import ATNP.Physics.HilbertSpace
 import ATNP.Physics.UnitaryFlow
+import ATNP.Physics.Padic
+import ATNP.Physics.Adeles
 import ATNP.Weil.TestFunctions
 import ATNP.Weil.MellinTransform
 import ATNP.Weil.QuadraticForm
@@ -21,6 +23,7 @@ import ATNP.Weil.HilbertRepresentation
 /-!
 # ATNP
 
-Root import for the month-1–3 library.
+Root import for the month-1–4 library.
 The Weil imports do not assert positivity, the Riemann Hypothesis, or the explicit formula.
+The Month 04 adelic imports do not define the adele class space `𝔸_ℚ / ℚ^×` or any measure on it.
 -/
