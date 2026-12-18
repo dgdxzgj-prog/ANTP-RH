@@ -170,3 +170,7 @@ Week03 审核 <https://chatgpt.com/s/t_6b24de0a3170819180c83d5e68994b1a> 评 **A
 ## 2026-12-18　第五个月第 4 周：收敛、正则化、Archimedean 通道与月末审计
 
 第 3 周审核评 A−，通过；R1（有限维散射矩阵模型）、R2（方案 A/B 不可互替）写入 docstring 与文档，R3（\(\det=1\)）保留为 P26。`ATNP/Physics/GlobalScattering.lean`：有序乘积在赋范环中部分积有界且 \(\sum\|a_n-1\|<\infty\) 时 Cauchy（`cauchySeq_of_dist_le_of_summable`，不用交换性）；酉矩阵（\(L^2\) 算子范数，`CStarRing.norm_of_mem_unitary`）极限存在、由 `isClosed_unitary` 得酉、\(\det\) 连续；\(\|S(it)-I\|\le2t^2c+2|t|\|K\|\) 给出可和生成元的 Cayley 通道收敛。第 3 周模型：显式形式 \(g=1+t^2(\log^2p+1)\)，\(S_p\to-I\)；若原始乘积收敛则沿素数子列 \(P_{q-1}^*P_q=S_q\to I\)，矛盾；非对角元 \(2|t|/g\ge C/p\)（\(\log^2p\le4p\)），与 \(\sum_p1/p=\infty\) 比较不可和，对角归一化不改变非对角元。`ATNP/Physics/ArchimedeanChannel.lean`：Gaussian 输入，`archZeta = 2 * mellin gaussianC`，经 `mellin_comp_rpow`、`mellin_comp_mul_left`、`GammaIntegral_eq_mellin` 算得 \(\Gamma_{\mathbb R}\)；共轭对称由 `integral_conj`。文档：四条路线比较（只采用 Archimedean；标量对数正则化需素数 zeta 延拓，即引入 \(\zeta\)，不采用），方案 B 的 von Neumann 条件对任意参考向量失败（\(\operatorname{Re}=2/g\)）。新增 P27、P28。月末审计 `Audit/Month05.md`：A− 字面条件满足，削弱因素列出；阶段性关键问题对本月模型为否定回答，建议第六月重新设计路线。175 个定理、342 个常量只依赖三项标准公理。代码提交 `2e5226a`，CI run 50291989175 success。停止，等待审核；不启动第六个月。
+
+## 2026-12-18　第五个月月末独立审核与修订
+
+独立审核：第五个月最终 B+（数学 B+，Lean A，工程 A，研究边界与文档 A−），正式通过，允许冻结；第 4 周 A−，月度贡献按整体 B+ 评定。理由：一般有序乘积收敛是标准充分条件，具体 Cayley 模型恰被证明不收敛，紧集一致收敛、正则化行列式、无限张量积均未完成。按审核三项文档意见修订 `Audit/Month05.md`：自评改为 B+；\(\zeta\) 表述统一（实轴 \(\beta>1\) 的 Dirichlet 级数值与 Euler 乘积，不是解析延拓、零点结构、谱行列式或 \(\xi\)）；状态、评级与文档提交 `7a74f36` 的 CI run 50293434341。不改 Lean 代码、不改开放问题状态。第六个月不启动，先提交路线重设计计划（审核建议 A/B/C 三线分别验收）。

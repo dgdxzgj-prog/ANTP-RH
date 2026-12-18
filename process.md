@@ -238,3 +238,7 @@ Week03 审核评 **A−**，通过并冻结。按月计划第 4 周与审核建�
 ## 第五个月第 4 周
 
 第 3 周审核 A−、通过后启动。先写任务单 `Month05_Week04.md`（含审核遗留 R1–R7），按审核要求先研究原始乘积为什么不收敛，再决定是否正则化。Lean 部分按「有序乘积收敛与酉极限」「临界线显式形式与不收敛 / 不可和」「Gaussian Mellin 积分」三段完成，整理为 `ATNP/Physics/GlobalScattering.lean`、`ATNP/Physics/ArchimedeanChannel.lean`（计划原名 `ScatteringDeterminant.lean`，因正则化行列式只有障碍报告而按内容改名）。`verify_month05.sh` 新增 Archimedean 定义体不含 `Gamma` 的检查。代码提交 `2e5226a` 接入 CI，干净工作树日志，再写文档与月末审计。停止，等待审核；不启动第六个月。
+
+## 第五个月月末审核修订
+
+独立审核最终 B+、允许冻结。只修订文档：`Audit/Month05.md`（文首状态、数学边界中的 \(\zeta\) 表述、§1 第 4 周评级、§3.3 补入 `7a74f36` 的 CI、§8 自评与最终验收表、§9 记录审核路线建议、新增 §10 修订记录）、`Week04.md` 状态、`PROJECT_STATUS.md`、`RESEARCH_LOG.md`。没有 Lean 改动。第六个月不启动，等待路线重设计计划的审批。
