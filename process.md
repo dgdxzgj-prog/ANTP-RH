@@ -211,3 +211,7 @@ Week02 审核 <https://chatgpt.com/s/t_6b24d74aeec8819190b58a357314f345> 评 **A
 ## 第四个月第 4 周与月末审计
 
 Week03 审核评 **A−**，通过并冻结。按月计划第 4 周与审核建议写 `Research/MonthlyPlans/Month04_Week04.md` 并执行（提前启动 2026-12-18）：`ATNP/Physics/MellinDynamics.lean`（缩放 ↔ 相位乘法、\(\operatorname{Re}s=0\) 上 Mellin = 对数坐标 Fourier、平移 ↔ \(e^{-2\pi it\xi}\)、\(x^{1/2}\) 扭转；全部为函数层面恒等式）；`ATNP/Physics/AdelicScaling.lean`（阿代尔作用三层中的前两层）。Week03 审核修订记入 Week04 周报 §5、P18–P20、Definitions §3.3。新开放问题 P20、P21。月末审计 `Audit/Month04.md`，含全常量公理审计脚本 `scripts/Month04AxiomsAll.lean`。本月完成后停止，等待审核。
+
+## 第四个月月末审核修订
+
+月末审核：数学 B+，工程 B，有条件通过。P0（`master` 回退）核对后未能复现，证据写入 `Audit/Month04.md` §7.1。P1：`scripts/Month04AxiomsAll.lean` 改为检查模块已加载、逐模块计数、失败即报错，接入 `verify_month04.sh` 与 CI（`3c5dcee`，run 50261019044），日志 `Audit/logs/month04_all_constants_axioms.md`。不改 Lean 定理。等待冻结审核。
