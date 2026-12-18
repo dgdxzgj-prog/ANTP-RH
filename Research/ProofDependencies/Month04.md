@@ -2,15 +2,15 @@
 
 状态词：**已证**（Lean 无条件定理，三项标准公理）／**条件**（Lean 中以假设形式出现）／**候选**（已定义，性质未证）／**未证**／**实数模型**（只在 \(\mathbb R_{>0}\) 上）／**阿代尔结论**（在 `AdeleRing ℤ ℚ` 上）。
 
-## 节点总表（W1 结束时）
+## 节点总表（W2 结束时）
 
 | 节点 | 内容 | 状态 | 依据 |
 |---|---|---|---|
 | M4-01 | 局部 \(p\)-进结构 | **已证**（复用 Mathlib + 特化引理） | `ATNP/Physics/Padic.lean` |
 | M4-02 | \(\mathbb A_{\mathbb Q}\)、受限性、对角嵌入、乘积公式 | **已证 · 阿代尔结论** | `ATNP/Physics/Adeles.lean` |
-| M4-03 | 阿代尔空间测度研究 | 未证（W2） | — |
-| M4-04 | \(L^2(\mathbb R_{>0},dx/x)\) 模型 | 未证（W2） | — |
-| M4-05 | 幺正缩放群 | 未证（W2） | — |
+| M4-03 | 阿代尔空间测度研究 | **部分 · 局部结论**：\(\mathbb R_{>0}\) 上 \(dx/x\) 已证；\(\mathbb Q_p\) 上 Haar 测度在 Borel 结构下存在；\(\mathbb A_{\mathbb Q}\) 与类空间上的测度未证（P14、P15） | `ATNP/Physics/AdelicMeasure.lean` |
+| M4-04 | \(L^2(\mathbb R_{>0},dx/x)\) 模型 | **已证 · 实数模型** | `ATNP/Physics/AdelicMeasure.lean`、`ATNP/Physics/UnitaryDilation.lean :: logCoordEquiv` |
+| M4-05 | 幺正缩放群 | **已证 · 实数模型** | `ATNP/Physics/UnitaryDilation.lean :: dilationHom` |
 | M4-06 | 强连续性 | 未证（W3） | — |
 | M4-07 | Stone 适用性审计 | 未开始（W3）；Mathlib 无 Stone 定理 | `Research/AdelicPrep/Month04_MathlibSurvey.md` §2.4 |
 | M4-08 | 生成元 \(H=-i\,d/du\) | 未证（W3） | — |
@@ -63,3 +63,42 @@ RingEquiv.piUnique + InfinitePlace.Completion.ringEquivRealOfIsReal Rat.isReal_i
 ```
 
 W1 的所有节点都与 RH、Weil 正性、显式公式无关，也不依赖它们。
+
+## Week 02
+
+```
+Real.measurable_exp.measurePreserving
+  └─ multHaar := map exp volume
+       ├─ measurePreserving_exp_multHaar
+       ├─ measurePreserving_log_multHaar        (log ∘ exp = id)
+       ├─ multHaar_Iic_zero ─ ae_multHaar_pos
+       ├─ multHaar_eq_withDensity               (lintegral_image_eq_lintegral_abs_deriv_mul)
+       └─ measurePreserving_mul_left_multHaar   (c e^u = e^{u + log c}; map_add_right_eq_self)
+            └─ measurePreserving_dilation
+                 └─ dilation t := Lp.compMeasurePreservingₗᵢ ℂ (e^{-t} ·)
+                      ├─ coeFn_dilation / norm_dilation / inner_dilation
+                      ├─ dilation_zero   (compMeasurePreserving_id_apply)
+                      ├─ dilation_add    (compMeasurePreserving_comp_apply)
+                      │    └─ dilation_neg_dilation / dilation_dilation_neg
+                      │         └─ dilationEquiv
+                      │              └─ dilationUnitary  (Unitary.linearIsometryEquiv.symm)
+                      │                   ├─ dilationUnitary_zero / _add / _neg (Unitary.star_eq_inv)
+                      │                   └─ dilationHom : Multiplicative ℝ →* unitary
+                      └─ logCoord_dilation   (e^{-t} e^u = e^{u - t})
+                           └─ dilation_eq_conj
+
+measurePreserving_sub_right volume
+  └─ translation t ─ translation_zero / translation_add
+
+logCoord (f ↦ f ∘ exp), expCoord (φ ↦ φ ∘ log)
+  ├─ logCoord_expCoord   (log ∘ exp = id everywhere)
+  └─ expCoord_logCoord   (exp ∘ log = id on (0, ∞); ae_multHaar_pos)
+       └─ logCoordEquiv
+
+ProperSpace ℚ_[p] + IsUltrametricDist.isOpen_closedBall
+  └─ padicUnitBall : PositiveCompacts ℚ_[p]
+       └─ exists_padic_addHaar   ([MeasurableSpace ℚ_[p]] [BorelSpace ℚ_[p]] as instance args;
+                                  Measure.addHaarMeasure_self)
+```
+
+W2 的节点都只涉及 \(\mathbb R_{>0}\) 与单个 \(\mathbb Q_p\)，与 RH、Weil 正性无关。

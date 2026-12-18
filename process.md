@@ -199,3 +199,7 @@ ATNP-RH-002 已开始。`ATNP/Analysis/ZetaBasics.lean` 用 Mathlib 的半平面
 ## 第四个月第 1 周
 
 提前启动（2026-12-18）。按 `Research/MonthlyPlans/Month04_Week01.md` 完成 T0–T10：`ATNP/Physics/Padic.lean`（\(p\)-进特化引理，经典乘积公式，路线 B 素因子分解）；`ATNP/Physics/Adeles.lean`（`AdeleRing ℤ ℚ` 别名、按素数取分量、受限性、Mathlib \(v\)-进绝对值与 Ostrowski \(p\)-进绝对值相等、`ℤ` 版本阿代尔范数乘积公式、`InfiniteAdeleRing ℚ ≃+* ℝ`、伊代尔类群别名）。新增 `scripts/verify_month04.sh`、`scripts/Month04Axioms.lean`、`scripts/Month04MathlibSurvey.lean`，CI 接入。文档：调研、依赖图、数学笔记 §1、周报。更正计划中不存在的名称 `LinearPMap.IsSelfAdjoint`。本周完成后停止，等待独立审核。
+
+## 第四个月第 2 周
+
+Week01 审核 <https://chatgpt.com/s/t_6b24d0dd3ea481919e0523e8b5fc03fe> 评 **A−**，通过。按审核附带任务单写 `Research/MonthlyPlans/Month04_Week02.md` 并执行（提前启动 2026-12-18）：`ATNP/Physics/AdelicMeasure.lean`（`multHaar = exp_* du`，等于 \(\mathbf 1_{x>0}dx/x\)，缩放不变；\(\mathbb Q_p\) Haar 测度存在于任意 Borel 结构下）；`ATNP/Physics/UnitaryDilation.lean`（`dilation`、`dilationEquiv`、`dilationUnitary`、`dilationHom`、`translation`、`logCoordEquiv`、`logCoord_dilation`）。审核补充项：`Adeles.lean` 注明范数来源；P14 写明非 Hausdorff 进入 Lean 前须澄清的四项；\(12/35\) 回归表做成 Lean `example`。新开放问题 P15–P17。本周完成后停止，等待审核。

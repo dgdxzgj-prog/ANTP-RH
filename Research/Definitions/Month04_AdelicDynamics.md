@@ -93,3 +93,69 @@ W1 已证的阿代尔结论：
 **关于第三行。** 同构 \(\mathbb A_{\mathbb Q}^\times/\mathbb Q^\times\cong\mathbb R_{>0}\times\hat{\mathbb Z}^\times\) 见 J. Tate 的博士论文（收于 J. W. S. Cassels, A. Fröhlich (eds.), *Algebraic Number Theory*, 1967, Ch. XV）以及同书 Ch. II（Cassels, *Global Fields*）。本周只作引用。
 
 **测度。** 本周不在任何一个空间上定义测度。\(\mathbb A_{\mathbb Q}/\mathbb Q^\times\) 上是否有、有怎样的不变测度，列入开放问题 P14；Mathlib v4.37.0 中 `ℚ_[p]` 连 `MeasurableSpace` 实例都没有（见 `Research/AdelicPrep/Month04_MathlibSurvey.md` §2.4）。
+
+## §2 \(dx/x\)、\(L^2(\mathbb R_{>0},dx/x)\) 与幺正缩放群（W2）
+
+### 2.1 测度
+
+\(\mathbb R_{>0}\) 的乘法 Haar 测度是 \(d^\times x=dx/x\)。Lean 中把它实现为 \(\mathbb R\) 上的测度
+\[
+\texttt{multHaar}=\exp_*(du),
+\]
+即 Lebesgue 测度在 \(\exp\) 下的前推。它与「\(\mathbb R_{>0}\) 上的 \(dx/x\)」相同：
+
+- `ATNP/Physics/AdelicMeasure.lean :: multHaar_eq_withDensity`：\(\texttt{multHaar}=\mathbf 1_{x>0}\,x^{-1}\,dx\)。证明用一维换元公式 `lintegral_image_eq_lintegral_abs_deriv_mul`：\(\exp\) 把 \(\exp^{-1}(s)\) 双射到 \(s\cap(0,\infty)\)，Jacobian \(e^u\) 与密度 \(e^{-u}\) 相消。
+- `ATNP/Physics/AdelicMeasure.lean :: multHaar_Iic_zero`、`ae_multHaar_pos`：\((-\infty,0]\) 是零测集，所以 \(L^2(\mathbb R,\texttt{multHaar})\) 就是 \(L^2(\mathbb R_{>0},dx/x)\)。
+
+缩放不变性（`ATNP/Physics/AdelicMeasure.lean :: measurePreserving_mul_left_multHaar`）：对 \(c>0\)，
+\[
+(c\cdot)_*\exp_*(du)=\exp_*\big((\cdot+\log c)_*du\big)=\exp_*(du),
+\]
+因为 \(c\,e^u=e^{u+\log c}\)，且 Lebesgue 测度平移不变。
+
+### 2.2 符号约定
+
+本月固定
+\[
+(U_tf)(x)=f(e^{-t}x),\qquad U_t=e^{-itH},\qquad H=-i\,\frac{d}{du}\quad(x=e^u).
+\]
+第三月预备报告 `Research/AdelicPrep/Month03.md` 用的是 \(f(e^tx)\)，本月不再使用。对数坐标下 \((T_t\varphi)(u)=\varphi(u-t)\)，形式上 \(T_t=e^{-t\,d/du}=e^{-itH}\)；生成元的严格处理是第 3 周的任务，本节只记录约定。
+
+### 2.3 算子都作用在实际的 \(L^2\) 元素上
+
+所有算子都由 Mathlib 的 `Lp.compMeasurePreservingₗᵢ` 构造：给定保测映射 \(\sigma\)，它把 \(L^2\) 的等价类 \([f]\) 送到 \([f\circ\sigma]\)。保测性保证这是良定义的（\(\sigma\) 把零测集的原像映成零测集），且保范。因此下面的结论对**每个** \(L^2\) 元素成立，不是先在稠密子空间上证明再延拓。
+
+| 结论 | Lean |
+|---|---|
+| \(U_tf=f(e^{-t}\cdot)\) a.e. | `ATNP/Physics/UnitaryDilation.lean :: coeFn_dilation` |
+| 复线性 | `dilation t : L2mult →ₗᵢ[ℂ] L2mult` 的类型 |
+| \(\|U_tf\|=\|f\|\)，\(\langle U_tf,U_tg\rangle=\langle f,g\rangle\) | `norm_dilation`、`inner_dilation` |
+| \(U_0=I\) | `dilation_zero` |
+| \(U_{t+s}=U_tU_s\) | `dilation_add` |
+| \(U_{-t}U_t=U_tU_{-t}=I\) | `dilation_neg_dilation`、`dilation_dilation_neg` |
+| 线性等距同构，逆为 \(U_{-t}\) | `dilationEquiv`、`dilationEquiv_symm` |
+| \(U_t\in\mathcal U(L^2)\)，\(U_{-t}=U_t^*\) | `dilationUnitary`、`dilationUnitary_neg` |
+| \(t\mapsto U_t\) 是群同态 \(\mathbb R\to\mathcal U(L^2)\) | `dilationHom` |
+
+（以上声明都在 `ATNP/Physics/UnitaryDilation.lean`。）
+
+`dilationUnitary` 不是带 `unitary` 字段的结构体：它是把已证明的线性等距同构 `dilationEquiv t` 经 Mathlib 的 `Unitary.linearIsometryEquiv`（Hilbert 空间上 unitary 元素与线性等距同构之间的群同构）送进 `unitary (L² →L[ℂ] L²)`。
+
+### 2.4 对数坐标
+
+\(V:L^2(\mathbb R_{>0},dx/x)\to L^2(\mathbb R,du)\)，\(Vf=f\circ\exp\)；逆为 \(\varphi\mapsto\varphi\circ\log\)。
+
+- \(V\) 保范，因为 \(\exp:(\mathbb R,du)\to(\mathbb R,\texttt{multHaar})\) 保测（定义即如此）。
+- \(\varphi\circ\log\) 保范，因为 \(\log_*\texttt{multHaar}=(\log\circ\exp)_*du=du\)。
+- \(V(V^{-1}\varphi)=\varphi\)：\(\log\circ\exp=\mathrm{id}\) 处处成立。
+- \(V^{-1}(Vf)=f\)：\(\exp\circ\log=\mathrm{id}\) **只在** \((0,\infty)\) 上成立，需要 `ae_multHaar_pos`。
+
+Lean：`ATNP/Physics/UnitaryDilation.lean :: logCoordEquiv`（酉同构）、`logCoord_dilation`（\(VU_t=T_tV\)）、`dilation_eq_conj`（\(U_t=V^{-1}T_tV\)）。验证 \(VU_t=T_tV\)：\((U_tf)(e^u)=f(e^{-t}e^u)=f(e^{u-t})=(Vf)(u-t)\)。
+
+### 2.5 \(\mathbb Q_p\) 上的 Haar 测度
+
+Mathlib v4.37.0 没有 `MeasurableSpace ℚ_[p]` 实例（在整个 Mathlib 源码中检索不到；`Mathlib/NumberTheory/Padics/Measure/` 讲的是 \(p\)-进**分布** `AbstractMeasure X R E := C(X, R) →L[R] E`，不是测度论意义上的测度）。`ℚ_[p]` 是局部紧的（`ProperSpace`）。
+
+`ATNP/Physics/AdelicMeasure.lean :: exists_padic_addHaar`：对 `ℚ_[p]` 上**任意**满足 `BorelSpace` 的可测结构（以实例参数给出），存在加法 Haar 测度 \(\mu\)，且 \(\mu(\mathbb Z_p)=1\)。其中 \(\mathbb Z_p\) 就是闭单位球（`padicUnitBall_eq`）。这里的实例参数是对可测结构的选择（Borel σ-代数是唯一的），不是数学假设。
+
+这只是局部结果。阿代尔环 \(\mathbb A_{\mathbb Q}\) 上的乘积 Haar 测度、阿代尔类空间上的商测度都**没有**构造，见 P14、P15。

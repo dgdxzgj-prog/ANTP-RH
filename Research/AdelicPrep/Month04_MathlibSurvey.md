@@ -61,7 +61,7 @@
 | 缺口 | 实测 |
 |---|---|
 | 无 Stone 定理（强连续酉群 ↔ 自伴生成元） | `rg -il "stone's theorem\|Stone theorem\|theorem stone\|OneParameterUnitary\|StronglyContinuousUnitary"` 在 Mathlib 源码中只命中 Banach–Stone、Erdős–Stone、Stone–Čech、Stone–Weierstrass，没有酉群的 Stone 定理。**不作为公理**；W3 做分层处理 |
-| `ℚ_[p]` 无 `MeasurableSpace` 实例 | `example (p : ℕ) [Fact p.Prime] : MeasurableSpace ℚ_[p] := inferInstance` 实例合成失败（2026-12-18，v4.37.0） |
+| `ℚ_[p]` 无 `MeasurableSpace` 实例 | `example (p : ℕ) [Fact p.Prime] : MeasurableSpace ℚ_[p] := inferInstance` 实例合成失败（2026-12-18，v4.37.0）。W2 复核：在整个 Mathlib 源码中检索 `MeasurableSpace (ℚ_[`、`BorelSpace ℚ_[` 均无结果；`Mathlib/NumberTheory/Padics/Measure/` 是 \(p\)-进分布（`AbstractMeasure`），不是测度。W2 的处理：把可测结构作为 `[MeasurableSpace ℚ_[p]] [BorelSpace ℚ_[p]]` 实例参数（`ATNP/Physics/AdelicMeasure.lean :: exists_padic_addHaar`） |
 | `ℤ` 版本的阿代尔乘积公式 | `FiniteAdeleRing.coe_norm_eq_inv_abs_norm` 的类型是 `FiniteAdeleRing (𝓞 K) K`，不能直接用在 `FiniteAdeleRing ℤ ℚ` 上。**W1 已在本仓库补出**（`ATNP/Physics/Adeles.lean :: ratAdele_norm_algebraMap_eq_one`） |
 
 ## 3. 第四月文件结构（W1 修订）
@@ -75,3 +75,17 @@
 | `ATNP/Physics/StrongContinuity.lean` | W3 | 按计划；若很短，可并入 `UnitaryDilation.lean`，届时在周报说明 |
 | `ATNP/Physics/StoneGenerator.lean` | W3 | 按计划 |
 | `ATNP/Physics/MellinDynamics.lean` | W4 | 按计划 |
+
+## 4. W2 增补（均在 `scripts/Month04MathlibSurvey.lean` 中 `#check`）
+
+| 用途 | Mathlib 声明 |
+|---|---|
+| \(L^p\) 上与保测映射复合 | `MeasureTheory.Lp.compMeasurePreserving`、`Lp.coeFn_compMeasurePreserving`、`Lp.compMeasurePreserving_id_apply`、`Lp.compMeasurePreserving_comp_apply`、`Lp.compMeasurePreservingₗᵢ` |
+| 前推测度即保测 | `Measurable.measurePreserving` |
+| 一维换元 | `MeasureTheory.lintegral_image_eq_lintegral_abs_deriv_mul` |
+| Lebesgue 平移不变 | `MeasureTheory.map_add_right_eq_self`、`MeasureTheory.measurePreserving_sub_right` |
+| unitary ↔ 线性等距同构 | `Unitary.linearIsometryEquiv`、`Unitary.star_eq_inv`、`LinearIsometry.inner_map_map` |
+| Haar 测度 | `MeasureTheory.Measure.addHaarMeasure`、`Measure.addHaarMeasure_self`、`IsUltrametricDist.isOpen_closedBall` |
+| 第 3 周预备 | `MeasureTheory.Lp.compMeasurePreserving_continuous`（强连续性的候选工具；前提待 W3 逐条核对） |
+
+Mathlib 没有现成的 \(\mathbb R_{>0}\) 上 `dx/x` 测度（只有 `Measure.volumeIoiPow`，其密度是 \(x^n\)，不是 \(x^{-1}\)），所以 W2 自建 `multHaar`。

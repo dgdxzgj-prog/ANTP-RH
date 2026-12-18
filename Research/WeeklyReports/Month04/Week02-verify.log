@@ -1,0 +1,83 @@
+commit: 9f20d552463de9988eba5b335c8055e402f12476
+== root imports
+10:import ATNP.Physics.Padic
+11:import ATNP.Physics.Adeles
+12:import ATNP.Physics.AdelicMeasure
+13:import ATNP.Physics.UnitaryDilation
+== key declarations
+99:theorem rat_product_formula {q : ℚ} (hq : q ≠ 0) :
+64:abbrev RatAdele := AdeleRing ℤ ℚ
+70:abbrev RatIdeleClassGroup := IdeleClassGroup ℤ ℚ
+92:theorem eventually_norm_finiteAdeleComponent_le_one (a : RatFiniteAdele) :
+178:theorem ratAdele_norm_algebraMap_eq_one {q : ℚ} (hq : q ≠ 0) :
+187:noncomputable def ratInfiniteAdeleEquivReal : InfiniteAdeleRing ℚ ≃+* ℝ :=
+43:noncomputable def multHaar : Measure ℝ := Measure.map Real.exp volume
+66:theorem multHaar_eq_withDensity :
+55:noncomputable def dilation (t : ℝ) : L2mult →ₗᵢ[ℂ] L2mult :=
+122:noncomputable def dilationHom : Multiplicative ℝ →* unitary (L2mult →L[ℂ] L2mult) where
+177:noncomputable def logCoordEquiv : L2mult ≃ₗᵢ[ℂ] L2line :=
+185:theorem logCoord_dilation (t : ℝ) (f : L2mult) :
+== no sorry / axiom in ATNP sources
+== build
+Build completed successfully (7917 jobs).
+root module OK
+ATNP/Physics/Padic.lean OK
+ATNP/Physics/Adeles.lean OK
+ATNP/Physics/AdelicMeasure.lean OK
+ATNP/Physics/UnitaryDilation.lean OK
+== Mathlib survey names (#check)
+survey names OK
+== axioms
+'ATNP.padicNorm_eq_one_of_not_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.finite_setOf_padicNorm_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.eventually_padicNorm_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.eventually_padicNorm_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.padicNorm_natCast_eq_inv_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.finprod_padicNorm_natCast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.padicNorm_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.rat_product_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.setOf_padicNorm_zero_ne_one_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.ratAdele_algebraMap_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.finiteAdeleComponent_algebraMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.norm_finiteAdeleComponent_algebraMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.eventually_norm_finiteAdeleComponent_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.primeIdeal_asIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.absNorm_primeIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.adicAbv_primeIdeal_natCast_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.adicAbv_primeIdeal_eq_padic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.norm_embedding_primeIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.norm_ratFiniteAdele_algebraMap_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.ratFiniteAdele_norm_algebraMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.ratAdele_norm_algebraMap_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.ratInfiniteAdeleEquivReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.ratInfiniteAdeleEquivReal_algebraMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.multHaar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.measurePreserving_exp_multHaar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.measurePreserving_log_multHaar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.multHaar_Iic_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.ae_multHaar_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.multHaar_eq_withDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.measurePreserving_mul_left_multHaar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.padicUnitBall_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.exists_padic_addHaar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.dilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.coeFn_dilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.dilation_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.dilation_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.norm_dilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.inner_dilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.dilation_neg_dilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.dilationEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.dilationUnitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.dilationUnitary_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.dilationUnitary_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.dilationUnitary_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.dilationHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.translation_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.translation_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.logCoord_expCoord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.expCoord_logCoord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.logCoordEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.logCoord_dilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.dilation_eq_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+axioms OK (52 declarations, standard three only)
