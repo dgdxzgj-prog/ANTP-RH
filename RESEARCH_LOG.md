@@ -174,3 +174,7 @@ Week03 审核 <https://chatgpt.com/s/t_6b24de0a3170819180c83d5e68994b1a> 评 **A
 ## 2026-12-18　第五个月月末独立审核与修订
 
 独立审核：第五个月最终 B+（数学 B+，Lean A，工程 A，研究边界与文档 A−），正式通过，允许冻结；第 4 周 A−，月度贡献按整体 B+ 评定。理由：一般有序乘积收敛是标准充分条件，具体 Cayley 模型恰被证明不收敛，紧集一致收敛、正则化行列式、无限张量积均未完成。按审核三项文档意见修订 `Audit/Month05.md`：自评改为 B+；\(\zeta\) 表述统一（实轴 \(\beta>1\) 的 Dirichlet 级数值与 Euler 乘积，不是解析延拓、零点结构、谱行列式或 \(\xi\)）；状态、评级与文档提交 `7a74f36` 的 CI run 50293434341。不改 Lean 代码、不改开放问题状态。第六个月不启动，先提交路线重设计计划（审核建议 A/B/C 三线分别验收）。
+
+## 2026-12-18　第六个月计划
+
+依据第六个月建议（用户粘贴）与第五月月末审核（B+，冻结）写 `第六个月开发计划.md`、`Research/MonthlyPlans/Month06.md`、第 1 周任务单。实测（`scripts/Month06MathlibSurvey.lean`）：`AddMonoidAlgebra` 无 `StarRing` 实例；`lp (fun _ : ℕ+ => ℂ) 2` 上有界算子为 `CStarRing`；`LinearPMap` 伴随 API 齐全；无部分迹、熵、无界函数演算。TauCeti（`ee9a02b7`，同工具链同 Mathlib）有乘法 `MonoidAlgebra` 星结构、`MeasureTheory.Lp` 上最大乘法算子自伴（`isSelfAdjoint_maximalMultiplication`）、部分迹、von Neumann 熵及强次可加性。由此修正建议：\(\mu_n\) 是非酉等距，不能在群代数中实现，改在正则表示 \(\ell^2(\mathbb N^\times)\) 中证明 Bost–Connes 关系（逐条手算核对 \(\mu_ne(r)\mu_n^*=\frac1n\sum_{ns=r}e(s)\)）；酉共轭自动保持关系，不计分，计分的是抽象表示在 \(\mu_n\mapsto n^{it}\mu_n\) 下封闭；自伴性按 TauCeti 路线、不计原创；\(U_t=e^{itH}\) 以 Stone 意义（生成元 \(=-H\)，第四月约定）陈述；熵只建最小接口；`ArithmeticHamiltonian.lean` 已冻结，新内容放新模块。没有新增模型代码；第 1 周未启动。
