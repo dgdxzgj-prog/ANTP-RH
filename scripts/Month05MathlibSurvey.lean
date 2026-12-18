@@ -1,0 +1,58 @@
+import Mathlib
+
+/-! Month 05 Mathlib survey: every name cited in `Research/BostConnes/Month05_Startup.md` §3.
+Run: `lake env lean scripts/Month05MathlibSurvey.lean`. -/
+
+-- ℚ/ℤ, ℕ^×, group algebra
+#check @AddCircle
+#check @AddCircle.finite_torsion
+#check @AddCircle.card_torsion_le_of_isSMulRegular
+#check @AddCircle.addOrderOf_div_of_gcd_eq_one
+#check @IsDivisibleBy
+#check @PNat
+#check @AddMonoidAlgebra
+example : {u : AddCircle (1 : ℚ) | (3 : ℕ) • u = 0}.Finite := AddCircle.finite_torsion (1 : ℚ) (by norm_num)
+
+-- C*-algebras and matrices
+#check @CStarAlgebra
+#check @CStarRing
+#check @CStarRing.norm_of_mem_unitary
+section
+open scoped Matrix.Norms.L2Operator
+example : CStarRing (Matrix (Fin 2) (Fin 2) ℂ) := inferInstance
+end
+
+-- ζ, Euler products, smooth numbers
+#check @zeta_eq_tsum_one_div_nat_cpow
+#check @zeta_nat_eq_tsum_of_gt_one
+#check @LSeries_one_eq_riemannZeta
+#check @Real.summable_nat_rpow_inv
+#check @riemannZeta_eulerProduct_tprod
+#check @riemannZeta_eulerProduct_hasProd
+#check @riemannZeta_eulerProduct
+#check @EulerProduct.summable_and_hasSum_smoothNumbers_prod_primesBelow_tsum
+#check @Nat.smoothNumbers
+#check @Nat.smoothNumbersUpTo
+#check @Nat.primesBelow
+
+-- finite-dimensional unitaries and determinants
+#check @Matrix.unitaryGroup
+#check @Matrix.mem_unitaryGroup_iff
+#check @Matrix.kronecker_mem_unitary
+#check @Matrix.det_of_mem_unitary
+#check @Matrix.det_mul
+#check @Matrix.det_diagonal
+#check @Matrix.det_kronecker
+
+-- infinite products
+#check @HasProd
+#check @Multipliable
+#check @multipliable_one_add_of_summable
+
+-- Gamma, ℓ²
+#check @Complex.Gamma
+#check @Complex.Gammaℝ
+#check @Complex.Gamma_eq_integral
+#check @Complex.GammaIntegral
+#check @lp
+#check @lp.instInnerProductSpace

@@ -146,3 +146,7 @@ Week03 审核 <https://chatgpt.com/s/t_6b24de0a3170819180c83d5e68994b1a> 评 **A
 ## 2026-12-18　第四个月月末审核与修订
 
 月末审核 <https://chatgpt.com/s/t_6b24f38fcb78819193a671be901140b4>：数学 B+，工程 B，有条件通过；单周评级不变。审核 P0 称当前 `master` 的 `ATNP.lean` 缺 `MellinDynamics`、`AdelicScaling` 导入，`verify_month04.sh` 只查六个模块。核对：远端 `master`（`d4a3bb8`）的 `ATNP.lean` blob `d403a5a` 含八个导入，最后修改于 `6a84b98`；raw 文件与 CI run 50250220329 日志都显示八个模块。审核所见与 `f0c4675`（Week03）一致，判断为旧快照，未做「恢复」修改。按 P1 加固全常量扫描：先检查八个模块已加载，逐模块计数，失败即 `throwError`；反向测试（只导入 `StoneGenerator`）报 `module not loaded` 并以 1 退出。接入 `verify_month04.sh`。提交 `3c5dcee`，CI run 50261019044 success（headSha 一致）；干净工作树日志 `Audit/logs/month04_all_constants_axioms.md`：203 个常量，非标准公理 0。P2（`MellinDynamics` 经 `StoneGenerator` 的耦合）记为后续建议。停止，等待冻结审核。
+
+## 2026-12-18　第五个月计划
+
+依据第五个月建议 <https://chatgpt.com/s/t_6b24f8b1e5c08191b6a63e9d216440c7>（正文由用户粘贴；称第四月正式验收 B+、工程 A−）写 `第五个月开发计划.md`、`Research/MonthlyPlans/Month05.md`、第 1 周任务单与启动调查 `Research/BostConnes/Month05_Startup.md`。Mathlib 实测：\(\mathbb Q/\mathbb Z\) = `AddCircle (1 : ℚ)`，挠点只有计数上界；无限 Euler 乘积已有 `riemannZeta_eulerProduct_tprod`；有限素数层 `EulerProduct.summable_and_hasSum_smoothNumbers_prod_primesBelow_tsum`；`Matrix.det_of_mem_unitary`、`Matrix.det_kronecker`（带指数）；`multipliable_one_add_of_summable` 只对交换环；矩阵 C* 结构需 `open scoped Matrix.Norms.L2Operator`。缺口：交叉积、KMS、迹类、Hilbert–Schmidt、Fredholm 行列式、无限张量积。对建议的修正：酉矩阵行列式模 1 已在 Mathlib，不计为关键定理；行列式乘积公式按模型分别陈述；非交换有序乘积收敛需自证；局部 Euler 因子比值作为 \(S_p\) 候选时必须在独立性审计中登记。调研名称 `scripts/Month05MathlibSurvey.lean` 编译通过。没有新增 Lean 模型代码；第 1 周未启动。

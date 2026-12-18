@@ -215,3 +215,7 @@ Week03 审核评 **A−**，通过并冻结。按月计划第 4 周与审核建�
 ## 第四个月月末审核修订
 
 月末审核：数学 B+，工程 B，有条件通过。P0（`master` 回退）核对后未能复现，证据写入 `Audit/Month04.md` §7.1。P1：`scripts/Month04AxiomsAll.lean` 改为检查模块已加载、逐模块计数、失败即报错，接入 `verify_month04.sh` 与 CI（`3c5dcee`，run 50261019044），日志 `Audit/logs/month04_all_constants_axioms.md`。不改 Lean 定理。等待冻结审核。
+
+## 第五个月计划
+
+第四月冻结（据建议：正式 B+，工程 A−）。按第五个月建议写计划与启动调查（项目现状、Mathlib 实测、文献清单、目录与依赖设计、第 1 周任务分解），只新增 `scripts/Month05MathlibSurvey.lean`（`#check`），没有模型代码。第 1 周等待审核同意后启动。
