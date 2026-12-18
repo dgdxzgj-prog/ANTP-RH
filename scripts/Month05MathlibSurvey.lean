@@ -79,3 +79,21 @@ end
 #check @Complex.cpow_def_of_ne_zero
 #check @Complex.norm_exp_ofReal_mul_I
 #check @Finsupp.ofSupportFinite
+
+-- Week 02: names used in `ATNP/Physics/ArithmeticHamiltonian.lean`
+#check @zeta_eq_tsum_one_div_nat_add_one_cpow
+#check @Complex.summable_one_div_nat_cpow
+#check @EulerProduct.summable_and_hasSum_factoredNumbers_prod_filter_prime_geometric
+#check @EulerProduct.summable_and_hasSum_smoothNumbers_prod_primesBelow_geometric
+#check @Nat.mem_smoothNumbers_of_lt
+#check @hasSum_subtype_iff_indicator
+#check @sum_le_hasSum
+#check @hasSum_le
+#check @Matrix.exp_diagonal
+#check @Pi.coe_exp
+#check @Real.exp_eq_exp_ℝ
+#check @memℓp_gen_iff
+#check @lp.norm_eq_tsum_rpow
+#check @tendsto_tsum_of_dominated_convergence
+#check @Real.continuous_rpow_const
+#check @Complex.zero_le_real

@@ -7,6 +7,7 @@ echo "commit: $(git rev-parse HEAD 2>/dev/null || echo unknown)"
 
 echo "== root imports"
 grep -n "^import ATNP.Physics.BostConnes$" ATNP.lean
+grep -n "^import ATNP.Physics.ArithmeticHamiltonian$" ATNP.lean
 
 echo "== key declarations"
 grep -n "^def ratCircleAction " ATNP/Physics/BostConnes.lean
@@ -23,9 +24,26 @@ grep -n "^theorem bcEvolution_add " ATNP/Physics/BostConnes.lean
 grep -n "^theorem phase_bcEnergy_eq_cpow " ATNP/Physics/BostConnes.lean
 grep -n "^noncomputable def diagEvolution " ATNP/Physics/BostConnes.lean
 
+grep -n "^noncomputable def partitionFn " ATNP/Physics/ArithmeticHamiltonian.lean
+grep -n "^theorem tendsto_partitionFn_riemannZeta " ATNP/Physics/ArithmeticHamiltonian.lean
+grep -n "^theorem hasSum_factoredNumbers_eulerFactor " ATNP/Physics/ArithmeticHamiltonian.lean
+grep -n "^theorem partitionFn_le_eulerProduct " ATNP/Physics/ArithmeticHamiltonian.lean
+grep -n "^theorem eulerProduct_le_tsum " ATNP/Physics/ArithmeticHamiltonian.lean
+grep -n "^theorem exp_neg_smul_truncEnergy " ATNP/Physics/ArithmeticHamiltonian.lean
+grep -n "^noncomputable def gibbsState " ATNP/Physics/ArithmeticHamiltonian.lean
+grep -n "^theorem gibbsState_conjTranspose_mul_self_nonneg " ATNP/Physics/ArithmeticHamiltonian.lean
+grep -n "^theorem gibbsState_kms " ATNP/Physics/ArithmeticHamiltonian.lean
+grep -n "^noncomputable def diagUnitary " ATNP/Physics/ArithmeticHamiltonian.lean
+grep -n "^theorem continuous_diagUnitary_apply " ATNP/Physics/ArithmeticHamiltonian.lean
+
 echo "== no zeta in the Bost–Connes skeleton"
 if grep -nE "riemannZeta|NumberTheory\.LSeries|ZetaFunction" ATNP/Physics/BostConnes.lean; then
   echo "FAIL: zeta referenced in BostConnes.lean"; exit 1
+fi
+
+echo "== zeta in ArithmeticHamiltonian only at real β > 1 (no zeros, no spectrum)"
+if grep -nE "riemannZetaZeros|nontrivialZero|ZeroSum|spectrum" ATNP/Physics/ArithmeticHamiltonian.lean; then
+  echo "FAIL: zeros or spectrum referenced in ArithmeticHamiltonian.lean"; exit 1
 fi
 
 echo "== no sorry / axiom in ATNP sources"
@@ -37,7 +55,7 @@ echo "== build"
 lake build
 lake env lean ATNP.lean
 echo "root module OK"
-for f in ATNP/Physics/BostConnes.lean; do
+for f in ATNP/Physics/BostConnes.lean ATNP/Physics/ArithmeticHamiltonian.lean; do
   lake env lean "$f"
   echo "$f OK"
 done
@@ -62,7 +80,7 @@ echo "axioms OK ($n_std declarations, standard three only)"
 echo "== all constants of the Month 05 modules (collectAxioms)"
 all="$(lake env lean scripts/Month05AxiomsAll.lean)"
 echo "$all"
-for m in BostConnes; do
+for m in BostConnes ArithmeticHamiltonian; do
   grep -q "module ATNP.Physics.$m: [1-9][0-9]* constants" <<<"$all" || { echo "FAIL: no constants scanned for $m"; exit 1; }
 done
 grep -q "with non-standard axioms: 0$" <<<"$all" || { echo "FAIL: non-standard axioms in Month 05 constants"; exit 1; }

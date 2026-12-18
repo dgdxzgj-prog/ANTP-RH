@@ -23,8 +23,10 @@ convention) and `ℕ^× = ℕ+`.
    `ncard_fiber`: every fibre `{s | n • s = r}` has exactly `n` points.
 3. **Hecke idempotents in `ℂ[ℚ/ℤ]`.** `heckeProj n = (1/n) ∑_{n s = 0} e(s)` in
    `AddMonoidAlgebra ℂ RatCircle`; `heckeProj_mul_self` (idempotent) and `heckeProj_mul`
-   (`π_m π_n = π_{lcm m n}`). In the Bost–Connes algebra `π_n = μ_n μ_n^*`; that algebra is
-   **not** constructed here (no crossed product, no `μ_n`).
+   (`π_m π_n = π_{lcm m n}`). These are **algebraic** idempotents of the complex group algebra:
+   no star structure, Hilbert-space representation, or orthogonality is used, so `heckeProj n`
+   is not claimed to be an orthogonal projection. In the Bost–Connes algebra `π_n = μ_n μ_n^*`;
+   that algebra is **not** constructed here (no crossed product, no `μ_n`).
 4. **Energy.** `arithEnergy n = log n`, additive on products (`arithEnergy_mul`). This is a
    function on `ℕ+`, not an operator.
 5. **Coefficient-level time evolution.** `bcEvolution t` multiplies the coefficient at
@@ -220,7 +222,8 @@ open AddMonoidAlgebra
 noncomputable def heckeSum (n : ℕ+) : AddMonoidAlgebra ℂ RatCircle :=
   ∑ s ∈ torsionFinset n, single s 1
 
-/-- `π_n = (1/n) ∑_{n s = 0} e(s)` in `ℂ[ℚ/ℤ]`. -/
+/-- `π_n = (1/n) ∑_{n s = 0} e(s)` in `ℂ[ℚ/ℤ]`: an algebraic (Hecke-type) idempotent, not an
+orthogonal projection on a Hilbert space. -/
 noncomputable def heckeProj (n : ℕ+) : AddMonoidAlgebra ℂ RatCircle :=
   ((n : ℂ)⁻¹) • heckeSum n
 
@@ -419,6 +422,8 @@ theorem phase_bcEnergy_eq_cpow (t : ℝ) (n m : ℕ+) (r : RatCircle) :
 noncomputable def diagEvolution (t : ℝ) : (ℕ+ →₀ ℂ) →ₗ[ℂ] (ℕ+ →₀ ℂ) :=
   phaseEvolution arithEnergy t
 
+/-- The finite sum `∑ |f n|²` is preserved on finitely supported `f`. This is not unitarity on
+`ℓ²(ℕ+)`; that is `ATNP/Physics/ArithmeticHamiltonian.lean :: diagUnitary`. -/
 theorem diagEvolution_norm (t : ℝ) (f : ℕ+ →₀ ℂ) :
     ∑ n ∈ (diagEvolution t f).support, ‖diagEvolution t f n‖ ^ 2 =
       ∑ n ∈ f.support, ‖f n‖ ^ 2 :=

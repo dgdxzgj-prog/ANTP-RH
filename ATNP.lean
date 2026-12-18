@@ -16,6 +16,7 @@ import ATNP.Physics.StoneGenerator
 import ATNP.Physics.MellinDynamics
 import ATNP.Physics.AdelicScaling
 import ATNP.Physics.BostConnes
+import ATNP.Physics.ArithmeticHamiltonian
 import ATNP.Weil.TestFunctions
 import ATNP.Weil.MellinTransform
 import ATNP.Weil.QuadraticForm
@@ -35,5 +36,7 @@ The Weil imports do not assert positivity, the Riemann Hypothesis, or the explic
 The Month 04 adelic imports do not define the adele class space `𝔸_ℚ / ℚ^×` or any measure on it;
 the unitary dilation group lives on `L²((0, ∞), dx/x)` only.
 The Month 05 `BostConnes` import is the algebraic layer only: it does not construct the
-Bost–Connes C*-algebra, a crossed product, or KMS states.
+Bost–Connes C*-algebra, a crossed product, or KMS states. `ArithmeticHamiltonian` has the
+truncated Hamiltonian, `Z_N(β) → ζ(β)` for real `β > 1` only, and a bounded unitary group on
+`ℓ²(ℕ+)`; no unbounded Hamiltonian and nothing about zeros of `ζ`.
 -/
