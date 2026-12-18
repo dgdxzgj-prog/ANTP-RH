@@ -77,3 +77,27 @@ TauCeti has one for multiplicative `MonoidAlgebra` only
 #check @ATNP.piTensor_mem_unitary
 #check @ATNP.det_localS
 #check @ATNP.tendsto_localS_criticalLine
+
+/- Week 01 additions (names actually used in `ATNP/Physics/BostConnesAlgebra.lean`).
+`tsum_comp_le_tsum_of_injective` above is for complete lattices (e.g. `ℝ≥0∞`); on `ℝ` the
+comparison used is `Summable.tsum_le_tsum_of_inj`. The character of `ℚ/ℤ` is not
+`AddCircle.toCircle` (that is for `AddCircle (T : ℝ)`); it is built by `Function.Periodic.lift`. -/
+#check @AddMonoidAlgebra.induction_linear
+#check @AddMonoidAlgebra.lift_single
+#check @Finsupp.equivMapDomain
+#check @Function.Periodic.lift
+#check @Circle.exp_eq_one
+#check @Circle.coe_inv_eq_conj
+#check @Circle.coe_eq_one
+#check @Function.Injective.extend_apply
+#check @Function.extend_apply'
+#check @summable_extend_zero
+#check @tsum_extend_zero
+#check @Summable.tsum_le_tsum_of_inj
+#check @Summable.comp_injective
+#check @lp.norm_eq_tsum_rpow
+#check @RCLike.inner_apply'
+#check @ContinuousLinearMap.eq_adjoint_iff
+#check @ContinuousLinearMap.star_eq_adjoint
+#check @mul_apply_eq_comp
+#check @addOrderOf_dvd_of_nsmul_eq_zero

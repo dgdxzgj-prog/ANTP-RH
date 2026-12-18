@@ -21,6 +21,7 @@ import ATNP.Physics.LocalScattering
 import ATNP.Physics.PrimeScattering
 import ATNP.Physics.GlobalScattering
 import ATNP.Physics.ArchimedeanChannel
+import ATNP.Physics.BostConnesAlgebra
 import ATNP.Weil.TestFunctions
 import ATNP.Weil.MellinTransform
 import ATNP.Weil.QuadraticForm
@@ -35,7 +36,7 @@ import ATNP.Weil.HilbertRepresentation
 /-!
 # ATNP
 
-Root import for the month-1–5 library.
+Root import for the month-1–6 library.
 The Weil imports do not assert positivity, the Riemann Hypothesis, or the explicit formula.
 The Month 04 adelic imports do not define the adele class space `𝔸_ℚ / ℚ^×` or any measure on it;
 the unitary dilation group lives on `L²((0, ∞), dx/x)` only.
@@ -49,4 +50,7 @@ two finite combinations (ordered product on one space; tensor product). No `ζ`,
 infinite products. `GlobalScattering` has the ordered-product convergence theorem and the proof
 that the Week 3 Cayley product diverges on the critical line; `ArchimedeanChannel` computes the
 Gaussian local integral to `Γ_ℝ` (the Gaussian is an input). No regularized determinant.
+The Month 06 `BostConnesAlgebra` import has the star structure on `ℂ[ℚ/ℤ]` and the Bost–Connes
+relations in the regular representation on `ℓ²(ℕ+)` only: not the universal C*-algebra,
+faithfulness not stated, no time evolution or KMS state.
 -/
