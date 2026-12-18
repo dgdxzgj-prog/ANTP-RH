@@ -56,3 +56,26 @@ end
 #check @Complex.GammaIntegral
 #check @lp
 #check @lp.instInnerProductSpace
+
+-- Week 01 (W1-T0): names used in `ATNP/Physics/BostConnes.lean`
+#check @DistribMulAction.toAddMonoidEnd
+#check @PNat.coeMonoidHom
+#check @AddCircle.nsmul_eq_zero_iff
+#check @AddCircle.addOrderOf_period_div
+#check @AddCircle.coe_eq_zero_iff
+#check @Nat.card_zmultiples
+#check @addOrderOf_dvd_iff_nsmul_eq_zero
+#check @Set.ncard_image_of_injective
+#check @Set.ncard_eq_toFinset_card
+#check @AddMonoidAlgebra.single_mul_single
+#check @Finset.sum_fiberwise_of_maps_to
+#check @Finset.card_nbij'
+#check @Finset.sum_equiv
+#check @PNat.gcd_coe
+#check @PNat.lcm_coe
+#check @Nat.gcd_mul_lcm
+#check @Nat.coprime_div_gcd_div_gcd
+#check @Nat.gcd_eq_gcd_ab
+#check @Complex.cpow_def_of_ne_zero
+#check @Complex.norm_exp_ofReal_mul_I
+#check @Finsupp.ofSupportFinite

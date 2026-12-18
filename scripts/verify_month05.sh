@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+# Tip-bound verification for Month 05. Prints the commit it checked; fails on any mismatch.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+echo "commit: $(git rev-parse HEAD 2>/dev/null || echo unknown)"
+
+echo "== root imports"
+grep -n "^import ATNP.Physics.BostConnes$" ATNP.lean
+
+echo "== key declarations"
+grep -n "^def ratCircleAction " ATNP/Physics/BostConnes.lean
+grep -n "^theorem natCard_torsion " ATNP/Physics/BostConnes.lean
+grep -n "^theorem ncard_torsion " ATNP/Physics/BostConnes.lean
+grep -n "^theorem ncard_fiber " ATNP/Physics/BostConnes.lean
+grep -n "^noncomputable def heckeProj " ATNP/Physics/BostConnes.lean
+grep -n "^theorem heckeProj_mul_self " ATNP/Physics/BostConnes.lean
+grep -n "^theorem heckeProj_mul " ATNP/Physics/BostConnes.lean
+grep -n "^noncomputable def arithEnergy " ATNP/Physics/BostConnes.lean
+grep -n "^theorem arithEnergy_mul " ATNP/Physics/BostConnes.lean
+grep -n "^noncomputable def bcEvolution " ATNP/Physics/BostConnes.lean
+grep -n "^theorem bcEvolution_add " ATNP/Physics/BostConnes.lean
+grep -n "^theorem phase_bcEnergy_eq_cpow " ATNP/Physics/BostConnes.lean
+grep -n "^noncomputable def diagEvolution " ATNP/Physics/BostConnes.lean
+
+echo "== no zeta in the Bost–Connes skeleton"
+if grep -nE "riemannZeta|NumberTheory\.LSeries|ZetaFunction" ATNP/Physics/BostConnes.lean; then
+  echo "FAIL: zeta referenced in BostConnes.lean"; exit 1
+fi
+
+echo "== no sorry / axiom in ATNP sources"
+if grep -rnE "\bsorry\b|^axiom " ATNP ATNP.lean; then
+  echo "FAIL: sorry or axiom found"; exit 1
+fi
+
+echo "== build"
+lake build
+lake env lean ATNP.lean
+echo "root module OK"
+for f in ATNP/Physics/BostConnes.lean; do
+  lake env lean "$f"
+  echo "$f OK"
+done
+
+echo "== Mathlib survey names (#check)"
+lake env lean scripts/Month05MathlibSurvey.lean > /dev/null
+echo "survey names OK"
+
+echo "== axioms"
+out="$(lake env lean scripts/Month05Axioms.lean)"
+echo "$out"
+# Lean wraps long lines; flatten before counting.
+flat="$(tr '\n' ' ' <<<"$out" | tr -s ' ')"
+n_total="$(grep -o "depends on axioms" <<<"$flat" | wc -l)"
+n_std="$(grep -o "depends on axioms: \[propext, Classical.choice, Quot.sound\]" <<<"$flat" | wc -l)"
+n_expected="$(grep -c "^#print axioms" scripts/Month05Axioms.lean)"
+if [[ "$n_total" -ne "$n_expected" ]] || [[ "$n_total" -ne "$n_std" ]] || grep -q "sorryAx" <<<"$out"; then
+  echo "FAIL: non-standard axioms or missing declarations ($n_std/$n_total/$n_expected)"; exit 1
+fi
+echo "axioms OK ($n_std declarations, standard three only)"
+
+echo "== all constants of the Month 05 modules (collectAxioms)"
+all="$(lake env lean scripts/Month05AxiomsAll.lean)"
+echo "$all"
+for m in BostConnes; do
+  grep -q "module ATNP.Physics.$m: [1-9][0-9]* constants" <<<"$all" || { echo "FAIL: no constants scanned for $m"; exit 1; }
+done
+grep -q "with non-standard axioms: 0$" <<<"$all" || { echo "FAIL: non-standard axioms in Month 05 constants"; exit 1; }
+echo "all-constants axioms OK"
