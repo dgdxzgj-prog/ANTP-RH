@@ -118,3 +118,24 @@ end
 #check @List.norm_prod
 #check @Finset.prod_univ_sum
 #check @Matrix.det_kronecker
+
+-- Week 04: names used in `GlobalScattering.lean`, `ArchimedeanChannel.lean`
+#check @cauchySeq_of_dist_le_of_summable
+#check @cauchySeq_tendsto_of_complete
+#check @CStarRing.norm_of_mem_unitary
+#check @CStarRing.norm_one
+#check @isClosed_unitary
+#check @Matrix.norm_apply_le_l2_opNorm
+#check @Nat.nth_strictMono
+#check @Nat.infinite_setOfPred_prime
+#check @Nat.prime_nth_prime
+#check @not_summable_one_div_on_primes
+#check @Real.log_le_rpow_div
+#check @Real.tendsto_log_atTop
+#check @mellin_comp_rpow
+#check @mellin_comp_mul_left
+#check @Complex.GammaIntegral_eq_mellin
+#check @Complex.Gamma_eq_integral
+#check @Complex.Gammaℝ
+#check @Complex.Gammaℝ_ne_zero_of_re_pos
+#check @integral_conj

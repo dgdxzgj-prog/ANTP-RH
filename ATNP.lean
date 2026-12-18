@@ -19,6 +19,8 @@ import ATNP.Physics.BostConnes
 import ATNP.Physics.ArithmeticHamiltonian
 import ATNP.Physics.LocalScattering
 import ATNP.Physics.PrimeScattering
+import ATNP.Physics.GlobalScattering
+import ATNP.Physics.ArchimedeanChannel
 import ATNP.Weil.TestFunctions
 import ATNP.Weil.MellinTransform
 import ATNP.Weil.QuadraticForm
@@ -44,5 +46,7 @@ truncated Hamiltonian, `Z_N(β) → ζ(β)` for real `β > 1` only, and a bounde
 `LocalScattering` / `PrimeScattering` are finite-dimensional: local `2 × 2` Cayley channels built
 from `log p` (no Euler factor), a scalar channel that *inputs* local Euler factors (labelled), and
 two finite combinations (ordered product on one space; tensor product). No `ζ`, `ξ`, zeros or
-infinite products.
+infinite products. `GlobalScattering` has the ordered-product convergence theorem and the proof
+that the Week 3 Cayley product diverges on the critical line; `ArchimedeanChannel` computes the
+Gaussian local integral to `Γ_ℝ` (the Gaussian is an input). No regularized determinant.
 -/

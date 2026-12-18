@@ -158,3 +158,35 @@ import ATNP
 #print axioms ATNP.localSchemeB_mem_unitary
 #print axioms ATNP.det_localS_kronecker
 #print axioms ATNP.norm_eulerRatioProduct_criticalLine
+
+-- Week 04 (GlobalScattering)
+#print axioms ATNP.orderedProd_zero
+#print axioms ATNP.orderedProd_succ
+#print axioms ATNP.cauchySeq_orderedProd
+#print axioms ATNP.exists_tendsto_orderedProd
+#print axioms ATNP.orderedProd_mem_unitary
+#print axioms ATNP.tendsto_orderedProd_unitary
+#print axioms ATNP.norm_cayleyS_sub_one_le
+#print axioms ATNP.tendsto_orderedProd_cayleyS
+#print axioms ATNP.primesUpTo_succ
+#print axioms ATNP.schemeA_prime
+#print axioms ATNP.cayleyDen_pos
+#print axioms ATNP.localS_criticalLine
+#print axioms ATNP.tendsto_cayleyDen_atTop
+#print axioms ATNP.tendsto_cayley_diag
+#print axioms ATNP.tendsto_cayley_offDiag
+#print axioms ATNP.tendsto_cayley_phase
+#print axioms ATNP.tendsto_localS_criticalLine
+#print axioms ATNP.not_tendsto_localSchemeA
+#print axioms ATNP.norm_localS_criticalLine_zero_one
+#print axioms ATNP.cayleyDen_log_le
+#print axioms ATNP.not_summable_localS_zero_one
+#print axioms ATNP.not_summable_diagonal_mul_localS
+#print axioms ATNP.not_summable_norm_diagonal_mul_localS_sub_one
+
+-- Week 04 (ArchimedeanChannel)
+#print axioms ATNP.archZeta_eq_Gammaℝ
+#print axioms ATNP.archZeta_conj
+#print axioms ATNP.norm_archS_criticalLine
+#print axioms ATNP.archS_eq_Gammaℝ_div
+#print axioms ATNP.norm_archS_mul_eulerRatioProduct

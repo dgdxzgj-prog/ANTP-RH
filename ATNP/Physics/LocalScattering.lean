@@ -13,6 +13,9 @@ public import Mathlib.Tactic.Module
 /-!
 # Local scattering channels (Month 05 · Week 03)
 
+Finite-dimensional scattering-matrix *models*: no scattering pair `(H, H₀)`, wave operators or
+asymptotic completeness are constructed.
+
 Notation: `s = 1/2 + z`; the critical line is `z ∈ iℝ` (`criticalLine t = 1/2 + it`).
 
 1. **Scalar channel (input disclosed).** `eulerRatio p s = (1 - p^{-s}) / (1 - p^{-(1-s)})`.
@@ -31,8 +34,8 @@ Notation: `s = 1/2 + z`; the critical line is `z ∈ iℝ` (`criticalLine t = 1/
    carries no arithmetic information. Different primes give non-commuting matrices off `s = 1/2`
    (`localS_mul_ne`), so global products must be ordered.
 
-No `ζ`, `ξ` or zeros enter, and nothing is said about spectra. The scalar channel is the only place where local Euler
-factors appear, and it is labelled as input.
+No `ζ`, `ξ` or zeros enter, and nothing is said about spectra. The scalar channel is the only
+place where local Euler factors appear, and it is labelled as input.
 -/
 
 namespace ATNP

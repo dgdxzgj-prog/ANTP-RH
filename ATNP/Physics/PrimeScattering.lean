@@ -24,6 +24,10 @@ public import Mathlib.LinearAlgebra.Matrix.Kronecker
    finite product of local Euler factor ratios put in by hand, and no identity with `ζ` is claimed.
 
 `S_∞` is a free parameter here; a concrete archimedean channel is Week 4.
+
+The two schemes are different structures and do not substitute for each other: tensoring in
+scheme B does not remove the non-commutativity of scheme A, and their limits (if any) would live on
+different spaces.
 -/
 
 namespace ATNP
