@@ -1,6 +1,6 @@
 # Month 04 · 阿代尔动力学数学笔记
 
-本文件按周增补。§1 对应 W1（局部 \(p\)-进数与阿代尔环），§2 对应 W2，§3 对应 W3。Lean 引用格式为 `文件路径 :: 声明名`。
+本文件按周增补。§1 对应 W1（局部 \(p\)-进数与阿代尔环），§2 对应 W2，§3 对应 W3，§4 对应 W4。Lean 引用格式为 `文件路径 :: 声明名`。
 
 ## §1 局部 \(p\)-进数与 \(\mathbb Q\) 的阿代尔环
 
@@ -215,3 +215,60 @@ D(H)=\Big\{v:\ \lim_{t\to0,\,t\ne0}\frac{U_tv-v}{t}\ \text{存在}\Big\},\qquad 
 - **形式生成元** \(-i\,d/du\)（乘法坐标下 \(-i\,x\,d/dx\)）：一个微分表达式，没有指定定义域。本仓库**没有**证明 \(C_c^\infty(\mathbb R)\subseteq D(H)\)，也没有证明在其上 \(H=-i\,d/du\)；期望的 \(D(H)=H^1(\mathbb R)\) 未证（P19）。
 - **生成元** `translationGroup.generator`、`dilationGroup.generator`：上面定义的 `LinearPMap`，对称性已证。
 - **自伴生成元**：Stone 定理断言上述生成元稠定且自伴。Mathlib `v4.37.0` 没有 Stone 定理；本周只把这一结论写成**未证**的 `Prop` `ATNP/Physics/StoneGenerator.lean :: StronglyContinuousUnitaryGroup.StoneGeneratorStatement`（\(D(H)\) 稠密 \(\wedge\) `IsSelfAdjoint H`）。它不是公理，也没有对任何群证明；唯一用到它的定理 `generator_isClosed_of_stone` 把它作为显式假设。\(U_t=e^{-itH}\) 需要无界自伴算子的函数演算，Mathlib 没有，因此不写陈述（P18）。
+
+**Week03 审核后澄清（W4）。** 已证的只有**对称性** `LinearPMap.IsFormalAdjoint H H`：\(\langle Hv,w\rangle=\langle v,Hw\rangle\)，\(v,w\in D(H)\)。下面三步都**未证**，且依次依赖：
+
+1. \(D(H)\) 稠密；
+2. \(H\subseteq H^*\)：由对称性经 Mathlib `LinearPMap.IsFormalAdjoint.le_adjoint` 得到，但该定理的前提就是第 1 步的稠密性。在稠密性之前，`LinearPMap.adjoint` 取垃圾值，\(H\subseteq H^*\) 不能陈述为已证；
+3. \(D(H^*)\subseteq D(H)\)，从而 \(H=H^*\)（自伴）。
+
+对称不能代替自伴。具体定义域 \(D(H)=H^1(\mathbb R)\)、\(H\varphi=-i\varphi'\) 是另一项独立任务（P19）。\(U_t=e^{-itH}\) 需要无界函数演算，是 Mathlib 缺口（P20）；`StoneGeneratorStatement` 只含「稠定 ∧ 自伴」，不能称为「Stone 定理已形式化」。
+
+## §4 Mellin–Fourier 桥接与阿代尔作用分层（W4）
+
+### 4.1 约定
+
+\((U_tf)(x)=f(e^{-t}x)\)，\((T_t\varphi)(u)=\varphi(u-t)\)，\(Vf=f\circ\exp\)。Mathlib：\(\mathcal F\varphi(\xi)=\int_{\mathbb R}e^{-2\pi iu\xi}\varphi(u)\,du\)（`Real.fourier_real_eq`，`Real.fourierChar_apply`），\(\mathcal Mf(s)=\int_0^\infty x^{s-1}f(x)\,dx\)。两者都是对任意 \(f:\mathbb R\to\mathbb C\) 定义的 Bochner 积分，积分不存在时值为 \(0\)。下面的恒等式都来自换元，两边同时存在或同时为 \(0\)，所以**不带可积性假设**。它们是函数层面的恒等式，不是 `Lp.fourierTransformₗᵢ` 上的算子等式。
+
+### 4.2 缩放 ↔ 相位乘法
+
+\[
+\mathcal M(U_tf)(s)=\int_0^\infty x^{s-1}f(e^{-t}x)\,dx\overset{y=e^{-t}x}{=}(e^{-t})^{-s}\mathcal Mf(s)=e^{ts}\,\mathcal Mf(s).
+\]
+在 \(s=i\tau\) 上因子是 \(e^{it\tau}\)，模为 1；在 \(\operatorname{Re}s=\sigma\) 上模为 \(e^{t\sigma}\)，只有 \(\sigma=0\) 时是相位。
+
+Lean：`ATNP/Physics/MellinDynamics.lean :: mellin_dilation`、`mellin_dilation_imagAxis`、`norm_mellin_dilation_imagAxis`（Mathlib `mellin_comp_mul_left`）。
+
+### 4.3 \(\operatorname{Re}s=0\) 上 Mellin = 对数坐标 Fourier
+
+Mathlib `mellin_eq_fourier`：\(\mathcal Mf(s)=\mathcal F\big(u\mapsto e^{-\sigma u}f(e^{-u})\big)\big(\tfrac{\operatorname{Im}s}{2\pi}\big)\)。取 \(s=i\tau\) 并作反射 \(u\mapsto-u\)：
+\[
+\mathcal Mf(i\tau)=\mathcal F\big(u\mapsto f(e^{-u})\big)\!\left(\tfrac{\tau}{2\pi}\right)=\mathcal F(Vf)\!\left(-\tfrac{\tau}{2\pi}\right).
+\]
+平移：\(\mathcal F(T_t\varphi)(\xi)=e^{-2\pi it\xi}\mathcal F\varphi(\xi)\)（Lebesgue 平移不变，`MeasureTheory.integral_add_right_eq_self`）。
+
+Lean：`ATNP/Physics/MellinDynamics.lean :: mellin_imagAxis_eq_fourier`、`fourier_comp_neg`、`mellin_imagAxis_eq_fourier_logCoord`、`fourier_translate`、`norm_fourier_translate`。
+
+**一致性核对。** \((U_tf)\circ\exp=(Vf)(\cdot-t)\)，所以 \(\mathcal M(U_tf)(i\tau)=e^{-2\pi it(-\tau/2\pi)}\mathcal F(Vf)(-\tau/2\pi)=e^{it\tau}\mathcal Mf(i\tau)\)，与 4.2 一致。
+
+**形式对应，不是定理。** \(e^{-2\pi it\xi}=e^{-it(2\pi\xi)}\) 与 \(U_t=e^{-itH}\) 对照，形式上 \(H\leftrightarrow2\pi\xi\)；在 Mellin 变量 \(\xi=-\tau/2\pi\) 下 \(H\leftrightarrow-\tau\)。把它变成定理需要：\(L^2\) 层面 Fourier 酉共轭（P21），以及生成元与乘法算子相等（P18）。
+
+### 4.4 临界线扭转
+
+\[
+\mathcal M(x^{1/2}f)(i\tau)=\mathcal Mf(\tfrac12+i\tau),\qquad
+\int_0^\infty|x^{1/2}f(x)|^2\,\frac{dx}{x}=\int_0^\infty|f(x)|^2\,dx .
+\]
+Lean：`ATNP/Physics/MellinDynamics.lean :: mellin_sqrt_twist`（Mathlib `mellin_cpow_smul`）、`lintegral_sqrt_twist`（`multHaar_eq_withDensity` + `lintegral_withDensity_eq_lintegral_mul`；对可测 \(f\)，以 \(\int^-\) 陈述，两边可同为 \(\infty\)）。
+
+所以 \(f\mapsto x^{1/2}f\) 把 \(L^2((0,\infty),dx)\) 等距地送到 \(L^2((0,\infty),dx/x)\)，并把 \(\operatorname{Re}s=\tfrac12\) 上的 Mellin 值搬到 \(\operatorname{Re}s=0\)。这是变换恒等式，与 \(\zeta\) 的零点、算子的谱、RH 无关。
+
+### 4.5 阿代尔作用的三层
+
+| 层 | 对象 | 状态 |
+|---|---|---|
+| 1 | \(\mathbb A_{\mathbb Q}\) 上 \(\mathrm{scale}_c(a)=(c,1,1,\dots)\cdot a\)：实分量乘 \(c\)，\(p\)-进分量不变；\(\mathrm{scale}_1=\mathrm{id}\)，\(\mathrm{scale}_{cd}=\mathrm{scale}_c\circ\mathrm{scale}_d\) | 已构造、已证：`ATNP/Physics/AdelicScaling.lean :: adeleScale`、`adeleScale_fst`、`adeleScale_snd`、`adeleScale_one`、`adeleScale_mul` |
+| 2 | 与对角 \(\mathbb Q\) 作用交换：\(\mathrm{scale}_c(q\cdot a)=q\cdot\mathrm{scale}_c(a)\)；\(\mathbb Q^\times\)-轨道送到轨道 | 已证：`adeleScale_smul`、`adeleScale_orbit`。这是作用下降到集合 \(\mathbb A_{\mathbb Q}/\mathbb Q^\times\) 的条件；商本身未构造 |
+| 3 | 商上的拓扑、测度、\(L^2\)、幺正表示 | 未做（P14、P15、P17） |
+
+第 1 层用 \(c\in\mathbb R\) 的乘法幺半群；\(c=0\) 时不是可逆作用，可逆的部分是 \(c\in\mathbb R^\times\)。本仓库没有证明 `adeleScale` 保测或保测度类（\(\mathbb A_{\mathbb Q}\) 上尚无测度），也没有定理把它和 \(L^2((0,\infty),dx/x)\) 上的 `dilation` 联系起来。

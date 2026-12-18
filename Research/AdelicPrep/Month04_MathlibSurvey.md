@@ -112,3 +112,26 @@ Mathlib 没有现成的 \(\mathbb R_{>0}\) 上 `dx/x` 测度（只有 `Measure.v
 `#synth` 实测（`volume : Measure ℝ`）：`InnerRegularCompactLTTop` ← `Measure.Regular.instInnerRegularCompactLTTop`；`Regular` ← `Measure.Regular.of_sigmaCompactSpace_of_isLocallyFiniteMeasure`；`IsLocallyFiniteMeasure` ← `Real.locallyFinite_volume`；`R1Space ℝ` ← `instR1Space`；`BorelSpace ℝ` ← `Real.borelSpace`。
 
 **Stone 缺口复核（W3）。** 在 Mathlib 源码中检索 `StronglyContinuous`、`C0Semigroup`、`infinitesimal generator`、`Stone's theorem`、`OneParameter`：无命中。Mathlib 没有强连续半群 / 酉群及其生成元的理论，也没有无界自伴算子的函数演算。本仓库的 `ATNP/Physics/UnitaryFlow.lean` 只处理有限维矩阵（生成元有界），与本周无界生成元不重复。
+
+## 6. W4：Mellin–Fourier 与 \(L^2\) Fourier（均在 `scripts/Month04MathlibSurvey.lean` 中 `#check`）
+
+文件路径相对于 `.lake/packages/mathlib/`。假设照抄声明签名。
+
+| 声明 | 文件 | 假设 | 结论 | 本周用法 |
+|---|---|---|---|---|
+| `mellin_comp_mul_left` | `Mathlib/Analysis/MellinTransform.lean` | `0 < a` | `mellin (fun t => f (a * t)) s = (a : ℂ) ^ (-s) • mellin f s` | `mellin_dilation`（\(a=e^{-t}\)） |
+| `mellin_cpow_smul` | 同上 | — | `mellin (fun t => (t : ℂ) ^ a • f t) s = mellin f (s + a)` | `mellin_sqrt_twist`（\(a=1/2\)） |
+| `mellin_eq_fourier` | `Mathlib/Analysis/MellinInversion.lean` | — | `mellin f s = 𝓕 (fun u => Real.exp (-s.re * u) • f (Real.exp (-u))) (s.im / (2 * π))` | `mellin_imagAxis_eq_fourier`（\(\operatorname{Re}s=0\)） |
+| `Real.fourier_real_eq` | `Mathlib/Analysis/Fourier/FourierTransform.lean` | — | `𝓕 f w = ∫ v, 𝐞 (-(v * w)) • f v` | `fourier_comp_neg`、`fourier_translate` |
+| `Real.fourierChar_apply` | `Mathlib/Analysis/Complex/Circle.lean` | — | `𝐞 x = Complex.exp (↑(2 * π * x) * Complex.I)` | 核 \(e^{-2\pi iu\xi}\) 的符号 |
+| `MeasureTheory.integral_add_right_eq_self` | `Mathlib/MeasureTheory/Group/Integral.lean`（`integral_mul_right_eq_self` 的 `to_additive`） | `IsAddRightInvariant μ` | `∫ x, f (x + g) ∂μ = ∫ x, f x ∂μ` | `fourier_translate` |
+| `MeasureTheory.integral_neg_eq_self` | 同上（`integral_inv_eq_self` 的 `to_additive`） | `IsNegInvariant μ` | `∫ x, f (-x) ∂μ = ∫ x, f x ∂μ` | `fourier_comp_neg` |
+| `Complex.norm_exp_ofReal_mul_I` | `Mathlib/Analysis/Complex/Trigonometric.lean` | — | `‖exp (x * I)‖ = 1` | 相位模为 1 的 Checks |
+| `MeasureTheory.lintegral_withDensity_eq_lintegral_mul` | `Mathlib/MeasureTheory/Measure/WithDensity.lean` | `f`、`g` 可测（`ℝ≥0∞` 值） | `∫⁻ g ∂(μ.withDensity f) = ∫⁻ f * g ∂μ` | `lintegral_sqrt_twist` |
+| `MeasureTheory.Lp.fourierTransformₗᵢ` | `Mathlib/Analysis/Fourier/LpSpace.lean` | `InnerProductSpace ℝ E`、`FiniteDimensional ℝ E` 等 | \(L^2\) 上 Fourier 变换是线性等距同构 | **未用**；P21 的候选工具 |
+| `SchwartzMap.toLp_fourier_eq` | 同上 | — | `𝓕 (f.toLp 2) = (𝓕 f).toLp 2` | **未用**；P21：在 Schwartz 函数上把 \(L^2\) Fourier 化为函数层面 Fourier |
+| `SchwartzMap.denseRange_toLpCLM` | `Mathlib/Analysis/Distribution/SchwartzSpace/Basic.lean` | `FiniteDimensional ℝ E`、`BorelSpace E`、`p ≠ ⊤`、`Fact (1 ≤ p)`、`μ.HasTemperateGrowth`、`IsFiniteMeasureOnCompacts μ` | `DenseRange (SchwartzMap.toLpCLM ℝ F p μ)`：Schwartz 函数在 `Lp` 中稠密 | **未用**；P21：从稠密集推广到整个 \(L^2\) |
+| `SchwartzMap.compSubConstCLM` | 同上 | — | \(f\mapsto f(\cdot-a)\) 作为 Schwartz 空间上的连续线性映射 | **未用**；P21：平移保持 Schwartz 类 |
+| `VectorFourier.fourierIntegral_comp_add_right` | `Mathlib/Analysis/Fourier/FourierTransform.lean` | `MeasurableAdd V`、`μ.IsAddRightInvariant` | `fourierIntegral e μ L (f ∘ (· + v₀)) = fun w ↦ e (L v₀ w) • fourierIntegral e μ L f w`（一般配对 `L`） | 对照；本周用实数版本自证 `fourier_translate` |
+
+**P21 路线（未执行）。** 对 Schwartz 函数 \(\varphi\)：\(\mathcal F_{L^2}(T_t\varphi)=\) 函数层面 \(\mathcal F(T_t\varphi)=e^{-2\pi it\xi}\mathcal F\varphi\)（`toLp_fourier_eq` + `fourier_translate`）；两边都是 \(\varphi\) 的连续线性函数，在稠密集（`denseRange_toLpCLM`）上相等，因此在整个 \(L^2\) 上相等。乘 \(e^{-2\pi it\xi}\) 作为 \(L^2\) 上的有界算子需要 Hölder 型的 `Lp.smul` 接口。

@@ -2,7 +2,7 @@
 
 状态词：**已证**（Lean 无条件定理，三项标准公理）／**条件**（Lean 中以假设形式出现）／**候选**（已定义，性质未证）／**未证**／**实数模型**（只在 \(\mathbb R_{>0}\) 上）／**阿代尔结论**（在 `AdeleRing ℤ ℚ` 上）。
 
-## 节点总表（W3 结束时）
+## 节点总表（W4 结束时）
 
 | 节点 | 内容 | 状态 | 依据 |
 |---|---|---|---|
@@ -13,12 +13,12 @@
 | M4-05 | 幺正缩放群 | **已证 · 实数模型** | `ATNP/Physics/UnitaryDilation.lean :: dilationHom` |
 | M4-06 | 强连续性 | **已证 · 实数模型**（整个 \(L^2(\mathbb R)\) 与 \(L^2(\mathbb R_{>0},dx/x)\)） | `ATNP/Physics/StrongContinuity.lean :: continuous_translation_apply`、`continuous_dilation_apply` |
 | M4-07 | Stone 适用性审计 | **完成（审计）**：Mathlib 无 Stone 定理；结论写成未证 `Prop` `StoneGeneratorStatement`，不是公理 | `Research/AdelicPrep/Month04_MathlibSurvey.md` §5；`ATNP/Physics/StoneGenerator.lean` |
-| M4-08 | 生成元 | **部分**：`LinearPMap` 生成元与对称性已证；定义域稠密、自伴、与 \(-i\,d/du\) 的等同**未证**（P18、P19） | `ATNP/Physics/StoneGenerator.lean :: generator_isFormalAdjoint` |
-| M4-09 | Mellin–Fourier 桥接 | 未证（W4） | — |
-| M4-10 | 阿代尔环上的缩放作用；类空间分层 | 未证（W4）；类空间本身不定义（P14） | — |
-| M4-11 | 月末审计 | 未开始 | — |
+| M4-08 | 生成元 | **部分**：`LinearPMap` 生成元与对称性（`IsFormalAdjoint`）已证；定义域稠密、\(H\subseteq H^*\)（需稠密）、自伴、与 \(-i\,d/du\) 的等同**未证**（P18、P19）；\(U_t=e^{-itH}\) 为 Mathlib 缺口（P20） | `ATNP/Physics/StoneGenerator.lean :: generator_isFormalAdjoint` |
+| M4-09 | Mellin–Fourier 桥接 | **已证 · 函数层面**：缩放 ↔ 相位 \(e^{it\tau}\)、\(\mathcal Mf(i\tau)=\mathcal F(Vf)(-\tau/2\pi)\)、平移 ↔ \(e^{-2\pi it\xi}\)、\(x^{1/2}\) 扭转；\(L^2\) 层面酉共轭**未证**（P21） | `ATNP/Physics/MellinDynamics.lean :: mellin_dilation_imagAxis`、`mellin_imagAxis_eq_fourier_logCoord`、`fourier_translate`、`mellin_sqrt_twist`、`lintegral_sqrt_twist` |
+| M4-10 | 阿代尔环上的缩放作用；类空间分层 | **部分 · 阿代尔结论**：第 1 层（\(\mathbb A_{\mathbb Q}\) 上作用）与第 2 层（与 \(\mathbb Q^\times\) 相容）已证；第 3 层（商、测度、\(L^2\)）未做；类空间本身不定义（P14、P17） | `ATNP/Physics/AdelicScaling.lean :: adeleScale_mul`、`adeleScale_smul`、`adeleScale_orbit` |
+| M4-11 | 月末审计 | **完成**，待独立审核 | `Audit/Month04.md` |
 
-依赖边：M4-01 → M4-02 → M4-10；M4-04 → M4-05 → M4-06 → M4-07 → M4-08；M4-05 → M4-09；M4-03 → M4-10；全部 → M4-11。
+依赖边：M4-01 → M4-02 → M4-10；M4-04 → M4-05 → M4-06 → M4-07 → M4-08；M4-05 → M4-09；全部 → M4-11。（W4 实际：M4-10 只依赖 M4-02，不依赖 M4-03，因为 \(\mathbb A_{\mathbb Q}\) 上没有测度；M4-09 在 Lean 中只依赖 W2 的 `multHaar`，与 M4-08 无依赖边。）
 
 ## Week 01
 
@@ -139,3 +139,38 @@ dilation_add / inner_dilation_neg / continuous_dilation_apply     ─ dilationGr
 ```
 
 W3 的节点都只涉及 \(\mathbb R\) 与 \(\mathbb R_{>0}\) 上的实数模型，与 RH、Weil 正性、显式公式无关；没有任何节点依赖 `StoneGeneratorStatement`，除了显式以它为假设的 `generator_isClosed_of_stone`。
+
+## Week 04
+
+```
+Mathlib: mellin_comp_mul_left (a > 0)
+  └─ ofReal_exp_neg_cpow_neg         (e^{-t})^{-s} = e^{ts}   (Complex.cpow_def_of_ne_zero, Real.log_exp)
+       └─ mellin_dilation             𝓜(U_t f)(s) = e^{ts} 𝓜f(s)
+            └─ mellin_dilation_imagAxis      phase e^{itτ} on s = iτ
+                 └─ norm_mellin_dilation_imagAxis   (Complex.norm_exp_ofReal_mul_I)        [Check]
+
+Mathlib: mellin_eq_fourier
+  └─ mellin_imagAxis_eq_fourier      𝓜f(iτ) = 𝓕(u ↦ f(e^{-u}))(τ/2π)
+Real.fourier_real_eq + integral_neg_eq_self
+  └─ fourier_comp_neg                 𝓕(φ ∘ neg)(ξ) = 𝓕φ(-ξ)
+       └─ mellin_imagAxis_eq_fourier_logCoord   𝓜f(iτ) = 𝓕(f ∘ exp)(-τ/2π)
+Real.fourier_real_eq + Real.fourierChar_apply + integral_add_right_eq_self + integral_const_mul
+  └─ fourier_translate                𝓕(T_t φ)(ξ) = e^{-2πitξ} 𝓕φ(ξ)
+       └─ norm_fourier_translate                                                          [Check]
+
+Mathlib: mellin_cpow_smul
+  └─ mellin_sqrt_twist                𝓜(x^{1/2} f)(iτ) = 𝓜f(1/2 + iτ)
+W2 multHaar_eq_withDensity + lintegral_withDensity_eq_lintegral_mul
+  └─ lintegral_sqrt_twist             ∫⁻ |√x f|² dx/x = ∫⁻_{(0,∞)} |f|² dx
+
+W1 ratInfiniteAdeleEquivReal (InfiniteAdeleRing ℚ ≃+* ℝ)
+  └─ infiniteScale c = (c, 1)  ─ infiniteScale_one / infiniteScale_mul / infiniteScale_fst [Check]
+       └─ adeleScale c a = infiniteScale c * a
+            ├─ adeleScale_fst / adeleScale_snd      real part × c; finite part unchanged
+            ├─ adeleScale_one / adeleScale_mul      monoid action of (ℝ, ·)
+            ├─ adeleScale_smul  (mul_smul_comm)     commutes with diagonal ℚ action
+            │    └─ adeleScale_orbit                ℚ^×-orbits to ℚ^×-orbits   [no quotient built]
+            └─ adeleScale_algebraMap_fst (ratInfiniteAdeleEquivReal_algebraMap)       [Check]
+```
+
+W4 的节点都是变换恒等式或 \(\mathbb A_{\mathbb Q}\) 上的代数事实。没有节点依赖 W3 的生成元、`StoneGeneratorStatement`、RH、Weil 正性或显式公式；也没有节点给出关于零点或谱的结论。函数层面的 `fourier_translate` 与 W2 的 \(L^2\) 层面 `logCoord_dilation` 之间只有纸面拼接（Week04 周报 §2），没有 Lean 依赖边。
