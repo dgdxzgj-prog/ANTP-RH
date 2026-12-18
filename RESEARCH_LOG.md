@@ -150,3 +150,7 @@ Week03 审核 <https://chatgpt.com/s/t_6b24de0a3170819180c83d5e68994b1a> 评 **A
 ## 2026-12-18　第五个月计划
 
 依据第五个月建议 <https://chatgpt.com/s/t_6b24f8b1e5c08191b6a63e9d216440c7>（正文由用户粘贴；称第四月正式验收 B+、工程 A−）写 `第五个月开发计划.md`、`Research/MonthlyPlans/Month05.md`、第 1 周任务单与启动调查 `Research/BostConnes/Month05_Startup.md`。Mathlib 实测：\(\mathbb Q/\mathbb Z\) = `AddCircle (1 : ℚ)`，挠点只有计数上界；无限 Euler 乘积已有 `riemannZeta_eulerProduct_tprod`；有限素数层 `EulerProduct.summable_and_hasSum_smoothNumbers_prod_primesBelow_tsum`；`Matrix.det_of_mem_unitary`、`Matrix.det_kronecker`（带指数）；`multipliable_one_add_of_summable` 只对交换环；矩阵 C* 结构需 `open scoped Matrix.Norms.L2Operator`。缺口：交叉积、KMS、迹类、Hilbert–Schmidt、Fredholm 行列式、无限张量积。对建议的修正：酉矩阵行列式模 1 已在 Mathlib，不计为关键定理；行列式乘积公式按模型分别陈述；非交换有序乘积收敛需自证；局部 Euler 因子比值作为 \(S_p\) 候选时必须在独立性审计中登记。调研名称 `scripts/Month05MathlibSurvey.lean` 编译通过。没有新增 Lean 模型代码；第 1 周未启动。
+
+## 2026-12-18　第五个月计划 1.1：TauCeti 只读参考
+
+按用户建议调研 TauCeti（提交 `29f3df25`，Apache-2.0；工具链 `v4.37.0`，Mathlib 修订 `b19a33db3379` 与本项目一致）。只作只读参考，不作 Lake 依赖（待用户决定）。发现：`TauCeti/Algebra/AddCircle.lean :: AddCircle.natCard_torsionBy` 已给出挠子群精确计数，故 W1-T2 改为注明出处的自证、不计为非平凡定理，W1-T3（纤维计数）与 W1-T5（\(\pi_m\pi_n=\pi_{\mathrm{lcm}}\)，升为 P1）作为第 1 周非平凡目标。TauCeti 有 KMS 态（`IsKMSState`）、有限维 Gibbs = KMS（`Matrix.IsHermitian.isKMSState_iff_eq_gibbsState`）、离散**群**交叉积、迹类、Stone 定理与谱投影值测度；其 `fredholmDet` 是超度量版本，不是复迹类 \(\det(1+T)\)；交叉积不覆盖 Bost–Connes 所需的半群作用。更新计划 §2.1、风险表，启动调查 §3.3，英文任务书，第 1 周任务单；在 `Research/OpenProblems.md` P18、P20 登记 TauCeti 参考路线（未证）。没有新增 Lean 代码；第 1 周未启动。

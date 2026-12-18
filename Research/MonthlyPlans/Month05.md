@@ -25,11 +25,23 @@ Bost–Connes as the arithmetic base (35%); finite-prime scattering network as t
 - **No** trace class, Hilbert–Schmidt, Fredholm determinant (only Fredholm operators / index), infinite tensor products.
 - `Complex.Gamma`, `Complex.Gammaℝ`, `Complex.Gamma_eq_integral`; `lp` with `lp.instInnerProductSpace`.
 
+## TauCeti (read-only reference, not a Lake dependency)
+
+[TauCeti](https://github.com/TauCetiProject/TauCeti) at `29f3df25` (Apache-2.0) uses the same toolchain and the same Mathlib revision `b19a33db3379`. It is used for conventions, statement shapes and proof routes. Anything proved along a TauCeti route cites `path :: declaration` and does not count as an original non-trivial theorem. Names below were checked with `rg`. See `第五个月开发计划.md` §2.1 and the startup survey §3.3.
+
+- ℚ/ℤ torsion: `TauCeti/Algebra/AddCircle.lean :: AddCircle.natCard_torsionBy` (`Nat.card ((AddCircle p)[(n : ℤ)]) = n`). **W1-T2 is therefore not counted as non-trivial**; W1-T3 (fibres) and W1-T5 (`π_m π_n = π_lcm`) are the non-trivial week-1 targets.
+- BC conventions: `TauCeti/NumberTheory/BostConnes/TrigonometricEisenstein.lean` (`AddMonoidAlgebra ℚ (AddCircle (1 : ℚ))`; the averaging idempotent appears only inside a `private` existence theorem).
+- KMS / Gibbs: `.../CStarAlgebra/Action/KMS/Basic.lean :: IsKMSState`; `.../Action/Gibbs.lean :: Matrix.gibbsState`, `Matrix.IsHermitian.isKMSState_iff_eq_gibbsState`. Reference for week 2; BC KMS classification is still not formalised.
+- Crossed products: `.../Action/CrossedProduct/*` covers discrete **group** actions only; BC is a semigroup crossed product. Still not constructed.
+- Trace class: `TauCeti/Analysis/OperatorIdeal/Family/TraceClass.lean :: traceClass`, `.../TraceClass/Trace.lean :: trace`. Fredholm determinant: `.../Nonarchimedean/FredholmDet.lean :: fredholmDet` is the **ultrametric** one; no complex trace-class `det(1+T)` found.
+- Month 4 P18/P20: Stone's theorem and spectral PVM (`.../Semigroups/Group/Stone/Unbounded.lean`, `.../LinearPMap/ProjValMeasure/Stone.lean`) registered as reference routes in `Research/OpenProblems.md`; not proved here.
+- Whether to make TauCeti a Lake dependency is the user's decision.
+
 ## Weeks
 
 ### Week 01 (2027-03-21 – 03-27) — Bost–Connes arithmetic skeleton (P0)
 
-- `ATNP/Physics/BostConnes.lean`: ℕ+ acting on `AddCircle (1 : ℚ)` by `n • ·` as a monoid hom into `AddMonoid.End`; exact fibre count `#{s | n • s = r} = n`; Hecke idempotent `π_n = (1/n) Σ_{n s = 0} e(s)` in `AddMonoidAlgebra ℂ (AddCircle (1 : ℚ))`, `π_n * π_n = π_n` (stretch: `π_m π_n = π_lcm`); energy `E n = log n`, additivity; coefficient-level time evolution on `(n, r, m) ↦ (n/m)^{it}` (group law, fixes `e(r)`, norm-preserving on finite support). No crossed product claimed.
+- `ATNP/Physics/BostConnes.lean`: ℕ+ acting on `AddCircle (1 : ℚ)` by `n • ·` as a monoid hom into `AddMonoid.End`; torsion count `= n` (along TauCeti's `AddCircle.natCard_torsionBy`, attributed); exact fibre count `#{s | n • s = r} = n` (non-trivial target); Hecke idempotent `π_n = (1/n) Σ_{n s = 0} e(s)` in `AddMonoidAlgebra ℂ (AddCircle (1 : ℚ))`, `π_n * π_n = π_n` (stretch: `π_m π_n = π_lcm`); energy `E n = log n`, additivity; coefficient-level time evolution on `(n, r, m) ↦ (n/m)^{it}` (group law, fixes `e(r)`, norm-preserving on finite support). No crossed product claimed.
 - Track A: literature comparison.
 - Task sheet: [`Month05_Week01.md`](Month05_Week01.md).
 

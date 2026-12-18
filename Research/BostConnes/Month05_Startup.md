@@ -59,6 +59,25 @@
 | Bost–Connes | `Bost` | 0 | — |
 | 非交换无穷乘积收敛判据 | — | 只有交换版本 | 第 4 周自证有序矩阵乘积版本 |
 
+### 3.3 TauCeti 对照（只读参考，2026-12-18）
+
+检索对象：<https://github.com/TauCetiProject/TauCeti> 提交 `29f3df25`（Apache-2.0），本地只读克隆；`lake-manifest.json` 中 Mathlib 修订为 `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`，与本项目一致，工具链同为 `v4.37.0`。不作为 Lake 依赖。下表声明名均经 `rg` 核对。
+
+| §3.2 缺口 | TauCeti 中的情况（`文件路径 :: 声明名`） | 处理 |
+|---|---|---|
+| 挠子群精确计数（§3.1 只有 \(\le n\)） | `TauCeti/Algebra/AddCircle.lean :: AddCircle.natCard_torsionBy`、`AddCircle.torsionBy_eq_zmultiples`、`AddCircle.addOrderOf_period_div_of_ne_zero` | W1-T2 按此路线自证并注明出处，不计为原创 |
+| 交叉积 | `TauCeti/Analysis/CStarAlgebra/Action/CrossedProduct/Discrete.lean`（离散群完全交叉积：`groupUnitary`、`coefficient`、`CovariantPair`）及同目录 `Universal.lean`、`Regular.lean` 等 | 只覆盖群作用；Bost–Connes 需半群交叉积或 Laca 扩张。仍不构造 |
+| KMS 状态 | `TauCeti/Analysis/CStarAlgebra/Action/KMS/Basic.lean :: IsKMSState`、`IsKMSFunction`；同目录 `StateSpace.lean`、`Extreme.lean` | W2 文献审计的形式化参照；不形式化 BC 的 KMS 分类 |
+| 有限维 Gibbs 态 | `TauCeti/Analysis/CStarAlgebra/Action/Gibbs.lean :: Matrix.gibbsState`、`Matrix.IsHermitian.isKMSState_gibbsState`、`Matrix.IsHermitian.isKMSState_iff_eq_gibbsState` | W2 定义形式对齐 |
+| 迹类 / Hilbert–Schmidt | `TauCeti/Analysis/OperatorIdeal/Family/TraceClass.lean :: traceClass`、`.../TraceClass/Trace.lean :: trace`；`TauCeti/MeasureTheory/Function/LpSeminorm/HilbertSchmidt.lean :: MemLp.hilbertSchmidtNorm`；`TauCeti/MeasureTheory/Function/Lp/Operator/Integral/Trace.lean` | W4 障碍报告注明「Mathlib 没有、TauCeti 有」 |
+| Fredholm 行列式 | `TauCeti/Analysis/Normed/Operator/Nonarchimedean/FredholmDet.lean :: fredholmDet`：**超度量**版本（Serre 型）。复迹类 \(\det(1+T)\) 未检索到 | 不可替代 W4 所需对象 |
+| Bost–Connes | `TauCeti/NumberTheory/BostConnes/TrigonometricEisenstein.lean`：`AddMonoidAlgebra ℚ (AddCircle (1 : ℚ))` 上的 `TauCeti.BostConnes.firstEisenstein`、`eisenstein`；平均幂等元只在 `private` 定理 `exists_idempotent_firstEisenstein_mul_eq_zero` 中 | 采用相同载体与 `single` 记号；`heckeProj` 自定义（系数 ℂ） |
+| 局部因子测度 | `TauCeti/NumberTheory/LocalField/ScalingMeasure.lean :: scalingDensity`、`map_smul_withDensity_scalingDensity` | W2 文献审计参照 |
+| 无限张量积、非交换无穷乘积 | 未检索 / 未发现 | 维持 §3.2 处理 |
+| （第四月）Stone 定理、谱测度 | `TauCeti/Analysis/Semigroups/Group/Stone/Unbounded.lean :: LinearPMap.isSelfAdjoint_iff_exists_isUnitary_complexGenerator_eq_I_smul`；`TauCeti/Analysis/InnerProductSpace/LinearPMap/ProjValMeasure/Stone.lean :: eq_expGroup_spectralPVM` | 登记于 `Research/OpenProblems.md` P18、P20，作为参考路线；未证 |
+
+待用户决定：是否把 TauCeti 作为 Lake 依赖。若作为依赖，审计边界从「只依赖 Mathlib」变为「依赖 Mathlib + TauCeti」，全常量公理扫描需覆盖被引用的 TauCeti 声明。
+
 ## 4. A 轨文献清单（第 1 周开始逐条核对书目信息与定理编号）
 
 | 文献 | 用途 |
