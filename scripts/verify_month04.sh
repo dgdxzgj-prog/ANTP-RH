@@ -12,6 +12,8 @@ grep -n "^import ATNP.Physics.AdelicMeasure$" ATNP.lean
 grep -n "^import ATNP.Physics.UnitaryDilation$" ATNP.lean
 grep -n "^import ATNP.Physics.StrongContinuity$" ATNP.lean
 grep -n "^import ATNP.Physics.StoneGenerator$" ATNP.lean
+grep -n "^import ATNP.Physics.MellinDynamics$" ATNP.lean
+grep -n "^import ATNP.Physics.AdelicScaling$" ATNP.lean
 
 echo "== key declarations"
 grep -n "^theorem rat_product_formula" ATNP/Physics/Padic.lean
@@ -35,6 +37,12 @@ grep -n "^noncomputable def generator " ATNP/Physics/StoneGenerator.lean
 grep -n "^theorem generator_isFormalAdjoint" ATNP/Physics/StoneGenerator.lean
 grep -n "^def StoneGeneratorStatement" ATNP/Physics/StoneGenerator.lean
 grep -n "^noncomputable def dilationGroup " ATNP/Physics/StoneGenerator.lean
+grep -n "^theorem mellin_dilation " ATNP/Physics/MellinDynamics.lean
+grep -n "^theorem mellin_imagAxis_eq_fourier_logCoord" ATNP/Physics/MellinDynamics.lean
+grep -n "^theorem fourier_translate " ATNP/Physics/MellinDynamics.lean
+grep -n "^theorem lintegral_sqrt_twist" ATNP/Physics/MellinDynamics.lean
+grep -n "^noncomputable def adeleScale " ATNP/Physics/AdelicScaling.lean
+grep -n "^theorem adeleScale_orbit" ATNP/Physics/AdelicScaling.lean
 echo "== StoneGeneratorStatement is never asserted unconditionally"
 if grep -nE "^(theorem|lemma).*: *(dilationGroup|translationGroup)\.StoneGeneratorStatement" ATNP/Physics/*.lean; then
   echo "FAIL: StoneGeneratorStatement stated as a theorem"; exit 1
@@ -50,7 +58,8 @@ lake build
 lake env lean ATNP.lean
 echo "root module OK"
 for f in ATNP/Physics/Padic.lean ATNP/Physics/Adeles.lean ATNP/Physics/AdelicMeasure.lean ATNP/Physics/UnitaryDilation.lean \
-    ATNP/Physics/StrongContinuity.lean ATNP/Physics/StoneGenerator.lean; do
+    ATNP/Physics/StrongContinuity.lean ATNP/Physics/StoneGenerator.lean \
+    ATNP/Physics/MellinDynamics.lean ATNP/Physics/AdelicScaling.lean; do
   lake env lean "$f"
   echo "$f OK"
 done

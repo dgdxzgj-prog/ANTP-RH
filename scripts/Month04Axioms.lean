@@ -90,3 +90,30 @@ import ATNP
 #print axioms ATNP.dilationGroup
 #print axioms ATNP.dilationGroup_generator_isFormalAdjoint
 #print axioms ATNP.translationGroup_generator_isFormalAdjoint
+
+-- Week 04 (MellinDynamics)
+#print axioms ATNP.ofReal_exp_neg_cpow_neg
+#print axioms ATNP.mellin_dilation
+#print axioms ATNP.mellin_dilation_imagAxis
+#print axioms ATNP.norm_mellin_dilation_imagAxis
+#print axioms ATNP.mellin_imagAxis_eq_fourier
+#print axioms ATNP.fourier_comp_neg
+#print axioms ATNP.mellin_imagAxis_eq_fourier_logCoord
+#print axioms ATNP.fourier_translate
+#print axioms ATNP.norm_fourier_translate
+#print axioms ATNP.mellin_sqrt_twist
+#print axioms ATNP.lintegral_sqrt_twist
+
+-- Week 04 (AdelicScaling)
+#print axioms ATNP.infiniteScale
+#print axioms ATNP.infiniteScale_one
+#print axioms ATNP.infiniteScale_mul
+#print axioms ATNP.adeleScale
+#print axioms ATNP.adeleScale_fst
+#print axioms ATNP.adeleScale_snd
+#print axioms ATNP.adeleScale_one
+#print axioms ATNP.adeleScale_mul
+#print axioms ATNP.adeleScale_smul
+#print axioms ATNP.adeleScale_orbit
+#print axioms ATNP.infiniteScale_fst
+#print axioms ATNP.adeleScale_algebraMap_fst

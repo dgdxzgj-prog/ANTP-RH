@@ -96,3 +96,19 @@ open NumberField IsDedekindDomain MeasureTheory
 #check @LinearPMap.IsFormalAdjoint.le_adjoint
 #check @LinearPMap.adjoint_isFormalAdjoint
 #check @IsSelfAdjoint.isClosed
+
+-- Week04: Mellin–Fourier, phase multiplication, x^{1/2} twist
+#check @mellin_comp_mul_left
+#check @mellin_cpow_smul
+#check @mellin_eq_fourier
+#check @Real.fourier_real_eq
+#check @Real.fourierChar_apply
+#check @MeasureTheory.integral_add_right_eq_self
+#check @MeasureTheory.integral_neg_eq_self
+#check @Complex.norm_exp_ofReal_mul_I
+#check @MeasureTheory.lintegral_withDensity_eq_lintegral_mul
+#check @MeasureTheory.Lp.fourierTransformₗᵢ
+#check @SchwartzMap.toLp_fourier_eq
+#check @SchwartzMap.denseRange_toLpCLM
+#check @SchwartzMap.compSubConstCLM
+#check @VectorFourier.fourierIntegral_comp_add_right

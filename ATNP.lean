@@ -13,6 +13,8 @@ import ATNP.Physics.AdelicMeasure
 import ATNP.Physics.UnitaryDilation
 import ATNP.Physics.StrongContinuity
 import ATNP.Physics.StoneGenerator
+import ATNP.Physics.MellinDynamics
+import ATNP.Physics.AdelicScaling
 import ATNP.Weil.TestFunctions
 import ATNP.Weil.MellinTransform
 import ATNP.Weil.QuadraticForm
