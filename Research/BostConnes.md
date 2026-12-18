@@ -21,7 +21,7 @@
 |---|---|---|
 | \(\mathbb Q/\mathbb Z\)，\(\mathbb N^\times\) 作用 \(r\mapsto nr\) | `RatCircle`（`AddCircle (1 : ℚ)`）、`ratCircleAction : ℕ+ →* AddMonoid.End RatCircle` | 无 |
 | \(\#\{s:ns=0\}=n\)，\(\#\{s:ns=r\}=n\) | `natCard_torsion`、`ncard_torsion`、`ncard_fiber` | 无。`natCard_torsion` 按 TauCeti `TauCeti/Algebra/AddCircle.lean :: AddCircle.natCard_torsionBy` 的路线自证 |
-| \(\pi_n=\mu_n\mu_n^*=\frac1n\sum_{ns=0}e(s)\) | `heckeProj`（在群代数 `AddMonoidAlgebra ℂ RatCircle` 中）；`heckeProj_mul_self`、`heckeProj_mul`（\(\pi_m\pi_n=\pi_{\mathrm{lcm}}\)）、`single_mul_heckeProj` | 只在群代数 \(\mathbb C[\mathbb Q/\mathbb Z]\) 中；**没有** \(\mu_n\)，因而 \(\pi_n=\mu_n\mu_n^*\) 只是文献中的等式，不是 Lean 定理 |
+| \(\pi_n=\mu_n\mu_n^*=\frac1n\sum_{ns=0}e(s)\) | `heckeProj`（在群代数 `AddMonoidAlgebra ℂ RatCircle` 中）；`heckeProj_mul_self`、`heckeProj_mul`（\(\pi_m\pi_n=\pi_{\mathrm{lcm}}\)）、`single_mul_heckeProj` | 只在群代数 \(\mathbb C[\mathbb Q/\mathbb Z]\) 中；**没有** \(\mu_n\)，因而 \(\pi_n=\mu_n\mu_n^*\) 只是文献中的等式，不是 Lean 定理。`heckeProj` 是**代数幂等元**（Hecke 型幂等元）：没有用到星运算、Hilbert 空间表示或正交性，**不称为正交投影**（第 1 周审核 P1） |
 | \(\mu_n e(r)\mu_m^*\) 张成稠密子代数 | `BCIndex = ℕ+ × RatCircle × ℕ+` 仅作为**标签** | 标签空间上没有乘法，没有商掉关系；不同标签在真正的代数中可能线性相关（例如 \(\mu_n\mu_n^*=\pi_n\) 把 \((n,0,n)\) 与 \((1,s,1)\) 的组合联系起来） |
 | C*-完备化、交叉积 | 无 | Mathlib 无交叉积；TauCeti 只有离散**群**交叉积（`TauCeti/Analysis/CStarAlgebra/Action/CrossedProduct/Discrete.lean`），不覆盖半群作用 |
 
@@ -30,7 +30,7 @@
 | 对象 | 文献 | Lean | 差距 |
 |---|---|---|---|
 | \(\sigma_t(e(r))=e(r)\)，\(\sigma_t(\mu_n)=n^{it}\mu_n\) | Bost–Connes 1995 | `bcEvolution t`：标签 \((n,r,m)\) 处系数乘以 \((n/m)^{it}\)（`phase_bcEnergy_eq_cpow`）；`bcEvolution_zero`、`bcEvolution_add`、`bcEvolution_single_one_one`、`bcEvolution_single_mu`（符号检查） | 只是标签空间上的线性单参数群；**不是** C*-自同构（没有乘法可保持） |
-| Hamiltonian \(H\varepsilon_n=(\log n)\varepsilon_n\) 于 \(\ell^2(\mathbb N^\times)\) | Bost–Connes 1995（在 \(\ell^2(\mathbb N^\times)\) 上的表示中实现 \(\sigma_t\)） | `arithEnergy n = log n`；`arithEnergy_mul`；`diagEvolution`、`diagEvolution_norm`（有限支撑上 \(\sum|f_n|^2\) 不变） | \(E\) 是函数，不是算子；\(H\) 作为无界算子、其定义域、\(e^{itH}\) 均未构造（第 2 周只做截断） |
+| Hamiltonian \(H\varepsilon_n=(\log n)\varepsilon_n\) 于 \(\ell^2(\mathbb N^\times)\) | Bost–Connes 1995（在 \(\ell^2(\mathbb N^\times)\) 上的表示中实现 \(\sigma_t\)） | `arithEnergy n = log n`；`arithEnergy_mul`；`diagEvolution`、`diagEvolution_norm`（有限支撑上 \(\sum|f_n|^2\) 不变——这**不是** \(\ell^2\) 上的酉性，第 1 周审核 P1）；第 2 周：`ATNP/Physics/ArithmeticHamiltonian.lean :: diagUnitary`（整个 \(\ell^2(\mathbb N^\times)\) 上的线性等距同构，群律、强连续） | \(E\) 是函数，不是算子；无界算子 \(H\)、其定义域、\(U_t=e^{itH}\) 均未构造（P24） |
 
 ### 1.3 配分函数与 KMS 态（第 2 周的文献审计对象，此处只记录）
 
@@ -45,3 +45,31 @@
 ### 1.4 结论
 
 本周得到的是 Bost–Connes 系统的**算术骨架**：\(\mathbb Q/\mathbb Z\) 上的 \(\mathbb N^\times\) 作用与计数、群代数中的 Hecke 幂等元及其乘法律、能量的可加性、以及在标签上读出的相位演化。真正的 Bost–Connes C*-代数（半群交叉积）、\(\sigma_t\) 作为其自同构、KMS 态，均未构造，登记为 `Research/OpenProblems.md` P22、P23。本周没有任何陈述涉及 \(\zeta\) 的零点、谱或 RH；`BostConnes.lean` 不引用 \(\zeta\)（`verify_month05.sh` 检查）。
+
+## 2. KMS 态：文献审计（第 2 周，W2-T10）
+
+**书目核对状态同 §1：定理编号待核对。**
+
+### 2.1 定义
+
+- **KMS 条件**（Bratteli–Robinson 第 2 卷 §5.3，编号待核对）：C*-代数 \(A\) 上的单参数自同构群 \(\sigma_t\)，态 \(\omega\) 称为 KMS\(_\beta\) 态，若对所有 \(a,b\) 存在带域 \(0\le\operatorname{Im}z\le\beta\) 上有界连续、内部全纯的 \(F\)，边值 \(F(t)=\omega(a\sigma_t(b))\)、\(F(t+i\beta)=\omega(\sigma_t(b)a)\)。对解析元 \(b\) 等价于 \(\omega(ab)=\omega(b\,\sigma_{i\beta}(a))\)（约定差异：不同文献 \(i\beta\) 与 \(-i\beta\) 的位置不同，引用时须按原文统一）。
+- **TauCeti 的形式化**（只读）：`TauCeti/Analysis/CStarAlgebra/Action/KMS/Basic.lean :: IsKMSState`——对 `CStarAction (Multiplicative ℝ) A`，态范数为 1，且每对 \(a,b\) 存在 `IsKMSFunction`（带域上的上述函数）。有限维：`TauCeti/Analysis/CStarAlgebra/Action/Gibbs.lean :: Matrix.IsHermitian.isKMSState_iff_eq_gibbsState`（Hermite 矩阵 \(K\) 生成的作用下，KMS\(_\beta\) 态唯一，等于 Gibbs 态）。
+
+### 2.2 本项目第 2 周得到的（`ATNP/Physics/ArithmeticHamiltonian.lean`）
+
+| 陈述 | Lean | 与 KMS 理论的关系 |
+|---|---|---|
+| \(\omega_{\beta,N}(A)=\operatorname{tr}(e^{-\beta H_N}A)/Z_N\) 线性、\(\omega(1)=1\)、\(\omega(A^*A)\ge0\) | `gibbsState_add`、`gibbsState_smul`、`gibbsState_one`、`gibbsState_conjTranspose_mul_self_nonneg` | 有限维态 |
+| \(\sigma_z(A)_{jk}=e^{iz(E_j-E_k)}A_{jk}\) 保持乘法、群律，\(\omega\) 不变 | `truncEvolution_mul`、`truncEvolution_add`、`gibbsState_truncEvolution` | 实 \(z\) 时是 \(e^{itH_N}Ae^{-itH_N}\)（文档说明，未作为 Lean 定理） |
+| \(\omega(AB)=\omega(B\,\sigma_{i\beta}(A))\) | `gibbsState_kms` | 有限维 KMS 条件的**代数形式**。没有证明唯一性（TauCeti 有），没有构造带域函数 |
+
+### 2.3 Bost–Connes 的 KMS 分类（文献，不形式化）
+
+| 区间 | 陈述 | 来源 | 形式化障碍 |
+|---|---|---|---|
+| \(0<\beta\le1\) | 唯一 KMS\(_\beta\) 态 | Bost–Connes 1995；Neshveyev 2002（遍历性证明，待核对） | 需要 P22 的 C*-代数；唯一性证明用 \(\mathbb Q_+^\times\) 在 \(\mathbb A_f\) 上作用的遍历性 |
+| \(\beta>1\) | 极端 KMS\(_\beta\) 态 \(\leftrightarrow\hat{\mathbb Z}^\times\)；在 \(\ell^2(\mathbb N^\times)\) 上的表示中 \(\omega_{\beta,\chi}(a)=\zeta(\beta)^{-1}\operatorname{Tr}(\pi_\chi(a)e^{-\beta H})\) | Bost–Connes 1995；Connes–Marcolli 2008 第 3 章 | 需要 P22 与无界 \(H\)（P24）；\(\operatorname{Tr}e^{-\beta H}=\zeta(\beta)\) 本身只需 \(\beta>1\) 的级数——这一部分本周以截断 + 极限形式完成（`tendsto_partitionFn_riemannZeta`） |
+| \(\beta=\infty\) | 基态，有理子代数上的取值生成 \(\mathbb Q^{\mathrm{ab}}\) | 同上 | 同上 |
+| \(\beta=1\) | 相变（对称性 \(\hat{\mathbb Z}^\times\) 自发破缺） | 同上 | — |
+
+**边界**：\(\operatorname{Tr}e^{-\beta H}=\zeta(\beta)\) 是实轴 \(\beta>1\) 上的级数恒等式；它说的是 \(H\) 的谱为 \(\{\log n\}\)，与 \(\zeta\) 的零点**无关**。有限维 KMS 恒等式不是 Bost–Connes KMS 分类的任何部分。

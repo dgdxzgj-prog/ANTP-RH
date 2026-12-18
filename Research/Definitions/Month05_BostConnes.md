@@ -20,3 +20,19 @@
 | `diagEvolution t` | \(\mathbb C^{(\mathbb N^\times)}\) 上 \(e_n\mapsto n^{it}e_n\) | 有限支撑 |
 
 **约定**：\(\sigma_t(\mu_n)=n^{it}\mu_n\)，相位 \(e^{+itE}\)（`bcEvolution_single_mu`）。第四月的 \(U_t=e^{-itH}\) 是另一个对象（\(L^2(\mathbb R_{>0},dx/x)\) 上的缩放群），二者的符号约定不必一致，本周也没有把它们联系起来。
+
+## 第 2 周：`ATNP/Physics/ArithmeticHamiltonian.lean`
+
+| Lean 名称 | 数学含义 | 备注 |
+|---|---|---|
+| `partitionFn β N` | \(Z_N(\beta)=\sum_{n=1}^N n^{-\beta}\) | 实 \(\beta\) |
+| `rpowNegHom β` | \(n\mapsto n^{-\beta}\)，`ℕ →* ℝ` | \(0\mapsto0^{-\beta}\) |
+| `truncLevel j` | \(E_j=\log(j+1)\)，`j : Fin N` | 基 \(e_{j+1}\) |
+| `truncEnergy N` | \(H_N=\operatorname{diag}(\log1,\dots,\log N)\) | 实矩阵 |
+| `gibbsWeight β j` | \((j+1)^{-\beta}\) | \(e^{-\beta H_N}\) 的对角元 |
+| `gibbsState β A` | \(\omega_{\beta,N}(A)=\operatorname{tr}(e^{-\beta H_N}A)/Z_N(\beta)\) | 复矩阵 |
+| `truncEvolution z A` | \(\sigma_z(A)_{jk}=e^{iz(E_j-E_k)}A_{jk}\) | \(z\in\mathbb C\)；\(z=i\beta\) 用于 KMS |
+| `L2PNat` | \(\ell^2(\mathbb N^\times)\) | `lp (fun _ : ℕ+ => ℂ) 2` |
+| `diagUnitary t` | \(U_te_n=n^{it}e_n\) | `L2PNat ≃ₗᵢ[ℂ] L2PNat`，有界 |
+
+**术语**（第 1 周审核 R1）：`heckeProj` 是群代数中的**代数幂等元**（Hecke 型幂等元），不是正交投影。

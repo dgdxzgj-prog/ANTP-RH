@@ -225,3 +225,7 @@ Week03 审核评 **A−**，通过并冻结。按月计划第 4 周与审核建�
 ## 第五个月第 1 周
 
 计划 1.1 获同意后启动。先在临时文件里逐段编译（作用与计数 → Hecke 幂等元 → 能量与演化 → Bézout 与 \(\pi_m\pi_n=\pi_{\mathrm{lcm}}\)），再整理为 `ATNP/Physics/BostConnes.lean` 并收窄导入；临时文件已删除。代码单独提交 `0d9c4b7` 并接入 CI，在干净工作树上生成 `Week01-verify.log`，再写文档。第 2 周等待审核。
+
+## 第五个月第 2 周
+
+第 1 周审核 A−、通过后启动。先写任务单 `Month05_Week02.md`（含审核遗留项 R1–R5），在临时文件中按「配分函数 → Euler 三层 → 矩阵 Gibbs/KMS → \(\ell^2\) 酉群与强连续」逐段编译，整理为 `ATNP/Physics/ArithmeticHamiltonian.lean`，临时文件已删除。代码提交 `3516762` 接入 CI，干净工作树日志，再写文档。第 3 周等待审核。
