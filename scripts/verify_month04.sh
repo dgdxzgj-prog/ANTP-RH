@@ -80,3 +80,12 @@ if [[ "$n_total" -ne "$n_expected" ]] || [[ "$n_total" -ne "$n_std" ]] || grep -
   echo "FAIL: non-standard axioms or missing declarations ($n_std/$n_total/$n_expected)"; exit 1
 fi
 echo "axioms OK ($n_std declarations, standard three only)"
+
+echo "== all constants of the eight Month 04 modules (collectAxioms)"
+all="$(lake env lean scripts/Month04AxiomsAll.lean)"
+echo "$all"
+for m in Padic Adeles AdelicMeasure UnitaryDilation StrongContinuity StoneGenerator MellinDynamics AdelicScaling; do
+  grep -q "module ATNP.Physics.$m: [1-9][0-9]* constants" <<<"$all" || { echo "FAIL: no constants scanned for $m"; exit 1; }
+done
+grep -q "with non-standard axioms: 0$" <<<"$all" || { echo "FAIL: non-standard axioms in Month 04 constants"; exit 1; }
+echo "all-constants axioms OK"
