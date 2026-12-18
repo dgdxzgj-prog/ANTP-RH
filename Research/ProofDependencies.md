@@ -138,13 +138,14 @@ Mathlib `v4.37.0` 里没有 Weil 显式公式定理。测试函数类型已经�
 | Mellin 整性与垂直衰减 | `entire_testMellin`、`exists_vertical_decay_bound`、`exists_uniform_vertical_decay_bound`、`mellin_eq_fourier` | 已证。反演仍缺 |
 | 零点和候选 | `ZeroSumCandidate` + `absConv`；有限情形 `ZeroSumAbsConv.of_finite` | 无限和缺形式化 \(N(T)\) 渐近 |
 | 重数 / 有限截断 | `ZeroSum.lean`：`zeroMultiplicity`、`nontrivialZerosImBounded_finite`、`ZeroSumFinite`、`ZeroSumWeightedAbsConv`、`MultiplicityZeroSum`、草稿 `zeroCountingFunction` | Week 01 B（审核）。集合 ≠ 重数；有限 ≠ 无限收敛。详见 `ProofDependencies/Month03.md` |
-| 零点和绝对收敛 | `ZeroSumConvergence.lean`：抽象定理 + Mellin 配对衰减 + 条件 zeta 桥接 | Week 02：抽象部分无条件；zeta 部分以 `NontrivialZeroCountingBound` 为前提 |
+| 零点和绝对收敛 | `ZeroSumConvergence.lean`：抽象定理 + Mellin 配对衰减 + 条件 zeta 桥接 | Week 02（B+）：抽象部分无条件；zeta 部分以 `NontrivialZeroCountingBound` 为前提 |
+| 零点对称与计数桥接 | `ZeroSymmetry.lean`：`zeroMultiplicity_conj`、`nontrivialZeroCountingBound_of_positive`、`RiemannVonMangoldtStatement` ⇒ 计数界 | Week 03：对称与桥接已证；RvM 是未证假设 |
 | Hilbert 表示接口 | `LinearInnerRepresentation` / `HilbertInnerRepresentation`；`normSquare_nonneg` | 接口 A。Weil 型表示存在 D |
 | 实值泛函 | `RealFunctional`。半双线性法则在 `HermitianSesquilinearForm`，目前只有零形式 | 接口已编译。Weil 对角未构造 |
 | Mellin 变换 | `Mathlib.Analysis.MellinTransform`；`LSeries/MellinEqDirichlet.lean`；`LSeries/AbstractFuncEq.lean` 的 `WeakFEPair`、`StrongFEPair` | 这是 zeta 函数方程的基础设施，不是显式公式 |
-| 素数幂项 | 未接到公式上 | 缺口 |
+| 素数幂项 | `ExplicitFormula.lean`：`PrimePowerContribution`（Bombieri 归一化），有限支撑可和 | 分项已定义；公式未证 |
 | 零点和 | `LSeries/ZetaZeros.lean` 的 `riemannZetaZeros`：闭、离散，与紧集相交有限 | 只有零点集；重数与有限和在 `ZeroSum.lean` |
-| Archimedean / Gamma 贡献 | `Gammaℝ` 已有 | 没有显式公式中的那一项 |
+| Archimedean / Gamma 贡献 | `ExplicitFormula.lean`：`ArchimedeanContribution`（\(\log4\pi+\gamma\) 与积分项） | 已定义；可积性 `ArchimedeanIntegrable` 未证 |
 | 收敛与围道 | 无 | 缺口 |
 
 ## 外部证明

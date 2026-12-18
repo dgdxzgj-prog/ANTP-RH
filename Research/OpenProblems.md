@@ -7,9 +7,9 @@
 | P3 | `riemannZeta_one_sub` 的侧条件与非平凡零点对称 | 已回答。侧条件在开临界带成立（`riemannZeta_one_sub_applicable_of_strip`）。对称性由 `nontrivialZero_one_sub` 从 `Λ(1-s)=Λ(s)` 推出。余弦因子的非零性没有单独证明 |
 | P4 | 现有 AI + Lean 证明的模块结构 | 结构笔记已写入 `Research/ResearchRoadmap.md`。该仓库没有在本项目中编译，证明没有逐行审计 |
 | P5 | 逐点 `xi` 与经典整函数 | 已分开。`classicalXi` 由 `Λ₀` 定义，`differentiable_classicalXi` 与 `classicalXi_one_sub` 已证明。二者在开临界带相等，在 `s=0` 和 `s=1` 不相等 |
-| P6 | Weil 显式公式 | 未证明。测试函数与 `mellin` 约定已写在 `Research/WeilExplicitFormula.md`。素数项、Archimedean 项和零点求和仍缺条件。没有写成 Lean 等式 |
+| P6 | Weil 显式公式 | 未证明。Month 03 Week 3 选定 Bombieri (2000) 归一化，四项已在 `ExplicitFormula.lean` 定义；素数幂项无条件有限，零点项在计数界下收敛，Archimedean 可积性 `ArchimedeanIntegrable` 开放；公式本身是未证的 `ExplicitFormulaStatement` |
 | P10 | 非零 `WeilTestFunction` 与 `testMellinConvergent` | 非零构造、绝对收敛、整性、固定/一致垂直衰减均已证明。反演与像空间仍开放。无限零点配对和缺形式化 \(N(T)\) |
-| P11 | 零点计数 \(N(T)=O(T\log T)\) 的 Mathlib 形式化 | Week 1：草稿 `zeroCountingFunction`。Week 2：抽象定理 `weightedSummable_of_countingBound_of_decay` 已证；带重数零点和绝对收敛已化归为**唯一**未证假设 `NontrivialZeroCountingBound C d`（多项式次数即可，RvM 给出 \(d=2\)）。该假设的形式化仍开放（B/D） |
+| P11 | 零点计数 \(N(T)=O(T\log T)\) 的 Mathlib 形式化 | Week 1：草稿 `zeroCountingFunction`。Week 2：抽象定理 `weightedSummable_of_countingBound_of_decay` 已证；带重数零点和绝对收敛已化归为**唯一**未证假设 `NontrivialZeroCountingBound C d`（多项式次数即可，RvM 给出 \(d=2\)）。该假设的形式化仍开放（B/D）。Week 3：正/绝对虚部计数等价已证（`nontrivialZeroCountingBound_of_positive`）；`RiemannVonMangoldtStatement`（未证 `Prop`）⇒ 2 次计数界 ⇒ 零点和绝对收敛已证。剩余开放项只有 RvM 本身 |
 | P12 | 经典 Weil 二次型 \(Q_W\) 与 Hilbert 表示存在性 | **Month 03 Week 3–4 主线**：选定文献版本、各项显式公式、正式候选 \(Q_W\) 与截断收敛。表示存在性 / 正性仍非本月必须项。接口已有；`WeilNormSquareRepresentationExists` 未实例化 |
 | P13 | 阿代尔缩放动力学与 Stone 前置 | **Month 03 探索线（20%）**：预备报告；完整无界自伴理论与「谱=零点」不在本月范围 |
 | P7 | \(t\mapsto\operatorname{classicalXi}(1/2+it)\) 是否取实值 | 未证明。偶对称 `Xi_neg` 不推出实值，也不推出 RH |

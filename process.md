@@ -182,4 +182,8 @@ ATNP-RH-002 已开始。`ATNP/Analysis/ZetaBasics.lean` 用 Mathlib 的半平面
 
 提前启动（2026-12-18）。`ATNP/Weil/ZeroSumConvergence.lean`：抽象绝对收敛定理（不依赖 RH）、Mellin 配对两因子衰减、条件 zeta 桥接（前提 `NontrivialZeroCountingBound` 未证）。周报 `Month03/Week02.md`。`lake build` 7529 jobs。
 
-审核 <https://chatgpt.com/s/t_6b248db21b5c8191ad92e442ca3996c1> 暂定 B。P0 查证为旧快照（`8ba4ac8`），`dc71c62` 源码完整；不改 Lean。新增验证脚本、CI 运行该脚本、干净克隆构建记录。
+审核 <https://chatgpt.com/s/t_6b248db21b5c8191ad92e442ca3996c1> 暂定 B。P0 查证为旧快照（`8ba4ac8`），`dc71c62` 源码完整；不改 Lean。新增验证脚本、CI 运行该脚本、干净克隆构建记录。复审 <https://chatgpt.com/s/t_6b249346cf808191953854818abbf2c1> 评 **B+**（P0 经用户确认为误会）。
+
+## 第三个月第 3 周
+
+提前启动（2026-12-18）。`ATNP/Weil/ZeroSymmetry.lean`：零点共轭对称与重数不变、正/负虚部计数桥接、Riemann–von Mangoldt 条件接口（未证 `Prop`）⇒ 计数界。`ATNP/Weil/ExplicitFormula.lean`：Bombieri (2000) 归一化的零点 / 素数幂 / Archimedean / 极点四项、截断与收敛接口；`ExplicitFormulaStatement` 未证。数值核对脚本 `scripts/explicit_formula_numeric_check.py`。周报 `Month03/Week03.md`。`lake build` 7533 jobs；39 个声明三项标准公理。

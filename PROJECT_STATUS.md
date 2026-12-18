@@ -6,7 +6,7 @@
 |---|---|
 | Lean 工程初始化 | 完成 |
 | RH 基础形式化 | 完成 |
-| Lean 编译验证 | 完成。最近一次 `lake build` 成功（7529 个作业）；`lake env lean ATNP.lean` 成功 |
+| Lean 编译验证 | 完成。最近一次 `lake build` 成功（7533 个作业）；`lake env lean ATNP.lean` 成功 |
 | 数学定义初步审计 | 完成 |
 | Git 初始提交 | 完成。提交 `00574e4`，远程 `https://github.com/dgdxzgj-prog/ANTP-RH`（公开）。本机全局 `user.name` / `user.email` 仍未设置，提交使用了一次性作者信息 |
 | GitHub Actions | 整体未验收通过。`adfb121` 上 `lean-action` 步骤成功，工作流因 Pages 部署失败；Create Release 在 `00574e4` 因零哈希范围失败。待第二个月处理 |
@@ -35,6 +35,7 @@
 - **冻结修订（2026-12-17，审计 <https://chatgpt.com/s/t_6b23a6aa150481918f6ba5a89576f467>；复审 <https://chatgpt.com/s/t_6b23aa280d8c81918cab36ac9025cc11>；最终一致性 <https://chatgpt.com/s/t_6b23aca75454819181f32a84296bb4b0>）**：确认 `ATNP.lean` 已导入 `MellinTransform` 与 `HilbertRepresentation`；删除恒假状态标记 `ClassicalWeilQuadraticFormDefined`；同步 `Positivity.lean` 非空性注释；本机复验见 `Audit/logs/month02_freeze_reverify_summary.md`。经典 \(Q_W\) **尚未**立为 Lean 对象（见 P12）；Hilbert 表示存在性未证；RH 未证。月总评 **B+**。
 - **第三个月计划**（已写入）：[`第三个月开发计划.md`](第三个月开发计划.md)、[`Research/MonthlyPlans/Month03.md`](Research/MonthlyPlans/Month03.md)。依据 <https://chatgpt.com/s/t_6b23b1c448708191b530f175ed8ab906>。周期 **2027-01-20 – 2027-02-18**。主题：Weil 显式公式、零点和收敛与二次型构造（主线 80%）；阿代尔动力学仅预备（20%）。不承诺 RH / Weil 正性 / 表示存在。月末目标总评 B，优秀 B+。
 - **第三个月第 1 周**：初审 **B**，复审 <https://chatgpt.com/s/t_6b248db21b5c8191ad92e442ca3996c1> 升为 **B+（有条件通过）**。初审 <https://chatgpt.com/s/t_6b2487b5fd0481919238c94db53283f3>。已修订：补加权有限绝对可和与保留重数的 `MultiplicityZeroSum`；根导入核实早已存在（`8ba4ac8`），并补独立编译证据。周报 `Month03/Week01.md`。
-- **第三个月第 2 周（提前启动，待审核）**：`ATNP/Weil/ZeroSumConvergence.lean`。抽象定理（计数 + 衰减 ⇒ 加权绝对收敛）无条件成立，不依赖 RH；接入 Mellin 两因子衰减；全体非平凡零点的带重数和绝对收敛以**未证**的 `NontrivialZeroCountingBound` 为前提。周报 `Month03/Week02.md`。审核暂定 **B**（数学 A；P0 为快照不一致，已提供 `dc71c62` 反证、验证脚本与 CI，待复审）。
-- **验证入口**：`scripts/verify_month03.sh`（根导入、类型定义、构建、17 个声明的公理）。CI `lean_action_ci.yml` 在构建后运行同一脚本；docgen/Pages 部署已移除。
+- **第三个月第 2 周（提前启动；复审 <https://chatgpt.com/s/t_6b249346cf808191953854818abbf2c1> 评 B+，P0 经用户确认为误会）**：`ATNP/Weil/ZeroSumConvergence.lean`。抽象定理（计数 + 衰减 ⇒ 加权绝对收敛）无条件成立，不依赖 RH；接入 Mellin 两因子衰减；全体非平凡零点的带重数和绝对收敛以**未证**的 `NontrivialZeroCountingBound` 为前提。周报 `Month03/Week02.md`。审核暂定 **B**（数学 A；P0 为快照不一致，已提供 `dc71c62` 反证、验证脚本与 CI，待复审）。
+- **第三个月第 3 周（提前启动，待审核）**：`ZeroSymmetry.lean`（共轭对称与重数不变；正/绝对虚部计数桥接；`RiemannVonMangoldtStatement` 未证 ⇒ 计数界 ⇒ 零点和绝对收敛）；`ExplicitFormula.lean`（Bombieri 归一化四项、截断、收敛接口；素数幂项无条件；`ArchimedeanIntegrable` 开放；`ExplicitFormulaStatement` 未证）。周报 `Month03/Week03.md`。
+- **验证入口**：`scripts/verify_month03.sh`（根导入、类型定义、构建、39 个声明的公理、显式公式归一化数值核对）。CI `lean_action_ci.yml` 在构建后运行同一脚本；docgen/Pages 部署已移除。
 - 公开仓库：`https://github.com/dgdxzgj-prog/ANTP-RH`。

@@ -88,7 +88,7 @@
 | `RHStatement → RiemannHypothesis` | 已证明，见 `RHStatement_implies_RiemannHypothesis`。黎曼猜想本身仍未证明 |
 | 逐点 `xi` 在极点处等于 `classicalXi` | 已否定。`xi 0 = 0`，`classicalXi 0 = 1/2`，`s=1` 同样 |
 | \(t\mapsto\operatorname{classicalXi}(1/2+it)\) 取实值 | 未证明。见 P7 |
-| Weil 显式公式 | 未证明。见 P6。测试函数空间和 `mellin` 约定已登记；素数项、Archimedean 项、零点求和仍缺条件 |
+| Weil 显式公式 | 未证明。见 P6。Month 03 Week 3：Bombieri (2000) 归一化的四项已定义（`ExplicitFormula.lean`），素数幂项无条件有限，零点项在计数界下截断收敛；`ArchimedeanIntegrable` 开放；`ExplicitFormulaStatement` 是未证 `Prop` |
 | `IsPositive` 对 Weil 型成立 | 未证明，等级 D。零泛函的非负已证明，且标明是零泛函 |
 | \(\mathcal V\) 使 \(Q_W(g)=\|\mathcal V g\|^2\) | 未证明，等级 D。见 C2 |
 | `WeilTestFunction` 类型非空 | 已证明（零元素），等级 A |
@@ -101,7 +101,11 @@
 | Hilbert 表示接口 | 已建立分层接口，等级 A。Weil 型表示存在仍为 D。见 `ATNP/Weil/HilbertRepresentation.lean` |
 | 经典 Weil 二次型 \(Q_W\) | **尚未**立为 Lean 对象（研究状态 / P12）。不得用恒假命题伪装 |
 | `testMellin` 的反演和像空间 | 未证明，等级 D |
-| 无限零点配对和的绝对收敛 | 未证明（缺形式化 \(N(T)\)），等级 D。有限情形 A |
+| 无限零点配对和的绝对收敛 | 条件定理（Month 03 Week 2–3）：在 `NontrivialZeroCountingBound`，或未证的 `RiemannVonMangoldtStatement` 下成立。无条件版本未证（缺 RvM），等级 D。有限情形 A |
+| 零点重数共轭不变 | 已证明（`zeroMultiplicity_conj`），等级 A |
+| 正虚部 / 绝对虚部计数界等价 | 已证明（`nontrivialZeroCountingBound_of_positive`、`positiveZeroCountingBound_of_nontrivial`），等级 A |
+| Riemann–von Mangoldt 公式 | 未证明。只作为 `RiemannVonMangoldtStatement`（`Prop`）出现在定理参数中 |
+| 零点重数在 \(\rho\mapsto1-\rho\) 下不变 | 未证明 |
 | Weil 型的 `HermitianSesquilinearForm` | 未构造，等级 D。零形式已经构造 |
 | Stone 定理 | Mathlib 中未找到。见 P8 |
 | Berry–Keating 的本质自伴性 | 未证明。见 P9 |

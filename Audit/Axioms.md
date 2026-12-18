@@ -41,6 +41,8 @@
 
 第三个月第 1 周审核修订与第 2 周（代码提交 `81562bb`）对 `ZeroSumWeightedAbsConv.of_finite`、`ZeroSumFinite.absConv_weighted`、`ZeroSumFinite.sum_eq_tsum`、`MultiplicityZeroSum.summable`、`ZeroSumFinite.toMultiplicityZeroSum_sum`、`weightedSummable_of_countingBound_of_decay`、`ZeroSumWeightedAbsConv.of_countingBound_of_decay`、`WeightedCountingBound.of_finite`、`rapidDecayOn_zeroPairTerm_testMellin`、`nontrivialZeroSum_weightedAbsConv_of_countingBound` 的结果同样是这三项。`NontrivialZeroCountingBound` 是作为定理参数出现的 `Prop`，不是 axiom。
 
+第三个月第 3 周对 `ZeroSymmetry.lean` 的 11 个声明（`analyticOrderAt_riemannZeta_conj`、`zeroMultiplicity_conj`、`nontrivialZero_conj_iff`、`nontrivialZero_one_sub_conj`、`nontrivialZerosAbsImBounded_finite`、`zeroCountingFunction_mono`、`positiveZeroCountingBound_of_nontrivial`、`nontrivialZeroCountingBound_of_positive`、`positiveZeroCountingBound_of_riemannVonMangoldt`、`nontrivialZeroCountingBound_of_riemannVonMangoldt`、`nontrivialZeroSum_weightedAbsConv_of_riemannVonMangoldt`）与 `ExplicitFormula.lean` 的 11 个声明（`primePowerTerm_mellinDual`、`summable_primePowerTerm`、`primePowerContribution_eq_truncation`、`tendsto_primePowerTruncation`、`archimedeanIntegrand_mellinDual`、`tendsto_archimedeanTruncation`、`rapidDecayOn_testMellin`、`zeroContributionAbsConv_of_countingBound`、`tendsto_zeroContributionTruncation`、`explicitFormulaStatement_iff_of_countingBound`、`zeroContributionAbsConv_of_riemannVonMangoldt`）的结果同样是这三项（`scripts/Month03Axioms.lean`，合计 39 个声明）。`RiemannVonMangoldtStatement`、`ArchimedeanIntegrable`、`ExplicitFormulaStatement` 是 `Prop` 定义，不是 axiom。
+
 ## 三种审计证据（月度冻结说明）
 
 1. **定理级**：上表列出的定理已执行 `#print axioms`，结果为三项标准公理。

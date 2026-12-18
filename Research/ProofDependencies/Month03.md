@@ -49,4 +49,58 @@ NontrivialZeroCountingBound C d                      [HYPOTHESIS — not proved]
        └─ nontrivialMultiplicityZeroSum
 ```
 
-未进入依赖闭包：Riemann–von Mangoldt / \(N(T)=O(T\log T)\) 的形式化、显式公式各项、Weil 正性、Hilbert 表示存在性。
+## Week 03
+
+```
+riemannZeta_conj (Mathlib) + deriv_conj_conj (Mathlib)
+  └─ iteratedDeriv_conj_conj → iteratedDeriv_riemannZeta_conj
+       + natCast_le_analyticOrderAt_iff_iteratedDeriv_eq_zero (Mathlib)
+       + analyticOrderAt_riemannZeta_ne_top (Week 01)
+       └─ analyticOrderAt_riemannZeta_conj
+            └─ zeroMultiplicity_conj                         [unconditional]
+riemannZeta_conj └─ nontrivialZero_conj(_iff)
+nontrivialZero_one_sub (Month 01, CompletedZeta) └─ nontrivialZero_one_sub_conj
+
+zeroCountingFunction (Week 01, Im > 0)
+  ├─ sum_le_zeroCountingFunction_of_pos
+  ├─ sum_le_zeroCountingFunction_of_neg   (conj injective + zeroMultiplicity_conj)
+  └─ sum_le_realAxisZeroWeight             (realAxisNontrivialZeros_finite)
+       └─ nontrivialZeroCountingBound_of_positive :
+            PositiveZeroCountingBound C d ⇒ NontrivialZeroCountingBound (2C + C₀) d
+  positiveZeroCountingBound_of_nontrivial : converse (same C)
+
+RiemannVonMangoldtStatement                           [HYPOTHESIS — not proved]
+  + zeroCountingFunction_mono + log x ≤ x − 1
+  └─ positiveZeroCountingBound_of_riemannVonMangoldt   (K = 4(1+|C|), d = 2)
+       └─ nontrivialZeroCountingBound_of_riemannVonMangoldt
+            └─ nontrivialZeroSum_weightedAbsConv_of_riemannVonMangoldt   [conditional]
+
+ExplicitFormula.lean (Bombieri 2000 normalisation)
+  exists_uniform_vertical_decay_bound + mellin_bound_rescale
+    └─ rapidDecayOn_testMellin
+         + weightedSummable_of_countingBound_of_decay (Week 02)
+         └─ zeroContributionAbsConv_of_countingBound          [conditional]
+              + tendsto_atTop_finset_of_monotone (Mathlib)
+              └─ tendsto_zeroContributionTruncation           [conditional]
+  WeilTestFunction support bounds (Month 02)
+    └─ primePowerTerm_eventually_zero → summable / = truncation / tendsto   [unconditional]
+  ArchimedeanIntegrable g                                     [OPEN — not proved]
+    + intervalIntegral_tendsto_integral_Ioi (Mathlib)
+    └─ tendsto_archimedeanTruncation                          [conditional]
+  ExplicitFormulaStatement g                                  [NOT PROVED, not assumed]
+    explicitFormulaStatement_iff_of_countingBound : only identifies the limit
+```
+
+### 文献 — 定理依赖表
+
+| 文献结果 | Lean 对象 | 状态 |
+|---|---|---|
+| \(\zeta(\bar s)=\overline{\zeta(s)}\) | `riemannZeta_conj` | Mathlib |
+| 函数方程 | `riemannZeta_one_sub`；Month 01 `nontrivialZero_one_sub` | Mathlib / 已证 |
+| 重数共轭不变 | `zeroMultiplicity_conj` | 已证 |
+| 重数 \(\rho\mapsto1-\rho\) 不变 | — | 未证 |
+| Riemann–von Mangoldt（Titchmarsh Thm 9.4） | `RiemannVonMangoldtStatement` | 假设 |
+| 显式公式（Bombieri 2000） | `ExplicitFormulaStatement` | 未证 |
+| Archimedean 积分收敛 | `ArchimedeanIntegrable` | 开放 |
+
+未进入依赖闭包：Riemann–von Mangoldt 的证明、Archimedean 可积性、显式公式本身、Weil 正性、Hilbert 表示存在性。

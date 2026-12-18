@@ -12,6 +12,8 @@ import ATNP.Weil.MellinTransform
 import ATNP.Weil.QuadraticForm
 import ATNP.Weil.ZeroSum
 import ATNP.Weil.ZeroSumConvergence
+import ATNP.Weil.ZeroSymmetry
+import ATNP.Weil.ExplicitFormula
 import ATNP.Weil.Positivity
 import ATNP.Weil.HilbertRepresentation
 
@@ -19,5 +21,5 @@ import ATNP.Weil.HilbertRepresentation
 # ATNP
 
 Root import for the month-1–3 library.
-The Weil imports do not assert positivity or the Riemann Hypothesis.
+The Weil imports do not assert positivity, the Riemann Hypothesis, or the explicit formula.
 -/

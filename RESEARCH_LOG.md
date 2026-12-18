@@ -104,3 +104,7 @@ C3 的发表反例改为精确计算：Bell 态互信息和为 2，去掉 \(|111
 ## 2026-12-18　第三个月第 2 周审核修订
 
 对照 <https://chatgpt.com/s/t_6b248db21b5c8191ad92e442ca3996c1>：Week01 复审升为 **B+**；Week02 暂定 **B**，数学各项 A。两项 P0（根模块未导入 `ZeroSumConvergence`、`ZeroSumWeightedAbsConv`/`MultiplicityZeroSum` 未定义）核对为审核读到 `8ba4ac8` 快照：`dc71c62` 的 git 对象和 raw 文件都含导入（第 14 行）与定义（`ZeroSum.lean` 220/281）。Lean 源码未改动。新增 `scripts/verify_month03.sh` + `scripts/Month03Axioms.lean`（17 个声明的公理检查），CI 改为构建后运行该脚本，并去掉因 Pages 未启用而必然失败的 docgen 部署。全新克隆 `dc71c62` 干净构建成功（Mathlib 产物复用，已记明）。
+
+## 2026-12-18　第三个月第 3 周
+
+对照复审 <https://chatgpt.com/s/t_6b249346cf808191953854818abbf2c1>：Week02 评 **B+**；其 P0（根导入）经用户确认为误会，不处理。按其 P1/P2 与计划第 3 周启动：新建 `ATNP/Weil/ZeroSymmetry.lean`（`zeroMultiplicity_conj`：重数共轭不变；`nontrivialZeroCountingBound_of_positive`：正虚部计数界 ⇒ 绝对虚部计数界，常数 \(2C+C_0\)；`RiemannVonMangoldtStatement` 作为未证 `Prop`，已证其推出 2 次计数界与零点和绝对收敛）和 `ATNP/Weil/ExplicitFormula.lean`（Bombieri 2000 归一化；零点、素数幂、Archimedean、极点四项及截断；素数幂项无条件有限；零点项在计数界下截断收敛；`ArchimedeanIntegrable` 开放；`ExplicitFormulaStatement` 未证）。数值核对归一化误差 \(\le5\times10^{-8}\)。`verify_month03.sh`：7533 个作业，39 个声明只用三项标准公理（修复了长输出折行导致的误判）。无 `sorry`。不声称 RH、Weil 正性、显式公式或 RvM 已证。

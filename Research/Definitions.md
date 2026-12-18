@@ -128,7 +128,7 @@ Mathlib 里能对上的对象：
 
 **研究状态（非 Lean 定理）：** 仓库中尚无名为经典 Weil 二次型 \(Q_W\) 的正式定义。该缺口记在 `OpenProblems.md` 的 P12 与 `PROJECT_STATUS.md`，不得用恒假命题伪装成“已证明不存在”。
 
-第三个月第 1 周零点/重数对象见 `Research/Definitions/Month03_WeilQuadraticForm.md` 与 `ATNP/Weil/ZeroSum.lean`：`zeroMultiplicity`、`nontrivialZerosImBounded`、`zeroCountingFunction`、`ZeroSumFinite`。
+第三个月第 1 周零点/重数对象见 `Research/Definitions/Month03_WeilQuadraticForm.md` 与 `ATNP/Weil/ZeroSum.lean`：`zeroMultiplicity`、`nontrivialZerosImBounded`、`zeroCountingFunction`、`ZeroSumFinite`。第 3 周新增 `ZeroSymmetry.lean`（共轭对称、计数桥接、`RiemannVonMangoldtStatement`）与 `ExplicitFormula.lean`（显式公式四项、截断、未证的 `ExplicitFormulaStatement`），定义表见同一文件的 Week 03 节。
 
 类型非空已由零元素证明（`WeilTestFunction.nonempty`）。Mathlib 提供典范 LF 拓扑实例。显式非零测试函数 `nonzeroWeilTestFunction` 已构造：中心在 `1` 的 `ContDiffBump`，支集落在 `[1/4,7/4]⊂(0,∞)`，并且在 `1` 处取值为 `1`。任意指定紧集上的一般非零构造、完备化与所需连续性仍未证明。
 
