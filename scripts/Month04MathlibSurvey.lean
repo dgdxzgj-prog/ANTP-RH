@@ -80,3 +80,19 @@ open NumberField IsDedekindDomain MeasureTheory
 #check @MeasureTheory.Measure.addHaarMeasure_self
 #check @IsUltrametricDist.isOpen_closedBall
 #check @MeasureTheory.Lp.compMeasurePreserving_continuous
+-- Week 03
+#check @Continuous.compMeasurePreservingLp
+#check @MeasureTheory.Lp.simpleFunc.dense
+#check @MeasureTheory.Lp.isometry_compMeasurePreserving
+#check @MeasureTheory.Lp.boundedContinuousFunction_dense
+#check @MeasureTheory.MemLp.exists_hasCompactSupport_eLpNorm_sub_le
+#check @ContinuousMap.curry
+#check @MeasureTheory.Measure.finiteAt_nhds
+#check @Real.volume_Iio
+#check @tendsto_iff_norm_sub_tendsto_zero
+#check @tendsto_nhds_limUnder
+#check @tendsto_nhds_unique
+#check @LinearPMap.IsFormalAdjoint
+#check @LinearPMap.IsFormalAdjoint.le_adjoint
+#check @LinearPMap.adjoint_isFormalAdjoint
+#check @IsSelfAdjoint.isClosed

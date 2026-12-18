@@ -10,6 +10,8 @@ grep -n "^import ATNP.Physics.Padic$" ATNP.lean
 grep -n "^import ATNP.Physics.Adeles$" ATNP.lean
 grep -n "^import ATNP.Physics.AdelicMeasure$" ATNP.lean
 grep -n "^import ATNP.Physics.UnitaryDilation$" ATNP.lean
+grep -n "^import ATNP.Physics.StrongContinuity$" ATNP.lean
+grep -n "^import ATNP.Physics.StoneGenerator$" ATNP.lean
 
 echo "== key declarations"
 grep -n "^theorem rat_product_formula" ATNP/Physics/Padic.lean
@@ -24,6 +26,19 @@ grep -n "^noncomputable def dilation " ATNP/Physics/UnitaryDilation.lean
 grep -n "^noncomputable def dilationHom" ATNP/Physics/UnitaryDilation.lean
 grep -n "^noncomputable def logCoordEquiv" ATNP/Physics/UnitaryDilation.lean
 grep -n "^theorem logCoord_dilation" ATNP/Physics/UnitaryDilation.lean
+grep -n "^theorem continuous_translation_apply" ATNP/Physics/StrongContinuity.lean
+grep -n "^theorem continuous_dilation_apply" ATNP/Physics/StrongContinuity.lean
+grep -n "^theorem tendsto_dilation_sub_zero" ATNP/Physics/StrongContinuity.lean
+grep -n "^theorem not_isLocallyFiniteMeasure_multHaar" ATNP/Physics/StrongContinuity.lean
+grep -n "^structure StronglyContinuousUnitaryGroup" ATNP/Physics/StoneGenerator.lean
+grep -n "^noncomputable def generator " ATNP/Physics/StoneGenerator.lean
+grep -n "^theorem generator_isFormalAdjoint" ATNP/Physics/StoneGenerator.lean
+grep -n "^def StoneGeneratorStatement" ATNP/Physics/StoneGenerator.lean
+grep -n "^noncomputable def dilationGroup " ATNP/Physics/StoneGenerator.lean
+echo "== StoneGeneratorStatement is never asserted unconditionally"
+if grep -nE "^(theorem|lemma).*: *(dilationGroup|translationGroup)\.StoneGeneratorStatement" ATNP/Physics/*.lean; then
+  echo "FAIL: StoneGeneratorStatement stated as a theorem"; exit 1
+fi
 
 echo "== no sorry / axiom in ATNP sources"
 if grep -rnE "\bsorry\b|^axiom " ATNP ATNP.lean; then
@@ -34,7 +49,8 @@ echo "== build"
 lake build
 lake env lean ATNP.lean
 echo "root module OK"
-for f in ATNP/Physics/Padic.lean ATNP/Physics/Adeles.lean ATNP/Physics/AdelicMeasure.lean ATNP/Physics/UnitaryDilation.lean; do
+for f in ATNP/Physics/Padic.lean ATNP/Physics/Adeles.lean ATNP/Physics/AdelicMeasure.lean ATNP/Physics/UnitaryDilation.lean \
+    ATNP/Physics/StrongContinuity.lean ATNP/Physics/StoneGenerator.lean; do
   lake env lean "$f"
   echo "$f OK"
 done

@@ -11,6 +11,8 @@ import ATNP.Physics.Padic
 import ATNP.Physics.Adeles
 import ATNP.Physics.AdelicMeasure
 import ATNP.Physics.UnitaryDilation
+import ATNP.Physics.StrongContinuity
+import ATNP.Physics.StoneGenerator
 import ATNP.Weil.TestFunctions
 import ATNP.Weil.MellinTransform
 import ATNP.Weil.QuadraticForm

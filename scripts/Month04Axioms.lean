@@ -61,3 +61,32 @@ import ATNP
 #print axioms ATNP.logCoordEquiv
 #print axioms ATNP.logCoord_dilation
 #print axioms ATNP.dilation_eq_conj
+
+-- Week 03 (StrongContinuity)
+#print axioms ATNP.shiftMap
+#print axioms ATNP.continuous_translation_apply
+#print axioms ATNP.expCoord_logCoord_dilation
+#print axioms ATNP.continuous_dilation_apply
+#print axioms ATNP.tendsto_dilation_sub_zero
+#print axioms ATNP.tendsto_translation_sub_zero
+#print axioms ATNP.continuous_dilationUnitary_apply
+#print axioms ATNP.multHaar_Ioo_zero_eq_top
+#print axioms ATNP.not_isLocallyFiniteMeasure_multHaar
+
+-- Week 03 (StoneGenerator)
+#print axioms ATNP.StronglyContinuousUnitaryGroup.norm_map
+#print axioms ATNP.StronglyContinuousUnitaryGroup.domain
+#print axioms ATNP.StronglyContinuousUnitaryGroup.derivative
+#print axioms ATNP.StronglyContinuousUnitaryGroup.generator
+#print axioms ATNP.StronglyContinuousUnitaryGroup.tendsto_diffQuot_generator
+#print axioms ATNP.StronglyContinuousUnitaryGroup.generator_eq_of_tendsto
+#print axioms ATNP.StronglyContinuousUnitaryGroup.inner_diffQuot
+#print axioms ATNP.StronglyContinuousUnitaryGroup.generator_isFormalAdjoint
+#print axioms ATNP.StronglyContinuousUnitaryGroup.generator_isClosed_of_stone
+#print axioms ATNP.StronglyContinuousUnitaryGroup.generator_trivial
+#print axioms ATNP.inner_translation
+#print axioms ATNP.inner_dilation_neg
+#print axioms ATNP.translationGroup
+#print axioms ATNP.dilationGroup
+#print axioms ATNP.dilationGroup_generator_isFormalAdjoint
+#print axioms ATNP.translationGroup_generator_isFormalAdjoint
