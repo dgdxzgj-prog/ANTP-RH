@@ -89,3 +89,43 @@
 | 与 \(\zeta\) | \(Z_N(\beta)\to\zeta(\beta)\)，实 \(\beta>1\)（第 2 周） | \(\beta>1\) 时的归一化常数是 \(\zeta(\beta)\) |
 
 **不能推出的**：有限维的唯一性对一切 \(\beta\) 成立，**没有**相变；Bost–Connes 的相变是无限维（\(N\to\infty\)）且依赖 C*-代数结构的现象，不能从左列的任何定理得到，也不能说「已形式化 Bost–Connes KMS 理论」。
+
+## 4. 第六个月第 1 周：群代数星结构与正则表示中的关系
+
+Lean 代码：`ATNP/Physics/BostConnesAlgebra.lean`。两层结构分开陈述。
+
+### 4.1 约定
+
+- \(\mathbb Q/\mathbb Z\)=`RatCircle`（`AddCircle (1 : ℚ)`），\(\mathbb N^\times\)=`ℕ+`，\(e(r)\)=`single r 1`，与第五月一致。
+- 特征 \(\chi(r)=e^{2\pi ir}\)：`ratChar`，由 \(q\mapsto\) `Circle.exp (2πq)` 经 `Function.Periodic.lift` 下降到 \(\mathbb Q/\mathbb Z\)；\(\chi(r)=1\iff r=0\)（`ratChar_eq_one_iff`）。
+- \(\mathcal H=\ell^2(\mathbb N^\times)\)=`L2PNat`（第五月），\(e(r)\varepsilon_k=\chi(kr)\varepsilon_k\)，\(\mu_n\varepsilon_k=\varepsilon_{nk}\)，\((\mu_n^*f)(k)=f(nk)\)。
+
+### 4.2 群代数层（纯代数）
+
+| 内容 | Lean | 说明 |
+|---|---|---|
+| \(\big(\sum a_re(r)\big)^*=\sum\overline{a_r}e(-r)\)，`StarRing`、`StarModule ℂ` | `bcInstStarRing`、`bcInstStarModule`、`star_single` | TauCeti `TauCeti/Algebra/MonoidAlgebra/Star.lean :: MonoidAlgebra.instStarRing` 路线的加法版本，不计原创；实例只建在 \(\mathbb C[\mathbb Q/\mathbb Z]\) 上 |
+| \(e(r)^*e(r)=1\) | `star_single_mul_self` | |
+| \(\pi_n^*=\pi_n\) | `star_heckeProj` | 第五月 `heckeProj` 现在是群代数中的**自伴**幂等元。第五月审核 P1 的「不称正交投影」仍然适用于群代数层：群代数上没有内积 |
+
+### 4.3 表示层（一个具体表示）
+
+| 文献关系 | Lean（正则表示中） |
+|---|---|
+| \(\mu_n^*\mu_n=1\) | `adjoint_bcIso_mul_bcIso` |
+| \(\mu_m\mu_n=\mu_{mn}\) | `bcIso_mul` |
+| \(\mu_m\mu_n^*=\mu_n^*\mu_m\)，\(\gcd(m,n)=1\) | `bcIso_mul_adjoint_comm` |
+| \(e(r)e(s)=e(r+s)\)，\(e(r)^*=e(-r)\) | `bcPhase_add`、`adjoint_bcPhase` |
+| \(\mu_n^*e(r)\mu_n=e(nr)\) | `adjoint_bcIso_mul_bcPhase_mul_bcIso` |
+| \(\mu_ne(r)\mu_n^*=\frac1n\sum_{ns=r}e(s)\) | `bcIso_mul_bcPhase_mul_adjoint` |
+| \(\mu_n\mu_n^*=\pi(\pi_n)\) | `bcIso_mul_adjoint_eq_heckeProj`，\(\pi\)=`bcRegular`（\(\mathbb C[\mathbb Q/\mathbb Z]\to B(\mathcal H)\) 的星代数同态） |
+| \(\mu_n\) 非酉 | `bcIso_two_mul_adjoint_ne_one` |
+
+这些关系是第 1 节 §1.1 表中 Bost–Connes（1995）与 Laca–Raeburn（1996）的生成关系（原文编号仍待核对），这里只在**正则表示**中作为算子等式证明。`BCRep H` 把它们打包成接口，`BCRep.regular` 是唯一已知实例。
+
+### 4.4 与泛 C*-代数的差距
+
+1. **泛性质**：Bost–Connes C*-代数是由上述关系定义的泛 C*-代数（或半群交叉积，P22）。本周得到的是一个表示中的算子，它们生成的星子代数是正则表示的**像**。像与泛代数之间差一个商映射，只有证明正则表示忠实，二者才同构。**忠实性没有陈述，也没有证明。**
+2. **生成的代数**：没有在 Lean 中取 \(e(r)\)、\(\mu_n\) 生成的星子代数或其闭包。
+3. **其他表示**：Bost–Connes 文献中 KMS 态的 GNS 表示（\(\beta>1\) 时由 \(\hat{\mathbb Z}^\times\) 的元素扭转正则表示得到，文献，待核对）不在本周范围。`BCRep` 字段是否刻画了泛代数的全部表示，没有讨论。
+4. **时间演化**：\(\sigma_t(\mu_n)=n^{it}\mu_n\) 作为 \(\mathrm{Ad}\,U_t\) 与 KMS 态是第 2 周的内容，本周不涉及。

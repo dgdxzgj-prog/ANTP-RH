@@ -1,0 +1,154 @@
+commit: 3ddb0eb9fe4ab84988eb8177a4bbdc9e104ef41a
+== root imports
+24:import ATNP.Physics.BostConnesAlgebra
+== key declarations
+46:abbrev BCGroupAlg := AddMonoidAlgebra ℂ RatCircle
+70:instance bcInstStarRing : StarRing BCGroupAlg where
+82:instance bcInstStarModule : StarModule ℂ BCGroupAlg where
+57:theorem star_single (r : RatCircle) (a : ℂ) :
+85:theorem star_single_mul_self (r : RatCircle) :
+97:theorem star_heckeProj (n : ℕ+) : star (heckeProj n) = heckeProj n := by
+109:def ratChar : RatCircle → Circle := periodic_ratExp.lift
+129:theorem ratChar_eq_one_iff {r : RatCircle} : ratChar r = 1 ↔ r = 0 := by
+190:def bcPhase (r : RatCircle) : L2PNat →L[ℂ] L2PNat := unitMul (bcChar r) (norm_bcChar r)
+288:def bcIso (n : ℕ+) : L2PNat →L[ℂ] L2PNat := pushL2 (mul_left_injective_pnat n)
+291:def bcIsoAdj (n : ℕ+) : L2PNat →L[ℂ] L2PNat := pullL2 (mul_left_injective_pnat n)
+302:theorem adjoint_bcIso (n : ℕ+) : (bcIso n).adjoint = bcIsoAdj n := adjoint_pushL2 _
+311:theorem bcIso_one : bcIso 1 = 1 := by
+323:theorem bcIso_two_mul_adjoint_ne_one : bcIso 2 * (bcIso 2).adjoint ≠ 1 := by
+319:theorem adjoint_bcIso_mul_bcIso (n : ℕ+) : (bcIso n).adjoint * bcIso n = 1 := by
+330:theorem bcIso_mul (m n : ℕ+) : bcIso m * bcIso n = bcIso (m * n) := by
+344:theorem bcIso_mul_adjoint_comm {m n : ℕ+} (h : Nat.Coprime m n) :
+360:theorem bcPhase_add (r s : RatCircle) : bcPhase (r + s) = bcPhase r * bcPhase s := by
+365:theorem adjoint_bcPhase (r : RatCircle) : (bcPhase r).adjoint = bcPhase (-r) := by
+386:theorem adjoint_bcIso_mul_bcPhase_mul_bcIso (n : ℕ+) (r : RatCircle) :
+415:theorem sum_fiberFinset_bcChar_of_not_dvd {n j : ℕ+} (hj : ¬ n ∣ j) (r : RatCircle) :
+432:theorem bcIso_mul_bcPhase_mul_adjoint (n : ℕ+) (r : RatCircle) :
+480:def bcRegular : BCGroupAlg →⋆ₐ[ℂ] (L2PNat →L[ℂ] L2PNat) :=
+486:theorem bcRegular_star (x : BCGroupAlg) : bcRegular (star x) = (bcRegular x).adjoint := by
+490:theorem bcIso_mul_adjoint_eq_heckeProj (n : ℕ+) :
+500:structure BCRep (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] where
+516:def BCRep.regular : BCRep L2PNat where
+== frozen Month 05 modules untouched by Week 01 (no star instance added there)
+== no zeta / zeros / spectrum / KMS / time evolution in BostConnesAlgebra
+== boundary stated in the module docstring
+37:the universal Bost–Connes C*-algebra, and faithfulness of the regular representation is not
+== no sorry / axiom in ATNP sources
+== build
+⚠ [7905/7949] Replayed ATNP.Physics.ArithmeticHamiltonian
+warning: ATNP/Physics/ArithmeticHamiltonian.lean:198:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: ATNP/Physics/ArithmeticHamiltonian.lean:236:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: ATNP/Physics/ArithmeticHamiltonian.lean:404:46: Numeric projections are disallowed.
+
+  [apply] Instead, use `.memℓp'`.
+
+To allow numeric projections for all terms of type `lp`, add `@[allow_numeric_proj]` at the declaration site of `lp`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: ATNP/Physics/ArithmeticHamiltonian.lean:467:49: Numeric projections are disallowed.
+
+  [apply] Instead, use `.memℓp'`.
+
+To allow numeric projections for all terms of type `lp`, add `@[allow_numeric_proj]` at the declaration site of `lp`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: ATNP/Physics/ArithmeticHamiltonian.lean:462:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: ATNP/Physics/ArithmeticHamiltonian.lean:468:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: ATNP/Physics/ArithmeticHamiltonian.lean:472:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+Build completed successfully (7949 jobs).
+root module OK
+ATNP/Physics/BostConnesAlgebra.lean OK
+== Mathlib survey names (#check / #synth)
+survey names OK
+== axioms
+'ATNP.bcInstStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.coeff_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.star_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcInstInvolutiveStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcInstStarAddMonoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcInstStarRing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcInstStarModule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.star_single_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.star_single_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.star_heckeSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.star_heckeProj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.periodic_ratExp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.ratChar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.ratChar_coe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.ratChar_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.ratChar_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.ratChar_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.ratChar_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcChar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.norm_bcChar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcChar_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.conj_bcChar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.memℓp_unitMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.unitMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.unitMul_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcPhase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcPhase_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.norm_rpow_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.memℓp_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.memℓp_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.pushL2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.pushL2_apply_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.pushL2_apply_of_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.pullL2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.pullL2_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.inner_pushL2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.adjoint_pushL2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.pullL2_comp_pushL2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.mul_left_injective_pnat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcIsoAdj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcIso_apply_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcIso_apply_of_not_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcIsoAdj_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.adjoint_bcIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.pnat_dvd_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcIso_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcIsoAdj_mul_bcIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.adjoint_bcIso_mul_bcIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcIso_two_mul_adjoint_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcIso_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcIso_mul_adjoint_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcPhase_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcPhase_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.adjoint_bcPhase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcChar_nsmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcIsoAdj_mul_bcPhase_mul_bcIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.adjoint_bcIso_mul_bcPhase_mul_bcIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.finite_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.fiberFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.mem_fiberFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.card_fiberFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.fiberFinset_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcChar_torsionGen_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.sum_fiberFinset_bcChar_of_not_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcIso_mul_bcPhase_mul_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcIso_mul_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcPhaseHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcRegularAlg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcRegularAlg_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcRegularAlg_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcRegular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcRegular_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcRegular_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcIso_mul_adjoint_eq_heckeProj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.BCRep.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+axioms OK (76 with the standard three, 0 with none; 76 declarations)
+== all constants of the Month 06 modules (collectAxioms)
+module ATNP.Physics.BostConnesAlgebra: 134 constants
+constants scanned: 134; with non-standard axioms: 0
+all-constants axioms OK

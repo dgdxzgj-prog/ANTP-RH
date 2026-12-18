@@ -155,3 +155,5 @@ Mathlib `v4.37.0` 里没有 Weil 显式公式定理。测试函数类型已经�
 ## 第五个月
 
 见 `Research/ProofDependencies/Month05.md`（第 1 周：`ATNP/Physics/BostConnes.lean`，只依赖 Mathlib）。
+
+第六个月：见 `Research/ProofDependencies/Month06.md`（第 1 周：`ATNP/Physics/BostConnesAlgebra.lean`，依赖第五月 `BostConnes`、`ArithmeticHamiltonian` 与 Mathlib）。
