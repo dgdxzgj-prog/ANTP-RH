@@ -36,10 +36,12 @@ against the source** before any downstream use.
   `T → ∞` limit are proved **under** a counting bound.
 * Prime power: `PrimePowerContribution`, `primePowerTruncation`. Finitely supported
   (unconditional).
-* Archimedean: `ArchimedeanContribution`, `archimedeanTruncation`. `R → ∞` limit
-  **under** `ArchimedeanIntegrable` (integrability itself is open).
-* Pole: `PoleCorrection`. Definition only.
-* FE symmetry: `mellinDual`. Prime-power and Archimedean integrands are invariant.
+* Archimedean: `ArchimedeanContribution`, `archimedeanTruncation`.
+  `archimedeanIntegrable` and `tendsto_archimedeanTruncation_unconditional` are proved
+  **unconditionally** for every `WeilTestFunction` (Week 04).
+* Pole: `PoleCorrection`. Invariance under `mellinDual` proved in `poleCorrection_mellinDual`.
+* FE symmetry: `mellinDual`, `mellin_mellinDual`, plus prime-power, pole, and
+  Archimedean integrand invariance.
 
 `ExplicitFormulaStatement g` is a `Prop`. It is **not proved**; it is not an axiom; no
 theorem here derives it. Absolute convergence of the zero side does **not** establish the
@@ -178,9 +180,9 @@ theorem archimedeanIntegrand_numerator_one (f : ℝ → ℂ) :
     f 1 + ((1 : ℝ) : ℂ)⁻¹ * f (1 : ℝ)⁻¹ - 2 * ((1 : ℝ) : ℂ)⁻¹ * f 1 = 0 := by
   simp; ring
 
-/-- **Open analytic condition.** Integrability of the Archimedean integrand on `(1, ∞)`.
-Expected true for every Weil test function (removable singularity at `1`, `O(x⁻²)` at
-`∞`), but **not proved** here. -/
+/-- Integrability of the Archimedean integrand on `(1, ∞)`.
+Proved unconditionally for every `WeilTestFunction` in `archimedeanIntegrable` below
+(Month 03 · Week 04). -/
 def ArchimedeanIntegrable (g : WeilTestFunction) : Prop :=
   IntegrableOn (archimedeanIntegrand (⇑g)) (Ioi 1)
 

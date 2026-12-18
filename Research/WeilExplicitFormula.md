@@ -121,4 +121,4 @@ Mathlib `riemannZetaZeros` 是零点**集合**，不含代数重数。Month 03 W
 
 函数方程对称：\(g^\sharp(x)=x^{-1}g(x^{-1})\) 对应 \(\hat g(s)\mapsto\hat g(1-s)\)，即 \(\rho\mapsto1-\rho\)。素数幂项和 Archimedean 被积函数在 \(g\mapsto g^\sharp\) 下不变已在 Lean 中证明。
 
-`ExplicitFormulaStatement g` **未证明**。条件绝对收敛（`zeroContributionAbsConv_of_countingBound`）只说明零点侧有意义，不建立公式。详见周报 `Research/WeeklyReports/Month03/Week03.md`。
+`ExplicitFormulaStatement g` **未证明**。条件绝对收敛（`zeroContributionAbsConv_of_countingBound`）只说明零点侧有意义，不建立公式。Month 03 Week 4 已无条件证明 `archimedeanIntegrable`、`tendsto_archimedeanTruncation_unconditional` 与 `mellin_mellinDual` / `poleCorrection_mellinDual`；`ExplicitFormulaStatement g` 仍未证明。详见周报 `Research/WeeklyReports/Month03/Week04.md`。

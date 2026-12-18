@@ -1,6 +1,6 @@
 # Month 03 · Week 04
 
-状态：待审核。  
+状态：审核 <https://chatgpt.com/s/t_6b24ac0b7ab48191b1f780fcd4d5ce0f> 评 **数学成果 A−，整体暂定 B+（有条件通过）**。本次修订逐条完成复审意见（同步过期注释、修正非零性表述、区分二次齐次性与完整二次型结构、绑定最终 CI 证据），待复审冻结。  
 实际执行日期：2026-12-18（计划窗口 2027-02-10–02-18，提前启动）。  
 依据：[`第三个月开发计划.md`](../../../第三个月开发计划.md) §4 第 4 周；Week03 审核 <https://chatgpt.com/s/t_6b249b543efc819189c88c1b6447d8cd>（Week03 评级 **A−**，通过）第八节与第六节 6.4。  
 黎曼猜想没有被证明。Weil 正性没有被证明。经典 Weil 显式公式**没有**被证明。Hilbert 表示 \(V\) 的存在性没有被证明。
@@ -62,7 +62,8 @@
 
 明确边界：
 
-- `weilQuadraticForm` 是**非零候选泛函**（不同于 Month 02 的零泛函），但 `IsPositive weilQuadraticForm` **没有**证明，也不作为公理。
+- `weilQuadraticForm` 是**已定义不同于 Month 02 零泛函定义的 Weil 二次型候选泛函；其非零性（`∃ g, weilQuadraticForm g ≠ 0`）尚未证明**。`IsPositive weilQuadraticForm` **没有**证明，也不作为公理。
+- 本周已证的是**二次齐次性**（`weilQuadraticForm_smul` / `weilQuadraticFormTruncated_smul`）；完整二次型结构所需的**加法展开、极化恒等式、对应的半双线性形式与完整共轭对称性**尚未建立，列为后续工作（见 `Research/ProofDependencies/Month03.md`）。
 - `WeilNormSquareRepresentationExists weilQuadraticForm` **没有**证明，只做了与 Month 02 接口的依赖连接。
 - `weilQuadraticForm` 与显式公式右侧（素数幂 + Archimedean + 极点）的等价关系尚未建立（依赖未证的 `ExplicitFormulaStatement`）。
 
@@ -72,6 +73,7 @@
 
 ## 五、构建与公理
 
-- `scripts/verify_month03.sh` 全部通过：根模块 `ATNP.lean` 已导入全部 5 个 Month 03 模块；`lake build` 成功（7535 个作业）；5 个模块均单独通过 `lake env lean`；`#print axioms` 覆盖 57 个声明，全部只依赖 `propext`、`Classical.choice`、`Quot.sound`；无 `sorry`，无新增 axiom；数值核对 OK。
+- 前一提交 `c97d0f7` 的 GitHub Actions `lean_action_ci.yml` 运行 [50211579596](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50211579596) 已通过（Success，2026-12-18）。
+- 本次修订提交后，`scripts/verify_month03.sh`（显式检查 `import ATNP.Weil.WeilQuadraticForm`、5 个模块独立 `lake env lean`、`lake build` 7535 个作业、57 个声明三项标准公理、数值核对 OK）将在新的 master tip 上由 GitHub Actions 再次独立运行。
 
 日志：`Audit/logs/month03_week04_build_axioms.md`。月末总验收：`Audit/Month03.md`。

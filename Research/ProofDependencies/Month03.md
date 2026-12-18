@@ -128,3 +128,5 @@ WeilQuadraticForm.lean
   WeilNormSquareRepresentationExists weilQuadraticForm         [NOT PROVED]
     └─ weilQuadraticForm_isPositive_of_hilbertRep ⇒ IsPositive weilQuadraticForm
 ```
+
+**完整二次型结构尚缺的后续工作（不与二次齐次性混同）**：加法展开、极化恒等式、对应的半双线性形式、完整共轭对称性、以及非零性 `∃ g, weilQuadraticForm g ≠ 0` 的形式化证明。

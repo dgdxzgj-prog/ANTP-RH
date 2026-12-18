@@ -14,7 +14,7 @@
 | Week 01 | `ATNP/Weil/ZeroSum.lean` | **B+**（复审通过） | 代数重数 `zeroMultiplicity`、非平凡高度截断有限性、草稿计数函数、有限加权和 `ZeroSumFinite`、`ZeroSumWeightedAbsConv`、`MultiplicityZeroSum` |
 | Week 02 | `ATNP/Weil/ZeroSumConvergence.lean` | **B+**（有条件通过；P0 经确认系误会） | 抽象加权绝对收敛定理（RH 无关）、Mellin 双因子衰减、条件 zeta 桥接 |
 | Week 03 | `ATNP/Weil/ZeroSymmetry.lean`、`ATNP/Weil/ExplicitFormula.lean` | **A−**（通过） | 共轭对称与重数不变、正/绝对虚部计数桥接、RvM 条件接口、Bombieri (2000) 显式公式四项与截断、数值归一化核对 |
-| Week 04 | `ATNP/Weil/ExplicitFormula.lean`（补全）、`ATNP/Weil/WeilQuadraticForm.lean`、`Research/AdelicPrep/Month03.md` | 待审核 | **无条件** `archimedeanIntegrable`、`mellin_mellinDual` 与极点对称、正式 Weil 二次型候选与截断收敛、Hilbert 接口依赖连接、阿代尔预备报告 |
+| Week 04 | `ATNP/Weil/ExplicitFormula.lean`（补全）、`ATNP/Weil/WeilQuadraticForm.lean`、`Research/AdelicPrep/Month03.md` | 数学 **A−**，整体暂定 **B+**（修订待复审） | **无条件** `archimedeanIntegrable`、`mellin_mellinDual` 与极点对称、正式 Weil 二次型候选与截断收敛、Hilbert 接口依赖连接、阿代尔预备报告 |
 
 ## 2. 目标对照验收表（M3-1 – M3-10）
 
@@ -25,7 +25,7 @@
 | M3-3 | 完整 \(N(T)\) 形式化 | B 或 D | `ZeroSymmetry.lean :: RiemannVonMangoldtStatement`（未证 `Prop`）⇒ `positiveZeroCountingBound_of_riemannVonMangoldt` ⇒ `nontrivialZeroSum_weightedAbsConv_of_riemannVonMangoldt` | 接口 A；公式本身 D |
 | M3-4 | 显式公式分项 + 归一化 | B | `ExplicitFormula.lean :: PrimePowerContribution`, `PoleCorrection`, `ArchimedeanContribution`, `ZeroContribution`, `archimedeanIntegrable`（无条件）, `mellin_mellinDual`；Bombieri (2000) 归一化冻结 + 数值核对 | A |
 | M3-5 | 无条件完整显式公式 | D 可接受 | `ExplicitFormula.lean :: ExplicitFormulaStatement`（未证 `Prop`） | D（符合预期） |
-| M3-6 | Weil 二次型候选 | A | `WeilQuadraticForm.lean :: weilQuadraticFormTruncated`, `weilQuadraticForm`（非零候选泛函） | A |
+| M3-6 | Weil 二次型候选 | A | `WeilQuadraticForm.lean :: weilQuadraticFormTruncated`, `weilQuadraticForm`（不同于零泛函定义的候选泛函；非零性未证） | A |
 | M3-7 | 代数 / 收敛 API | A 或 B | `weilQuadraticForm_smul`, `zeroPairTerm_conj_eq`, `weilPairingSumTruncated_im_eq_zero`, `tendsto_weilQuadraticFormTruncated`, `weilQuadraticForm_isPositive_of_hilbertRep` | A |
 | M3-8 | Weil 正性 | D | `IsPositive weilQuadraticForm` 未证（仅条件于 `RHStatement` 的截断非负与条件于 `HilbertRep` 的依赖链） | D（符合预期） |
 | M3-9 | Hilbert 表示存在性 | D | `WeilNormSquareRepresentationExists weilQuadraticForm` 未证 | D（符合预期） |

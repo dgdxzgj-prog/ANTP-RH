@@ -99,7 +99,7 @@
 | `testMellin` 的绝对收敛 | 已证明（任意 `WeilTestFunction`、任意 `s`），等级 A。见 `testMellinConvergent_*` |
 | `testMellin` 的整性 / 垂直衰减 | 已证明，等级 A。见 `entire_testMellin`、`exists_vertical_decay_bound`、`exists_uniform_vertical_decay_bound` |
 | Hilbert 表示接口 | 已建立分层接口，等级 A。Weil 型表示存在仍为 D。见 `ATNP/Weil/HilbertRepresentation.lean` |
-| 经典 Weil 二次型 \(Q_W\) | Month 03 Week 4 已立为正式候选 `WeilQuadraticForm.lean :: weilQuadraticForm` 及截断 `weilQuadraticFormTruncated`（非零泛函）；二次齐次性与条件截断收敛已证；`IsPositive` 与 Hilbert 表示存在性仍未证（D） |
+| 经典 Weil 二次型 \(Q_W\) | Month 03 Week 4 已立为正式候选 `WeilQuadraticForm.lean :: weilQuadraticForm` 及截断 `weilQuadraticFormTruncated`（不同于零泛函定义的候选泛函；非零性 `∃ g, Q g ≠ 0` 尚未证明）；二次齐次性与条件截断收敛已证；`IsPositive` 与 Hilbert 表示存在性仍未证（D） |
 | `testMellin` 的反演和像空间 | 未证明，等级 D |
 | 无限零点配对和的绝对收敛 | 条件定理（Month 03 Week 2–3）：在 `NontrivialZeroCountingBound`，或未证的 `RiemannVonMangoldtStatement` 下成立。无条件版本未证（缺 RvM），等级 D。有限情形 A |
 | 零点重数共轭不变 | 已证明（`zeroMultiplicity_conj`），等级 A |
