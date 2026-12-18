@@ -29,6 +29,11 @@ public import Mathlib.NumberTheory.EulerProduct.DirichletLSeries
    `ω(A^* A) ≥ 0`; invariant under `truncEvolution`; finite-dimensional KMS identity
    `ω(A B) = ω(B σ_{iβ}(A))` (`gibbsState_kms`). This is a statement about `N × N` matrices; it is
    **not** the classification of KMS states of the Bost–Connes system.
+   Week 3 (review of Week 2): `σ_z(A) = e^{izH_N} A e^{-izH_N}` for all complex `z`
+   (`truncEvolution_eq_conj`, real case `truncEvolution_real_eq_conj`); real time preserves `ᴴ`
+   (`truncEvolution_conjTranspose`); finite-dimensional uniqueness: a linear functional with
+   `ω(1) = 1` satisfying the KMS identity is `gibbsState` (`eq_gibbsState_of_kms`; positivity not
+   assumed). Still finite-dimensional matrices only.
 5. **`ℓ²(ℕ+)`.** `diagUnitary t` is a linear isometric equivalence of all of `ℓ²(ℕ+)` with
    `U_t e_n = n^{it} e_n`; group law, compatibility with the finitely supported `diagEvolution`,
    strong continuity (`continuous_diagUnitary_apply`, dominated convergence). The unbounded
@@ -282,6 +287,105 @@ theorem gibbsState_kms (β : ℝ) (A B : Matrix (Fin N) (Fin N) ℂ) :
 theorem gibbsState_zero (A : Matrix (Fin N) (Fin N) ℂ) :
     gibbsState 0 A = trace A / N := by
   simp [gibbsState, gibbsWeight, partitionFn_zero_left, trace]
+
+/-- `H_N` as a complex diagonal matrix. -/
+noncomputable def truncEnergyC (N : ℕ) : Matrix (Fin N) (Fin N) ℂ :=
+  diagonal fun j => (truncLevel j : ℂ)
+
+theorem exp_smul_truncEnergyC (z : ℂ) :
+    NormedSpace.exp (z • truncEnergyC N) = diagonal fun j => Complex.exp (z * truncLevel j) := by
+  rw [truncEnergyC, ← Matrix.diagonal_smul, exp_diagonal]
+  congr 1; funext j
+  rw [Pi.coe_exp, ← Complex.exp_eq_exp_ℂ]; rfl
+
+/-- `σ_z(A) = e^{izH_N} A e^{-izH_N}` for every complex `z`. -/
+theorem truncEvolution_eq_conj (z : ℂ) (A : Matrix (Fin N) (Fin N) ℂ) :
+    truncEvolution z A = NormedSpace.exp ((z * Complex.I) • truncEnergyC N) * A *
+      NormedSpace.exp ((-(z * Complex.I)) • truncEnergyC N) := by
+  rw [exp_smul_truncEnergyC, exp_smul_truncEnergyC]
+  ext j k
+  simp only [truncEvolution, of_apply, diagonal_mul, mul_diagonal]
+  have e : Complex.exp (z * Complex.I * truncLevel j) *
+      Complex.exp (-(z * Complex.I) * truncLevel k) =
+      Complex.exp (z * Complex.I * ((truncLevel j : ℂ) - truncLevel k)) := by
+    rw [← Complex.exp_add]; congr 1; ring
+  rw [← e]; ring
+
+/-- Real time: `σ_t(A) = e^{itH_N} A e^{-itH_N}`. -/
+theorem truncEvolution_real_eq_conj (t : ℝ) (A : Matrix (Fin N) (Fin N) ℂ) :
+    truncEvolution (t : ℂ) A = NormedSpace.exp (((t : ℂ) * Complex.I) • truncEnergyC N) * A *
+      NormedSpace.exp ((-((t : ℂ) * Complex.I)) • truncEnergyC N) :=
+  truncEvolution_eq_conj _ A
+
+/-- Real time preserves the star operation: `σ_t(Aᴴ) = σ_t(A)ᴴ`. -/
+theorem truncEvolution_conjTranspose (t : ℝ) (A : Matrix (Fin N) (Fin N) ℂ) :
+    truncEvolution (t : ℂ) Aᴴ = (truncEvolution (t : ℂ) A)ᴴ := by
+  ext j k
+  simp only [truncEvolution, of_apply, conjTranspose_apply, star_mul', Complex.star_def,
+    ← Complex.exp_conj, map_mul, map_sub, Complex.conj_ofReal, Complex.conj_I]
+  congr 2; ring
+
+theorem truncEvolution_single (β : ℝ) (j k : Fin N) :
+    truncEvolution ((β : ℂ) * Complex.I) (single j k (1 : ℂ)) =
+      single j k ((gibbsWeight β j / gibbsWeight β k : ℝ) : ℂ) := by
+  ext a b
+  by_cases h : j = a ∧ k = b
+  · obtain ⟨rfl, rfl⟩ := h
+    simp [truncEvolution, exp_truncEvolution_I_mul]
+  · simp only [truncEvolution, of_apply, single_apply_of_ne (h := h), mul_zero]
+
+/-- Finite-dimensional uniqueness: a linear functional with `ω(1) = 1` that satisfies the KMS
+identity at `β` for `H_N` is the Gibbs state. Positivity is not assumed; it follows. -/
+theorem eq_gibbsState_of_kms (β : ℝ) (ω : Matrix (Fin N) (Fin N) ℂ →ₗ[ℂ] ℂ)
+    (h1 : ω 1 = 1)
+    (hkms : ∀ A B, ω (A * B) = ω (B * truncEvolution ((β : ℂ) * Complex.I) A))
+    (A : Matrix (Fin N) (Fin N) ℂ) : ω A = gibbsState β A := by
+  set w : Fin N → ℂ := fun j => (gibbsWeight β j : ℂ)
+  have hw : ∀ j, w j ≠ 0 := fun j => by simp only [w]; exact_mod_cast (gibbsWeight_pos β j).ne'
+  have hoff : ∀ j k, j ≠ k → ω (single j k 1) = 0 := by
+    intro j k hjk
+    have := hkms (single j j 1) (single j k 1)
+    rw [single_mul_single_same, truncEvolution_single, div_self (gibbsWeight_pos β j).ne',
+      single_mul_single_of_ne _ _ _ _ hjk.symm, map_zero] at this
+    simpa using this
+  have hdiag : ∀ j k, ω (single j j 1) * w k = w j * ω (single k k 1) := by
+    intro j k
+    have := hkms (single j k 1) (single k j 1)
+    rw [single_mul_single_same, truncEvolution_single, single_mul_single_same, mul_one] at this
+    have h' : single k k (((gibbsWeight β j / gibbsWeight β k : ℝ)) : ℂ) =
+        ((gibbsWeight β j / gibbsWeight β k : ℝ) : ℂ) • single k k (1 : ℂ) := by
+      rw [smul_single, smul_eq_mul, mul_one]
+    rw [this, one_mul, h', map_smul, smul_eq_mul]
+    simp only [w]
+    have := (gibbsWeight_pos β k).ne'
+    push_cast
+    field_simp
+  have hsum1 : ∑ k, ω (single k k 1) = 1 := by
+    have := congrArg ω (sum_single_one (m := Fin N) (α := ℂ))
+    rwa [map_sum, h1] at this
+  have hZ : ∑ k, w k = (partitionFn β N : ℂ) := by
+    simp only [w]; rw [← Complex.ofReal_sum]; congr 1
+    rw [← trace_gibbsWeight, trace_diagonal]
+  have hjj : ∀ j, ω (single j j 1) = w j / (partitionFn β N : ℂ) := by
+    intro j
+    have hN : (partitionFn β N : ℂ) ≠ 0 := by
+      exact_mod_cast (partitionFn_pos β (Fin.pos j)).ne'
+    have : ω (single j j 1) * ∑ k, w k = w j * ∑ k, ω (single k k 1) := by
+      rw [Finset.mul_sum, Finset.mul_sum]; exact Finset.sum_congr rfl fun k _ => hdiag j k
+    rw [hsum1, mul_one, hZ] at this
+    field_simp; exact this
+  conv_lhs => rw [matrix_eq_sum_single A]
+  simp only [map_sum]
+  have hs : ∀ i j, ω (single i j (A i j)) = A i j * ω (single i j 1) := fun i j => by
+    have e : single i j (A i j) = A i j • single i j (1 : ℂ) := by
+      rw [smul_single, smul_eq_mul, mul_one]
+    rw [e, map_smul, smul_eq_mul]
+  simp only [hs]
+  rw [gibbsState, Finset.sum_div]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [Finset.sum_eq_single i (fun j _ hji => by rw [hoff i j (Ne.symm hji), mul_zero])
+    (by simp), hjj]
+  simp only [w]; ring
 
 end Matrix
 

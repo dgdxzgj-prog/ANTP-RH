@@ -17,6 +17,8 @@ import ATNP.Physics.MellinDynamics
 import ATNP.Physics.AdelicScaling
 import ATNP.Physics.BostConnes
 import ATNP.Physics.ArithmeticHamiltonian
+import ATNP.Physics.LocalScattering
+import ATNP.Physics.PrimeScattering
 import ATNP.Weil.TestFunctions
 import ATNP.Weil.MellinTransform
 import ATNP.Weil.QuadraticForm
@@ -39,4 +41,8 @@ The Month 05 `BostConnes` import is the algebraic layer only: it does not constr
 Bost–Connes C*-algebra, a crossed product, or KMS states. `ArithmeticHamiltonian` has the
 truncated Hamiltonian, `Z_N(β) → ζ(β)` for real `β > 1` only, and a bounded unitary group on
 `ℓ²(ℕ+)`; no unbounded Hamiltonian and nothing about zeros of `ζ`.
+`LocalScattering` / `PrimeScattering` are finite-dimensional: local `2 × 2` Cayley channels built
+from `log p` (no Euler factor), a scalar channel that *inputs* local Euler factors (labelled), and
+two finite combinations (ordered product on one space; tensor product). No `ζ`, `ξ`, zeros or
+infinite products.
 -/

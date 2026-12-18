@@ -97,3 +97,64 @@ import ATNP
 #print axioms ATNP.diagUnitary_apply_eq_diagEvolution
 #print axioms ATNP.continuous_phase
 #print axioms ATNP.continuous_diagUnitary_apply
+
+-- Week 03 (review of Week 02: ArithmeticHamiltonian)
+#print axioms ATNP.exp_smul_truncEnergyC
+#print axioms ATNP.truncEvolution_eq_conj
+#print axioms ATNP.truncEvolution_real_eq_conj
+#print axioms ATNP.truncEvolution_conjTranspose
+#print axioms ATNP.truncEvolution_single
+#print axioms ATNP.eq_gibbsState_of_kms
+
+-- Week 03 (LocalScattering)
+#print axioms ATNP.one_sub_criticalLine
+#print axioms ATNP.criticalLine_sub_half
+#print axioms ATNP.criticalLine_re
+#print axioms ATNP.localEulerFactorInv_conj
+#print axioms ATNP.localEulerFactorInv_ne_zero
+#print axioms ATNP.norm_eulerRatio_criticalLine
+#print axioms ATNP.pair_mul
+#print axioms ATNP.cayleyS_cayley
+#print axioms ATNP.cayleyS_neg_mul
+#print axioms ATNP.cayleyS_conjTranspose
+#print axioms ATNP.cayleyS_zero
+#print axioms ATNP.cayleyS_mem_unitary
+#print axioms ATNP.genOf_conjTranspose
+#print axioms ATNP.genOf_mul_self
+#print axioms ATNP.localGen_apply_zero_zero
+#print axioms ATNP.localGen_conjTranspose
+#print axioms ATNP.localGen_mul_self
+#print axioms ATNP.localGenSq_pos
+#print axioms ATNP.localS_mem_unitary
+#print axioms ATNP.localS_one_sub_mul
+#print axioms ATNP.localS_conjTranspose
+#print axioms ATNP.localS_half
+#print axioms ATNP.localS_apply
+#print axioms ATNP.det_localS
+#print axioms ATNP.commutator_pair
+#print axioms ATNP.genOf_commutator_apply
+#print axioms ATNP.localS_eq_pair
+#print axioms ATNP.localS_mul_ne
+
+-- Week 03 (PrimeScattering)
+#print axioms ATNP.mem_primesUpTo
+#print axioms ATNP.primesUpTo_pairwise_lt
+#print axioms ATNP.primesUpTo_nodup
+#print axioms ATNP.primesUpTo_five
+#print axioms ATNP.schemeA_mem_unitary
+#print axioms ATNP.det_schemeA
+#print axioms ATNP.schemeA_perm
+#print axioms ATNP.piTensor_mul
+#print axioms ATNP.piTensor_one
+#print axioms ATNP.piTensor_conjTranspose
+#print axioms ATNP.piTensor_mem_unitary
+#print axioms ATNP.schemeB_mem_unitary
+#print axioms ATNP.localS_denom_ne_zero
+#print axioms ATNP.criticalLine_ne_half
+#print axioms ATNP.localSchemeA_mem_unitary
+#print axioms ATNP.det_localSchemeA
+#print axioms ATNP.localSchemeA_three
+#print axioms ATNP.localSchemeA_three_ne_reverse
+#print axioms ATNP.localSchemeB_mem_unitary
+#print axioms ATNP.det_localS_kronecker
+#print axioms ATNP.norm_eulerRatioProduct_criticalLine

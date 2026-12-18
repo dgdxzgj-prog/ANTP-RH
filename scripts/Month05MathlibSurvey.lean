@@ -38,7 +38,6 @@ end
 -- finite-dimensional unitaries and determinants
 #check @Matrix.unitaryGroup
 #check @Matrix.mem_unitaryGroup_iff
-#check @Matrix.kronecker_mem_unitary
 #check @Matrix.det_of_mem_unitary
 #check @Matrix.det_mul
 #check @Matrix.det_diagonal
@@ -97,3 +96,25 @@ end
 #check @tendsto_tsum_of_dominated_convergence
 #check @Real.continuous_rpow_const
 #check @Complex.zero_le_real
+
+-- Week 03: names used in the review additions, `LocalScattering.lean`, `PrimeScattering.lean`
+#check @Matrix.single_mul_single_same
+#check @Matrix.single_mul_single_of_ne
+#check @Matrix.sum_single_one
+#check @Matrix.matrix_eq_sum_single
+#check @Matrix.smul_single
+#check @Complex.exp_conj
+#check @Complex.cpow_conj
+#check @Complex.natCast_arg
+#check @Complex.norm_natCast_cpow_of_pos
+#check @Real.rpow_lt_one_of_one_lt_of_neg
+#check @Real.log_injOn_pos
+#check @Matrix.mem_unitaryGroup_iff
+#check @Matrix.mem_unitaryGroup_iff'
+#check @Matrix.det_fin_two_of
+#check @Matrix.coe_detMonoidHom
+#check @List.Perm.prod_eq'
+#check @List.pairwise_lt_range
+#check @List.norm_prod
+#check @Finset.prod_univ_sum
+#check @Matrix.det_kronecker

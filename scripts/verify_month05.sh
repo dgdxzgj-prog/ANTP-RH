@@ -8,6 +8,8 @@ echo "commit: $(git rev-parse HEAD 2>/dev/null || echo unknown)"
 echo "== root imports"
 grep -n "^import ATNP.Physics.BostConnes$" ATNP.lean
 grep -n "^import ATNP.Physics.ArithmeticHamiltonian$" ATNP.lean
+grep -n "^import ATNP.Physics.LocalScattering$" ATNP.lean
+grep -n "^import ATNP.Physics.PrimeScattering$" ATNP.lean
 
 echo "== key declarations"
 grep -n "^def ratCircleAction " ATNP/Physics/BostConnes.lean
@@ -35,6 +37,26 @@ grep -n "^theorem gibbsState_conjTranspose_mul_self_nonneg " ATNP/Physics/Arithm
 grep -n "^theorem gibbsState_kms " ATNP/Physics/ArithmeticHamiltonian.lean
 grep -n "^noncomputable def diagUnitary " ATNP/Physics/ArithmeticHamiltonian.lean
 grep -n "^theorem continuous_diagUnitary_apply " ATNP/Physics/ArithmeticHamiltonian.lean
+grep -n "^theorem truncEvolution_real_eq_conj " ATNP/Physics/ArithmeticHamiltonian.lean
+grep -n "^theorem truncEvolution_conjTranspose " ATNP/Physics/ArithmeticHamiltonian.lean
+grep -n "^theorem eq_gibbsState_of_kms " ATNP/Physics/ArithmeticHamiltonian.lean
+
+grep -n "^theorem norm_eulerRatio_criticalLine " ATNP/Physics/LocalScattering.lean
+grep -n "^theorem cayleyS_mem_unitary " ATNP/Physics/LocalScattering.lean
+grep -n "^noncomputable def localS " ATNP/Physics/LocalScattering.lean
+grep -n "^theorem localS_mem_unitary " ATNP/Physics/LocalScattering.lean
+grep -n "^theorem localS_one_sub_mul " ATNP/Physics/LocalScattering.lean
+grep -n "^theorem det_localS " ATNP/Physics/LocalScattering.lean
+grep -n "^theorem localS_mul_ne " ATNP/Physics/LocalScattering.lean
+
+grep -n "^noncomputable def schemeA " ATNP/Physics/PrimeScattering.lean
+grep -n "^theorem schemeA_mem_unitary " ATNP/Physics/PrimeScattering.lean
+grep -n "^theorem det_schemeA " ATNP/Physics/PrimeScattering.lean
+grep -n "^theorem schemeA_perm " ATNP/Physics/PrimeScattering.lean
+grep -n "^def piTensor " ATNP/Physics/PrimeScattering.lean
+grep -n "^theorem piTensor_mem_unitary " ATNP/Physics/PrimeScattering.lean
+grep -n "^theorem localSchemeA_three_ne_reverse " ATNP/Physics/PrimeScattering.lean
+grep -n "^theorem norm_eulerRatioProduct_criticalLine " ATNP/Physics/PrimeScattering.lean
 
 echo "== no zeta in the Bost–Connes skeleton"
 if grep -nE "riemannZeta|NumberTheory\.LSeries|ZetaFunction" ATNP/Physics/BostConnes.lean; then
@@ -46,6 +68,11 @@ if grep -nE "riemannZetaZeros|nontrivialZero|ZeroSum|spectrum" ATNP/Physics/Arit
   echo "FAIL: zeros or spectrum referenced in ArithmeticHamiltonian.lean"; exit 1
 fi
 
+echo "== no zeta / xi / zeros / spectrum in the scattering modules"
+if grep -nE "riemannZeta|completedRiemannZeta|NumberTheory\.LSeries|ZetaFunction|riemannZetaZeros|nontrivialZero|ZeroSum|spectrum" ATNP/Physics/LocalScattering.lean ATNP/Physics/PrimeScattering.lean; then
+  echo "FAIL: zeta, zeros or spectrum referenced in the scattering modules"; exit 1
+fi
+
 echo "== no sorry / axiom in ATNP sources"
 if grep -rnE "\bsorry\b|^axiom " ATNP ATNP.lean; then
   echo "FAIL: sorry or axiom found"; exit 1
@@ -55,7 +82,8 @@ echo "== build"
 lake build
 lake env lean ATNP.lean
 echo "root module OK"
-for f in ATNP/Physics/BostConnes.lean ATNP/Physics/ArithmeticHamiltonian.lean; do
+for f in ATNP/Physics/BostConnes.lean ATNP/Physics/ArithmeticHamiltonian.lean \
+    ATNP/Physics/LocalScattering.lean ATNP/Physics/PrimeScattering.lean; do
   lake env lean "$f"
   echo "$f OK"
 done
@@ -80,7 +108,7 @@ echo "axioms OK ($n_std declarations, standard three only)"
 echo "== all constants of the Month 05 modules (collectAxioms)"
 all="$(lake env lean scripts/Month05AxiomsAll.lean)"
 echo "$all"
-for m in BostConnes ArithmeticHamiltonian; do
+for m in BostConnes ArithmeticHamiltonian LocalScattering PrimeScattering; do
   grep -q "module ATNP.Physics.$m: [1-9][0-9]* constants" <<<"$all" || { echo "FAIL: no constants scanned for $m"; exit 1; }
 done
 grep -q "with non-standard axioms: 0$" <<<"$all" || { echo "FAIL: non-standard axioms in Month 05 constants"; exit 1; }
