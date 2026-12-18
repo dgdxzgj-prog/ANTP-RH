@@ -154,3 +154,7 @@ Week03 审核 <https://chatgpt.com/s/t_6b24de0a3170819180c83d5e68994b1a> 评 **A
 ## 2026-12-18　第五个月计划 1.1：TauCeti 只读参考
 
 按用户建议调研 TauCeti（提交 `29f3df25`，Apache-2.0；工具链 `v4.37.0`，Mathlib 修订 `b19a33db3379` 与本项目一致）。只作只读参考，不作 Lake 依赖（待用户决定）。发现：`TauCeti/Algebra/AddCircle.lean :: AddCircle.natCard_torsionBy` 已给出挠子群精确计数，故 W1-T2 改为注明出处的自证、不计为非平凡定理，W1-T3（纤维计数）与 W1-T5（\(\pi_m\pi_n=\pi_{\mathrm{lcm}}\)，升为 P1）作为第 1 周非平凡目标。TauCeti 有 KMS 态（`IsKMSState`）、有限维 Gibbs = KMS（`Matrix.IsHermitian.isKMSState_iff_eq_gibbsState`）、离散**群**交叉积、迹类、Stone 定理与谱投影值测度；其 `fredholmDet` 是超度量版本，不是复迹类 \(\det(1+T)\)；交叉积不覆盖 Bost–Connes 所需的半群作用。更新计划 §2.1、风险表，启动调查 §3.3，英文任务书，第 1 周任务单；在 `Research/OpenProblems.md` P18、P20 登记 TauCeti 参考路线（未证）。没有新增 Lean 代码；第 1 周未启动。
+
+## 2026-12-18　第五个月第 1 周：Bost–Connes 算术骨架
+
+用户同意计划 1.1 后提前启动。`ATNP/Physics/BostConnes.lean`：\(\mathbb Q/\mathbb Z\) = `AddCircle (1 : ℚ)`，`ratCircleAction : ℕ+ →* AddMonoid.End`；`ncard_torsion`（\(=n\)，按 TauCeti `AddCircle.natCard_torsionBy` 路线：挠子群 = \(\langle1/n\rangle\)，阶 \(n\)），`ncard_fiber`（满射 + 平移）。群代数中 \(\pi_n^2=\pi_n\)，以及 \(\pi_m\pi_n=\pi_{\mathrm{lcm}}\)：Bézout 给出 \(K_m+K_n=K_{\mathrm{lcm}}\)，加法映射每条纤维是 \(K_{\gcd}\) 的平移，故 \(S_mS_n=\gcd\cdot S_{\mathrm{lcm}}\)。能量 \(\log n\) 可加。系数层演化由一般的 `phaseEvolution`（系数乘 \(e^{itE}\)）给出，与 \((n/m)^{it}\) 相等（`phase_bcEnergy_eq_cpow`）。没有构造 C*-代数、交叉积、KMS 态（新开放问题 P22、P23）。A 轨文献对照 `Research/BostConnes.md` §1，书目编号待核对。51 个定理与全部 102 个常量只依赖三项标准公理。代码提交 `0d9c4b7`，CI run 50269240964 success。停止，等待审核。

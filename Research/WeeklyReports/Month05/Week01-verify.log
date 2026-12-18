@@ -1,0 +1,82 @@
+commit: 0d9c4b7196e3124d5ba375172f77990ce9c7ae99
+== root imports
+18:import ATNP.Physics.BostConnes
+== key declarations
+46:def ratCircleAction : ℕ+ →* AddMonoid.End RatCircle :=
+79:theorem natCard_torsion (n : ℕ+) : Nat.card (torsion n) = n := by
+83:theorem ncard_torsion (n : ℕ+) : {s : RatCircle | (n : ℕ) • s = 0}.ncard = n := by
+96:theorem ncard_fiber (n : ℕ+) (r : RatCircle) : {s : RatCircle | (n : ℕ) • s = r}.ncard = n := by
+224:noncomputable def heckeProj (n : ℕ+) : AddMonoidAlgebra ℂ RatCircle :=
+244:theorem heckeProj_mul_self (n : ℕ+) : heckeProj n * heckeProj n = heckeProj n := by
+270:theorem heckeProj_mul (m n : ℕ+) : heckeProj m * heckeProj n = heckeProj (PNat.lcm m n) := by
+284:noncomputable def arithEnergy (n : ℕ+) : ℝ := Real.log (n : ℕ)
+286:theorem arithEnergy_mul (m n : ℕ+) : arithEnergy (m * n) = arithEnergy m + arithEnergy n := by
+389:noncomputable def bcEvolution (t : ℝ) : (BCIndex →₀ ℂ) →ₗ[ℂ] (BCIndex →₀ ℂ) :=
+394:theorem bcEvolution_add (t s : ℝ) : bcEvolution (t + s) = bcEvolution t ∘ₗ bcEvolution s :=
+406:theorem phase_bcEnergy_eq_cpow (t : ℝ) (n m : ℕ+) (r : RatCircle) :
+419:noncomputable def diagEvolution (t : ℝ) : (ℕ+ →₀ ℂ) →ₗ[ℂ] (ℕ+ →₀ ℂ) :=
+== no zeta in the Bost–Connes skeleton
+== no sorry / axiom in ATNP sources
+== build
+Build completed successfully (7935 jobs).
+root module OK
+ATNP/Physics/BostConnes.lean OK
+== Mathlib survey names (#check)
+survey names OK
+== axioms
+'ATNP.ratCircleAction_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.mem_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.addOrderOf_torsionGen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.torsion_eq_zmultiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.natCard_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.ncard_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.exists_nsmul_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.ncard_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.finite_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.mem_torsionFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.card_torsionFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.coe_intCast_div_mem_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.mem_torsion_gcd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.torsion_le_torsion_lcm_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.torsion_le_torsion_lcm_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.exists_add_of_mem_torsion_lcm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.card_filter_add_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.single_mul_heckeSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.heckeSum_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.heckeProj_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.single_mul_heckeProj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.heckeSum_mul_heckeSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.heckeProj_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.arithEnergy_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.arithEnergy_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.arithEnergy_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.arithEnergy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.arithEnergy_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.norm_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.phase_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.phase_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.phaseEvolution_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.phaseEvolution_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.phaseEvolution_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.phaseEvolution_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.norm_phaseEvolution_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.support_phaseEvolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.sum_norm_sq_phaseEvolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.phaseEvolution_single_of_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcEvolution_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcEvolution_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcEvolution_single_one_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.norm_bcEvolution_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.phase_bcEnergy_eq_cpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.diagEvolution_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.ratCircleAction_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.torsionGen_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.torsionGen_mem_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.torsionFinset_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.heckeProj_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcEvolution_single_mu' depends on axioms: [propext, Classical.choice, Quot.sound]
+axioms OK (51 declarations, standard three only)
+== all constants of the Month 05 modules (collectAxioms)
+module ATNP.Physics.BostConnes: 102 constants
+constants scanned: 102; with non-standard axioms: 0
+all-constants axioms OK

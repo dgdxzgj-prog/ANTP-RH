@@ -141,3 +141,5 @@ Q_W(g)=\sum_{\rho} G(\rho)\overline{G(1-\overline{\rho})}
 \]
 
 只保留零点配对。它相对完整显式公式省略的项写在 `Research/WeilExplicitFormula.md`。该简化式在 Lean 中没有被定义成等式。`IsPositive` 是实值泛函的非负性质。零泛函的非负已经证明，Weil 型的非负没有证明，也没有被写成公理。
+
+第五个月第 1 周 Bost–Connes 算术骨架的定义表见 `Research/Definitions/Month05_BostConnes.md`（`ATNP/Physics/BostConnes.lean`）。

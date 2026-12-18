@@ -151,3 +151,7 @@ Mathlib `v4.37.0` 里没有 Weil 显式公式定理。测试函数类型已经�
 ## 外部证明
 
 结构笔记在 `Research/ResearchRoadmap.md`。`leanprover-community/riemann-hypothesis` 的 README 与文件树已读，证明没有编译，也不进入上表。OpenAI 的扩展或拟黎曼猜想源码未能核对。
+
+## 第五个月
+
+见 `Research/ProofDependencies/Month05.md`（第 1 周：`ATNP/Physics/BostConnes.lean`，只依赖 Mathlib）。
