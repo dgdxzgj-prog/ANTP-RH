@@ -3,6 +3,9 @@ import Mathlib.MeasureTheory.Function.LpSpace.ContinuousCompMeasurePreserving
 import Mathlib.Analysis.Fourier.LpSpace
 import Mathlib.Analysis.InnerProductSpace.LinearPMap
 import Mathlib.Analysis.MellinInversion
+import Mathlib.MeasureTheory.Function.JacobianOneDim
+import Mathlib.MeasureTheory.Measure.Haar.Basic
+import Mathlib.NumberTheory.Padics.ProperSpace
 
 /-! Month 04 Mathlib survey: every name cited in
 `Research/AdelicPrep/Month04_MathlibSurvey.md` is checked here.
@@ -61,3 +64,19 @@ open NumberField IsDedekindDomain MeasureTheory
 #check @LinearPMap.isSelfAdjoint_def
 #check @IsSelfAdjoint.isClosed
 #check @IsSelfAdjoint.dense_domain
+-- Week 02
+#check @MeasureTheory.Lp.compMeasurePreserving
+#check @MeasureTheory.Lp.coeFn_compMeasurePreserving
+#check @MeasureTheory.Lp.compMeasurePreserving_id_apply
+#check @MeasureTheory.Lp.compMeasurePreserving_comp_apply
+#check @Measurable.measurePreserving
+#check @MeasureTheory.lintegral_image_eq_lintegral_abs_deriv_mul
+#check @MeasureTheory.map_add_right_eq_self
+#check @MeasureTheory.measurePreserving_sub_right
+#check @Unitary.linearIsometryEquiv
+#check @Unitary.star_eq_inv
+#check @LinearIsometry.inner_map_map
+#check @MeasureTheory.Measure.addHaarMeasure
+#check @MeasureTheory.Measure.addHaarMeasure_self
+#check @IsUltrametricDist.isOpen_closedBall
+#check @MeasureTheory.Lp.compMeasurePreserving_continuous

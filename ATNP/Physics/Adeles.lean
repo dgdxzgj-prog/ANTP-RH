@@ -39,6 +39,14 @@ each component with `ℚ_[p]`, through Mathlib's `Rat.HeightOneSpectrum.primesEq
 * `ratInfiniteAdeleEquivReal`: `InfiniteAdeleRing ℚ ≃+* ℝ` (ℚ has one infinite place, real),
   sending the diagonal image of `q` to `q`.
 
+## Which norm
+
+`‖·‖` on `RatFiniteAdele` and `RatAdele` is Mathlib's own `Norm` instance on
+`FiniteAdeleRing` / `AdeleRing`: the product of the local norms for units, and `0` otherwise.
+It is a function on `𝔸_ℚ`. It is not a measure, and it does not construct anything on the
+adele class space `𝔸_ℚ / ℚ^×`; the product formula only says that this function is `1` on the
+diagonal image of `ℚ^×`.
+
 ## Three different spaces
 
 * `RatAdele` (`𝔸_ℚ`): a locally compact topological ring.

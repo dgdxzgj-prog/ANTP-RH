@@ -150,6 +150,43 @@ example : padicNorm 5 (12 / 35 : ℚ) = 5 := by
 example : |(12 / 35 : ℚ)| * ∏ᶠ p : Nat.Primes, padicNorm p (12 / 35 : ℚ) = 1 :=
   rat_product_formula (by norm_num)
 
+/-! Local–global regression table for `q = 12/35`: `|q|_2 = 1/4`, `|q|_3 = 1/3`,
+`|q|_5 = 5`, `|q|_7 = 7`, `|q|_11 = 1`; the finite product is `35/12`. -/
+
+example : padicNorm 2 (12 / 35 : ℚ) = 1 / 4 := by
+  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  have h : (12 / 35 : ℚ) =
+      ((2 : ℕ) : ℚ) * ((2 : ℕ) : ℚ) * ((3 : ℕ) : ℚ) / ((35 : ℕ) : ℚ) := by norm_num
+  rw [h, padicNorm.div, padicNorm.mul, padicNorm.mul, padicNorm.padicNorm_p_of_prime,
+    (padicNorm.nat_eq_one_iff 3).2 (by norm_num), (padicNorm.nat_eq_one_iff 35).2 (by norm_num)]
+  norm_num
+
+example : padicNorm 3 (12 / 35 : ℚ) = 1 / 3 := by
+  have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
+  have h : (12 / 35 : ℚ) = ((3 : ℕ) : ℚ) * ((4 : ℕ) : ℚ) / ((35 : ℕ) : ℚ) := by norm_num
+  rw [h, padicNorm.div, padicNorm.mul, padicNorm.padicNorm_p_of_prime,
+    (padicNorm.nat_eq_one_iff 4).2 (by norm_num), (padicNorm.nat_eq_one_iff 35).2 (by norm_num)]
+  norm_num
+
+example : padicNorm 7 (12 / 35 : ℚ) = 7 := by
+  have : Fact (Nat.Prime 7) := ⟨by decide⟩
+  have h : (12 / 35 : ℚ) = ((12 : ℕ) : ℚ) / (((5 : ℕ) : ℚ) * ((7 : ℕ) : ℚ)) := by norm_num
+  rw [h, padicNorm.div, padicNorm.mul, padicNorm.padicNorm_p_of_prime,
+    (padicNorm.nat_eq_one_iff 12).2 (by norm_num), (padicNorm.nat_eq_one_iff 5).2 (by norm_num)]
+  norm_num
+
+example : padicNorm 11 (12 / 35 : ℚ) = 1 := by
+  have : Fact (Nat.Prime 11) := ⟨by decide⟩
+  have h : (12 / 35 : ℚ) = ((12 : ℕ) : ℚ) / ((35 : ℕ) : ℚ) := by norm_num
+  rw [h, padicNorm.div, (padicNorm.nat_eq_one_iff 12).2 (by norm_num),
+    (padicNorm.nat_eq_one_iff 35).2 (by norm_num)]
+  norm_num
+
+example : ∏ᶠ p : Nat.Primes, padicNorm p (12 / 35 : ℚ) = 35 / 12 := by
+  have h := rat_product_formula (q := 12 / 35) (by norm_num)
+  rw [abs_of_pos (by norm_num)] at h
+  linarith [h]
+
 example : padicNorm 3 (1 / 3 : ℚ) = 3 := by
   have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
   rw [padicNorm.div, padicNorm.one]

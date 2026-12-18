@@ -9,6 +9,8 @@ import ATNP.Physics.HilbertSpace
 import ATNP.Physics.UnitaryFlow
 import ATNP.Physics.Padic
 import ATNP.Physics.Adeles
+import ATNP.Physics.AdelicMeasure
+import ATNP.Physics.UnitaryDilation
 import ATNP.Weil.TestFunctions
 import ATNP.Weil.MellinTransform
 import ATNP.Weil.QuadraticForm
@@ -25,5 +27,6 @@ import ATNP.Weil.HilbertRepresentation
 
 Root import for the month-1–4 library.
 The Weil imports do not assert positivity, the Riemann Hypothesis, or the explicit formula.
-The Month 04 adelic imports do not define the adele class space `𝔸_ℚ / ℚ^×` or any measure on it.
+The Month 04 adelic imports do not define the adele class space `𝔸_ℚ / ℚ^×` or any measure on it;
+the unitary dilation group lives on `L²((0, ∞), dx/x)` only.
 -/

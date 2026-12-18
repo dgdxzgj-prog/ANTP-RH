@@ -28,3 +28,36 @@ import ATNP
 #print axioms ATNP.ratAdele_norm_algebraMap_eq_one
 #print axioms ATNP.ratInfiniteAdeleEquivReal
 #print axioms ATNP.ratInfiniteAdeleEquivReal_algebraMap
+
+-- Week 02 (AdelicMeasure)
+#print axioms ATNP.multHaar
+#print axioms ATNP.measurePreserving_exp_multHaar
+#print axioms ATNP.measurePreserving_log_multHaar
+#print axioms ATNP.multHaar_Iic_zero
+#print axioms ATNP.ae_multHaar_pos
+#print axioms ATNP.multHaar_eq_withDensity
+#print axioms ATNP.measurePreserving_mul_left_multHaar
+#print axioms ATNP.padicUnitBall_eq
+#print axioms ATNP.exists_padic_addHaar
+
+-- Week 02 (UnitaryDilation)
+#print axioms ATNP.dilation
+#print axioms ATNP.coeFn_dilation
+#print axioms ATNP.dilation_zero
+#print axioms ATNP.dilation_add
+#print axioms ATNP.norm_dilation
+#print axioms ATNP.inner_dilation
+#print axioms ATNP.dilation_neg_dilation
+#print axioms ATNP.dilationEquiv
+#print axioms ATNP.dilationUnitary
+#print axioms ATNP.dilationUnitary_zero
+#print axioms ATNP.dilationUnitary_add
+#print axioms ATNP.dilationUnitary_neg
+#print axioms ATNP.dilationHom
+#print axioms ATNP.translation_zero
+#print axioms ATNP.translation_add
+#print axioms ATNP.logCoord_expCoord
+#print axioms ATNP.expCoord_logCoord
+#print axioms ATNP.logCoordEquiv
+#print axioms ATNP.logCoord_dilation
+#print axioms ATNP.dilation_eq_conj

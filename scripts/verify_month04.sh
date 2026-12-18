@@ -8,6 +8,8 @@ echo "commit: $(git rev-parse HEAD 2>/dev/null || echo unknown)"
 echo "== root imports"
 grep -n "^import ATNP.Physics.Padic$" ATNP.lean
 grep -n "^import ATNP.Physics.Adeles$" ATNP.lean
+grep -n "^import ATNP.Physics.AdelicMeasure$" ATNP.lean
+grep -n "^import ATNP.Physics.UnitaryDilation$" ATNP.lean
 
 echo "== key declarations"
 grep -n "^theorem rat_product_formula" ATNP/Physics/Padic.lean
@@ -16,6 +18,12 @@ grep -n "^abbrev RatIdeleClassGroup " ATNP/Physics/Adeles.lean
 grep -n "^theorem eventually_norm_finiteAdeleComponent_le_one" ATNP/Physics/Adeles.lean
 grep -n "^theorem ratAdele_norm_algebraMap_eq_one" ATNP/Physics/Adeles.lean
 grep -n "^noncomputable def ratInfiniteAdeleEquivReal" ATNP/Physics/Adeles.lean
+grep -n "^noncomputable def multHaar " ATNP/Physics/AdelicMeasure.lean
+grep -n "^theorem multHaar_eq_withDensity" ATNP/Physics/AdelicMeasure.lean
+grep -n "^noncomputable def dilation " ATNP/Physics/UnitaryDilation.lean
+grep -n "^noncomputable def dilationHom" ATNP/Physics/UnitaryDilation.lean
+grep -n "^noncomputable def logCoordEquiv" ATNP/Physics/UnitaryDilation.lean
+grep -n "^theorem logCoord_dilation" ATNP/Physics/UnitaryDilation.lean
 
 echo "== no sorry / axiom in ATNP sources"
 if grep -rnE "\bsorry\b|^axiom " ATNP ATNP.lean; then
@@ -26,7 +34,7 @@ echo "== build"
 lake build
 lake env lean ATNP.lean
 echo "root module OK"
-for f in ATNP/Physics/Padic.lean ATNP/Physics/Adeles.lean; do
+for f in ATNP/Physics/Padic.lean ATNP/Physics/Adeles.lean ATNP/Physics/AdelicMeasure.lean ATNP/Physics/UnitaryDilation.lean; do
   lake env lean "$f"
   echo "$f OK"
 done
