@@ -100,3 +100,7 @@ C3 的发表反例改为精确计算：Bell 态互信息和为 2，去掉 \(|111
 对照 <https://chatgpt.com/s/t_6b2487b5fd0481919238c94db53283f3>：Week01 评为 **B**。P0 称 `ATNP.lean` 未导入 `ZeroSum`；核对 `8ba4ac8` 第 13 行已有该导入，审核读到的是旧快照。本次补做 `lake env lean ATNP.lean` 独立编译。P1：新增 `ZeroSumWeightedAbsConv`（有限集已证）、`ZeroSumFinite.absConv_weighted`、保留权重的 `MultiplicityZeroSum`。P2：周报行号按代码提交 `81562bb` 重排。
 
 第 2 周：新建 `ATNP/Weil/ZeroSumConvergence.lean`。抽象定理 `weightedSummable_of_countingBound_of_decay`（\(d\) 次计数 + \(d+2\) 阶衰减 ⇒ 加权绝对可和）不依赖 RH。`rapidDecayOn_zeroPairTerm_testMellin` 用第二月一致衰减同时控制 \(G(\rho)\) 与 \(G(1-\overline\rho)\)。条件定理 `nontrivialZeroSum_weightedAbsConv_of_countingBound` 的唯一前提是未证的 `NontrivialZeroCountingBound`。`lake build` 7529 个作业。三项标准公理。无 `sorry`。
+
+## 2026-12-18　第三个月第 2 周审核修订
+
+对照 <https://chatgpt.com/s/t_6b248db21b5c8191ad92e442ca3996c1>：Week01 复审升为 **B+**；Week02 暂定 **B**，数学各项 A。两项 P0（根模块未导入 `ZeroSumConvergence`、`ZeroSumWeightedAbsConv`/`MultiplicityZeroSum` 未定义）核对为审核读到 `8ba4ac8` 快照：`dc71c62` 的 git 对象和 raw 文件都含导入（第 14 行）与定义（`ZeroSum.lean` 220/281）。Lean 源码未改动。新增 `scripts/verify_month03.sh` + `scripts/Month03Axioms.lean`（17 个声明的公理检查），CI 改为构建后运行该脚本，并去掉因 Pages 未启用而必然失败的 docgen 部署。全新克隆 `dc71c62` 干净构建成功（Mathlib 产物复用，已记明）。

@@ -181,3 +181,5 @@ ATNP-RH-002 已开始。`ATNP/Analysis/ZetaBasics.lean` 用 Mathlib 的半平面
 ## 第三个月第 2 周
 
 提前启动（2026-12-18）。`ATNP/Weil/ZeroSumConvergence.lean`：抽象绝对收敛定理（不依赖 RH）、Mellin 配对两因子衰减、条件 zeta 桥接（前提 `NontrivialZeroCountingBound` 未证）。周报 `Month03/Week02.md`。`lake build` 7529 jobs。
+
+审核 <https://chatgpt.com/s/t_6b248db21b5c8191ad92e442ca3996c1> 暂定 B。P0 查证为旧快照（`8ba4ac8`），`dc71c62` 源码完整；不改 Lean。新增验证脚本、CI 运行该脚本、干净克隆构建记录。

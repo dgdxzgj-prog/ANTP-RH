@@ -1,6 +1,6 @@
 # Month 03 · Week 01
 
-状态：按审核 <https://chatgpt.com/s/t_6b2487b5fd0481919238c94db53283f3> 评为 **B（有条件通过）**；本次修订已逐条处理审核项，不自行升级评级。  
+状态：初审 <https://chatgpt.com/s/t_6b2487b5fd0481919238c94db53283f3> 评 **B**；复审 <https://chatgpt.com/s/t_6b248db21b5c8191ad92e442ca3996c1> 确认根导入 P0 已关闭，调整为 **B+（有条件通过）**。剩余意见只有行号，见下方说明。  
 实际执行日期：2026-12-17（计划窗口 2027-01-20–01-26，提前启动）；审核修订 2026-12-18。  
 计划依据：[`第三个月开发计划.md`](../../../第三个月开发计划.md)、[`Research/MonthlyPlans/Month03.md`](../../MonthlyPlans/Month03.md)。  
 第二月验收仍冻结为 **B+**。黎曼猜想没有被证明。Weil 正性没有被证明。本周未证明无限零点和绝对收敛；\(N(T)=O(T\log T)\) 尚未形式化。
@@ -27,6 +27,10 @@ git grep -n "import ATNP.Weil.ZeroSum" -- ATNP.lean
 git grep -n "ZeroSumWeightedAbsConv.of_finite\|absConv_weighted\|structure MultiplicityZeroSum" -- ATNP/Weil/ZeroSum.lean
 lake build && lake env lean ATNP.lean
 ```
+
+### 复审行号说明
+
+复审称 `zeroCountingFunction` 在第 158 行、`ZeroSumFinite` 在第 179 行。`ATNP/Weil/ZeroSum.lean` 只有两个版本（`8ba4ac8`、`81562bb`），两者中这两个声明都在第 172 行和第 197 行（`git show <sha>:ATNP/Weil/ZeroSum.lean | grep -n "^structure ZeroSumFinite"`）。本周报行号与仓库一致，所以不改数字。后续以**声明名 + commit SHA** 为主要定位方式，行号只作辅助；`scripts/verify_month03.sh` 会打印实际行号。
 
 ## 主题
 
@@ -87,7 +91,7 @@ N(T)=\sum_{\substack{\rho\\ 0<\operatorname{Im}\rho\le T}} m_\rho,\qquad m_\rho=
 | 根模块导入 | D | 源码早已导入；本次补独立编译证据（待复审） |
 | 无限零点和绝对收敛 | D（本周不要求） | 交第 2 周（条件形式） |
 
-**周综合：B（有条件通过）**。不自行升级为 A。
+**周综合：B+（复审，有条件通过）**。不自行升级为 A。
 
 ## 构建与公理（同一工作区，代码提交 `81562bb`）
 
