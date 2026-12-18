@@ -1,6 +1,6 @@
 # Month 03 · Week 04
 
-状态：审核 <https://chatgpt.com/s/t_6b24ac0b7ab48191b1f780fcd4d5ce0f> 评 **数学成果 A−，整体暂定 B+（有条件通过）**。本次修订逐条完成复审意见（同步过期注释、修正非零性表述、区分二次齐次性与完整二次型结构、绑定最终 CI 证据），待复审冻结。  
+状态：独立审核（<https://chatgpt.com/s/t_6b24b15ca44c8191aa201d62f0dcb351>）：**数学成果 A−，整体 B+（有条件通过）**。本次按最终修订清单统一两份报告状态、补充二次型性质边界与 CI 证据（`c97d0f7` Run `50211579596`、`f759819` Run `50219819592` 均 Success），准备冻结第三个月。  
 实际执行日期：2026-12-18（计划窗口 2027-02-10–02-18，提前启动）。  
 依据：[`第三个月开发计划.md`](../../../第三个月开发计划.md) §4 第 4 周；Week03 审核 <https://chatgpt.com/s/t_6b249b543efc819189c88c1b6447d8cd>（Week03 评级 **A−**，通过）第八节与第六节 6.4。  
 黎曼猜想没有被证明。Weil 正性没有被证明。经典 Weil 显式公式**没有**被证明。Hilbert 表示 \(V\) 的存在性没有被证明。
@@ -62,8 +62,8 @@
 
 明确边界：
 
-- `weilQuadraticForm` 是**已定义不同于 Month 02 零泛函定义的 Weil 二次型候选泛函；其非零性（`∃ g, weilQuadraticForm g ≠ 0`）尚未证明**。`IsPositive weilQuadraticForm` **没有**证明，也不作为公理。
-- 本周已证的是**二次齐次性**（`weilQuadraticForm_smul` / `weilQuadraticFormTruncated_smul`）；完整二次型结构所需的**加法展开、极化恒等式、对应的半双线性形式与完整共轭对称性**尚未建立，列为后续工作（见 `Research/ProofDependencies/Month03.md`）。
+- `weilQuadraticForm` 是**已定义的候选泛函，非零性（`∃ g, weilQuadraticForm g ≠ 0`）尚未证明**，也尚未证明其正性（`IsPositive weilQuadraticForm`）。
+- **二次型性质边界**：已证明二次齐次性（`weilQuadraticFormTruncated_smul` / `weilQuadraticForm_smul`）与有限截断配对项的共轭关系（`zeroPairTerm_conj_eq`）；部分实值性（`weilPairingSumTruncated_im_eq_zero`）与截断收敛结果（`tendsto_weilQuadraticFormTruncated`）分别依赖开放假设 `MultiplicityOneSubConjInvariant` 与 `NontrivialZeroCountingBound` / `RiemannVonMangoldtStatement`；完整极化恒等式、加法展开、半双线性形式及完整二次型结构尚未全部建立；Weil 正性未证明。
 - `WeilNormSquareRepresentationExists weilQuadraticForm` **没有**证明，只做了与 Month 02 接口的依赖连接。
 - `weilQuadraticForm` 与显式公式右侧（素数幂 + Archimedean + 极点）的等价关系尚未建立（依赖未证的 `ExplicitFormulaStatement`）。
 
@@ -73,7 +73,9 @@
 
 ## 五、构建与公理
 
-- 前一提交 `c97d0f7` 的 GitHub Actions `lean_action_ci.yml` 运行 [50211579596](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50211579596) 已通过（Success，2026-12-18）。
-- 本次修订提交后，`scripts/verify_month03.sh`（显式检查 `import ATNP.Weil.WeilQuadraticForm`、5 个模块独立 `lake env lean`、`lake build` 7535 个作业、57 个声明三项标准公理、数值核对 OK）将在新的 master tip 上由 GitHub Actions 再次独立运行。
+- GitHub Actions `lean_action_ci.yml` 已在 Week 04 提交上连续通过：
+  - `c97d0f73cef2039f92a8259604103ed3bec28d91` → Run [50211579596](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50211579596)（Success，2026-12-18）；
+  - `f75981956f2869cb2812ed10975198dcf01232ef` → Run [50219819592](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50219819592)（Success，2026-12-18）。
+- 两个运行均执行了 `scripts/verify_month03.sh`（检查 5 个根模块导入、5 个模块独立 `lake env lean`、`lake build` 7535 个作业、57 个声明三项标准公理、数值核对 OK）。本次仅更新文档后的最终提交亦由同一 CI 工作流复验。
 
 日志：`Audit/logs/month03_week04_build_axioms.md`。月末总验收：`Audit/Month03.md`。

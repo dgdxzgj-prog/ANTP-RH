@@ -4,7 +4,14 @@ Evidence is produced by `scripts/verify_month03.sh`, which prints the commit it 
 The authoritative, tip-bound run is the GitHub Actions run of `lean_action_ci.yml` on the
 Week-04 commit.
 
-## Local run (2026-12-18, working tree before commit)
+## Verified GitHub Actions runs (`lean_action_ci.yml`, Week 04)
+
+- Commit `c97d0f73cef2039f92a8259604103ed3bec28d91` → Run [50211579596](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50211579596) (`success`, 2026-12-18).
+- Commit `f75981956f2869cb2812ed10975198dcf01232ef` → Run [50219819592](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50219819592) (`success`, 2026-12-18).
+
+Both runs executed `scripts/verify_month03.sh` on a clean GitHub runner (7535 jobs, 5 root imports, 5 per-file `lake env lean` checks, 57 declarations depending only on `[propext, Classical.choice, Quot.sound]`, numeric check `max |diff| = 5.00e-08`).
+
+## Local run (2026-12-18)
 
 ```text
 == root imports
