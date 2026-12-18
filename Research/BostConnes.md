@@ -60,8 +60,9 @@
 | 陈述 | Lean | 与 KMS 理论的关系 |
 |---|---|---|
 | \(\omega_{\beta,N}(A)=\operatorname{tr}(e^{-\beta H_N}A)/Z_N\) 线性、\(\omega(1)=1\)、\(\omega(A^*A)\ge0\) | `gibbsState_add`、`gibbsState_smul`、`gibbsState_one`、`gibbsState_conjTranspose_mul_self_nonneg` | 有限维态 |
-| \(\sigma_z(A)_{jk}=e^{iz(E_j-E_k)}A_{jk}\) 保持乘法、群律，\(\omega\) 不变 | `truncEvolution_mul`、`truncEvolution_add`、`gibbsState_truncEvolution` | 实 \(z\) 时是 \(e^{itH_N}Ae^{-itH_N}\)（文档说明，未作为 Lean 定理） |
-| \(\omega(AB)=\omega(B\,\sigma_{i\beta}(A))\) | `gibbsState_kms` | 有限维 KMS 条件的**代数形式**。没有证明唯一性（TauCeti 有），没有构造带域函数 |
+| \(\sigma_z(A)_{jk}=e^{iz(E_j-E_k)}A_{jk}\) 保持乘法、群律，\(\omega\) 不变 | `truncEvolution_mul`、`truncEvolution_add`、`gibbsState_truncEvolution` | 对一切复 \(z\)，\(\sigma_z(A)=e^{izH_N}Ae^{-izH_N}\)（第 3 周 `truncEvolution_eq_conj`、实情形 `truncEvolution_real_eq_conj`）；实 \(t\) 保持 \(^*\)（`truncEvolution_conjTranspose`） |
+| \(\omega(AB)=\omega(B\,\sigma_{i\beta}(A))\) | `gibbsState_kms` | 有限维 KMS 条件的**代数形式**。没有构造带域函数 |
+| 线性泛函 \(\omega\)、\(\omega(1)=1\)、满足上式 ⇒ \(\omega=\omega_{\beta,N}\) | `eq_gibbsState_of_kms`（第 3 周） | 有限维唯一性，正性是结论而不是假设。TauCeti 对一般 Hermite 矩阵有同类结果 `Matrix.IsHermitian.isKMSState_iff_eq_gibbsState`；本项目对对角 \(H_N\) 独立证明，不计为原创 |
 
 ### 2.3 Bost–Connes 的 KMS 分类（文献，不形式化）
 
@@ -73,3 +74,18 @@
 | \(\beta=1\) | 相变（对称性 \(\hat{\mathbb Z}^\times\) 自发破缺） | 同上 | — |
 
 **边界**：\(\operatorname{Tr}e^{-\beta H}=\zeta(\beta)\) 是实轴 \(\beta>1\) 上的级数恒等式；它说的是 \(H\) 的谱为 \(\{\log n\}\)，与 \(\zeta\) 的零点**无关**。有限维 KMS 恒等式不是 Bost–Connes KMS 分类的任何部分。
+
+## 3. 有限维 KMS 与 Bost–Connes KMS 的边界（第 2 周审核 P1，第 3 周）
+
+本项目中「KMS」一词只在下表左列的意义下有 Lean 定理。右列全部是文献内容，没有一项被形式化，后续报告不得混用。
+
+| | 有限维 KMS（本项目已证） | Bost–Connes KMS（文献，未形式化） |
+|---|---|---|
+| 代数 | \(M_N(\mathbb C)\) | Bost–Connes C*-代数（P22，未构造） |
+| 时间演化 | \(\sigma_z(A)=e^{izH_N}Ae^{-izH_N}\)，\(H_N=\operatorname{diag}(\log1,\dots,\log N)\)，对一切复 \(z\) 都有定义 | \(\sigma_t(\mu_n)=n^{it}\mu_n\) 作为 C*-代数的强连续自同构群（未构造；第 1 周只有系数层的线性映射 `bcEvolution`） |
+| 解析延拓 | 不需要：有限维中 \(\sigma_{i\beta}\) 直接是矩阵元乘以 \(e^{-\beta(E_j-E_k)}\) | 需要：解析元、带域 \(0\le\operatorname{Im}z\le\beta\) 上的有界连续函数 |
+| KMS 条件 | 代数恒等式 \(\omega(AB)=\omega(B\sigma_{i\beta}(A))\)（`gibbsState_kms`） | 带域函数的边值条件（§2.1） |
+| 态 | \(\omega_{\beta,N}\) 存在、唯一（`eq_gibbsState_of_kms`），对一切实 \(\beta\) | \(\beta\le1\) 唯一；\(\beta>1\) 极端态由 \(\hat{\mathbb Z}^\times\) 参数化；\(\beta=1\) 相变（P23） |
+| 与 \(\zeta\) | \(Z_N(\beta)\to\zeta(\beta)\)，实 \(\beta>1\)（第 2 周） | \(\beta>1\) 时的归一化常数是 \(\zeta(\beta)\) |
+
+**不能推出的**：有限维的唯一性对一切 \(\beta\) 成立，**没有**相变；Bost–Connes 的相变是无限维（\(N\to\infty\)）且依赖 C*-代数结构的现象，不能从左列的任何定理得到，也不能说「已形式化 Bost–Connes KMS 理论」。

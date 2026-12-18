@@ -1,0 +1,252 @@
+commit: 3b73d0c1f4e6f70f4c17aa01b9211af93891a370
+== root imports
+18:import ATNP.Physics.BostConnes
+19:import ATNP.Physics.ArithmeticHamiltonian
+20:import ATNP.Physics.LocalScattering
+21:import ATNP.Physics.PrimeScattering
+== key declarations
+48:def ratCircleAction : ℕ+ →* AddMonoid.End RatCircle :=
+81:theorem natCard_torsion (n : ℕ+) : Nat.card (torsion n) = n := by
+85:theorem ncard_torsion (n : ℕ+) : {s : RatCircle | (n : ℕ) • s = 0}.ncard = n := by
+98:theorem ncard_fiber (n : ℕ+) (r : RatCircle) : {s : RatCircle | (n : ℕ) • s = r}.ncard = n := by
+227:noncomputable def heckeProj (n : ℕ+) : AddMonoidAlgebra ℂ RatCircle :=
+247:theorem heckeProj_mul_self (n : ℕ+) : heckeProj n * heckeProj n = heckeProj n := by
+273:theorem heckeProj_mul (m n : ℕ+) : heckeProj m * heckeProj n = heckeProj (PNat.lcm m n) := by
+287:noncomputable def arithEnergy (n : ℕ+) : ℝ := Real.log (n : ℕ)
+289:theorem arithEnergy_mul (m n : ℕ+) : arithEnergy (m * n) = arithEnergy m + arithEnergy n := by
+392:noncomputable def bcEvolution (t : ℝ) : (BCIndex →₀ ℂ) →ₗ[ℂ] (BCIndex →₀ ℂ) :=
+397:theorem bcEvolution_add (t s : ℝ) : bcEvolution (t + s) = bcEvolution t ∘ₗ bcEvolution s :=
+409:theorem phase_bcEnergy_eq_cpow (t : ℝ) (n m : ℕ+) (r : RatCircle) :
+422:noncomputable def diagEvolution (t : ℝ) : (ℕ+ →₀ ℂ) →ₗ[ℂ] (ℕ+ →₀ ℂ) :=
+51:noncomputable def partitionFn (β : ℝ) (N : ℕ) : ℝ :=
+62:theorem tendsto_partitionFn_riemannZeta {β : ℝ} (hβ : 1 < β) :
+82:theorem hasSum_factoredNumbers_eulerFactor {β : ℝ} (hβ : 0 < β) (s : Finset ℕ) :
+109:theorem partitionFn_le_eulerProduct {β : ℝ} (hβ : 0 < β) (N : ℕ) :
+137:theorem eulerProduct_le_tsum {β : ℝ} (hβ : 1 < β) (N : ℕ) :
+176:theorem exp_neg_smul_truncEnergy (β : ℝ) :
+194:noncomputable def gibbsState (β : ℝ) (A : Matrix (Fin N) (Fin N) ℂ) : ℂ :=
+217:theorem gibbsState_conjTranspose_mul_self_nonneg (β : ℝ) (hN : 0 < N)
+274:theorem gibbsState_kms (β : ℝ) (A B : Matrix (Fin N) (Fin N) ℂ) :
+428:noncomputable def diagUnitary (t : ℝ) : L2PNat ≃ₗᵢ[ℂ] L2PNat where
+457:theorem continuous_diagUnitary_apply (f : L2PNat) : Continuous fun t => diagUnitary t f := by
+315:theorem truncEvolution_real_eq_conj (t : ℝ) (A : Matrix (Fin N) (Fin N) ℂ) :
+321:theorem truncEvolution_conjTranspose (t : ℝ) (A : Matrix (Fin N) (Fin N) ℂ) :
+339:theorem eq_gibbsState_of_kms (β : ℝ) (ω : Matrix (Fin N) (Fin N) ℂ →ₗ[ℂ] ℂ)
+79:theorem norm_eulerRatio_criticalLine {p : ℕ} (hp : 1 < p) (t : ℝ) :
+128:theorem cayleyS_mem_unitary {K : Matrix n n ℂ} {c : ℝ} (hc : 0 ≤ c) (hK : Kᴴ = K)
+171:noncomputable def localS (p : ℕ) (s : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
+174:theorem localS_mem_unitary (p : ℕ) (t : ℝ) :
+179:theorem localS_one_sub_mul (p : ℕ) {s : ℂ} (hD : 1 - (s - 1 / 2) ^ 2 * localGenSq p ≠ 0) :
+200:theorem det_localS (p : ℕ) {s : ℂ} (hD : 1 - (s - 1 / 2) ^ 2 * localGenSq p ≠ 0) :
+229:theorem localS_mul_ne {p q : ℕ} (hp : 0 < p) (hq : 0 < q) (hpq : p ≠ q) {s : ℂ}
+53:noncomputable def schemeA (Sinf : Matrix n n ℂ) (S : ℕ → Matrix n n ℂ) (N : ℕ) : Matrix n n ℂ :=
+56:theorem schemeA_mem_unitary {Sinf : Matrix n n ℂ} {S : ℕ → Matrix n n ℂ} (N : ℕ)
+64:theorem det_schemeA (Sinf : Matrix n n ℂ) (S : ℕ → Matrix n n ℂ) (N : ℕ) :
+70:theorem schemeA_perm {S : ℕ → Matrix n n ℂ} {l : List ℕ} (Sinf : Matrix n n ℂ) (N : ℕ)
+88:def piTensor (S : ι → Matrix n n ℂ) : Matrix (ι → n) (ι → n) ℂ :=
+115:theorem piTensor_mem_unitary {S : ι → Matrix n n ℂ} (hS : ∀ p, S p ∈ Matrix.unitaryGroup n ℂ) :
+171:theorem localSchemeA_three_ne_reverse {t : ℝ} (ht : t ≠ 0) :
+197:theorem norm_eulerRatioProduct_criticalLine (N : ℕ) (t : ℝ) :
+== no zeta in the Bost–Connes skeleton
+== zeta in ArithmeticHamiltonian only at real β > 1 (no zeros, no spectrum)
+== no zeta / xi / zeros / spectrum in the scattering modules
+== no sorry / axiom in ATNP sources
+== build
+⚠ [7905/7943] Replayed ATNP.Physics.ArithmeticHamiltonian
+warning: ATNP/Physics/ArithmeticHamiltonian.lean:198:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: ATNP/Physics/ArithmeticHamiltonian.lean:236:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: ATNP/Physics/ArithmeticHamiltonian.lean:404:46: Numeric projections are disallowed.
+
+  [apply] Instead, use `.memℓp'`.
+
+To allow numeric projections for all terms of type `lp`, add `@[allow_numeric_proj]` at the declaration site of `lp`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: ATNP/Physics/ArithmeticHamiltonian.lean:467:49: Numeric projections are disallowed.
+
+  [apply] Instead, use `.memℓp'`.
+
+To allow numeric projections for all terms of type `lp`, add `@[allow_numeric_proj]` at the declaration site of `lp`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: ATNP/Physics/ArithmeticHamiltonian.lean:462:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: ATNP/Physics/ArithmeticHamiltonian.lean:468:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: ATNP/Physics/ArithmeticHamiltonian.lean:472:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [7907/7943] Replayed ATNP.Physics.LocalScattering
+warning: ATNP/Physics/LocalScattering.lean:34:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+Build completed successfully (7943 jobs).
+root module OK
+ATNP/Physics/BostConnes.lean OK
+ATNP/Physics/ArithmeticHamiltonian.lean OK
+ATNP/Physics/LocalScattering.lean OK
+ATNP/Physics/PrimeScattering.lean OK
+== Mathlib survey names (#check)
+survey names OK
+== axioms
+'ATNP.ratCircleAction_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.mem_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.addOrderOf_torsionGen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.torsion_eq_zmultiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.natCard_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.ncard_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.exists_nsmul_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.ncard_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.finite_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.mem_torsionFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.card_torsionFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.coe_intCast_div_mem_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.mem_torsion_gcd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.torsion_le_torsion_lcm_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.torsion_le_torsion_lcm_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.exists_add_of_mem_torsion_lcm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.card_filter_add_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.single_mul_heckeSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.heckeSum_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.heckeProj_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.single_mul_heckeProj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.heckeSum_mul_heckeSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.heckeProj_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.arithEnergy_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.arithEnergy_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.arithEnergy_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.arithEnergy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.arithEnergy_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.norm_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.phase_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.phase_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.phaseEvolution_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.phaseEvolution_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.phaseEvolution_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.phaseEvolution_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.norm_phaseEvolution_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.support_phaseEvolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.sum_norm_sq_phaseEvolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.phaseEvolution_single_of_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcEvolution_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcEvolution_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcEvolution_single_one_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.norm_bcEvolution_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.phase_bcEnergy_eq_cpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.diagEvolution_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.ratCircleAction_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.torsionGen_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.torsionGen_mem_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.torsionFinset_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.heckeProj_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.bcEvolution_single_mu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.partitionFn_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.partitionFn_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.tendsto_partitionFn_riemannZeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.hasSum_factoredNumbers_eulerFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.hasSum_smoothNumbers_eulerFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.partitionFn_eq_sum_Ico' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.partitionFn_le_eulerProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.hasSum_rpow_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.ofReal_tsum_rpow_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.eulerProduct_le_tsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.tendsto_eulerProduct_riemannZeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.partitionFn_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.partitionFn_zero_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.gibbsWeight_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.exp_neg_smul_truncEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.trace_gibbsWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.trace_exp_neg_smul_truncEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.gibbsState_eq_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.gibbsState_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.gibbsState_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.gibbsState_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.gibbsState_conjTranspose_mul_self_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.truncEvolution_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.truncEvolution_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.truncEvolution_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.gibbsState_truncEvolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.exp_truncEvolution_I_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.gibbsState_kms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.gibbsState_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.two_toReal_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.memℓp_phase_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.diagUnitaryLinear_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.diagUnitaryLinear_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.diagUnitaryLinear_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.norm_diagUnitaryLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.diagUnitary_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.diagUnitary_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.diagUnitary_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.diagUnitary_apply_eq_diagEvolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.continuous_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.continuous_diagUnitary_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.exp_smul_truncEnergyC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.truncEvolution_eq_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.truncEvolution_real_eq_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.truncEvolution_conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.truncEvolution_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.eq_gibbsState_of_kms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.one_sub_criticalLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.criticalLine_sub_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.criticalLine_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.localEulerFactorInv_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.localEulerFactorInv_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.norm_eulerRatio_criticalLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.pair_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.cayleyS_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.cayleyS_neg_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.cayleyS_conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.cayleyS_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.cayleyS_mem_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.genOf_conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.genOf_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.localGen_apply_zero_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.localGen_conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.localGen_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.localGenSq_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.localS_mem_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.localS_one_sub_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.localS_conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.localS_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.localS_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.det_localS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.commutator_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.genOf_commutator_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.localS_eq_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.localS_mul_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.mem_primesUpTo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.primesUpTo_pairwise_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.primesUpTo_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.primesUpTo_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.schemeA_mem_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.det_schemeA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.schemeA_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.piTensor_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.piTensor_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.piTensor_conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.piTensor_mem_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.schemeB_mem_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.localS_denom_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.criticalLine_ne_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.localSchemeA_mem_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.det_localSchemeA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.localSchemeA_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.localSchemeA_three_ne_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.localSchemeB_mem_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.det_localS_kronecker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.norm_eulerRatioProduct_criticalLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+axioms OK (147 declarations, standard three only)
+== all constants of the Month 05 modules (collectAxioms)
+module ATNP.Physics.BostConnes: 102 constants
+module ATNP.Physics.ArithmeticHamiltonian: 91 constants
+module ATNP.Physics.LocalScattering: 54 constants
+module ATNP.Physics.PrimeScattering: 35 constants
+constants scanned: 282; with non-standard axioms: 0
+all-constants axioms OK

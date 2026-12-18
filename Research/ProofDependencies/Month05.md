@@ -42,3 +42,43 @@ continuous_phase + tendsto_tsum_of_dominated_convergence + Real.continuous_rpow_
 ```
 
 无条件定理；没有未证 `Prop` 作为前提。
+
+## 第 3 周
+
+`ArithmeticHamiltonian.lean`（审核遗留）：
+
+```
+Matrix.exp_diagonal, Complex.exp_eq_exp_ℂ ─► exp_smul_truncEnergyC ─► truncEvolution_eq_conj ─► truncEvolution_real_eq_conj
+Complex.exp_conj ─► truncEvolution_conjTranspose
+exp_truncEvolution_I_mul ─► truncEvolution_single
+truncEvolution_single + Matrix.single_mul_single_same/_of_ne + Matrix.sum_single_one + Matrix.matrix_eq_sum_single
+  + trace_gibbsWeight + partitionFn_pos ─► eq_gibbsState_of_kms
+```
+
+`LocalScattering.lean`（导入 `BostConnes`）：
+
+```
+Complex.cpow_conj, Complex.natCast_arg ─► localEulerFactorInv_conj
+Complex.norm_natCast_cpow_of_pos, Real.rpow_lt_one_of_one_lt_of_neg ─► localEulerFactorInv_ne_zero
+one_sub_criticalLine + both ─► norm_eulerRatio_criticalLine
+pair_mul ─► cayleyS_cayley, cayleyS_neg_mul;  cayleyS_conjTranspose + cayleyS_neg_mul ─► cayleyS_mem_unitary
+genOf_conjTranspose, genOf_mul_self ─► localGen_* ─► localS_mem_unitary, localS_one_sub_mul, localS_conjTranspose
+localS_apply + Matrix.det_fin_two_of ─► det_localS
+commutator_pair + genOf_commutator_apply + localS_eq_pair + Real.log_injOn_pos ─► localS_mul_ne
+```
+
+`PrimeScattering.lean`（导入 `LocalScattering`）：
+
+```
+List.pairwise_lt_range ─► primesUpTo_pairwise_lt ─► primesUpTo_nodup
+list_prod_mem ─► schemeA_mem_unitary;  Matrix.coe_detMonoidHom, map_list_prod ─► det_schemeA
+List.Perm.prod_eq' ─► schemeA_perm
+Finset.prod_univ_sum ─► piTensor_mul;  piTensor_mul + piTensor_one + piTensor_conjTranspose ─► piTensor_mem_unitary
+localS_mem_unitary ─► localSchemeA_mem_unitary, localSchemeB_mem_unitary
+det_schemeA + det_localS ─► det_localSchemeA;  Matrix.det_kronecker + det_localS ─► det_localS_kronecker
+localS_mul_ne ─► localSchemeA_three_ne_reverse
+List.norm_prod + norm_eulerRatio_criticalLine ─► norm_eulerRatioProduct_criticalLine
+```
+
+无条件定理；没有未证 `Prop` 作为前提。
+

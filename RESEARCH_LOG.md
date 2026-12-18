@@ -162,3 +162,7 @@ Week03 审核 <https://chatgpt.com/s/t_6b24de0a3170819180c83d5e68994b1a> 评 **A
 ## 2026-12-18　第五个月第 2 周：截断 Hamiltonian、配分函数与 Euler 乘积
 
 第 1 周审核评 A−（数学 A−，工程 A），通过；P1 两项（`heckeProj` 只是代数幂等元；有限支撑保范不是 \(\ell^2\) 酉性）写入 docstring 与文档，P2（连续性）列为本周任务。`ATNP/Physics/ArithmeticHamiltonian.lean`：\(Z_N(\beta)\) 单调、为 \(\operatorname{tr}e^{-\beta H_N}\)（`Matrix.exp_diagonal`），\(\beta>1\) 时收敛到 \(\zeta(\beta)\)；有限素数集上 Euler 恒等式对 \(\beta>0\) 成立（Mathlib 几何版本 + 完全积性 \(n^{-\beta}\)）；\(Z_N\le\prod_{p\le N}(1-p^{-\beta})^{-1}\le\sum n^{-\beta}=\zeta(\beta)\)；无限层读自 `riemannZeta_eulerProduct`。有限维 Gibbs 态正、归一、在 \(\sigma_z\) 下不变；\(\sigma_z\) 保持矩阵乘法；KMS 恒等式 \(\omega(AB)=\omega(B\sigma_{i\beta}(A))\)。\(\ell^2(\mathbb N^\times)\) 上的对角酉群 `diagUnitary`（`≃ₗᵢ`），与第 1 周有限支撑演化一致，强连续（控制收敛）。无界 \(H\) 登记为 P24。KMS 文献审计 `Research/BostConnes.md` §2。92 个定理、177 个常量只依赖三项标准公理。代码提交 `3516762`，CI run 50273110755 success。停止，等待审核。
+
+## 2026-12-18　第五个月第 3 周：有限素数散射网络
+
+第 2 周审核评 A−，通过；P1 两项在本周处理：\(\sigma_z(A)=e^{izH_N}Ae^{-izH_N}\)（一切复 \(z\)）与实时间保持 \(^*\) 成为 Lean 定理；有限维 KMS 态唯一性 `eq_gibbsState_of_kms`（线性 + \(\omega(1)=1\) + KMS ⇒ Gibbs 态），`Research/BostConnes.md` §3 写明它与 Bost–Connes KMS 的边界（有限维没有相变）。`ATNP/Physics/LocalScattering.lean`：标量 Euler 比通道（输入，已标注）临界线上模 1；Cayley 通道 \(S_p=(1-zK_p)^{-1}(1+zK_p)\)，\(K_p\) 只用 \(\log p\)：临界线上酉、函数方程、\(\det S_p=1\)、\(p\ne q\) 不交换。`ATNP/Physics/PrimeScattering.lean`：方案 A 有序乘积（幺正、\(\det\) 可乘、交换时可重排、具体模型顺序有关），方案 B 张量积（幺正；一般行列式 P25）。发现：两模型的行列式都不产生未输入的 Euler 因子（P26）；Cayley 通道 \(S_p\to-I\)，第 4 周收敛条件不满足（手算）。147 个定理、282 个常量只依赖三项标准公理。代码提交 `3b73d0c`，CI run 50285609524 success。停止，等待审核。

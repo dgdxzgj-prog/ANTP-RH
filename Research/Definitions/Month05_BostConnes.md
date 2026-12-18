@@ -36,3 +36,24 @@
 | `diagUnitary t` | \(U_te_n=n^{it}e_n\) | `L2PNat ≃ₗᵢ[ℂ] L2PNat`，有界 |
 
 **术语**（第 1 周审核 R1）：`heckeProj` 是群代数中的**代数幂等元**（Hecke 型幂等元），不是正交投影。
+
+## 第 3 周：`ArithmeticHamiltonian.lean`（审核遗留）、`LocalScattering.lean`、`PrimeScattering.lean`
+
+| Lean 名称 | 数学含义 | 备注 |
+|---|---|---|
+| `truncEnergyC N` | \(H_N\) 作为复对角矩阵 | 用于 \(e^{izH_N}\) |
+| `criticalLine t` | \(\tfrac12+it\) | \(1-s=\bar s\) |
+| `localEulerFactorInv p s` | \(1-p^{-s}\) | **输入**：\(\zeta\) 的局部因子 |
+| `eulerRatio p s` | \((1-p^{-s})/(1-p^{-(1-s)})\) | **输入**：局部 Euler 因子之比 |
+| `cayleyS K c z` | \((1-z^2c)^{-1}((1+z^2c)I+2zK)\) | \(K^2=c\) 时 \(=(1-zK)^{-1}(1+zK)\) |
+| `genOf a` | \(\begin{pmatrix}a&1\\1&-a\end{pmatrix}\) | 实 \(a\)；耦合 1 是建模选择 |
+| `localGen p` | \(K_p=\) `genOf (log p)` | 只用能量 \(E(p)\) |
+| `localGenSq p` | \(c_p=(\log p)^2+1\) | \(K_p^2=c_p\) |
+| `localS p s` | \(S_p(s)=\) `cayleyS` \(K_p\ c_p\ (s-\tfrac12)\) | \(2\times2\)；无 Euler 因子 |
+| `primesUpTo N` | \(\le N\) 的素数，递增 | `List ℕ` |
+| `schemeA Sinf S N` | \(S_\infty S_{p_1}\cdots S_{p_k}\) | 方案 A，有序 |
+| `piTensor S` | \(\bigotimes_pS_p\)，矩阵元 \(\prod_pS_p(x_p,y_p)\) | 指标 `ι → n` |
+| `schemeB S N` | `piTensor` 于 \(\{p\le N\text{ 素}\}\) | 方案 B |
+| `localSchemeA N s`、`localSchemeB N s` | Cayley 通道的两种组合，\(S_\infty=I\) | |
+| `eulerRatioProduct N s` | \(\prod_{p\le N}\) `eulerRatio p s` | **输入**；不声称与 \(\zeta\) 的等式 |
+

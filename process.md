@@ -229,3 +229,8 @@ Week03 审核评 **A−**，通过并冻结。按月计划第 4 周与审核建�
 ## 第五个月第 2 周
 
 第 1 周审核 A−、通过后启动。先写任务单 `Month05_Week02.md`（含审核遗留项 R1–R5），在临时文件中按「配分函数 → Euler 三层 → 矩阵 Gibbs/KMS → \(\ell^2\) 酉群与强连续」逐段编译，整理为 `ATNP/Physics/ArithmeticHamiltonian.lean`，临时文件已删除。代码提交 `3516762` 接入 CI，干净工作树日志，再写文档。第 3 周等待审核。
+
+## 第五个月第 3 周
+
+第 2 周审核 A−、通过后启动。先写任务单 `Month05_Week03.md`（含审核遗留 R1–R4），在三个临时文件中分别编译「审核遗留（共轭、星、KMS 唯一性）」「局部通道（标量 → 一般 Cayley → \(K_p\)）」「全局组合（方案 A、方案 B、具体模型）」，再整理为 `ATNP/Physics/LocalScattering.lean`、`ATNP/Physics/PrimeScattering.lean` 并把遗留定理并入 `ArithmeticHamiltonian.lean`；临时文件已删除。删去一个只是重命名 Mathlib `det_kronecker` 的引理。代码提交 `3b73d0c` 接入 CI，干净工作树日志，再写文档。第 4 周等待审核。
+
