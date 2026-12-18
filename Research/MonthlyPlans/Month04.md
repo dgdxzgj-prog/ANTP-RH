@@ -47,6 +47,7 @@ From the Month-03 Weil/Mellin interfaces to a **real dynamical model**: an accur
 - Separate \(\mathbb A_{\mathbb Q}\), \(\mathbb A_{\mathbb Q}/\mathbb Q^\times\) (adele class space, non-Hausdorff quotient), \(\mathbb A_{\mathbb Q}^\times/\mathbb Q^\times\) (idele class group).
 - Lean: `ATNP/Physics/Padic.lean`, `ATNP/Physics/Adeles.lean` — specialisation lemmas only, no redefinitions.
 - Report: `Research/WeeklyReports/Month04/Week01.md`. Target B.
+- Detailed task sheet: [`Month04_Week01.md`](Month04_Week01.md) (W1-T0 … W1-T10).
 
 ### Week 02 (2027-02-26 – 03-04) — measure, L², dilation
 

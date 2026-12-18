@@ -116,3 +116,7 @@ Week 03 审核 <https://chatgpt.com/s/t_6b249b543efc819189c88c1b6447d8cd> 评 **
 ## 2026-12-18　第四个月研发计划
 
 对照 <https://chatgpt.com/s/t_6b24ba6b7858819198688109c9aa2958>，并只读参考 TauCetiRoadmap 的 `ZerosOfLFunctions`（§7 RvM、§8.4 Weil 公式）与 `AnalyticNumberTheoryPartI/II/III`（§1.8a ζ 的 Weil 公式、伊代尔 Haar 测度、Bost–Connes、Mellin 光滑化）。写入 `第四个月开发计划.md` 与 `Research/MonthlyPlans/Month04.md`。周期 2027-02-19–2027-03-20。主线回到研发方案第三阶段：\(p\)-进与阿代尔环 → \(dx/x\) 测度与幺正缩放群 → 强连续性 → Stone 生成元 → Mellin–Fourier 桥接。在 Mathlib v4.37.0 上实测：`AdeleRing ℤ ℚ`、`IdeleClassGroup`、`Lp.compMeasurePreservingₗᵢ`、`Filter.Tendsto.compMeasurePreservingLp`、`Lp.norm_fourier_eq`、`LinearPMap.IsSelfAdjoint` 可用；`ℚ_[p]` 无 `MeasurableSpace` 实例；无 Stone 定理；乘积公式只在 `AdeleRing (𝓞 K) K` 上。目标月末 B+ / 优秀 A−。第三月遗留项（P6、P11、P12）本月不做。
+
+## 2026-12-18　第四个月第 1 周任务书
+
+按 `第四个月开发计划.md` 第 1 周写入 `Research/MonthlyPlans/Month04_Week01.md`（W1-T0…T10）。在 Mathlib v4.37.0 上实测：`Rat.HeightOneSpectrum.primesEquiv`、`adicCompletion.padicEquiv` 可把 `FiniteAdeleRing ℤ ℚ` 的分量对到 `ℚ_[p]`；经典乘积公式有 `NumberField.prod_abs_eq_one`（位置形式）；阿代尔范数乘积公式 `norm_algebraMap_eq_one_of_ne_zero` 只对 `AdeleRing (𝓞 K) K` 成立，直接套到 `AdeleRing ℤ ℚ` 会失败，列为 W1-T6。本周目标 B，受限性与经典乘积公式完成可争 B+。尚未开始实现。
