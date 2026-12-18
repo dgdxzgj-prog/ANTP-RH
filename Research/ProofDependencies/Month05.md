@@ -82,3 +82,34 @@ List.norm_prod + norm_eulerRatio_criticalLine ─► norm_eulerRatioProduct_crit
 
 无条件定理；没有未证 `Prop` 作为前提。
 
+
+## 第 4 周
+
+`GlobalScattering.lean`（导入 `PrimeScattering`）：
+
+```
+cauchySeq_of_dist_le_of_summable + norm_mul_le ─► cauchySeq_orderedProd ─► exists_tendsto_orderedProd
+list_prod_mem ─► orderedProd_mem_unitary
+CStarRing.norm_of_mem_unitary + exists_tendsto_orderedProd + isClosed_unitary + Continuous.matrix_det
+  ─► tendsto_orderedProd_unitary
+CStarRing.norm_one ─► norm_cayleyS_sub_one_le;  + cayleyS_mem_unitary + tendsto_orderedProd_unitary ─► tendsto_orderedProd_cayleyS
+primesUpTo_succ ─► schemeA_prime
+localS_apply ─► localS_criticalLine;  tendsto_cayleyDen_atTop ─► tendsto_cayley_diag/offDiag/phase ─► tendsto_localS_criticalLine
+schemeA_prime + Nat.nth_strictMono Nat.infinite_setOfPred_prime + Nat.prime_nth_prime + isClosed_unitary
+  + tendsto_localS_criticalLine ─► not_tendsto_localSchemeA
+Real.log_le_rpow_div ─► cayleyDen_log_le;  + not_summable_one_div_on_primes + norm_localS_criticalLine_zero_one
+  ─► not_summable_localS_zero_one ─► not_summable_diagonal_mul_localS
+Matrix.norm_apply_le_l2_opNorm ─► not_summable_norm_diagonal_mul_localS_sub_one
+```
+
+`ArchimedeanChannel.lean`（导入 `PrimeScattering`）：
+
+```
+mellin_comp_rpow + mellin_comp_mul_left + GammaIntegral_eq_mellin + Complex.Gamma_eq_integral ─► archZeta_eq_Gammaℝ
+integral_conj + Complex.cpow_conj ─► archZeta_conj
+archZeta_eq_Gammaℝ + Gammaℝ_ne_zero_of_re_pos + one_sub_criticalLine + archZeta_conj ─► norm_archS_criticalLine
+archZeta_eq_Gammaℝ ─► archS_eq_Gammaℝ_div
+norm_archS_criticalLine + norm_eulerRatioProduct_criticalLine ─► norm_archS_mul_eulerRatioProduct
+```
+
+无条件定理；没有未证 `Prop` 作为前提。`riemannZeta`、`completedRiemannZeta` 不出现在任何依赖中（脚本检查）。

@@ -57,3 +57,15 @@
 | `localSchemeA N s`、`localSchemeB N s` | Cayley 通道的两种组合，\(S_\infty=I\) | |
 | `eulerRatioProduct N s` | \(\prod_{p\le N}\) `eulerRatio p s` | **输入**；不声称与 \(\zeta\) 的等式 |
 
+
+## 第 4 周：`GlobalScattering.lean`、`ArchimedeanChannel.lean`
+
+| Lean 名称 | 数学含义 | 备注 |
+|---|---|---|
+| `orderedProd a n` | \(a_0a_1\cdots a_{n-1}\)（左到右） | 任意赋范环；不假设交换 |
+| `cayleyDen t L` | \(g=1+t^2(L^2+1)\) | 临界线上 Cayley 通道的分母；\(L=\log p\) |
+| `gaussianC x` | \(e^{-\pi x^2}\)（取值于 \(\mathbb C\)） | **输入**：Archimedean 位上的测试函数选取 |
+| `archZeta s` | \(2\int_0^\infty x^{s-1}e^{-\pi x^2}dx\)（`2 * mellin gaussianC s`） | 定义中无 \(\Gamma\)；\(\operatorname{Re}s>0\) 时**算得** \(=\Gamma_{\mathbb R}(s)\)（`archZeta_eq_Gammaℝ`） |
+| `archS s` | \(Z_\infty(1-s)/Z_\infty(s)\) | 标量；临界线上模 1 |
+
+拓扑：`tendsto_orderedProd_unitary` 等在 `open scoped Matrix.Norms.L2Operator` 下（\(L^2\) 算子范数）；`not_tendsto_localSchemeA` 用矩阵的默认（逐元）拓扑，在固定有限维上与任何范数拓扑一致。
