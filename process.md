@@ -195,3 +195,7 @@ ATNP-RH-002 已开始。`ATNP/Analysis/ZetaBasics.lean` 用 Mathlib 的半平面
 ## 第四个月计划
 
 对照 <https://chatgpt.com/s/t_6b24ba6b7858819198688109c9aa2958> 写成 `第四个月开发计划.md` 与 `Research/MonthlyPlans/Month04.md`。周期 2027-02-19 至 2027-03-20。主线：阿代尔动力学与自伴算子（\(p\)-进/阿代尔 → 测度与幺正缩放 → 强连续 → Stone 生成元 → Mellin–Fourier）。TauCeti 路线图只读参考。每周完成后停止等待审核。不承诺谱 = 零点 / Weil 正性 / RH。
+
+## 第四个月第 1 周
+
+提前启动（2026-12-18）。按 `Research/MonthlyPlans/Month04_Week01.md` 完成 T0–T10：`ATNP/Physics/Padic.lean`（\(p\)-进特化引理，经典乘积公式，路线 B 素因子分解）；`ATNP/Physics/Adeles.lean`（`AdeleRing ℤ ℚ` 别名、按素数取分量、受限性、Mathlib \(v\)-进绝对值与 Ostrowski \(p\)-进绝对值相等、`ℤ` 版本阿代尔范数乘积公式、`InfiniteAdeleRing ℚ ≃+* ℝ`、伊代尔类群别名）。新增 `scripts/verify_month04.sh`、`scripts/Month04Axioms.lean`、`scripts/Month04MathlibSurvey.lean`，CI 接入。文档：调研、依赖图、数学笔记 §1、周报。更正计划中不存在的名称 `LinearPMap.IsSelfAdjoint`。本周完成后停止，等待独立审核。

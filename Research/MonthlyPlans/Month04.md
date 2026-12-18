@@ -29,7 +29,7 @@ From the Month-03 Weil/Mellin interfaces to a **real dynamical model**: an accur
 - **No** `MeasurableSpace ℚ_[p]` instance → local `borelize` + add-Haar.
 - `measurePreserving_add_right`, `Lp.compMeasurePreservingₗᵢ`, `Lp.compMeasurePreserving_continuous`, `Filter.Tendsto.compMeasurePreservingLp`: L² translation is isometric and strongly continuous (probe compiled up to the `compMeasurePreserving id = id` glue).
 - Plancherel `Lp.norm_fourier_eq` / `Lp.inner_fourier_eq`; `mellin_eq_fourier`; `mellinInv_mellin_eq`.
-- Unbounded operators: `LinearPMap.adjoint`, `LinearPMap.IsSelfAdjoint`, `IsSelfAdjoint.isClosed`, `IsSelfAdjoint.dense_domain`.
+- Unbounded operators: `LinearPMap.adjoint`, `IsSelfAdjoint` on `E →ₗ.[𝕜] E` (`LinearPMap.isSelfAdjoint_def`; corrected in W1 — there is no constant `LinearPMap.IsSelfAdjoint`), `IsSelfAdjoint.isClosed`, `IsSelfAdjoint.dense_domain`.
 - **No** Stone's theorem.
 
 ## Conventions (fixed this month)

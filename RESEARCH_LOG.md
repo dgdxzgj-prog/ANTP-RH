@@ -120,3 +120,7 @@ Week 03 审核 <https://chatgpt.com/s/t_6b249b543efc819189c88c1b6447d8cd> 评 **
 ## 2026-12-18　第四个月第 1 周任务书
 
 按 `第四个月开发计划.md` 第 1 周写入 `Research/MonthlyPlans/Month04_Week01.md`（W1-T0…T10）。在 Mathlib v4.37.0 上实测：`Rat.HeightOneSpectrum.primesEquiv`、`adicCompletion.padicEquiv` 可把 `FiniteAdeleRing ℤ ℚ` 的分量对到 `ℚ_[p]`；经典乘积公式有 `NumberField.prod_abs_eq_one`（位置形式）；阿代尔范数乘积公式 `norm_algebraMap_eq_one_of_ne_zero` 只对 `AdeleRing (𝓞 K) K` 成立，直接套到 `AdeleRing ℤ ℚ` 会失败，列为 W1-T6。本周目标 B，受限性与经典乘积公式完成可争 B+。尚未开始实现。
+
+## 2026-12-18　第四个月第 1 周
+
+执行 `Research/MonthlyPlans/Month04_Week01.md`（提前启动）。新建 `ATNP/Physics/Padic.lean`：`finite_setOf_padicNorm_ne_one`（\(q\ne0\) 必要，`setOf_padicNorm_zero_ne_one_infinite`）、`finprod_padicNorm_natCast`、`rat_product_formula`（\(|q|\prod_p|q|_p=1\)，素因子分解）。新建 `ATNP/Physics/Adeles.lean`：`RatAdele`、`RatFiniteAdele`、`RatIdeleClassGroup`（注明不是阿代尔类空间）、`finiteAdeleComponent`、`finiteAdeleComponent_algebraMap`、`eventually_norm_finiteAdeleComponent_le_one`。T6：证明 Mathlib 以 `absNorm v` 为底的 \(v\)-进绝对值与 Ostrowski 的 `Rat.AbsoluteValue.padic p` 是同一绝对值（`adicAbv_primeIdeal_eq_padic`），从而得到 `ratFiniteAdele_norm_algebraMap` 与 `ratAdele_norm_algebraMap_eq_one`（Mathlib 只对 `𝓞 K` 陈述）。T7：`ratInfiniteAdeleEquivReal : InfiniteAdeleRing ℚ ≃+* ℝ`。23 个声明，均为三项标准公理。调研脚本 `#check` 发现计划写的 `LinearPMap.IsSelfAdjoint` 不存在，已更正为通用 `IsSelfAdjoint`（`LinearPMap.isSelfAdjoint_def`）；上方「第四个月研发计划」条目中的该名称以此为准。阿代尔类空间非 Hausdorff 只记为文献断言（Connes 1999；Connes–Marcolli 2008）。代码提交 `017d3e2`。停止，等待审核。

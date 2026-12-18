@@ -1,0 +1,77 @@
+# Month 04 · Mathlib 调研（W1-T0）
+
+工具链：Lean `v4.37.0` / Mathlib `v4.37.0`（不升级）。  
+**本文每个 Mathlib 名称都在 `scripts/Month04MathlibSurvey.lean` 中 `#check` 过**；`scripts/verify_month04.sh` 每次运行都会重编译该脚本，所以名称若失效，CI 会失败。缺口项（「无」）不能用 `#check` 证明，下面写明是怎样实测的。
+
+## 1. 与已有模块的关系
+
+| 模块 | 内容 | 第四月处理 |
+|---|---|---|
+| `ATNP/Physics/HilbertSpace.lean` | 有限维 Hilbert 空间玩具模型（第一、二月） | 保留不动，不作为第四月主线的基础 |
+| `ATNP/Physics/UnitaryFlow.lean` | 有限维酉流 | 保留不动；第 2–3 周的缩放群在 \(L^2\) 上重新建立，不复用有限维结果 |
+| `ATNP/Physics/Padic.lean`（新） | \(\mathbb Q\) 上的 \(p\)-进特化引理、经典乘积公式 | W1 |
+| `ATNP/Physics/Adeles.lean`（新） | `AdeleRing ℤ ℚ` 的素数索引、受限性、阿代尔范数乘积公式、无穷部分 \(\cong\mathbb R\) | W1 |
+
+## 2. 第四月盘点
+
+### 2.1 局部域（W1）
+
+| 数学对象 | Mathlib 声明 | 状态 |
+|---|---|---|
+| \(\mathbb Q_p\)、\(\mathbb Z_p\) | `Padic`、`PadicInt` | 复用 |
+| \(\lvert p\rvert_p=p^{-1}\) | `Padic.norm_p`、`Padic.norm_p_zpow`、`padicNorm.padicNorm_p_of_prime` | 复用 |
+| 超度量不等式 | `Padic.nonarchimedean`、`PadicInt.nonarchimedean` | 复用 |
+| \(\|x\|\ne\|y\|\Rightarrow\|x+y\|=\max\) | `Padic.add_eq_max_of_ne`；一般形式 `IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm` | 复用；任务单中的 `padic_norm_add_eq_max_of_ne` **不再自证** |
+| 完备性 | `Padic.complete'` | 复用 |
+| \(\mathbb Z_p\) 单位 | `PadicInt.isUnit_iff`、`PadicInt.mem_nonunits` | 复用 |
+| 有理数的 \(p\)-进范数 | `Padic.eq_padicNorm`、`Padic.norm_rat_le_one`、`Padic.norm_int_le_one` | 复用 |
+| Ostrowski 形式的 \(p\)-进绝对值 | `Rat.AbsoluteValue.padic`、`Rat.AbsoluteValue.padic_eq_padicNorm`、`Rat.AbsoluteValue.eq_on_nat_iff_eq` | T6 使用 |
+
+### 2.2 阿代尔环（W1）
+
+| 数学对象 | Mathlib 声明 | 状态 |
+|---|---|---|
+| \(\mathbb A_K\)、有限 / 无穷部分 | `NumberField.AdeleRing`、`IsDedekindDomain.FiniteAdeleRing`、`NumberField.InfiniteAdeleRing` | 复用（取 `R = ℤ`、`K = ℚ`） |
+| 受限条件 | `FiniteAdeleRing.cofinite_mem_adicCompletionIntegers` | 复用 |
+| 对角嵌入 | `FiniteAdeleRing.algebraMap_apply`（`rfl`）、`NumberField.AdeleRing.algebraMap_injective` | 复用 |
+| 素理想 ↔ 素数 | `Rat.HeightOneSpectrum.primesEquiv`、`Rat.HeightOneSpectrum.span_natGenerator` | 复用 |
+| \(v\)-进完备化 ↔ \(\mathbb Q_p\) | `Rat.HeightOneSpectrum.adicCompletion.padicEquiv`、`Padic.adicCompletionEquiv`；整数环 `Rat.HeightOneSpectrum.adicCompletionIntegers.padicIntEquiv`、`PadicInt.coe_adicCompletionIntegersEquiv_symm_apply` | 复用 |
+| 完备化上的范数 | `NumberField.FinitePlace.norm_embedding`、`NumberField.HeightOneSpectrum.adicAbv_def`（以 `absNorm v` 为底） | T6 使用 |
+| 赋值计算 | `IsDedekindDomain.HeightOneSpectrum.intValuation_singleton`、`IsDedekindDomain.HeightOneSpectrum.adicAbv_coe_eq_one_iff`、`Ideal.absNorm_span_singleton` | T6 使用 |
+| 有限阿代尔范数 | `FiniteAdeleRing.norm_eq_finprod_of_isUnit` | T6 使用 |
+| 阿代尔范数 | `NumberField.AdeleRing.norm_def`、`NumberField.InfiniteAdeleRing.coe_norm_eq_abs_norm` | T6 使用 |
+| 乘积公式 | `NumberField.prod_abs_eq_one`（位置形式）；`NumberField.AdeleRing.norm_algebraMap_eq_one_of_ne_zero`、`FiniteAdeleRing.coe_norm_eq_inv_abs_norm`（**只对 `𝓞 K`**） | `ℤ` 版本由本仓库 T6 补出 |
+| 无穷位 | `Rat.infinitePlace`、`Rat.isReal_infinitePlace`、`NumberField.InfinitePlace.Completion.ringEquivRealOfIsReal`、`RingEquiv.piUnique` | T7 使用 |
+| 伊代尔类群 | `NumberField.IdeleClassGroup` | 别名（T8） |
+
+### 2.3 测度、酉群、Fourier（W2–W4，仅盘点）
+
+| 数学对象 | Mathlib 声明 | 计划用途 |
+|---|---|---|
+| 保测映射诱导的 \(L^p\) 等距 | `MeasureTheory.Lp.compMeasurePreservingₗᵢ` | W2 缩放算子 |
+| 保测复合的连续性 | `Filter.Tendsto.compMeasurePreservingLp` | W3 强连续性 |
+| \(L^2\) Plancherel | `MeasureTheory.Lp.norm_fourier_eq` | W4 |
+| Mellin = Fourier（换元） | `mellin_eq_fourier` | W4 |
+| 无界算子伴随 / 自伴 | `LinearPMap.adjoint`；自伴性是通用的 `IsSelfAdjoint`，作用于 `E →ₗ.[𝕜] E`（`LinearPMap.isSelfAdjoint_def`）；`IsSelfAdjoint.isClosed`、`IsSelfAdjoint.dense_domain` | W3 生成元 |
+
+**名称更正**：计划文件原写 `LinearPMap.IsSelfAdjoint`，`#check` 失败——Mathlib 没有这个常量。已在 `第四个月开发计划.md`、`Research/MonthlyPlans/Month04.md`、`Research/OpenProblems.md` 中改为上表写法。`Filter.Tendsto.compMeasurePreservingLp`、`MeasureTheory.Lp.norm_fourier_eq` 存在，但不在 `import ATNP` 的闭包中，使用时需加 `Mathlib.MeasureTheory.Function.LpSpace.ContinuousCompMeasurePreserving`、`Mathlib.Analysis.Fourier.LpSpace`。
+
+### 2.4 缺口（实测方式）
+
+| 缺口 | 实测 |
+|---|---|
+| 无 Stone 定理（强连续酉群 ↔ 自伴生成元） | `rg -il "stone's theorem\|Stone theorem\|theorem stone\|OneParameterUnitary\|StronglyContinuousUnitary"` 在 Mathlib 源码中只命中 Banach–Stone、Erdős–Stone、Stone–Čech、Stone–Weierstrass，没有酉群的 Stone 定理。**不作为公理**；W3 做分层处理 |
+| `ℚ_[p]` 无 `MeasurableSpace` 实例 | `example (p : ℕ) [Fact p.Prime] : MeasurableSpace ℚ_[p] := inferInstance` 实例合成失败（2026-12-18，v4.37.0） |
+| `ℤ` 版本的阿代尔乘积公式 | `FiniteAdeleRing.coe_norm_eq_inv_abs_norm` 的类型是 `FiniteAdeleRing (𝓞 K) K`，不能直接用在 `FiniteAdeleRing ℤ ℚ` 上。**W1 已在本仓库补出**（`ATNP/Physics/Adeles.lean :: ratAdele_norm_algebraMap_eq_one`） |
+
+## 3. 第四月文件结构（W1 修订）
+
+| 文件 | 周 | 说明 |
+|---|---|---|
+| `ATNP/Physics/Padic.lean` | W1 | 已建 |
+| `ATNP/Physics/Adeles.lean` | W1 | 已建；T6、T7 并入此文件，不另建文件 |
+| `ATNP/Physics/AdelicMeasure.lean` | W2 | 按计划 |
+| `ATNP/Physics/UnitaryDilation.lean` | W2 | 按计划 |
+| `ATNP/Physics/StrongContinuity.lean` | W3 | 按计划；若很短，可并入 `UnitaryDilation.lean`，届时在周报说明 |
+| `ATNP/Physics/StoneGenerator.lean` | W3 | 按计划 |
+| `ATNP/Physics/MellinDynamics.lean` | W4 | 按计划 |
