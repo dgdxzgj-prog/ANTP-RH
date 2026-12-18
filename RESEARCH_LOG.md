@@ -112,3 +112,7 @@ C3 的发表反例改为精确计算：Bell 态互信息和为 2，去掉 \(|111
 ## 2026-12-18　第三个月第 4 周与月末汇总
 
 Week 03 审核 <https://chatgpt.com/s/t_6b249b543efc819189c88c1b6447d8cd> 评 **A−**。按其 P0/P1 与计划第 4 周完成：（1）在 `ATNP/Weil/ExplicitFormula.lean` 无条件证明 `archimedeanIntegrable`（近端 C¹ 中值定理 + 远端 \(O(x^{-2})\) 幂函数可积）与 `mellin_mellinDual` / `poleCorrection_mellinDual`，并冻结 Bombieri (2000) 归一化；（2）新建 `ATNP/Weil/WeilQuadraticForm.lean`，构造正式 Weil 二次型候选 `weilQuadraticForm` 与有限截断 `weilQuadraticFormTruncated`，证明二次齐次性、共轭对称、条件截断收敛，以及 `WeilNormSquareRepresentationExists ⇒ IsPositive` 的依赖连接；（3）交付探索线报告 `Research/AdelicPrep/Month03.md`、周报 `Week04.md` 与月末验收 `Audit/Month03.md`。`verify_month03.sh`：7535 个作业，5 个 Month 03 模块均单独编译，57 个声明只用三项标准公理，无 `sorry`。RH、Weil 正性、Hilbert 表示存在性、显式公式与 RvM 均未证明。
+
+## 2026-12-18　第四个月研发计划
+
+对照 <https://chatgpt.com/s/t_6b24ba6b7858819198688109c9aa2958>，并只读参考 TauCetiRoadmap 的 `ZerosOfLFunctions`（§7 RvM、§8.4 Weil 公式）与 `AnalyticNumberTheoryPartI/II/III`（§1.8a ζ 的 Weil 公式、伊代尔 Haar 测度、Bost–Connes、Mellin 光滑化）。写入 `第四个月开发计划.md` 与 `Research/MonthlyPlans/Month04.md`。周期 2027-02-19–2027-03-20。主线回到研发方案第三阶段：\(p\)-进与阿代尔环 → \(dx/x\) 测度与幺正缩放群 → 强连续性 → Stone 生成元 → Mellin–Fourier 桥接。在 Mathlib v4.37.0 上实测：`AdeleRing ℤ ℚ`、`IdeleClassGroup`、`Lp.compMeasurePreservingₗᵢ`、`Filter.Tendsto.compMeasurePreservingLp`、`Lp.norm_fourier_eq`、`LinearPMap.IsSelfAdjoint` 可用；`ℚ_[p]` 无 `MeasurableSpace` 实例；无 Stone 定理；乘积公式只在 `AdeleRing (𝓞 K) K` 上。目标月末 B+ / 优秀 A−。第三月遗留项（P6、P11、P12）本月不做。

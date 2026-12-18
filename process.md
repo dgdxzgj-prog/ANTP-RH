@@ -191,3 +191,7 @@ ATNP-RH-002 已开始。`ATNP/Analysis/ZetaBasics.lean` 用 Mathlib 的半平面
 ## 第三个月第 4 周与月末
 
 提前启动（2026-12-18）。Week 03 审核评 **A−**。本周无条件证明 `archimedeanIntegrable` 与 `mellin_mellinDual`；新建 `ATNP/Weil/WeilQuadraticForm.lean`（正式 Weil 二次型候选、截断收敛与 Hilbert 接口连接）；交付探索线报告 `Research/AdelicPrep/Month03.md` 与月末验收 `Audit/Month03.md`。`lake build` 7535 jobs；57 个声明三项标准公理。
+
+## 第四个月计划
+
+对照 <https://chatgpt.com/s/t_6b24ba6b7858819198688109c9aa2958> 写成 `第四个月开发计划.md` 与 `Research/MonthlyPlans/Month04.md`。周期 2027-02-19 至 2027-03-20。主线：阿代尔动力学与自伴算子（\(p\)-进/阿代尔 → 测度与幺正缩放 → 强连续 → Stone 生成元 → Mellin–Fourier）。TauCeti 路线图只读参考。每周完成后停止等待审核。不承诺谱 = 零点 / Weil 正性 / RH。
