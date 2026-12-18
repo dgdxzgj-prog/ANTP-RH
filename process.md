@@ -187,3 +187,7 @@ ATNP-RH-002 已开始。`ATNP/Analysis/ZetaBasics.lean` 用 Mathlib 的半平面
 ## 第三个月第 3 周
 
 提前启动（2026-12-18）。`ATNP/Weil/ZeroSymmetry.lean`：零点共轭对称与重数不变、正/负虚部计数桥接、Riemann–von Mangoldt 条件接口（未证 `Prop`）⇒ 计数界。`ATNP/Weil/ExplicitFormula.lean`：Bombieri (2000) 归一化的零点 / 素数幂 / Archimedean / 极点四项、截断与收敛接口；`ExplicitFormulaStatement` 未证。数值核对脚本 `scripts/explicit_formula_numeric_check.py`。周报 `Month03/Week03.md`。`lake build` 7533 jobs；39 个声明三项标准公理。
+
+## 第三个月第 4 周与月末
+
+提前启动（2026-12-18）。Week 03 审核评 **A−**。本周无条件证明 `archimedeanIntegrable` 与 `mellin_mellinDual`；新建 `ATNP/Weil/WeilQuadraticForm.lean`（正式 Weil 二次型候选、截断收敛与 Hilbert 接口连接）；交付探索线报告 `Research/AdelicPrep/Month03.md` 与月末验收 `Audit/Month03.md`。`lake build` 7535 jobs；57 个声明三项标准公理。

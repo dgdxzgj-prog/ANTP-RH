@@ -6,6 +6,8 @@ public import Mathlib.NumberTheory.Harmonic.EulerMascheroni
 public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 public import Mathlib.Order.Filter.AtTopBot.Finset
 public import Mathlib.Algebra.Order.Floor.Semiring
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+public import Mathlib.Analysis.Calculus.MeanValue
 
 @[expose] public section
 
@@ -57,6 +59,25 @@ noncomputable def mellinDual (f : ℝ → ℂ) (x : ℝ) : ℂ := ((x : ℂ))⁻
 
 lemma mellinDual_one (f : ℝ → ℂ) : mellinDual f 1 = f 1 := by
   simp [mellinDual]
+
+/-- Mellin dual identity: the Mellin transform of `g♯(x) = x⁻¹ g(x⁻¹)` at `s` equals
+the Mellin transform of `g` at `1 - s`. -/
+theorem mellin_mellinDual (f : ℝ → ℂ) (s : ℂ) :
+    mellin (mellinDual f) s = mellin f (1 - s) := by
+  have h : mellin (mellinDual f) s = mellin (fun t => f t⁻¹) (s - 1) := by
+    unfold mellin mellinDual
+    refine setIntegral_congr_fun measurableSet_Ioi fun t ht => ?_
+    have ht0 : (t : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (ne_of_gt ht)
+    simp only [smul_eq_mul]
+    rw [← mul_assoc, ← div_eq_mul_inv, Complex.cpow_sub (s - 1) 1 ht0, Complex.cpow_one]
+  rw [h, mellin_comp_inv]
+  congr 1
+  ring
+
+/-- For a Weil test function, `mellin (mellinDual ⇑g) s = testMellin g (1 - s)`. -/
+theorem mellin_mellinDual_testFunction (g : WeilTestFunction) (s : ℂ) :
+    mellin (mellinDual (⇑g)) s = testMellin g (1 - s) :=
+  mellin_mellinDual (⇑g) s
 
 /-! ## Prime-power contribution -/
 
@@ -128,6 +149,12 @@ pole at `0`. -/
 noncomputable def PoleCorrection (g : WeilTestFunction) : ℂ :=
   testMellin g 0 + testMellin g 1
 
+/-- The pole correction `ĝ(0) + ĝ(1)` is invariant under `g ↦ g♯`. -/
+theorem poleCorrection_mellinDual (g : WeilTestFunction) :
+    mellin (mellinDual (⇑g)) 0 + mellin (mellinDual (⇑g)) 1 = PoleCorrection g := by
+  rw [mellin_mellinDual_testFunction, mellin_mellinDual_testFunction]
+  simp only [sub_zero, sub_self, PoleCorrection, add_comm]
+
 /-! ## Archimedean contribution -/
 
 /-- `log 4π + γ`. -/
@@ -170,6 +197,142 @@ theorem tendsto_archimedeanTruncation (g : WeilTestFunction) (h : ArchimedeanInt
     Tendsto (archimedeanTruncation g) atTop (𝓝 (ArchimedeanContribution g)) := by
   have hlim := intervalIntegral_tendsto_integral_Ioi (1 : ℝ) h tendsto_id
   exact tendsto_const_nhds.sub hlim
+
+/-- Numerator of `archimedeanIntegrand (⇑g)`. -/
+private noncomputable def archimedeanNumerator (g : WeilTestFunction) (x : ℝ) : ℂ :=
+  g x + ((x : ℂ))⁻¹ * g x⁻¹ - 2 * ((x : ℂ))⁻¹ * g 1
+
+private lemma contDiffAt_archimedeanNumerator (g : WeilTestFunction) {x : ℝ} (hx : x ≠ 0) :
+    ContDiffAt ℝ 1 (archimedeanNumerator g) x := by
+  unfold archimedeanNumerator
+  have hg : ContDiff ℝ (⊤ : ℕ∞) (⇑g) := g.contDiff
+  have h1 : ContDiffAt ℝ 1 (⇑g) x := (hg.of_le (by simp)).contDiffAt
+  have hinv_r : ContDiffAt ℝ 1 (fun t : ℝ => t⁻¹) x := contDiffAt_inv ℝ hx
+  have hinv_c : ContDiffAt ℝ 1 (fun t : ℝ => ((t : ℂ))⁻¹) x := by
+    have hcomp : ContDiffAt ℝ 1 (fun t : ℝ => ((t⁻¹ : ℝ) : ℂ)) x :=
+      (Complex.ofRealCLM.contDiff.contDiffAt (x := x⁻¹)).comp x hinv_r
+    simpa [Complex.ofReal_inv] using hcomp
+  have hg_inv : ContDiffAt ℝ 1 (fun t : ℝ => g t⁻¹) x :=
+    ((hg.of_le (by simp)).contDiffAt (x := x⁻¹)).comp x hinv_r
+  exact (h1.add (hinv_c.mul hg_inv)).sub ((contDiffAt_const.mul hinv_c).mul contDiffAt_const)
+
+private lemma continuousOn_archimedeanIntegrand (g : WeilTestFunction) :
+    ContinuousOn (archimedeanIntegrand (⇑g)) (Ioi 1) := by
+  intro x hx
+  have hx1 : (1 : ℝ) < x := hx
+  have hx0 : x ≠ 0 := by linarith
+  have hnum : ContinuousAt (archimedeanNumerator g) x :=
+    (contDiffAt_archimedeanNumerator g hx0).continuousAt
+  have hden_ne : (x : ℂ) - ((x : ℂ))⁻¹ ≠ 0 := by
+    intro heq
+    have h1 : (x : ℂ) = ((x : ℂ))⁻¹ := sub_eq_zero.mp heq
+    have h2 : x = x⁻¹ := by exact_mod_cast h1
+    have h3 : x * x = 1 := by
+      calc x * x = x * x⁻¹ := by nth_rw 2 [h2]
+        _ = 1 := mul_inv_cancel₀ hx0
+    nlinarith
+  have hden : ContinuousAt (fun t : ℝ => (t : ℂ) - ((t : ℂ))⁻¹) x :=
+    Complex.continuous_ofReal.continuousAt.sub
+      (Complex.continuous_ofReal.continuousAt.inv₀ (Complex.ofReal_ne_zero.mpr hx0))
+  exact (hnum.div hden hden_ne).continuousWithinAt
+
+/-- **Unconditional (Month 03 · Week 04 P0).** Every Weil test function satisfies
+`ArchimedeanIntegrable g`: near `x = 1` the numerator vanishes to order 1 and is `C¹`
+(so the quotient is bounded on `(1, M₀]`); for `x > M₀` outside the support of `g` and
+`g ∘ inv`, the integrand is `O(x⁻²)`. -/
+theorem archimedeanIntegrable (g : WeilTestFunction) : ArchimedeanIntegrable g := by
+  obtain ⟨ε, hε, hlb⟩ := g.exists_pos_le_of_mem_tsupport
+  obtain ⟨M, hM⟩ := g.exists_le_of_mem_tsupport
+  set M₀ : ℝ := max (max M ε⁻¹) 2
+  have hM₀_ge2 : 2 ≤ M₀ := le_max_right _ _
+  have h1_lt_M₀ : (1 : ℝ) < M₀ := by linarith
+  have hM₀_pos : 0 < M₀ := by linarith
+  have hcont : ContinuousOn (archimedeanIntegrand (⇑g)) (Ioi 1) :=
+    continuousOn_archimedeanIntegrand g
+  -- Part 1: Integrable on `Ioc 1 M₀` via boundedness from MVT on `[1, M₀]`.
+  have hdiff_on : ∀ x ∈ Icc (1 : ℝ) M₀, DifferentiableAt ℝ (archimedeanNumerator g) x := by
+    intro x hx
+    exact (contDiffAt_archimedeanNumerator g (by linarith [hx.1])).differentiableAt (by simp)
+  have hderiv_cont : ContinuousOn (deriv (archimedeanNumerator g)) (Icc (1 : ℝ) M₀) := by
+    have hcdOn : ContDiffOn ℝ 1 (archimedeanNumerator g) (Ioi (0 : ℝ)) := fun x hx =>
+      (contDiffAt_archimedeanNumerator g (ne_of_gt hx)).contDiffWithinAt
+    exact (hcdOn.continuousOn_deriv_of_isOpen isOpen_Ioi (by simp)).mono
+      (fun x hx => mem_Ioi.mpr (by linarith [hx.1]))
+  obtain ⟨K, hK⟩ := isCompact_Icc.exists_bound_of_continuousOn hderiv_cont
+  have hK_nn : 0 ≤ K := le_trans (norm_nonneg _) (hK 1 ⟨le_rfl, h1_lt_M₀.le⟩)
+  have hIoc : IntegrableOn (archimedeanIntegrand (⇑g)) (Ioc 1 M₀) := by
+    have hmeas : AEStronglyMeasurable (archimedeanIntegrand (⇑g)) (volume.restrict (Ioc 1 M₀)) :=
+      (hcont.mono Ioc_subset_Ioi_self).aestronglyMeasurable measurableSet_Ioc
+    refine (integrableOn_const (C := K) (hs := measure_Ioc_lt_top.ne)).mono' hmeas ?_
+    filter_upwards [ae_restrict_mem measurableSet_Ioc] with x hx
+    have hx1 : 1 < x := hx.1
+    have hx0 : 0 < x := by linarith
+    have hnum_le : ‖archimedeanNumerator g x‖ ≤ K * (x - 1) := by
+      have hmvt := Convex.norm_image_sub_le_of_norm_deriv_le hdiff_on hK (convex_Icc 1 M₀)
+        ⟨le_rfl, h1_lt_M₀.le⟩ ⟨hx1.le, hx.2⟩
+      have h0 : archimedeanNumerator g 1 = 0 := archimedeanIntegrand_numerator_one (⇑g)
+      rw [h0, sub_zero, Real.norm_eq_abs, abs_of_pos (sub_pos.mpr hx1)] at hmvt
+      exact hmvt
+    have hden_eq : (x : ℂ) - ((x : ℂ))⁻¹ = ((x - x⁻¹ : ℝ) : ℂ) := by push_cast; rfl
+    have hden_ge : x - 1 ≤ x - x⁻¹ := by
+      have : x⁻¹ < 1 := inv_lt_one_of_one_lt₀ hx1
+      linarith
+    have hden_pos : 0 < x - x⁻¹ := by linarith
+    have hnorm : ‖archimedeanIntegrand (⇑g) x‖ = ‖archimedeanNumerator g x‖ / (x - x⁻¹) := by
+      simp only [archimedeanIntegrand, archimedeanNumerator, norm_div, hden_eq,
+        Complex.norm_real, Real.norm_eq_abs, abs_of_pos hden_pos]
+    rw [hnorm, div_le_iff₀ hden_pos]
+    exact hnum_le.trans (mul_le_mul_of_nonneg_left hden_ge hK_nn)
+  -- Part 2: Integrable on `Ioi M₀` via `O(x⁻²)` decay outside support of `g` and `g ∘ inv`.
+  have hIoi : IntegrableOn (archimedeanIntegrand (⇑g)) (Ioi M₀) := by
+    have hmeas : AEStronglyMeasurable (archimedeanIntegrand (⇑g)) (volume.restrict (Ioi M₀)) :=
+      (hcont.mono (Ioi_subset_Ioi h1_lt_M₀.le)).aestronglyMeasurable measurableSet_Ioi
+    have hrpow : IntegrableOn (fun x : ℝ => (4 * ‖g 1‖) * x ^ (-2 : ℝ)) (Ioi M₀) :=
+      (integrableOn_Ioi_rpow_of_lt (by norm_num : (-2 : ℝ) < -1) hM₀_pos).const_mul (4 * ‖g 1‖)
+    refine hrpow.mono' hmeas ?_
+    filter_upwards [ae_restrict_mem measurableSet_Ioi] with x hx
+    have hxM₀ : M₀ < x := hx
+    have hx2 : 2 < x := lt_of_le_of_lt hM₀_ge2 hxM₀
+    have hx0 : 0 < x := by linarith
+    have hg1 : g x = 0 := image_eq_zero_of_notMem_tsupport fun hmem => by
+      linarith [hM x hmem, (le_max_left M ε⁻¹).trans (le_max_left _ (2 : ℝ))]
+    have hinv : x⁻¹ < ε := inv_lt_of_inv_lt₀ hε
+      (lt_of_le_of_lt ((le_max_right M ε⁻¹).trans (le_max_left _ (2 : ℝ))) hxM₀)
+    have hg2 : g x⁻¹ = 0 := image_eq_zero_of_notMem_tsupport fun hmem => by
+      linarith [hlb x⁻¹ hmem]
+    have hden_eq : (x : ℂ) - ((x : ℂ))⁻¹ = ((x - x⁻¹ : ℝ) : ℂ) := by push_cast; rfl
+    have hden_pos : 0 < x - x⁻¹ := by
+      have : x⁻¹ < 1 := inv_lt_one_of_one_lt₀ (by linarith)
+      linarith
+    have hsimp : archimedeanIntegrand (⇑g) x =
+        (-2 * ((x : ℂ))⁻¹ * g 1) / ((x - x⁻¹ : ℝ) : ℂ) := by
+      rw [archimedeanIntegrand, hg1, hg2, hden_eq]
+      ring
+    rw [hsimp, norm_div, norm_mul, norm_mul, norm_neg, norm_ofNat, norm_inv,
+      Complex.norm_real, Complex.norm_real, Real.norm_eq_abs, Real.norm_eq_abs,
+      abs_of_pos hx0, abs_of_pos hden_pos]
+    have hprod : x * (x - x⁻¹) = x ^ 2 - 1 := by
+      rw [mul_sub, mul_inv_cancel₀ hx0.ne', sq]
+    have hsq_pos : 0 < x ^ 2 - 1 := by nlinarith
+    have hsq_ge : x ^ 2 / 2 ≤ x ^ 2 - 1 := by nlinarith
+    have hpow_eq : x ^ (-2 : ℝ) = (x ^ 2)⁻¹ := by
+      rw [Real.rpow_neg hx0.le, Real.rpow_two]
+    rw [hpow_eq, div_eq_mul_inv, mul_assoc (2 : ℝ), mul_comm x⁻¹ (‖g 1‖), ← mul_assoc,
+      mul_assoc (2 * ‖g 1‖), ← mul_inv, hprod]
+    calc 2 * ‖g 1‖ * (x ^ 2 - 1)⁻¹
+        ≤ 2 * ‖g 1‖ * (x ^ 2 / 2)⁻¹ := by
+          gcongr
+      _ = 4 * ‖g 1‖ * (x ^ 2)⁻¹ := by
+          rw [inv_div]; ring
+  -- Combine `Ioi 1 = Ioc 1 M₀ ∪ Ioi M₀`.
+  have hunion : Ioi (1 : ℝ) = Ioc 1 M₀ ∪ Ioi M₀ := (Ioc_union_Ioi_eq_Ioi h1_lt_M₀.le).symm
+  rw [ArchimedeanIntegrable, hunion]
+  exact hIoc.union hIoi
+
+/-- Unconditional truncation convergence for the Archimedean contribution. -/
+theorem tendsto_archimedeanTruncation_unconditional (g : WeilTestFunction) :
+    Tendsto (archimedeanTruncation g) atTop (𝓝 (ArchimedeanContribution g)) :=
+  tendsto_archimedeanTruncation g (archimedeanIntegrable g)
 
 /-! ## Zero contribution -/
 

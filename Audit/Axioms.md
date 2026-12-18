@@ -50,3 +50,5 @@
 3. **数学独立性**：尚未证明整个仓库不以 RH 或其等价命题作为隐藏前提。`RHStatement` 与 `RiemannHypothesis` 仍是未证明的 `Prop`；等价定理不是独立性证明。
 
 因此：被检查定理没有额外公理，不等于项目级审计完成，也不等于数学独立性已证明。
+
+第三个月第 4 周对 `ExplicitFormula.lean` 新增的 5 个声明（`mellin_mellinDual`、`mellin_mellinDual_testFunction`、`poleCorrection_mellinDual`、`archimedeanIntegrable`、`tendsto_archimedeanTruncation_unconditional`）与 `WeilQuadraticForm.lean` 的 13 个声明（`zeroPairTerm_conj_eq`、`zeroPairTerm_smul`、`weilPairingSumTruncated_smul`、`weilQuadraticFormTruncated_smul`、`weilPairingSumTruncated_conj_eq_self`、`weilPairingSumTruncated_im_eq_zero`、`weilQuadraticFormTruncated_nonneg_of_RH`、`weilPairingSum_smul`、`weilQuadraticForm_smul`、`tendsto_weilPairingSumTruncated`、`tendsto_weilQuadraticFormTruncated`、`tendsto_weilQuadraticFormTruncated_of_riemannVonMangoldt`、`weilQuadraticForm_isPositive_of_hilbertRep`）的结果同样是这三项（`scripts/Month03Axioms.lean`，合计 57 个声明）。

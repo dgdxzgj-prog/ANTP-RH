@@ -14,6 +14,7 @@ import ATNP.Weil.ZeroSum
 import ATNP.Weil.ZeroSumConvergence
 import ATNP.Weil.ZeroSymmetry
 import ATNP.Weil.ExplicitFormula
+import ATNP.Weil.WeilQuadraticForm
 import ATNP.Weil.Positivity
 import ATNP.Weil.HilbertRepresentation
 

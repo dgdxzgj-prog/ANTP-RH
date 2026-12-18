@@ -10,6 +10,7 @@ grep -n "^import ATNP.Weil.ZeroSum$" ATNP.lean
 grep -n "^import ATNP.Weil.ZeroSumConvergence$" ATNP.lean
 grep -n "^import ATNP.Weil.ZeroSymmetry$" ATNP.lean
 grep -n "^import ATNP.Weil.ExplicitFormula$" ATNP.lean
+grep -n "^import ATNP.Weil.WeilQuadraticForm$" ATNP.lean
 
 echo "== type definitions"
 grep -n "^def ZeroSumWeightedAbsConv" ATNP/Weil/ZeroSum.lean
@@ -17,6 +18,8 @@ grep -n "^structure MultiplicityZeroSum" ATNP/Weil/ZeroSum.lean
 grep -n "^def PositiveZeroCountingBound" ATNP/Weil/ZeroSymmetry.lean
 grep -n "^def RiemannVonMangoldtStatement" ATNP/Weil/ZeroSymmetry.lean
 grep -n "^def ExplicitFormulaStatement" ATNP/Weil/ExplicitFormula.lean
+grep -n "^theorem archimedeanIntegrable" ATNP/Weil/ExplicitFormula.lean
+grep -n "^noncomputable def weilQuadraticForm" ATNP/Weil/WeilQuadraticForm.lean
 
 echo "== no sorry / axiom in ATNP sources"
 if grep -rnE "\bsorry\b|^axiom " ATNP ATNP.lean; then
@@ -27,7 +30,7 @@ echo "== build"
 lake build
 lake env lean ATNP.lean
 echo "root module OK"
-for f in ATNP/Weil/ZeroSum.lean ATNP/Weil/ZeroSumConvergence.lean ATNP/Weil/ZeroSymmetry.lean ATNP/Weil/ExplicitFormula.lean; do
+for f in ATNP/Weil/ZeroSum.lean ATNP/Weil/ZeroSumConvergence.lean ATNP/Weil/ZeroSymmetry.lean ATNP/Weil/ExplicitFormula.lean ATNP/Weil/WeilQuadraticForm.lean; do
   lake env lean "$f"
   echo "$f OK"
 done

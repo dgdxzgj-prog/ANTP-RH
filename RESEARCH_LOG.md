@@ -108,3 +108,7 @@ C3 的发表反例改为精确计算：Bell 态互信息和为 2，去掉 \(|111
 ## 2026-12-18　第三个月第 3 周
 
 对照复审 <https://chatgpt.com/s/t_6b249346cf808191953854818abbf2c1>：Week02 评 **B+**；其 P0（根导入）经用户确认为误会，不处理。按其 P1/P2 与计划第 3 周启动：新建 `ATNP/Weil/ZeroSymmetry.lean`（`zeroMultiplicity_conj`：重数共轭不变；`nontrivialZeroCountingBound_of_positive`：正虚部计数界 ⇒ 绝对虚部计数界，常数 \(2C+C_0\)；`RiemannVonMangoldtStatement` 作为未证 `Prop`，已证其推出 2 次计数界与零点和绝对收敛）和 `ATNP/Weil/ExplicitFormula.lean`（Bombieri 2000 归一化；零点、素数幂、Archimedean、极点四项及截断；素数幂项无条件有限；零点项在计数界下截断收敛；`ArchimedeanIntegrable` 开放；`ExplicitFormulaStatement` 未证）。数值核对归一化误差 \(\le5\times10^{-8}\)。`verify_month03.sh`：7533 个作业，39 个声明只用三项标准公理（修复了长输出折行导致的误判）。无 `sorry`。不声称 RH、Weil 正性、显式公式或 RvM 已证。
+
+## 2026-12-18　第三个月第 4 周与月末汇总
+
+Week 03 审核 <https://chatgpt.com/s/t_6b249b543efc819189c88c1b6447d8cd> 评 **A−**。按其 P0/P1 与计划第 4 周完成：（1）在 `ATNP/Weil/ExplicitFormula.lean` 无条件证明 `archimedeanIntegrable`（近端 C¹ 中值定理 + 远端 \(O(x^{-2})\) 幂函数可积）与 `mellin_mellinDual` / `poleCorrection_mellinDual`，并冻结 Bombieri (2000) 归一化；（2）新建 `ATNP/Weil/WeilQuadraticForm.lean`，构造正式 Weil 二次型候选 `weilQuadraticForm` 与有限截断 `weilQuadraticFormTruncated`，证明二次齐次性、共轭对称、条件截断收敛，以及 `WeilNormSquareRepresentationExists ⇒ IsPositive` 的依赖连接；（3）交付探索线报告 `Research/AdelicPrep/Month03.md`、周报 `Week04.md` 与月末验收 `Audit/Month03.md`。`verify_month03.sh`：7535 个作业，5 个 Month 03 模块均单独编译，57 个声明只用三项标准公理，无 `sorry`。RH、Weil 正性、Hilbert 表示存在性、显式公式与 RvM 均未证明。

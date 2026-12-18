@@ -31,7 +31,7 @@ Q_W(g)=\sum_{\rho} G(\rho)\overline{G(1-\overline{\rho})}.
 | Mellin 约定 | 积分核已核对；整性与垂直衰减已证 | 与 `mellin` 的积分核 \(t^{s-1}\) 一致。绝对收敛、整函数、固定实部垂直快速衰减已在 `MellinTransform.lean` 证明。反演与像空间仍缺。符号和 \(2\pi\) 归一化若与某本参考书不同，尚未逐条对照 |
 | 零点项的形状 | 仍缺条件 | 简化式写出了配对 \(G(\rho)\overline{G(1-\overline\rho)}\)。`riemannZetaZeros` 只是闭的离散集合，没有重数、没有求和次序。候选接口见 `ZeroSumCandidate` |
 | 素数幂项 | Month 03 Week 3 已选定并定义 | Bombieri 归一化：\(-\sum_n\Lambda(n)(g(n)+n^{-1}g(n^{-1}))\)，直接用 \(g\)（不是 \(G\)）。`PrimePowerContribution`，有限支撑，无条件可和 |
-| Archimedean 项 | Week 3 已定义；可积性开放 | \(-(\log4\pi+\gamma)g(1)-\int_1^\infty(g(x)+x^{-1}g(x^{-1})-2x^{-1}g(1))\frac{dx}{x-x^{-1}}\)。`ArchimedeanContribution`；`ArchimedeanIntegrable` 未证 |
+| Archimedean 项 | Week 4 **无条件已证可积** | `ExplicitFormula.lean :: archimedeanIntegrable` 对所有 `WeilTestFunction` 成立；`tendsto_archimedeanTruncation_unconditional` 已证 |
 | \(s=0\) 与 \(s=1\) 的贡献 | Week 3 已定义 | \(+\hat g(0)+\hat g(1)\)，`PoleCorrection` |
 | 零点求和的收敛 | 审计完成；无限和未证 | 见下节。有限零点集：`ZeroSumAbsConv.of_finite`。无限和需要形式化的 \(N(T)\) 估计 |
 
@@ -117,7 +117,7 @@ Mathlib `riemannZetaZeros` 是零点**集合**，不含代数重数。Month 03 W
  -\int_1^\infty\Bigl(g(x)+x^{-1}g(x^{-1})-\tfrac{2}{x}g(1)\Bigr)\frac{dx}{x-x^{-1}}.
 \]
 
-\(\sum_\rho\) 计重数，取 \(\lim_{T\to\infty}\sum_{\lvert\operatorname{Im}\rho\rvert\le T}\)。转写凭记忆，**待对照原文复核**；`scripts/explicit_formula_numeric_check.py` 用三个对数高斯测试函数核对，误差 \(\le5\times10^{-8}\)（数值，不是证明）。
+\(\sum_\rho\) 计重数，取 \(\lim_{T\to\infty}\sum_{\lvert\operatorname{Im}\rho\rvert\le T}\)。已对照 Bombieri 公开文本核对（符号、\(\log4\pi+\gamma\) 与积分核一致，见 Week 03 审核）；本次作为本仓库显式公式唯一归一化版本冻结。`scripts/explicit_formula_numeric_check.py` 用三个对数高斯测试函数核对，误差 \(\le5\times10^{-8}\)（数值，不是证明）。
 
 函数方程对称：\(g^\sharp(x)=x^{-1}g(x^{-1})\) 对应 \(\hat g(s)\mapsto\hat g(1-s)\)，即 \(\rho\mapsto1-\rho\)。素数幂项和 Archimedean 被积函数在 \(g\mapsto g^\sharp\) 下不变已在 Lean 中证明。
 

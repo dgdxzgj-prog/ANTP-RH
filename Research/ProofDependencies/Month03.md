@@ -104,3 +104,27 @@ ExplicitFormula.lean (Bombieri 2000 normalisation)
 | Archimedean 积分收敛 | `ArchimedeanIntegrable` | 开放 |
 
 未进入依赖闭包：Riemann–von Mangoldt 的证明、Archimedean 可积性、显式公式本身、Weil 正性、Hilbert 表示存在性。
+
+## Week 04
+
+```
+ContDiff ℝ ⊤ (⇑g) + Convex.norm_image_sub_le_of_norm_deriv_le (on [1, M₀])
+  + integrableOn_Ioi_rpow_of_lt (p = -2, on (M₀, ∞))
+  └─ ExplicitFormula.lean :: archimedeanIntegrable             [UNCONDITIONAL]
+       └─ tendsto_archimedeanTruncation_unconditional
+
+mellin_comp_inv + Complex.cpow_sub
+  └─ ExplicitFormula.lean :: mellin_mellinDual
+       └─ poleCorrection_mellinDual                            [UNCONDITIONAL]
+
+WeilQuadraticForm.lean
+  nontrivialZerosAbsImBounded_finite + zeroPairTerm
+    └─ weilPairingSumTruncated / weilQuadraticFormTruncated    [UNCONDITIONAL]
+         ├─ weilQuadraticFormTruncated_smul (quadratic homogeneity)
+         ├─ MultiplicityOneSubConjInvariant ⇒ weilPairingSumTruncated_im_eq_zero
+         └─ RHStatement ⇒ weilQuadraticFormTruncated_nonneg_of_RH
+  NontrivialZeroCountingBound / RiemannVonMangoldtStatement    [HYPOTHESIS]
+    └─ tendsto_weilQuadraticFormTruncated (_of_riemannVonMangoldt)
+  WeilNormSquareRepresentationExists weilQuadraticForm         [NOT PROVED]
+    └─ weilQuadraticForm_isPositive_of_hilbertRep ⇒ IsPositive weilQuadraticForm
+```
