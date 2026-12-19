@@ -9,7 +9,7 @@
 
 依据：第 1 周独立审核 A−、有条件通过（[`Audit/Month08_Week01.md`](../../../Audit/Month08_Week01.md)）；用户指示「请根据审核意见并结合第八个月的计划启动第 2 周的研发」。  
 任务单：[`Research/MonthlyPlans/Month08_Week02.md`](../../MonthlyPlans/Month08_Week02.md)。前置核验：[`Week02_Precheck.md`](Week02_Precheck.md)。  
-状态：**等待用户审核**。第 1 周的四份研究材料没有重写，只追加了补记（`ClaimInventory.md` TS-3、`IndependentVerification.md` §10）。
+状态：**独立审核 A−，有条件通过**（归档 [`Audit/Month08_Week02.md`](../../../Audit/Month08_Week02.md)）。审核后修订（第 3 周开始时完成）：`tensorRank`、`flatRank₁/₂/₃` 的定义显式要求三个指标类型有限（审核四.1）；乘法性与直和可加性保留在 P37，展平秩不称谱点（审核四.2）。原状态：等待用户审核。第 1 周的四份研究材料没有重写，只追加了补记（`ClaimInventory.md` TS-3、`IndependentVerification.md` §10）。
 
 ## 1. 交付
 

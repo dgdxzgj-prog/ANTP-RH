@@ -8,8 +8,11 @@ public import Mathlib.LinearAlgebra.Matrix.Rank
 # Restriction, tensor rank and flattening ranks (Month 08 · Week 02)
 
 Everything is a **finite model** of order-three tensors `T : α → β → γ → K` over a field `K`
-with finite index types. It is not the asymptotic spectrum of tensors, and nothing here is a
-Strassen spectral point. No `ζ`, no L-series, no Euler factors, no entropy, no external code.
+with finite index types. `flatRank₁/₂/₃` and `tensorRank` take
+`[Finite α] [Finite β] [Finite γ]` as arguments, so they are not defined for infinite index types.
+It is not the asymptotic spectrum of tensors, and nothing here is a Strassen spectral point
+(the flattening-rank axioms proven here are listed below).
+No `ζ`, no L-series, no Euler factors, no entropy, no external code.
 
 All definitions are new this week:
 
@@ -195,27 +198,31 @@ theorem flat₁_mode₃ [Fintype β] [Fintype γ] [DecidableEq β] (C : Matrix �
   ext a ⟨b, k⟩
   simp [flat₁, mode₃, liftMode₃, Matrix.mul_apply, Fintype.sum_prod_type, mul_comm]
 
-/-- Rank of the first flattening. -/
-noncomputable def flatRank₁ (T : Tensor3 K α β γ) : ℕ := (flat₁ T).rank
+/-- Rank of the first flattening. Defined only for finite index types. -/
+noncomputable def flatRank₁ [Finite α] [Finite β] [Finite γ] (T : Tensor3 K α β γ) : ℕ :=
+  (flat₁ T).rank
 
 /-- Rank of the second flattening `β × (γ × α)`. -/
-noncomputable def flatRank₂ (T : Tensor3 K α β γ) : ℕ := flatRank₁ (rotate T)
+noncomputable def flatRank₂ [Finite α] [Finite β] [Finite γ] (T : Tensor3 K α β γ) : ℕ :=
+  flatRank₁ (rotate T)
 
 /-- Rank of the third flattening `γ × (α × β)`. -/
-noncomputable def flatRank₃ (T : Tensor3 K α β γ) : ℕ := flatRank₁ (rotate (rotate T))
+noncomputable def flatRank₃ [Finite α] [Finite β] [Finite γ] (T : Tensor3 K α β γ) : ℕ :=
+  flatRank₁ (rotate (rotate T))
 
-theorem flatRank₁_zero : flatRank₁ (0 : Tensor3 K α β γ) = 0 := by
+theorem flatRank₁_zero [Finite α] [Finite β] [Finite γ] : flatRank₁ (0 : Tensor3 K α β γ) = 0 := by
   have : flat₁ (0 : Tensor3 K α β γ) = 0 := by ext a p; simp [flat₁]
   rw [flatRank₁, this, rank_zero]
 
-theorem flatRank₂_zero : flatRank₂ (0 : Tensor3 K α β γ) = 0 :=
+theorem flatRank₂_zero [Finite α] [Finite β] [Finite γ] : flatRank₂ (0 : Tensor3 K α β γ) = 0 :=
   flatRank₁_zero
 
-theorem flatRank₃_zero : flatRank₃ (0 : Tensor3 K α β γ) = 0 :=
+theorem flatRank₃_zero [Finite α] [Finite β] [Finite γ] : flatRank₃ (0 : Tensor3 K α β γ) = 0 :=
   flatRank₁_zero
 
 /-- The first flattening rank does not increase under restriction. -/
-theorem flatRank₁_le_of_restricts [Fintype α] [Fintype β] [Fintype γ] [Finite β'] [Finite γ']
+theorem flatRank₁_le_of_restricts [Fintype α] [Fintype β] [Fintype γ] [Finite α'] [Finite β']
+    [Finite γ']
     {S : Tensor3 K α' β' γ'} {T : Tensor3 K α β γ}
     (h : Restricts S T) : flatRank₁ S ≤ flatRank₁ T := by
   classical
@@ -226,13 +233,15 @@ theorem flatRank₁_le_of_restricts [Fintype α] [Fintype β] [Fintype γ] [Fini
   exact (rank_mul_le_right _ _).trans ((rank_mul_le_left _ _).trans (rank_mul_le_left _ _))
 
 /-- The second flattening rank does not increase under restriction. -/
-theorem flatRank₂_le_of_restricts [Fintype α] [Fintype β] [Fintype γ] [Finite α'] [Finite γ']
+theorem flatRank₂_le_of_restricts [Fintype α] [Fintype β] [Fintype γ] [Finite α'] [Finite β']
+    [Finite γ']
     {S : Tensor3 K α' β' γ'} {T : Tensor3 K α β γ}
     (h : Restricts S T) : flatRank₂ S ≤ flatRank₂ T :=
   flatRank₁_le_of_restricts h.rotate
 
 /-- The third flattening rank does not increase under restriction. -/
 theorem flatRank₃_le_of_restricts [Fintype α] [Fintype β] [Fintype γ] [Finite α'] [Finite β']
+    [Finite γ']
     {S : Tensor3 K α' β' γ'} {T : Tensor3 K α β γ}
     (h : Restricts S T) : flatRank₃ S ≤ flatRank₃ T :=
   flatRank₁_le_of_restricts h.rotate.rotate
@@ -315,8 +324,9 @@ theorem exists_restricts_unitTensor [Finite α] [Finite β] [Finite γ] (T : Ten
   exact ⟨_, (restricts_unitTensor_prod T).trans
     (restricts_unitTensor_of_injective (Fintype.equivFin (α × β × γ)).injective)⟩
 
-/-- Tensor rank: the least `r` with `T ≤ ⟨r⟩`, i.e. the least number of simple summands. -/
-noncomputable def tensorRank (T : Tensor3 K α β γ) : ℕ :=
+/-- Tensor rank: the least `r` with `T ≤ ⟨r⟩`, i.e. the least number of simple summands.
+Defined only for finite index types, where the set is nonempty (`exists_restricts_unitTensor`). -/
+noncomputable def tensorRank [Finite α] [Finite β] [Finite γ] (T : Tensor3 K α β γ) : ℕ :=
   sInf {r | Restricts T (unitTensor K (Fin r))}
 
 theorem restricts_unitTensor_tensorRank [Finite α] [Finite β] [Finite γ] (T : Tensor3 K α β γ) :
@@ -324,7 +334,7 @@ theorem restricts_unitTensor_tensorRank [Finite α] [Finite β] [Finite γ] (T :
   obtain ⟨r, hr⟩ := exists_restricts_unitTensor T
   exact Nat.sInf_mem (s := {r | Restricts T (unitTensor K (Fin r))}) ⟨r, hr⟩
 
-theorem tensorRank_le {T : Tensor3 K α β γ} {r : ℕ}
+theorem tensorRank_le [Finite α] [Finite β] [Finite γ] {T : Tensor3 K α β γ} {r : ℕ}
     (h : Restricts T (unitTensor K (Fin r))) : tensorRank T ≤ r :=
   Nat.sInf_le h
 
@@ -342,12 +352,13 @@ theorem flatRank₃_le_tensorRank [Finite α] [Finite β] [Finite γ] (T : Tenso
   simpa [flatRank₃_unitTensor] using flatRank₃_le_of_restricts (restricts_unitTensor_tensorRank T)
 
 /-- Tensor rank does not increase under restriction. -/
-theorem tensorRank_le_of_restricts [Fintype α] [Fintype β] [Fintype γ]
+theorem tensorRank_le_of_restricts [Fintype α] [Fintype β] [Fintype γ] [Finite α'] [Finite β']
+    [Finite γ']
     {S : Tensor3 K α' β' γ'} {T : Tensor3 K α β γ} (h : Restricts S T) :
     tensorRank S ≤ tensorRank T :=
   tensorRank_le (h.trans (restricts_unitTensor_tensorRank T))
 
-theorem tensorRank_zero :
+theorem tensorRank_zero [Finite α] [Finite β] [Finite γ] :
     tensorRank (0 : Tensor3 K α β γ) = 0 := by
   refine Nat.eq_zero_of_le_zero (tensorRank_le ⟨0, 0, 0, ?_⟩)
   funext a b c
@@ -381,11 +392,13 @@ theorem restricts_simpleTensor (u : α → K) (v : β → K) (w : γ → K) :
   funext a b c
   simp [simpleTensor]
 
-theorem tensorRank_simpleTensor_le (u : α → K) (v : β → K) (w : γ → K) :
+theorem tensorRank_simpleTensor_le [Finite α] [Finite β] [Finite γ]
+    (u : α → K) (v : β → K) (w : γ → K) :
     tensorRank (simpleTensor u v w) ≤ 1 :=
   tensorRank_le (restricts_simpleTensor u v w)
 
-theorem flatRank₁_simpleTensor_le [Finite β] [Finite γ] (u : α → K) (v : β → K) (w : γ → K) :
+theorem flatRank₁_simpleTensor_le [Finite α] [Finite β] [Finite γ]
+    (u : α → K) (v : β → K) (w : γ → K) :
     flatRank₁ (simpleTensor u v w) ≤ 1 := by
   have : flat₁ (simpleTensor u v w) = Matrix.vecMulVec u (fun p : β × γ => v p.1 * w p.2) := by
     ext a p

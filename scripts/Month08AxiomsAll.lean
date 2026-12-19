@@ -1,7 +1,7 @@
 import ATNP
 
 /-! Month-08 audit: collect the axioms of **every** constant declared in the Month-08 modules
-(Week 02: `ArithmeticTensorSpectrum`), not only the declarations listed in `Month08Axioms.lean`.
+(Week 02: `ArithmeticTensorSpectrum`; Week 03: `PrimeExcess`), not only the declarations listed in `Month08Axioms.lean`.
 Fails (non-zero exit) if a module is not loaded in the environment, if a loaded module contributes
 no constants, or if any constant depends on an axiom other than the standard three.
 Run: `lake env lean scripts/Month08AxiomsAll.lean`. -/
@@ -10,7 +10,8 @@ open Lean Elab Command
 
 #eval show CommandElabM Unit from do
   let env ← getEnv
-  let mods : Array Name := #[`ATNP.Tensor.ArithmeticTensorSpectrum]
+  let mods : Array Name :=
+    #[`ATNP.Tensor.ArithmeticTensorSpectrum, `ATNP.NumberTheory.PrimeExcess]
   let std : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   for m in mods do
     unless env.header.moduleNames.contains m do

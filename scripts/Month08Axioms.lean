@@ -74,3 +74,20 @@ import ATNP
 #print axioms ATNP.restricts_wTensor_unitTensor_three
 #print axioms ATNP.two_le_tensorRank_wTensor
 #print axioms ATNP.tensorRank_wTensor_le_three
+
+-- Week 03 (PrimeExcess)
+#print axioms ATNP.mertensWeight
+#print axioms ATNP.mertensWeight_nonneg
+#print axioms ATNP.mertensWeight_le
+#print axioms ATNP.PsiExcess
+#print axioms ATNP.PsiDeficit
+#print axioms ATNP.ThetaExcess
+#print axioms ATNP.ThetaDeficit
+#print axioms ATNP.eventually_two_sqrt_mul_log_le
+#print axioms ATNP.thetaExcess_of_psiExcess
+#print axioms ATNP.thetaDeficit_of_psiDeficit
+#print axioms ATNP.not_isBigO_of_frequently
+#print axioms ATNP.not_isBigO_of_psiExcess
+#print axioms ATNP.not_isBigO_of_thetaExcess
+#print axioms ATNP.LandauOscillationStatement
+#print axioms ATNP.thetaOscillation_of_landau

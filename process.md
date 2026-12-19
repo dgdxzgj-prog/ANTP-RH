@@ -302,3 +302,7 @@ Week03 审核评 **A−**，通过并冻结。按月计划第 4 周与审核建�
 ## 第八个月第 2 周
 
 先归档审核、写前置核验，在外部只读副本中按声明名定位「价格 ⇒ `Scaled`」，逐字段读 `IsPoint`、`Scaled`、`ColdPrice` 与 `mono_kernel`，把结论分到文件导入层与声明调用层，证明依赖层明确标为未做。再按核验结果固定任务单的形式化范围：先查 Mathlib v4.37.0 有哪些 `Matrix.rank` 引理，缺 Kronecker 与分块对角公式，于是把乘法与直和可加移到「不做」，并据此定下命名规则（谱点 / 对数谱点 / 部分公理函数）。数学定义写入 `TensorSpectrum.md` 后才开始 Lean。Lean 用坐标数组与矩阵实现，不用外部 `Layout`；`lake build` 暴露 `env lean` 看不到的实例参数 linter，把只在证明中使用的 `Fintype` / `DecidableEq` 改为 `Finite` 与 `classical`。核验脚本新增三层依赖报告与正向对照。文献值在写入前复核：任务单初稿的 \(\mathrm R(W\otimes W)=7\) 改为 \(\le8\)（Christandl–Jensen–Zuiddam；Chen–Friedland），均标「文献，未核对」。
+
+## 第八个月第 3 周
+
+先归档第 2 周审核并修正有限维定义域：给四个定义加 `Finite` 参数后，相关定理逐个补参数（实例推断失败处），并重新折行过长的文档行，再生成哈希清单。数学材料先于 Lean：在外部只读副本中读 `Dirichlet.lean`、`Gaussian/Spec.lean`、`Select/Statement.lean`、`Round/Statement.lean` 的陈述，只记录量词结构，不复制证明；在 Mathlib 中检索 Landau / Pringsheim（无）与 Chebyshev 函数的现有引理。Lean 只放不依赖显式公式的步骤。依赖审计改为对张量层与数论层分别运行，并加入「未证 `Prop` 只被条件化使用」的检查。两处错误：数论层正向对照起初写成 `Real.isLittleO_log_rpow_atTop`（实际在根命名空间，第七个月已遇到过），用 `env.contains` 核对后修正；数论层文件导入层原先不统计 ζ 模块而直接打印 0，改为如实计数（7 个）并标注「允许」。verify 脚本中含反引号的 grep 模式在双引号内被 shell 执行，改用单引号。复核文档时发现 \(E^*\le\beta_0-1\) 的上界写错（\(E^*\) 是对全部零点取最大），改为 \(E^*<\Theta-1\)。提交代码、等 CI、在该提交的独立 git worktree 上生成验证日志，再补记周报，停止等待审核。

@@ -145,6 +145,8 @@ p(T\oplus T')=a\log_2\!\big(2^{p(T)/a}+2^{p(T')/a}\big),
 
 本周的 Lean 对象统称为「**三阶有限维张量的有限模型**」。它不是 Strassen 渐近谱，也不是渐近谱的任何截断：渐近谱是 \(\mathcal T(K)\) 上满足 §3.1 的**全部**函数的集合，而本模型只研究几个具体函数，并只证明了其中部分公理。
 
+**适用范围（第 2 周审核后修订，2026-12-19）。** 本模型只处理有限指标类型。`tensorRank` 与 `flatRank₁/₂/₃` 的定义显式要求 `[Finite α] [Finite β] [Finite γ]`，对无限指标类型不定义。修订前 `tensorRank` 不带有限性参数，无限指标时 \(\{r:T\le\langle r\rangle\}\) 可能为空而 `sInf ∅ = 0`，定义失去「最少简单项数」的含义（审核三、四.1）。有限维定理不受影响。
+
 ### 6.2 测量与对照
 
 - **测量**：三个展平秩 \(\mathrm{rk}_1,\mathrm{rk}_2,\mathrm{rk}_3\)。Lean：`flatRank₁/₂/₃`。\(\mathrm{rk}_2,\mathrm{rk}_3\) 由循环换方 `rotate` 化为 \(\mathrm{rk}_1\)。

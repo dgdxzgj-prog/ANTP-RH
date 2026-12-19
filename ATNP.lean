@@ -37,6 +37,7 @@ import ATNP.Tensor.InformationGain
 import ATNP.Tensor.InformationLowerBound
 import ATNP.Tensor.MainModelObstruction
 import ATNP.Tensor.ArithmeticTensorSpectrum
+import ATNP.NumberTheory.PrimeExcess
 import ATNP.Weil.TestFunctions
 import ATNP.Weil.MellinTransform
 import ATNP.Weil.QuadraticForm
@@ -125,5 +126,12 @@ Strassen restriction as a preorder, unit tensors `⟨r⟩`, ordinary tensor rank
 flattening ranks (monotone, `⟨r⟩ ↦ r`, `flatRank ≤ R`), a simple tensor, the GHZ tensor `⟨2⟩` and
 `W` with `2 ≤ R(W) ≤ 3`. The flattening ranks satisfy only part of the spectral-point axioms
 (multiplicativity and direct-sum additivity are not proven); nothing there is a Strassen spectral
-point, its logarithm, or the asymptotic spectrum. No `ζ`, no external code.
+point, its logarithm, or the asymptotic spectrum. No `ζ`, no external code. Since the Week 02
+review, `tensorRank` and `flatRank₁/₂/₃` require finite index types.
+
+The Month 08 Week 03 import `PrimeExcess` (number-theory layer, `K = ℚ`) proves no prime excess
+unconditionally: it proves that prime powers are negligible above exponent `1/2`
+(`ψ`-excess ⇒ `θ`-excess), that a frequent excess rules out `O(x^α)`, and bounds for the weight
+`(p - 1) / p² · log p`; the Landau–Ingham oscillation theorem is the unproven `Prop`
+`LandauOscillationStatement`, and `thetaOscillation_of_landau` is conditional on it.
 -/
