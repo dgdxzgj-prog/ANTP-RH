@@ -44,3 +44,28 @@
 
 **边界**：一个表示；一个 KMS 态；KMS 条件只在单项式上；范数连续只在 `bcAlg` 闭包上。
 
+
+## 第 3 周：`ATNP/Physics/ArithmeticSelfAdjoint.lean`、`ATNP/Physics/BostConnesKMS.lean`、`ATNP/Physics/BostConnesZeta.lean`
+
+第 1、2 周定义均未改动；下表全部是新增定义。
+
+| Lean 名称 | 数学含义 | 备注 |
+|---|---|---|
+| `multDomain w` | \(\{f\in\ell^2:(w_nf_n)\in\ell^2\}\) | `Submodule ℂ L2PNat`，\(w:\mathbb N^+\to\mathbb R\) |
+| `multOp w` | \(f\mapsto(w_nf_n)\) | `L2PNat →ₗ.[ℂ] L2PNat`（`LinearPMap`），最大定义域 |
+| `bcHam` | \(H=M_{\log}\) | `abbrev`，`multOp arithEnergy`（第五月 `arithEnergy n = log n`） |
+| `bcUnitaryGroup` | \(U_t=\) 第五月 `diagUnitary t` | 第四月 `StronglyContinuousUnitaryGroup`；字段由已有定理填入，不重新定义群 |
+| `bcHamDeriv f` | \(iHf\) | 差商的极限，证明用 |
+| `bcMono n r m` | \(\mu_ne(r)\mu_m^*\) | `bcIso n * bcPhase r * (bcIso m).adjoint` |
+| `bcMonoSet`、`bcMonoAlg` | 单项式集合；其张成作为星子代数 | `bcAlg_eq_bcMonoAlg` |
+| `monoCoef n m z` | \(e^{iz(\log n-\log m)}\) | 单项式的整延拓系数 |
+| `IsEntireExt b F` | \(F:\mathbb C\to B(\mathcal H)\) 整，且 \(F(t)=\sigma_t(b)\)（\(t\in\mathbb R\)） | 唯一（`IsEntireExt.unique`）；\(\sigma_{i\beta}(b):=F(i\beta)\) |
+| `bcCStarAlg` | \(\mathcal A=\overline{\texttt{bcAlg}}\) | `abbrev`，`bcAlg.topologicalClosure`；正则表示的像的闭包，不是泛代数 |
+| `bcEvolA t` | \(\sigma_t|_{\mathcal A}\) | `𝒜 →⋆ₐ[ℂ] 𝒜`，`StarAlgHom.codRestrict` |
+| `kmsStateA hβ` | \(\omega_\beta|_{\mathcal A}\) | `𝒜 →L[ℂ] ℂ` |
+| `BCKMSCondition β ω` | 解析元形式的 KMS 条件 | 存在 \(\sigma\)-不变、在 \(\mathcal A\) 中稠密的整解析星子代数 \(M\subseteq\mathcal A\)，对 \(a,b\in M\)：\(\omega(a\sigma_{i\beta}(b))=\omega(ba)\)。不是带域函数形式 |
+| `IsBCKMSState β ω` | 态 + `BCKMSCondition` | \(\omega(1)=1\)，\(\omega(a^*a)\ge0\) |
+
+**约定**：第四月生成元 \(Gv=i\lim\frac{U_tv-v}{t}\)；本群 \(G=-H\)（`generator_bcUnitaryGroup`），即 \(U_t=e^{itH}\)（只在生成元意义下）。KMS：\(\omega(a\,\sigma_{i\beta}(b))=\omega(ba)\)，与第 2 周 \(\omega(AB)=\omega(B\sigma_{i\beta}(A))\) 是同一恒等式。
+
+**边界**：一般 Stone 定理、函数演算、谱 / 预解式 / 紧预解式、带域形式的 KMS、KMS 分类、泛代数都不在本周。`BostConnesZeta` 只有一个定理（\(Z(\beta)=\zeta(\beta)\)，实 \(\beta>1\)），没有新定义。

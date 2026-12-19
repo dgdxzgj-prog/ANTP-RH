@@ -254,3 +254,7 @@ Week03 审核评 **A−**，通过并冻结。按月计划第 4 周与审核建�
 ## 第六个月第 2 周
 
 第 1 周审核 A−、有条件通过后启动。先写任务单 `Month06_Week02.md`（含审核遗留 R1–R7），在临时文件中按「`BCRep` 接口 → \(U_t\)、\(\sigma_t\) → 生成元公式 → twist → 子代数与闭包 → 范数连续 → KMS 态」逐段编译。修正的错误主要是 API 名称（`Unitary.conjStarAlgAut` 需单独导入 `Mathlib.Algebra.Star.UnitaryStarAlgAut`；`StarAlgHom.map_adjoin`；`if_pos` / `if_neg` 已弃用，改为 `ite_eq_left` / `ite_eq_right`）与重写顺序（改用 `linear_combination`）。整理为 `ATNP/Physics/BostConnesDynamics.lean`，零警告，临时文件已删除。新增依赖闭包审计脚本并接入 `verify_month06.sh`。代码提交 `b37ae83` 接入 CI，干净工作树日志，再写文档。第 3 周等待审核。
+
+## 第六个月第 3 周
+
+第 2 周审核 A−、通过后启动。先归档评审（`Audit/Month06_Week02.md`），写任务单（R8–R11 对应关系、三个层次的验收区分）。在临时文件中分三段逐段编译：自伴与生成元 → 单项式、解析延拓、KMS 与 C*-动力系统 → \(\zeta\) 桥接。修正的错误主要是 API 名称与证明细节（`†` 需 `open scoped LinearPMap`；`lp.single` 需类型标注；`set` 引起 simp 循环，改用 `generalize` + `lift`；`0 ≤` 需 `open scoped ComplexOrder`）。整理为三个模块时，模块模式下需显式 `public import` 恒等定理所在的 Mathlib 文件（临时文件导入整个 `ATNP`，掩盖了这一点）。零警告，临时文件已删除。verify 脚本的禁用 `grep` 首次运行误匹配 docstring 中的 "spectrum.**"，模式收紧为 Lean 标识符用法。代码提交 `599b158` 接入 CI，干净工作树日志，再写文档。第 4 周等待审核。

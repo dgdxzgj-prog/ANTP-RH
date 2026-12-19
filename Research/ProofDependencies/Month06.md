@@ -96,3 +96,62 @@ KMS 态
 
 无条件定理；`kmsState` 及 KMS 定理只以 `1 < β` 为前提，没有未证 `Prop` 作为前提。
 
+
+## 第 3 周
+
+```
+自伴（ArithmeticSelfAdjoint）
+  lp.hasSum_single + single_mem_multDomain ─► dense_multDomain
+  lp.inner_eq_tsum ─► multOp_isFormalAdjoint ─► IsFormalAdjoint.le_adjoint（需稠密）
+  adjoint_isFormalAdjoint + bcBasis_mem_multDomain + multOp_basis + lp.inner_single_right
+     ─► D((multOp w)†) ⊆ multDomain w ─► multOp_adjoint (eq_of_le_of_domain_eq) ─► isSelfAdjoint_multOp
+  isSelfAdjoint_multOp ─► isSelfAdjoint_bcHam
+
+生成元
+  diagUnitary（第五月）+ inner_diagUnitary + continuous_diagUnitary_apply ─► bcUnitaryGroup
+  hasDerivAt_phase ─► tendsto_slope_phase;  Real.norm_exp_I_mul_ofReal_sub_one_le ─► norm_slope_phase_sub_le
+  上两者 + lp.norm_eq_tsum_rpow + tendsto_tsum_of_dominated_convergence + tendsto_lp_zero
+     ─► tendsto_diffQuot_bcUnitaryGroup
+  lp.norm_apply_le_norm（坐标连续）+ tendsto_nhds_unique ─► mem_multDomain_of_tendsto
+  上两者 + generator 定义（第四月）─► generator_bcUnitaryGroup (= -bcHam)
+  generator_bcUnitaryGroup + multOp_neg + isSelfAdjoint_bcHam + dense_multDomain
+     ─► stoneGeneratorStatement_bcUnitaryGroup
+  bcHam_basis + lp.single 坐标 ─► hasEigenvalue_bcHam_iff;  Real.rpow_def_of_pos ─► bcWeight_eq_exp
+
+R9（BostConnesKMS）
+  BCRep 结构 cases ─► BCRep.ext;  twist_zero_μ / twist_twist_μ（第 2 周）─► BCRep.twist_zero / twist_add
+
+单项式与张成
+  bcIso_apply_mul / bcIso_apply_of_not_dvd + bcChar_nsmul（逐点）─► bcPhase_mul_bcIso
+  bcPhase_mul_bcIso + adjoint_bcPhase + adjoint_mul' ─► adjoint_bcIso_mul_bcPhase
+  bcIso_mul + adjoint_bcIso_mul_bcIso + bcIso_mul_adjoint_comm（第 1 周，互素）─► adjoint_bcIso_mul_bcIso_gcd
+  上三者 + bcPhase_add ─► bcMono_mul_of_coprime ─► bcMono_mul (Nat.exists_coprime, lift 到 ℕ+)
+  adjoint_bcPhase + adjoint_mul' ─► adjoint_bcMono
+  bcMono_mul + adjoint_bcMono + Submodule.span_induction ─► mul_mem_span_bcMonoSet, star_mem_span_bcMonoSet
+     ─► bcMonoAlg;  bcPhase_eq_bcMono, bcIso_eq_bcMono + adjoin_le ─► bcAlg_eq_bcMonoAlg ─► mem_bcAlg_iff
+
+解析延拓与 KMS
+  bcEvol_bcIso, bcEvol_bcPhase, bcEvol_bcIsoAdj（第 2 周）─► bcEvol_bcMono
+  monoCoef_ofReal + differentiable_monoCoef ─► isEntireExt_bcMono
+  Differentiable.analyticAt + AnalyticOnNhd.eq_of_frequently_eq + tendsto_ofReal_nhdsNE ─► IsEntireExt.unique
+  isEntireExt_bcMono + kms_monomial（第 2 周）+ monoCoef_mul_I + span_induction ─► exists_entireExt_kms
+     ─► exists_entireExt, kms_entireExt, entireExt_mem_bcAlg
+
+C*-动力系统
+  StarSubalgebra.isClosed_topologicalClosure ─► isClosed_bcCStarAlg
+  bcEvol_mem_bcAlg_closure + StarAlgHom.codRestrict ─► bcEvolA ─► bcEvolA_zero/_add, norm_bcEvolA
+  continuous_bcEvol_of_mem_closure（第 2 周）─► continuous_bcEvolA
+  kmsState + subtypeL ─► kmsStateA ─► kmsStateA_one/_star_mul_self_nonneg/_bcEvolA
+  bcEvol_mem_bcAlg + exists_entireExt + entireExt_mem_bcAlg + kms_entireExt ─► bcKMSCondition_kmsStateA
+     ─► isBCKMSState_kmsStateA
+
+ζ 桥接（BostConnesZeta，唯一导入 riemannZeta 的第六月模块）
+  bcPartition（第 2 周，级数定义）+ zeta_eq_tsum_one_div_nat_add_one_cpow + tsum_pnat_eq_tsum_succ
+     + Complex.ofReal_cpow ─► ofReal_bcPartition_eq_riemannZeta
+```
+
+**模块依赖**：`ArithmeticSelfAdjoint` 导入 `BostConnesDynamics` 与第四月 `StoneGenerator`；`BostConnesKMS` 导入 `BostConnesDynamics` 与 Mathlib `Analysis.Analytic.IsolatedZeros`、`Analysis.Complex.CauchyIntegral`，**不**导入 `ArithmeticSelfAdjoint`（\(\sigma_z\) 由单项式显式延拓，不经函数演算）；`BostConnesZeta` 导入 `BostConnesDynamics` 与 Mathlib `NumberTheory.LSeries.RiemannZeta`，只被根模块导入。
+
+**审计（R11）**：`scripts/Month06DependencyAudit.lean` 对前四个第六月模块 389 个常量的传递闭包（5568 个常量）检查 \(\zeta\) / L 级数（名称、前缀、大小写不敏感子串、Mathlib 模块前缀）、第五月 `partitionFn` / `gibbsState`、`ATNP.Weil`、ATNP 模块白名单（7 个）与桥接隔离（正反对照）。依赖 `bcIso_mul_bcPhase_mul_adjoint` 的仍只有 `BCRep.regular`、`regular_twist_μ`：本周的单项式、KMS、自伴定理都不依赖它。
+
+无条件定理；KMS 定理只以 `1 < β` 为前提；`StoneGeneratorStatement` 只对 `bcUnitaryGroup` 证明，没有未证 `Prop` 作为前提。

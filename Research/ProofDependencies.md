@@ -156,4 +156,4 @@ Mathlib `v4.37.0` 里没有 Weil 显式公式定理。测试函数类型已经�
 
 见 `Research/ProofDependencies/Month05.md`（第 1 周：`ATNP/Physics/BostConnes.lean`，只依赖 Mathlib）。
 
-第六个月：见 `Research/ProofDependencies/Month06.md`（第 1 周：`ATNP/Physics/BostConnesAlgebra.lean`，依赖第五月 `BostConnes`、`ArithmeticHamiltonian` 与 Mathlib；第 2 周：`ATNP/Physics/BostConnesDynamics.lean`，依赖第 1 周模块、第五月 `diagUnitary` 与 Mathlib `UnitaryStarAlgAut`）。
+第六个月：见 `Research/ProofDependencies/Month06.md`（第 1 周：`ATNP/Physics/BostConnesAlgebra.lean`，依赖第五月 `BostConnes`、`ArithmeticHamiltonian` 与 Mathlib；第 2 周：`ATNP/Physics/BostConnesDynamics.lean`，依赖第 1 周模块、第五月 `diagUnitary` 与 Mathlib `UnitaryStarAlgAut`；第 3 周：`ArithmeticSelfAdjoint.lean`（依赖第 2 周模块与第四月 `StoneGenerator`）、`BostConnesKMS.lean`（依赖第 2 周模块与 Mathlib 恒等定理）、`BostConnesZeta.lean`（唯一导入 `riemannZeta` 的第六月模块，只被根模块导入））。

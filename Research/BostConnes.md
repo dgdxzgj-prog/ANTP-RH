@@ -175,3 +175,42 @@ Lean 代码：`ATNP/Physics/BostConnesAlgebra.lean`。两层结构分开陈述�
 
 有限维 KMS（§3 左列）与本周的无限维单态构造都不蕴含分类或相变。
 
+
+## 7. 第六个月第 3 周：自伴 Hamiltonian、解析元形式的 KMS 条件与 \(Z(\beta)=\zeta(\beta)\)
+
+**仍在 \(\ell^2(\mathbb N^\times)\) 的正则表示中；\(\mathcal A\) 是正则表示的像的闭包，不是泛 C*-代数（P22）。**
+
+### 7.1 Hamiltonian（`ATNP/Physics/ArithmeticSelfAdjoint.lean`）
+
+| 陈述 | Lean | 说明 |
+|---|---|---|
+| \(D(H)=\{f:\sum|\log n|^2|f_n|^2<\infty\}\)，\(Hf(n)=\log n\,f(n)\) | `multDomain`、`multOp`、`bcHam` | 一般实乘子 \(w\) 的最大乘法算子，`LinearPMap` |
+| \(D(H)\) 稠密，含全部 \(\varepsilon_n\) | `dense_multDomain`、`bcBasis_mem_multDomain` | |
+| \(H\) 对称、**自伴** | `multOp_isFormalAdjoint`、`multOp_adjoint`、`isSelfAdjoint_bcHam` | 与 TauCeti `isSelfAdjoint_maximalMultiplication` 结论相同，不计原创 |
+| \(U_t=\) 第五月 `diagUnitary t` 的第四月生成元 \(=-H\) | `bcUnitaryGroup`、`generator_bcUnitaryGroup` | 第四月约定 \(Gv=i\lim\frac{U_tv-v}{t}\)；故 \(U_t=e^{itH}\) 只在生成元意义下成立 |
+| `StoneGeneratorStatement` 对此群成立 | `stoneGeneratorStatement_bcUnitaryGroup` | 第四月接口第一个被证明的实例；一般 Stone 定理未证 |
+| 本征值恰为 \(\log n\) | `bcHam_basis`、`hasEigenvalue_bcHam_iff` | 只有点谱；谱、预解式、紧预解式未做 |
+| Gibbs 权重 \(=e^{-\beta\log n}/Z(\beta)\) | `bcWeight_eq_exp` | 第 2 周权重的重写 |
+
+### 7.2 KMS 条件（`ATNP/Physics/BostConnesKMS.lean`）
+
+- **约定**：\(\sigma_{i\beta}(b)\) **定义**为 \(t\mapsto\sigma_t(b)\) 的整延拓 \(F\) 在 \(i\beta\) 处的值（`IsEntireExt b F`；唯一，`IsEntireExt.unique`）。不再「按值给出」，也不经 \(e^{-\beta H}\cdot e^{\beta H}\) 的函数演算。
+- 单项式 \(\mu_ne(r)\mu_m^*\)（`bcMono`）乘法、伴随封闭，张成 `bcAlg`（`bcAlg_eq_bcMonoAlg`）；\(\sigma_z(\mu_ne(r)\mu_m^*)=e^{iz(\log n-\log m)}\mu_ne(r)\mu_m^*\)（`isEntireExt_bcMono`）。
+- \(\omega_\beta(a\,\sigma_{i\beta}(b))=\omega_\beta(ba)\)，\(b\in\) `bcAlg`，\(a\in B(\mathcal H)\) 任意（`kms_entireExt`）。
+- C*-动力系统 \((\mathcal A,\sigma)\)：`bcCStarAlg`、`bcEvolA`（星同态、群律、等距、范数连续）；限制态 `kmsStateA`；`BCKMSCondition`（Bratteli–Robinson 第 2 卷以整解析元表述的 KMS 定义的特例化写法，编号待核对）、`isBCKMSState_kmsStateA`。
+
+### 7.3 \(Z(\beta)=\zeta(\beta)\)（`ATNP/Physics/BostConnesZeta.lean`）
+
+`ofReal_bcPartition_eq_riemannZeta`：实 \(\beta>1\)。推导顺序：`bcPartition` 在第 2 周定义为级数（无 \(\zeta\)）⇒ 本模块与 Mathlib 的 Dirichlet 级数表示 `zeta_eq_tsum_one_div_nat_add_one_cpow` 对接。其他第六月模块不导入本模块，依赖审计用正反对照检查（`bcPartition` 的闭包不含 `riemannZeta`；桥接定理的闭包含）。没有解析延拓、零点、谱；配分函数不是零点谱。
+
+### 7.4 三个层次（更正第 2 周的表述）
+
+按第 2 周评审，第 2 周的成果应称为「\(\beta>1\) 的 Gibbs 型态，以及生成元和单项式上的 KMS 关系」（§5 的「KMS 态」一词以此为准）。
+
+| 层次 | 内容 | 状态 |
+|---|---|---|
+| (i) | 第 2 周：Gibbs 型态 \(\omega_\beta\)，生成元与单项式上 \(\omega(xB)=c_x\omega(Bx)\)，\(\sigma_{i\beta}\) 按值 | 已证、已审定 |
+| (ii) | 第 3 周：解析元形式，稠密 \(\sigma\)-不变整解析星子代数上的 KMS 等式；\((\mathcal A,\sigma)\) 与限制态 | 已证 |
+| (iii) | 带域函数形式在整个 \(\mathcal A\) 上 | **未形式化**；(ii) ⇔ (iii) 是文献结果（待核对） |
+
+§6 表中「\(\beta>1\) 的 KMS\(_\beta\) 态」一行更新为：\(\chi=1\) 的态在层次 (ii) 意义下是 \((\mathcal A,\sigma)\) 的 KMS 态；其他 \(\chi\)、极端性、唯一性、分类、相变仍未做（P23）。
