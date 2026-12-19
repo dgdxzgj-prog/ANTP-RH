@@ -234,6 +234,13 @@ gain H J V lows y = (J.center (V.withFinal lows y) − H.center V − charge low
 3. 「冷」（平凡绝对值）与 `mono_kernel` 的「纯核、整元素」条件在一般局部映射下的精确关系：上表最后一行是本项目的理解，待第 2 周核对。
 4. 底域：\(H\) 在特征 0（\(\overline{\mathbb Q}\)），\(J\) 在 \(\mathbb Z/q\)。Strassen 谱依赖底域，第 2 周 W08-06 需区分。
 
+**第 2 周前置核验补注（2026-12-19）。**
+
+- 第 1 条已回答：`ERH/SpectralPrice/TensorPrice.lean :: Price.toRates`。
+- 第 3 条已回答：`ERH/Price/Basic.lean :: FlexPrice.val_le_of_res`，即平凡绝对值下对一切限制单调。
+- 第 2 条仍未回答。
+- 详见 `Research/WeeklyReports/Month08/Week02_Precheck.md`。
+
 **结论。** 精确关系是「几何价格除以宽度再取指数 = 谱点」：价格是**对数尺度**的谱点，宽度 \(W(S)\) 是换底因子。这只是论文层面的对应；Lean 定位待第 2 周完成。这与第七个月的 von Neumann 熵 \(\Delta I\) 无关，不假定二者之间存在映射。
 
 ## 11. 补充：tag 测试与虚谱代数（未能理解）

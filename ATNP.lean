@@ -36,6 +36,7 @@ import ATNP.Tensor.SharedIndexNetwork
 import ATNP.Tensor.InformationGain
 import ATNP.Tensor.InformationLowerBound
 import ATNP.Tensor.MainModelObstruction
+import ATNP.Tensor.ArithmeticTensorSpectrum
 import ATNP.Weil.TestFunctions
 import ATNP.Weil.MellinTransform
 import ATNP.Weil.QuadraticForm
@@ -50,7 +51,7 @@ import ATNP.Weil.HilbertRepresentation
 /-!
 # ATNP
 
-Root import for the month-1–7 library.
+Root import for the month-1–8 library.
 The Weil imports do not assert positivity, the Riemann Hypothesis, or the explicit formula.
 The Month 04 adelic imports do not define the adele class space `𝔸_ℚ / ℚ^×` or any measure on it;
 the unitary dilation group lives on `L²((0, ∞), dx/x)` only.
@@ -118,4 +119,11 @@ The Month 07 Week 04 import `MainModelObstruction` proves the same obstruction i
 (prime sites `p ≤ n`, unbounded local dimension, `m = n#`): `e ≤ log n` while `log n# = θ(n)`
 grows linearly (Mathlib's elementary Chebyshev bound, no L-series), so there is no lower bound
 `e ≥ c √(log n#)` for large `n`.
+
+The Month 08 Week 02 import `ArithmeticTensorSpectrum` is a finite model of order-three tensors:
+Strassen restriction as a preorder, unit tensors `⟨r⟩`, ordinary tensor rank and the three
+flattening ranks (monotone, `⟨r⟩ ↦ r`, `flatRank ≤ R`), a simple tensor, the GHZ tensor `⟨2⟩` and
+`W` with `2 ≤ R(W) ≤ 3`. The flattening ranks satisfy only part of the spectral-point axioms
+(multiplicativity and direct-sum additivity are not proven); nothing there is a Strassen spectral
+point, its logarithm, or the asymptotic spectrum. No `ζ`, no external code.
 -/

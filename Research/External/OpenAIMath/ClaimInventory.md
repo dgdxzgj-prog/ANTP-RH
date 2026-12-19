@@ -167,6 +167,8 @@
 | 独立验证状态 | 定义已读 |
 | ANTP-RH 状态 | **可复现**（第 2 周 W08-06、W08-07）：限制预序、单位张量、乘法、直和、谱点公理都是有限维定义 |
 
+**第 2 周前置核验补注（2026-12-19）**：「待确认」已解除。形式化位置是 `ERH/SpectralPrice/TensorPrice.lean :: Price.toRates`（平凡绝对值的 ERH 价格 → 对每个有限位点子集 \(s\)，\(W(s)>0\) 时 \(\exp(\mathrm{val}/W(s))\) 为 `IsPoint`）。另一条路径 `ERH/TensorRate/FullWidth.lean :: Full.scaled` 针对的是另一种价格（`Transcendence/Schanuel/TensorPrice :: Price`）。详见 `Research/WeeklyReports/Month08/Week02_Precheck.md`。
+
 注意：TS-3 的文件只在**下界分支**的闭包中出现（`ProofArchitecture.md` §2.6），上界与价格存在性不导入 `TensorRate`。
 
 ### TS-4 增益（每通道超额价格）

@@ -298,3 +298,7 @@ Week03 审核评 **A−**，通过并冻结。按月计划第 4 周与审核建�
 ## 第八个月第 1 周
 
 先写任务单，再按「版本 → 依赖图 → 命题 → 风险」顺序做。闭包用脚本解析 import 行；第一次遗漏了 `import all X`，得出虚假的外部包「all」与 1075 个文件，修正正则后为 1080 个、外部只有 Mathlib 与 Lean。`git mv` 后相对链接失效，逐个修正；旧路径留重定向说明，历史报告不改写。风险审查中凡涉及量词的结论都回到 Lean 证明文本核对（如 `arithmeticBound` 内部 `estimate` 的量词），不只看陈述。只写文档，提交后等 CI，停止等待审核。
+
+## 第八个月第 2 周
+
+先归档审核、写前置核验，在外部只读副本中按声明名定位「价格 ⇒ `Scaled`」，逐字段读 `IsPoint`、`Scaled`、`ColdPrice` 与 `mono_kernel`，把结论分到文件导入层与声明调用层，证明依赖层明确标为未做。再按核验结果固定任务单的形式化范围：先查 Mathlib v4.37.0 有哪些 `Matrix.rank` 引理，缺 Kronecker 与分块对角公式，于是把乘法与直和可加移到「不做」，并据此定下命名规则（谱点 / 对数谱点 / 部分公理函数）。数学定义写入 `TensorSpectrum.md` 后才开始 Lean。Lean 用坐标数组与矩阵实现，不用外部 `Layout`；`lake build` 暴露 `env lean` 看不到的实例参数 linter，把只在证明中使用的 `Fintype` / `DecidableEq` 改为 `Finite` 与 `classical`。核验脚本新增三层依赖报告与正向对照。文献值在写入前复核：任务单初稿的 \(\mathrm R(W\otimes W)=7\) 改为 \(\le8\)（Christandl–Jensen–Zuiddam；Chen–Friedland），均标「文献，未核对」。

@@ -238,3 +238,7 @@ Week03 审核 <https://chatgpt.com/s/t_6b24de0a3170819180c83d5e68994b1a> 评 **A
 ## 2026-12-19　第八个月第 1 周：外部证明结构审计
 
 按计划不写 Lean。对 `openai/math @ d8a83e95` 的 ERH 证明做结构与命题审计（外部声称，本项目未复核）。主要结论：(1) 证明不是线性链，而是两条独立分支——上界（超额 + Chebotarev + Dwork + 价格乘积公式）与下界（纯几何构造，不用超额与 ζ）——在约 15 行的比较定理处汇合；ζ 只经 `PrimeTarget` 进入。(2) 主定理导入闭包 1080 个文件、约 20 万行，修正此前「7.8 万行」（目录规模）。(3) 专项：\(K=\mathbb Q\) 时超额一侧可避开 Chebotarev 与类域论，但上界一侧即使对 RH 也需向系数域添加根（论文第 1001 行）；两个界的量词结构相容，且上界内部对任意相伴价格对成立、常数 5 不依赖尺寸参数；价格除以宽度取指数即 Strassen 谱点（价格是对数尺度谱点）。(4) Lean 证的是较弱版本：上界常数 5（论文 \(o(1)\)），下界无增长率。tag 测试未理解（P36）；局部比较与均匀性未读（P34、P35）。判断第 2 周前提已满足，停止等待审核。
+
+## 2026-12-19　第八个月第 2 周：Strassen 张量谱基础与有限模型
+
+第 1 周独立审核 A−、有条件通过，先归档 `Audit/Month08_Week01.md`，再做前置核验 `Week02_Precheck.md`。核验结果：外部有两种「价格」；ERH 价格经 `Price.toRates` 对每个有限位点集给出对数谱点（`Scaled`），Schanuel 张量价格经 `Full.scaled`；平凡绝对值下 `mono_kernel` 推出一般限制单调（`FlexPrice.val_le_of_res`）。均为外部声明已读、本项目机械核对，未做独立数学验证。随后写 `TensorSpectrum.md`（定义先于 Lean）：五种秩的区分、谱点六条公理、对数谱点的直和律是 `soft` 而非加法、外部价格的分类、展平秩是谱点的手写证明。Lean 模块 `ATNP/Tensor/ArithmeticTensorSpectrum.lean` 只导入 Mathlib，证明限制预序、展平秩与张量秩的单调与归一、\(\mathrm{rk}_i\le\mathrm R\)、\(\langle r\rangle\le\langle s\rangle\iff r\le s\)、简单张量 / GHZ / W 的计算。Mathlib 缺 Kronecker 与分块对角的秩公式，展平秩的乘法与直和可加未形式化，故在本项目中只称「部分公理函数」。三层依赖审计：文件导入层无其他 `ATNP` 模块，声明调用层与证明依赖层无禁用常量。停止，等待审核。
