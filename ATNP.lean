@@ -22,6 +22,7 @@ import ATNP.Physics.PrimeScattering
 import ATNP.Physics.GlobalScattering
 import ATNP.Physics.ArchimedeanChannel
 import ATNP.Physics.BostConnesAlgebra
+import ATNP.Physics.BostConnesDynamics
 import ATNP.Weil.TestFunctions
 import ATNP.Weil.MellinTransform
 import ATNP.Weil.QuadraticForm
@@ -53,4 +54,10 @@ Gaussian local integral to `Γ_ℝ` (the Gaussian is an input). No regularized d
 The Month 06 `BostConnesAlgebra` import has the star structure on `ℂ[ℚ/ℤ]` and the Bost–Connes
 relations in the regular representation on `ℓ²(ℕ+)` only: not the universal C*-algebra,
 faithfulness not stated, no time evolution or KMS state.
+
+The Month 06 `BostConnesDynamics` import adds `σ_t = Ad U_t` (`U_t` the Month 05 diagonal
+unitary), its action on the generators, the abstract twist of `BCRep`, norm continuity on the
+closure of the generated `⋆`-subalgebra, and one KMS state `ω_β` (`β > 1`) with
+`Z(β) = ∑ n^{-β}` defined as a series: same regular representation, no `ζ`, no classification
+of KMS states, no phase transition.
 -/
