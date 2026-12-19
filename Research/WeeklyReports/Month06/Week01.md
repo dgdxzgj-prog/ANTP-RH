@@ -2,7 +2,7 @@
 
 日期：2026-12-18（**提前启动**；名义周期 2027-04-20 – 04-26）。用户指令「请启动第一周的研发」后执行。  
 任务单：`Research/MonthlyPlans/Month06_Week01.md`（版本 1.0）。  
-状态：**已提交，等待独立审核。** 第 2 周未启动。
+状态：**独立审核 A−，有条件通过**（用户粘贴，2026-12-18）；通过条件与建议在第 2 周处理，见 `Research/WeeklyReports/Month06/Week02.md` §2。文档提交 `68188c1` 的 CI [run 50304405938](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50304405938) success。
 
 ## 1. 证据
 

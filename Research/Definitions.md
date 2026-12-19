@@ -144,4 +144,4 @@ Q_W(g)=\sum_{\rho} G(\rho)\overline{G(1-\overline{\rho})}
 
 第五个月第 1 周 Bost–Connes 算术骨架的定义表见 `Research/Definitions/Month05_BostConnes.md`（`ATNP/Physics/BostConnes.lean`）。
 
-第六个月第 1 周 Bost–Connes 代数结构（群代数星结构、正则表示、`BCRep`）的定义表见 `Research/Definitions/Month06_BostConnesAlgebra.md`（`ATNP/Physics/BostConnesAlgebra.lean`）。
+第六个月第 1 周 Bost–Connes 代数结构（群代数星结构、正则表示、`BCRep`）与第 2 周时间演化、KMS 态（`bcEvol`、`BCRep.twist`、`bcAlg`、`bcPartition`、`kmsState`）的定义表见 `Research/Definitions/Month06_BostConnesAlgebra.md`（`ATNP/Physics/BostConnesAlgebra.lean`、`ATNP/Physics/BostConnesDynamics.lean`）。

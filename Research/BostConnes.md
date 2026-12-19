@@ -129,3 +129,49 @@ Lean 代码：`ATNP/Physics/BostConnesAlgebra.lean`。两层结构分开陈述�
 2. **生成的代数**：没有在 Lean 中取 \(e(r)\)、\(\mu_n\) 生成的星子代数或其闭包。
 3. **其他表示**：Bost–Connes 文献中 KMS 态的 GNS 表示（\(\beta>1\) 时由 \(\hat{\mathbb Z}^\times\) 的元素扭转正则表示得到，文献，待核对）不在本周范围。`BCRep` 字段是否刻画了泛代数的全部表示，没有讨论。
 4. **时间演化**：\(\sigma_t(\mu_n)=n^{it}\mu_n\) 作为 \(\mathrm{Ad}\,U_t\) 与 KMS 态是第 2 周的内容，本周不涉及。
+
+## 5. 第六个月第 2 周：时间演化与一个 KMS 态（`ATNP/Physics/BostConnesDynamics.lean`）
+
+**本节所有算子仍在 \(\ell^2(\mathbb N^\times)\) 的正则表示中；不是泛 C*-代数（P22）。**
+
+### 5.1 约定
+
+- \(U_t\varepsilon_k=k^{it}\varepsilon_k\)，即第五月 `diagUnitary t`（\(k^{it}=\) `phase arithEnergy t k` \(=e^{it\log k}\)）；Lean 中作为酉元 `bcU t`，没有重新定义。
+- \(\sigma_t(a)=U_taU_t^*\)（`bcEvol t`，Mathlib `Unitary.conjStarAlgAut`），是 \(B(\ell^2(\mathbb N^\times))\) 整体的星代数自同构。
+- KMS 约定同第五月：\(\omega(AB)=\omega(B\,\sigma_{i\beta}(A))\)；\(\sigma_{i\beta}\) **只在生成元上按值给出**：\(e(r)\mapsto e(r)\)，\(\mu_n\mapsto n^{-\beta}\mu_n\)，\(\mu_n^*\mapsto n^{\beta}\mu_n^*\)。
+
+### 5.2 结果
+
+| 文献陈述 | Lean | 说明 |
+|---|---|---|
+| \(\sigma_t\) 是自同构，\(\sigma_{s+t}=\sigma_s\sigma_t\) | `bcEvol`、`bcEvol_zero`、`bcEvol_add`、`norm_bcEvol` | 在 \(B(\mathcal H)\) 上；等距 |
+| \(\sigma_t(e(r))=e(r)\)，\(\sigma_t(\mu_n)=n^{it}\mu_n\) | `bcEvol_bcPhase`、`bcEvol_bcIso`、`bcEvol_bcIsoAdj` | 逐点计算 |
+| 关系在 \(\mu_n\mapsto n^{it}\mu_n\) 下保持（抽象） | `BCRep.twist`、`twist_zero_μ`、`twist_twist_μ`、`regular_twist_μ` | 对任意 `BCRep`；具体表示中的 \(\mathrm{Ad}\,U_t\) 保持关系是自动的，不计分 |
+| \(\sigma_t\) 保持生成的星子代数及其闭包 | `bcAlg`、`bcEvol_mem_bcAlg`、`bcEvol_mem_bcAlg_closure` | `bcAlg` 是正则表示的像生成的星子代数 |
+| \(t\mapsto\sigma_t(a)\) 范数连续 | `continuous_bcEvol_of_mem_closure` | **只**对 `bcAlg` 的范数闭包中的 \(a\)；在 \(B(\mathcal H)\) 整体上逐点范数连续不成立，本周不声称；强连续本周未证 |
+| \(\beta>1\)：\(\omega_\beta(a)=Z(\beta)^{-1}\sum_nn^{-\beta}\langle\varepsilon_n,a\varepsilon_n\rangle\) 是态 | `kmsState`、`kmsState_one`、`kmsState_star_mul_self_nonneg` | 连续线性泛函，范数 \(\le1\)；\(Z(\beta)\) = `bcPartition β`，**定义为级数和** |
+| \(\omega_\beta\circ\sigma_t=\omega_\beta\) | `kmsState_bcEvol` | 对一切 \(a\in B(\mathcal H)\) |
+| KMS 条件 | `kms_bcPhase`、`kms_bcIso`、`kms_bcIsoAdj`、`kms_monomial` | \(\omega(xB)=c_x\,\omega(Bx)\)，\(x\) 为生成元或单项式 \(\mu_ne(r)\mu_m^*\)（\(c_x=n^{-\beta}m^{\beta}\)），\(B\) 任意有界算子 |
+| \(\omega_\beta(\pi(\pi_n))=n^{-\beta}\) | `kmsState_bcIso_mul_adjoint` | 与第 1 周 \(\mu_n\mu_n^*=\pi(\pi_n)\) 合读 |
+
+### 5.3 边界
+
+1. **一个态**：\(\omega_\beta\) 是文献中 \(\omega_{\beta,\chi}\) 在 \(\chi=1\)（\(\hat{\mathbb Z}^\times\) 的单位元）处的那个（§2.3 表，文献，待核对）。没有其他 \(\chi\)，没有唯一性、分类或相变。
+2. **KMS 条件的形式**：只在生成元与单项式上，以 \(\sigma_{i\beta}\) 的按值形式陈述；没有带域函数（§2.1），没有证明单项式张成 `bcAlg` 的稠密子空间，因而不能说 \(\omega_\beta\) 在 TauCeti `IsKMSState` 意义下是 KMS 态。
+3. **\(Z(\beta)\)**：定义为 \(\sum_{n\ge1}n^{-\beta}\)，Lean 依赖闭包中不含 `riemannZeta`（`scripts/Month06DependencyAudit.lean`）。它与 \(\zeta(\beta)\) 相等是第五月已有的实轴结论，本周没有使用；第 3 周若要写 \(Z(\beta)=\zeta(\beta)\)，顺序必须是「级数定义 ⇒ 与 Mathlib `riemannZeta` 的级数表示对接」，不能反过来用 \(\zeta\) 定义 \(Z\)。
+4. 与零点、谱、RH 无关。
+
+## 6. KMS 分类与相变：本项目进度对照（文献，待核对）
+
+在 §3 表的基础上，第六月第 2 周把右列「时间演化」与「态」两行各推进了一部分，其余不变：
+
+| 文献内容 | 第 2 周后的状态 |
+|---|---|
+| \(\sigma_t\) 为 Bost–Connes C*-代数的强连续自同构群 | 在正则表示的像的闭包上：自同构（`bcEvol_mem_bcAlg_closure`）、**范数**连续（`continuous_bcEvol_of_mem_closure`）。泛代数上未构造（P22） |
+| \(\beta>1\) 的 KMS\(_\beta\) 态 \(\omega_{\beta,\chi}\)，\(\chi\in\hat{\mathbb Z}^\times\) | 只有 \(\chi=1\)，KMS 条件只在单项式上（§5.3）。其他 \(\chi\) 需要扭转表示 \(\pi_\chi\)，未做 |
+| \(\beta>1\) 极端态恰为这些 \(\omega_{\beta,\chi}\) | 未形式化（P23）：需要泛代数上任意 KMS 态的结构分析 |
+| \(0<\beta\le1\) 唯一 | 未形式化（P23）；本周的级数在 \(\beta\le1\) 发散，`kmsState` 只对 \(\beta>1\) 定义 |
+| \(\beta=1\) 相变、\(\beta=\infty\) 基态与 \(\mathbb Q^{\mathrm{ab}}\) | 未形式化 |
+
+有限维 KMS（§3 左列）与本周的无限维单态构造都不蕴含分类或相变。
+

@@ -21,4 +21,26 @@
 
 **约定**：\(e(r)\) 的相位是 \(e^{+2\pi ikr}\)；\(\mu_n\) 是左乘 \(n\)。\(B(\ell^2)\) 上的星就是 Hilbert 伴随（Mathlib `ContinuousLinearMap.star_eq_adjoint`）。
 
-**边界**：表示层只是**一个**具体表示，不是泛 Bost–Connes C*-代数；忠实性未陈述；没有时间演化或 KMS 态。
+**边界**：表示层只是**一个**具体表示，不是泛 Bost–Connes C*-代数；忠实性未陈述；没有时间演化或 KMS 态。（第 1 周模块内）
+
+## 第 2 周：`ATNP/Physics/BostConnesDynamics.lean`
+
+第 1 周定义均未改动；下表全部是新增定义。
+
+| Lean 名称 | 数学含义 | 备注 |
+|---|---|---|
+| `bcU t` | \(U_t\varepsilon_k=k^{it}\varepsilon_k\)，\(U_t\in\) `unitary B(ℓ²(ℕ+))` | `Unitary.linearIsometryEquiv.symm (diagUnitary t)`：第五月 `diagUnitary` 的同一对象，换成酉元类型 |
+| `bcEvol t` | \(\sigma_t(a)=U_taU_t^*\) | `Unitary.conjStarAlgAut ℂ _ (bcU t)`，\(B(\mathcal H)\) 的星代数自同构（`≃⋆ₐ[ℂ]`） |
+| `BCRep.twist t ρ` | \((e,\ \mu)\mapsto(e,\ n\mapsto n^{it}\mu_n)\) | 结果仍是 `BCRep`（十个字段逐一证明）；\(n^{it}\) = 第五月 `phase arithEnergy t n` |
+| `bcGen` | \(\{e(r)\}\cup\{\mu_n\}\subset B(\mathcal H)\) | `Set.range bcPhase ∪ Set.range bcIso` |
+| `bcAlg` | 由 `bcGen` 生成的星子代数 | `StarAlgebra.adjoin ℂ bcGen`；**正则表示的像**，不是泛代数；闭包为 `bcAlg.topologicalClosure` |
+| `bcContSub` | \(\{a: t\mapsto\sigma_t(a)\ \text{范数连续}\}\) | 证明用的星子代数，闭（`isClosed_bcContSub`） |
+| `bcBasis k` | \(\varepsilon_k\) | `lp.single 2 k 1` |
+| `bcPartition β` | \(Z(\beta)=\sum_{n\ge1}n^{-\beta}\) | **级数和**（`tsum`），不调用 \(\zeta\)；\(\beta\le1\) 时 `tsum` 取约定值，不用 |
+| `bcWeight β n` | \(n^{-\beta}/Z(\beta)\) | \(\beta>1\) 时和为 1（`tsum_bcWeight`） |
+| `kmsState hβ` | \(\omega_\beta(a)=\sum_n\frac{n^{-\beta}}{Z(\beta)}\langle\varepsilon_n,a\varepsilon_n\rangle\)，\(\beta>1\) | `B(ℓ²) →L[ℂ] ℂ`，`LinearMap.mkContinuous`，范数界 1；依赖 `hβ : 1 < β` |
+
+**定义与实现对应（审核 R5）**：\(\sigma_t\) 与 \(U_t\) 都直接取自已有对象（第五月 `diagUnitary`、Mathlib `conjStarAlgAut`）；\(\sigma_t\) 在生成元上的公式是**定理**（`bcEvol_bcPhase`、`bcEvol_bcIso`），不是定义。`BCRep` 字段由 `scripts/Month06DependencyAudit.lean` 与审定名单逐一比对。
+
+**边界**：一个表示；一个 KMS 态；KMS 条件只在单项式上；范数连续只在 `bcAlg` 闭包上。
+

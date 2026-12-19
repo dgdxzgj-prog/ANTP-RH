@@ -250,3 +250,7 @@ Week03 审核评 **A−**，通过并冻结。按月计划第 4 周与审核建�
 ## 第六个月第 1 周
 
 用户同意后启动。按任务单顺序在一个临时文件中逐段编译：星结构（一次通过）→ 特征与对角算子 → 一般单射的推前 / 拉回及伴随 → 等距与相位关系 → 纤维特征和与关键关系 → 星同态 → `BCRep`。修正的编译错误主要是 API 名称（本版 Mathlib 算子作用用通用的 `mul_apply_eq_comp` 等；`lp` 元素的成员证明用 `lp.memℓp`）。整理为 `ATNP/Physics/BostConnesAlgebra.lean`，临时文件已删除。验证脚本首次运行因「无公理声明」计数的 `grep` 无匹配在 `pipefail` 下退出，已修正。代码提交 `3ddb0eb` 接入 CI，干净工作树日志，再写文档。第 2 周等待审核。
+
+## 第六个月第 2 周
+
+第 1 周审核 A−、有条件通过后启动。先写任务单 `Month06_Week02.md`（含审核遗留 R1–R7），在临时文件中按「`BCRep` 接口 → \(U_t\)、\(\sigma_t\) → 生成元公式 → twist → 子代数与闭包 → 范数连续 → KMS 态」逐段编译。修正的错误主要是 API 名称（`Unitary.conjStarAlgAut` 需单独导入 `Mathlib.Algebra.Star.UnitaryStarAlgAut`；`StarAlgHom.map_adjoin`；`if_pos` / `if_neg` 已弃用，改为 `ite_eq_left` / `ite_eq_right`）与重写顺序（改用 `linear_combination`）。整理为 `ATNP/Physics/BostConnesDynamics.lean`，零警告，临时文件已删除。新增依赖闭包审计脚本并接入 `verify_month06.sh`。代码提交 `b37ae83` 接入 CI，干净工作树日志，再写文档。第 3 周等待审核。
