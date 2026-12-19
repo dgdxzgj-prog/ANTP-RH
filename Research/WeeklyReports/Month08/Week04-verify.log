@@ -1,0 +1,441 @@
+commit: 53837f941d9c16df469b6442cab9cd4d778b51da
+== root import
+39:import ATNP.Tensor.ArithmeticTensorSpectrum
+40:import ATNP.NumberTheory.PrimeExcess
+41:import ATNP.Tensor.ArithmeticGain
+42:import ATNP.Tensor.GainContradiction
+== month-07 freeze: 29 modules unchanged (scripts/Month07Final.sha256)
+ATNP/Physics/Padic.lean: OK
+ATNP/Physics/Adeles.lean: OK
+ATNP/Physics/AdelicMeasure.lean: OK
+ATNP/Physics/UnitaryDilation.lean: OK
+ATNP/Physics/StrongContinuity.lean: OK
+ATNP/Physics/StoneGenerator.lean: OK
+ATNP/Physics/MellinDynamics.lean: OK
+ATNP/Physics/AdelicScaling.lean: OK
+ATNP/Physics/BostConnes.lean: OK
+ATNP/Physics/ArithmeticHamiltonian.lean: OK
+ATNP/Physics/LocalScattering.lean: OK
+ATNP/Physics/PrimeScattering.lean: OK
+ATNP/Physics/GlobalScattering.lean: OK
+ATNP/Physics/ArchimedeanChannel.lean: OK
+ATNP/Physics/BostConnesAlgebra.lean: OK
+ATNP/Physics/BostConnesDynamics.lean: OK
+ATNP/Physics/ArithmeticSelfAdjoint.lean: OK
+ATNP/Physics/BostConnesKMS.lean: OK
+ATNP/Physics/BostConnesZeta.lean: OK
+ATNP/Physics/ScatteringRouteAudit.lean: OK
+ATNP/Tensor/DensityMatrix.lean: OK
+ATNP/Physics/BostConnesTruncation.lean: OK
+ATNP/Physics/ArithmeticResolvent.lean: OK
+ATNP/Tensor/ArithmeticTensorModel.lean: OK
+ATNP/Tensor/ArithmeticDivisibility.lean: OK
+ATNP/Tensor/SharedIndexNetwork.lean: OK
+ATNP/Tensor/InformationGain.lean: OK
+ATNP/Tensor/InformationLowerBound.lean: OK
+ATNP/Tensor/MainModelObstruction.lean: OK
+== week-02 tensor module unchanged since the finite-domain revision (scripts/Month08Week02.sha256)
+ATNP/Tensor/ArithmeticTensorSpectrum.lean: OK
+== week-03 number-theory module unchanged (scripts/Month08Week03.sha256)
+ATNP/NumberTheory/PrimeExcess.lean: OK
+== month-08 freeze list: 4 modules (scripts/Month08Final.sha256)
+ATNP/Tensor/ArithmeticTensorSpectrum.lean: OK
+ATNP/NumberTheory/PrimeExcess.lean: OK
+ATNP/Tensor/ArithmeticGain.lean: OK
+ATNP/Tensor/GainContradiction.lean: OK
+== key declarations
+47:abbrev Tensor3 (K : Type*) (α β γ : Type*) := α → β → γ → K
+54:def mode₁ [Fintype α] (A : Matrix α' α K) (T : Tensor3 K α β γ) : Tensor3 K α' β γ :=
+58:def mode₂ [Fintype β] (B : Matrix β' β K) (T : Tensor3 K α β γ) : Tensor3 K α β' γ :=
+62:def mode₃ [Fintype γ] (C : Matrix γ' γ K) (T : Tensor3 K α β γ) : Tensor3 K α β γ' :=
+117:def Restricts [Fintype α] [Fintype β] [Fintype γ]
+122:theorem Restricts.refl [Fintype α] [Fintype β] [Fintype γ] (T : Tensor3 K α β γ) :
+146:theorem Restricts.trans [Fintype α] [Fintype β] [Fintype γ] [Fintype α''] [Fintype β'']
+166:theorem Restricts.rotate [Fintype α] [Fintype β] [Fintype γ]
+155:def rotate (T : Tensor3 K α β γ) : Tensor3 K β γ α := fun b c a => T a b c
+176:def flat₁ (T : Tensor3 K α β γ) : Matrix α (β × γ) K := Matrix.of fun a p => T a p.1 p.2
+202:noncomputable def flatRank₁ [Finite α] [Finite β] [Finite γ] (T : Tensor3 K α β γ) : ℕ :=
+206:noncomputable def flatRank₂ [Finite α] [Finite β] [Finite γ] (T : Tensor3 K α β γ) : ℕ :=
+210:noncomputable def flatRank₃ [Finite α] [Finite β] [Finite γ] (T : Tensor3 K α β γ) : ℕ :=
+213:theorem flatRank₁_zero [Finite α] [Finite β] [Finite γ] : flatRank₁ (0 : Tensor3 K α β γ) = 0 := by
+224:theorem flatRank₁_le_of_restricts [Fintype α] [Fintype β] [Fintype γ] [Finite α'] [Finite β']
+236:theorem flatRank₂_le_of_restricts [Fintype α] [Fintype β] [Fintype γ] [Finite α'] [Finite β']
+243:theorem flatRank₃_le_of_restricts [Fintype α] [Fintype β] [Fintype γ] [Finite α'] [Finite β']
+252:def unitTensor (K : Type*) [Field K] (ι : Type*) [DecidableEq ι] : Tensor3 K ι ι ι :=
+271:theorem flatRank₁_unitTensor [Fintype ι] [DecidableEq ι] :
+284:theorem flatRank₂_unitTensor [Fintype ι] [DecidableEq ι] :
+288:theorem flatRank₃_unitTensor [Fintype ι] [DecidableEq ι] :
+318:theorem exists_restricts_unitTensor [Finite α] [Finite β] [Finite γ] (T : Tensor3 K α β γ) :
+329:noncomputable def tensorRank [Finite α] [Finite β] [Finite γ] (T : Tensor3 K α β γ) : ℕ :=
+361:theorem tensorRank_zero [Finite α] [Finite β] [Finite γ] :
+342:theorem flatRank₁_le_tensorRank [Finite α] [Finite β] [Finite γ] (T : Tensor3 K α β γ) :
+346:theorem flatRank₂_le_tensorRank [Finite α] [Finite β] [Finite γ] (T : Tensor3 K α β γ) :
+350:theorem flatRank₃_le_tensorRank [Finite α] [Finite β] [Finite γ] (T : Tensor3 K α β γ) :
+355:theorem tensorRank_le_of_restricts [Fintype α] [Fintype β] [Fintype γ] [Finite α'] [Finite β']
+368:theorem restricts_unitTensor_iff {r s : ℕ} :
+377:theorem tensorRank_unitTensor (r : ℕ) : tensorRank (unitTensor K (Fin r)) = r := by
+384:def simpleTensor (u : α → K) (v : β → K) (w : γ → K) : Tensor3 K α β γ :=
+395:theorem tensorRank_simpleTensor_le [Finite α] [Finite β] [Finite γ]
+400:theorem flatRank₁_simpleTensor_le [Finite α] [Finite β] [Finite γ]
+410:theorem not_restricts_unitTensor_two_simpleTensor [Fintype α] [Fintype β] [Fintype γ]
+422:def wTensor (K : Type*) [Field K] : Tensor3 K (Fin 2) (Fin 2) (Fin 2) :=
+432:theorem flatRank₁_wTensor : flatRank₁ (wTensor K) = 2 := by
+444:theorem flatRank₂_wTensor : flatRank₂ (wTensor K) = 2 := by
+447:theorem flatRank₃_wTensor : flatRank₃ (wTensor K) = 2 := by
+451:theorem restricts_wTensor_unitTensor_three :
+463:theorem two_le_tensorRank_wTensor : 2 ≤ tensorRank (wTensor K) := by
+466:theorem tensorRank_wTensor_le_three : tensorRank (wTensor K) ≤ 3 :=
+== ArithmeticTensorSpectrum imports Mathlib.LinearAlgebra.Matrix.Rank only
+3:public import Mathlib.LinearAlgebra.Matrix.Rank
+== no zeta / L-series / Weil / Physics / Bost–Connes / entropy / external code in ATNP/Tensor/ArithmeticTensorSpectrum.lean (code after the module docstring)
+== no axiom / sorry / native_decide / structure / class in ATNP/Tensor/ArithmeticTensorSpectrum.lean
+== boundaries stated in the module docstring
+10:Everything is a **finite model** of order-three tensors `T : α → β → γ → K` over a field `K`
+13:It is not the asymptotic spectrum of tensors, and nothing here is a Strassen spectral point
+13:It is not the asymptotic spectrum of tensors, and nothing here is a Strassen spectral point
+13:It is not the asymptotic spectrum of tensors, and nothing here is a Strassen spectral point
+15:No `ζ`, no L-series, no Euler factors, no entropy, no external code.
+17:All definitions are new this week:
+34:Each flattening rank is therefore only a **function satisfying part of the spectral-point
+35:axioms** (monotone, `⟨r⟩ ↦ r`, zero on the zero tensor). Multiplicativity under the tensor
+36:product and additivity under the direct sum are not proven here. Tensor rank is not a spectral
+36:product and additivity under the direct sum are not proven here. Tensor rank is not a spectral
+37:point. `R(W) = 3` is not proven here.
+== week 03: key declarations in ATNP/NumberTheory/PrimeExcess.lean
+41:noncomputable def mertensWeight (p : ℕ) : ℝ := ((p : ℝ) - 1) / (p : ℝ) ^ 2 * Real.log p
+43:theorem mertensWeight_nonneg {p : ℕ} (hp : 1 ≤ p) : 0 ≤ mertensWeight p := by
+48:theorem mertensWeight_le {p : ℕ} (hp : 1 ≤ p) : mertensWeight p ≤ Real.log p / p := by
+61:def PsiExcess (c β : ℝ) : Prop := ∃ᶠ x : ℝ in atTop, c * x ^ β ≤ ψ x - x
+64:def PsiDeficit (c β : ℝ) : Prop := ∃ᶠ x : ℝ in atTop, ψ x - x ≤ -(c * x ^ β)
+67:def ThetaExcess (c β : ℝ) : Prop := ∃ᶠ x : ℝ in atTop, c * x ^ β ≤ θ x - x
+70:def ThetaDeficit (c β : ℝ) : Prop := ∃ᶠ x : ℝ in atTop, θ x - x ≤ -(c * x ^ β)
+73:theorem eventually_two_sqrt_mul_log_le {β ε : ℝ} (hβ : 1 / 2 < β) (hε : 0 < ε) :
+90:theorem thetaExcess_of_psiExcess {c c' β : ℝ} (h : PsiExcess c β) (hβ : 1 / 2 < β)
+99:theorem thetaDeficit_of_psiDeficit {c β : ℝ} (h : PsiDeficit c β) : ThetaDeficit c β :=
+103:theorem not_isBigO_of_frequently {f : ℝ → ℝ} {c α β : ℝ} (hc : 0 < c) (hαβ : α < β)
+124:theorem not_isBigO_of_psiExcess {c α β : ℝ} (hc : 0 < c) (hαβ : α < β) (h : PsiExcess c β) :
+128:theorem not_isBigO_of_thetaExcess {c α β : ℝ} (hc : 0 < c) (hαβ : α < β)
+135:def LandauOscillationStatement : Prop :=
+142:theorem thetaOscillation_of_landau (hL : LandauOscillationStatement) {ρ : ℂ}
+== PrimeExcess imports exactly Chebyshev, RiemannZeta, Pow.Asymptotics
+3:public import Mathlib.NumberTheory.Chebyshev
+4:public import Mathlib.NumberTheory.LSeries.RiemannZeta
+5:public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+== no tensor / Weil / Physics / Bost–Connes / entropy / external code in ATNP/NumberTheory/PrimeExcess.lean (code after the module docstring)
+== no axiom / sorry / native_decide / structure / class in ATNP/NumberTheory/PrimeExcess.lean
+== boundaries stated in the PrimeExcess docstring
+12:Number-theory layer, `K = ℚ` only. This module **does not prove any prime excess
+13:unconditionally**. It contains only steps that do not use the explicit formula, and states the
+14:Landau-type oscillation theorem as an **unproven `Prop`**. No tensor, no Weil, no Bost–Connes,
+29:  `thetaOscillation_of_landau` is **conditional** on it.
+20:  (frequently, not eventually); `ThetaExcess`, `ThetaDeficit` likewise for `θ`.
+32:external tensor construction is not stated here.
+134:not checked here; not available in Mathlib. Never used as an axiom. -/
+== week 04: key declarations in ATNP/Tensor/ArithmeticGain.lean
+36:noncomputable def normalizedGain (j h charge : ℝ) (n : ℕ) : ℝ := (j - h - charge) / n
+39:noncomputable def configGain {X X' Y : Type*} (H : X → ℝ) (J : X' → ℝ) (base : Y → X)
+43:theorem normalizedGain_zero_outputs (j h charge : ℝ) : normalizedGain j h charge 0 = 0 := by
+46:theorem normalizedGain_le_iff {j h charge U : ℝ} {n : ℕ} (hn : 0 < n) :
+51:theorem le_normalizedGain_iff {j h charge L : ℝ} {n : ℕ} (hn : 0 < n) :
+56:theorem normalizedGain_neg_iff {j h charge : ℝ} {n : ℕ} (hn : 0 < n) :
+62:theorem normalizedGain_anti_charge {j h c c' : ℝ} (n : ℕ) (hc : c ≤ c') :
+67:theorem normalizedGain_shift (j h charge a : ℝ) (n : ℕ) :
+72:theorem normalizedGain_smul (j h charge t : ℝ) (n : ℕ) :
+== week 04: key declarations in ATNP/Tensor/GainContradiction.lean
+49:def UpperBound (F : Filter S) (adm : P → C → S → Set Y) (G : P → Y → ℝ) (E : S → Prop) :
+55:def LowerBound (F : Filter S) (adm : P → C → S → Set Y) (G : P → Y → ℝ) : Prop :=
+59:def SwappedLowerBound (F : Filter S) (adm : P → C → S → Set Y) (G : P → Y → ℝ) : Prop :=
+63:def FrequentLowerBound (F : Filter S) (adm : P → C → S → Set Y) (G : P → Y → ℝ) : Prop :=
+67:def UnconditionalUpperBound (F : Filter S) (adm : P → C → S → Set Y) (G : P → Y → ℝ) :
+71:theorem gain_contradiction_pointwise {g U L : ℝ} (hU : g ≤ U) (hL : L ≤ g) (h : U < L) :
+76:theorem eventually_not_excess {F : Filter S} {adm : P → C → S → Set Y} {G : P → Y → ℝ}
+87:theorem gain_contradiction {F : Filter S} {adm : P → C → S → Set Y} {G : P → Y → ℝ}
+93:theorem UpperBound.of_forall [Nonempty P] {F : Filter S} {adm : P → C → S → Set Y}
+100:theorem not_unconditionalUpper_and_lower {F : Filter S} [F.NeBot]
+116:theorem gain_contradiction_configGain {F : Filter S}
+130:def reviewGain (_ : Unit) (y : ℝ) : ℝ := y
+133:theorem swappedLower_consistent :
+146:theorem frequentLower_consistent :
+160:theorem separateAdmissible_consistent :
+171:theorem upper_lower_consistent_without_excess :
+== ArithmeticGain imports exactly Order.Field.Basic, Real.Basic, Linarith, Ring
+3:public import Mathlib.Algebra.Order.Field.Basic
+4:public import Mathlib.Basic.Real.Basic
+5:public import Mathlib.Tactic.Linarith
+6:public import Mathlib.Tactic.Ring
+== GainContradiction imports exactly ArithmeticGain, Nat.Even, Archimedean.Real, AtTopBot
+3:public import ATNP.Tensor.ArithmeticGain
+4:public import Mathlib.Algebra.Group.Nat.Even
+5:public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+6:public import Mathlib.Order.Filter.AtTopBot.Basic
+== no zeta / primes / number theory / Weil / Physics / entropy / external code in ATNP/Tensor/ArithmeticGain.lean (code after the module docstring)
+== no axiom / sorry / native_decide / structure / class in ATNP/Tensor/ArithmeticGain.lean
+== no zeta / primes / number theory / Weil / Physics / entropy / external code in ATNP/Tensor/GainContradiction.lean (code after the module docstring)
+== no axiom / sorry / native_decide / structure / class in ATNP/Tensor/GainContradiction.lean
+== boundaries stated in the week-04 docstrings
+13:Tensor layer. Imports Mathlib only; no `ζ`, no L-series, no prime counting, no external code.
+14:All definitions are new this week. This module fixes the **shape** of a gain; it does not
+14:All definitions are new this week. This module fixes the **shape** of a gain; it does not
+15:define any price, any tensor construction, or any arithmetic bound.
+13:Tensor layer. Imports `ATNP.Tensor.ArithmeticGain` and Mathlib only; no `ζ`, no L-series, no
+14:prime counting, no external code. All definitions are new this week. This module is a **logical
+14:prime counting, no external code. All definitions are new this week. This module is a **logical
+15:interface**: it does not construct any upper bound, any lower bound, any price or any excess.
+16:An abstract contradiction is not a concrete one.
+25:  are about the **same** `adm` and the **same** `G`; the lower bound is used at the price pair
+143:instances showing that weaker quantifier orders do not yield a contradiction. They construct no
+144:price, no tensor, no upper bound and no lower bound; nothing there is an arithmetic statement.
+== no sorry / axiom in ATNP sources
+== build
+✔ [5899/6156] Built ATNP.Basic.LeanBasics (1.8s)
+✔ [7873/7948] Built ATNP.Basic.Definitions (3.7s)
+✔ [7876/7948] Built ATNP.Physics.HilbertSpace (3.0s)
+✔ [7878/7948] Built ATNP.Physics.AdelicMeasure (4.6s)
+✔ [7882/7950] Built ATNP.Physics.Padic (5.8s)
+✔ [7884/7956] Built ATNP.Tensor.DensityMatrix (6.4s)
+✔ [7889/7970] Built ATNP.Physics.BostConnes (7.4s)
+✔ [7898/7970] Built ATNP.Basic.RHStatement (4.0s)
+✔ [7899/7970] Built ATNP.Analysis.CompletedZeta (6.5s)
+✔ [7902/7970] Built ATNP.Physics.UnitaryFlow (5.3s)
+✔ [7906/7980] Built ATNP.Tensor.ArithmeticGain (4.2s)
+✔ [7908/7980] Built ATNP.Physics.UnitaryDilation (9.0s)
+✔ [7912/7980] Built ATNP.Physics.LocalScattering (8.0s)
+✔ [7915/7980] Built ATNP.Physics.Adeles (12s)
+✔ [7921/8003] Built ATNP.Tensor.GainContradiction (3.8s)
+⚠ [7923/8003] Built ATNP.Physics.ArithmeticHamiltonian (12s)
+warning: ATNP/Physics/ArithmeticHamiltonian.lean:198:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: ATNP/Physics/ArithmeticHamiltonian.lean:236:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: ATNP/Physics/ArithmeticHamiltonian.lean:404:46: Numeric projections are disallowed.
+
+  [apply] Instead, use `.memℓp'`.
+
+To allow numeric projections for all terms of type `lp`, add `@[allow_numeric_proj]` at the declaration site of `lp`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: ATNP/Physics/ArithmeticHamiltonian.lean:467:49: Numeric projections are disallowed.
+
+  [apply] Instead, use `.memℓp'`.
+
+To allow numeric projections for all terms of type `lp`, add `@[allow_numeric_proj]` at the declaration site of `lp`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: ATNP/Physics/ArithmeticHamiltonian.lean:462:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: ATNP/Physics/ArithmeticHamiltonian.lean:468:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: ATNP/Physics/ArithmeticHamiltonian.lean:472:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+✔ [7924/8003] Built ATNP.Tensor.ArithmeticTensorSpectrum (11s)
+✔ [7927/8003] Built ATNP.Analysis.ZetaBasics (7.1s)
+✔ [7933/8003] Built ATNP.Physics.StrongContinuity (5.7s)
+✔ [7935/8003] Built ATNP.Physics.PrimeScattering (6.4s)
+✔ [7939/8003] Built ATNP.Physics.AdelicScaling (5.7s)
+✔ [7940/8003] Built ATNP.NumberTheory.PrimeExcess (7.8s)
+✔ [7941/8003] Built ATNP.Weil.TestFunctions (6.2s)
+✔ [7943/8003] Built ATNP.Physics.ScatteringRouteAudit (5.0s)
+✔ [7949/8003] Built ATNP.Physics.ArchimedeanChannel (5.1s)
+✔ [7951/8003] Built ATNP.Physics.StoneGenerator (7.9s)
+✔ [7953/8003] Built ATNP.Tensor.ArithmeticTensorModel (23s)
+✔ [7955/8003] Built ATNP.Physics.MellinDynamics (7.5s)
+✔ [7957/8003] Built ATNP.Physics.GlobalScattering (11s)
+✔ [7959/8003] Built ATNP.Weil.MellinTransform (10s)
+✔ [7961/8003] Built ATNP.Tensor.ArithmeticDivisibility (8.4s)
+✔ [7963/8003] Built ATNP.Physics.BostConnesAlgebra (24s)
+✔ [7965/8003] Built ATNP.Weil.QuadraticForm (4.8s)
+✔ [7967/8003] Built ATNP.Weil.Positivity (2.9s)
+✔ [7969/8003] Built ATNP.Tensor.SharedIndexNetwork (5.0s)
+✔ [7971/8003] Built ATNP.Weil.ZeroSum (5.1s)
+✔ [7973/8003] Built ATNP.Weil.HilbertRepresentation (4.0s)
+✔ [7975/8003] Built ATNP.Tensor.InformationGain (18s)
+✔ [7977/8003] Built ATNP.Weil.ZeroSumConvergence (5.6s)
+✔ [7979/8003] Built ATNP.Tensor.InformationLowerBound (3.7s)
+✔ [7981/8003] Built ATNP.Weil.ZeroSymmetry (4.9s)
+✔ [7983/8003] Built ATNP.Physics.BostConnesDynamics (17s)
+✔ [7985/8003] Built ATNP.Tensor.MainModelObstruction (5.8s)
+✔ [7987/8003] Built ATNP.Physics.BostConnesZeta (3.2s)
+✔ [7989/8003] Built ATNP.Physics.ArithmeticSelfAdjoint (9.6s)
+✔ [7991/8003] Built ATNP.Weil.ExplicitFormula (10s)
+✔ [7993/8003] Built ATNP.Physics.BostConnesTruncation (10s)
+✔ [7995/8003] Built ATNP.Weil.WeilQuadraticForm (4.2s)
+✔ [7997/8003] Built ATNP.Physics.ArithmeticResolvent (4.9s)
+✔ [7999/8003] Built ATNP.Physics.BostConnesKMS (20s)
+✔ [8001/8003] Built ATNP (2.2s)
+Build completed successfully (8003 jobs).
+root module OK
+ATNP/Tensor/ArithmeticTensorSpectrum.lean OK
+ATNP/NumberTheory/PrimeExcess.lean OK
+ATNP/Tensor/ArithmeticGain.lean OK (no warnings)
+ATNP/Tensor/GainContradiction.lean OK (no warnings)
+== axioms
+'ATNP.Tensor3' does not depend on any axioms
+'ATNP.mode₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.mode₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.mode₃' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.mode₁_mode₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.mode₂_mode₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.mode₃_mode₃' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.mode₂_mode₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.mode₃_mode₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.mode₃_mode₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.mode₁_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.mode₂_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.mode₃_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.Restricts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.Restricts.refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.Restricts.mode₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.Restricts.mode₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.Restricts.mode₃' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.Restricts.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.rotate' does not depend on any axioms
+'ATNP.rotate_mode₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.rotate_mode₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.rotate_mode₃' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.Restricts.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flat₁' depends on axioms: [Quot.sound]
+'ATNP.liftMode₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.liftMode₃' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flat₁_mode₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flat₁_mode₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flat₁_mode₃' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₃' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₁_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₂_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₃_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₁_le_of_restricts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₂_le_of_restricts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₃_le_of_restricts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.unitTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.mode_unitTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.rotate_unitTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₁_unitTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₂_unitTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₃_unitTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.restricts_unitTensor_of_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.restricts_unitTensor_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.exists_restricts_unitTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.tensorRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.restricts_unitTensor_tensorRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.tensorRank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₁_le_tensorRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₂_le_tensorRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₃_le_tensorRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.tensorRank_le_of_restricts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.tensorRank_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.restricts_unitTensor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.tensorRank_unitTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.simpleTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.restricts_simpleTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.tensorRank_simpleTensor_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₁_simpleTensor_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.not_restricts_unitTensor_two_simpleTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.wTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.rotate_wTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₁_wTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₂_wTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₃_wTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.restricts_wTensor_unitTensor_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.two_le_tensorRank_wTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.tensorRank_wTensor_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.mertensWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.mertensWeight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.mertensWeight_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.PsiExcess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.PsiDeficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.ThetaExcess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.ThetaDeficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.eventually_two_sqrt_mul_log_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.thetaExcess_of_psiExcess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.thetaDeficit_of_psiDeficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.not_isBigO_of_frequently' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.not_isBigO_of_psiExcess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.not_isBigO_of_thetaExcess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.LandauOscillationStatement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.thetaOscillation_of_landau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.normalizedGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.configGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.normalizedGain_zero_outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.normalizedGain_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.le_normalizedGain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.normalizedGain_neg_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.normalizedGain_anti_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.normalizedGain_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.normalizedGain_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.UpperBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.LowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.SwappedLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.FrequentLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.UnconditionalUpperBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.gain_contradiction_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.eventually_not_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.gain_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.UpperBound.of_forall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.not_unconditionalUpper_and_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.gain_contradiction_configGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.reviewGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.swappedLower_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.frequentLower_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.separateAdmissible_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.upper_lower_consistent_without_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+axioms OK (109 within the standard three, 2 with none; 111 declarations)
+== all constants of the Month 08 modules (collectAxioms)
+module ATNP.Tensor.ArithmeticTensorSpectrum: 94 constants
+module ATNP.NumberTheory.PrimeExcess: 16 constants
+module ATNP.Tensor.ArithmeticGain: 10 constants
+module ATNP.Tensor.GainContradiction: 19 constants
+constants scanned: 139; with non-standard axioms: 0
+all-constants axioms OK
+== dependency layers: file imports, declaration calls, proof dependencies
+tensor layer layer 1 (file imports): 3659 modules; other ATNP modules: 0; L-series/zeta modules: 0; whitelisted ATNP imports: []
+tensor layer constants: 94
+tensor layer layer 2 (declaration calls, proofs not followed): closure size 1688; forbidden: 0
+tensor layer layer 3 (proof dependencies): closure size 15795; forbidden: 0
+tensor layer ATNP modules in the layer-3 closure (1): [ATNP.Tensor.ArithmeticTensorSpectrum]
+tensor layer ATNP modules outside the whitelist: 0
+tensor layer positive controls [Matrix.rank_mul_le_left,
+ Matrix.rank_mul_le_right,
+ Matrix.rank_one,
+ Matrix.rank_vecMulVec_le,
+ Nat.sInf_mem,
+ Fin.castLE_injective] in the layer-3 closure: true
+number-theory layer layer 1 (file imports): 5080 modules; other ATNP modules: 0; L-series/zeta modules: 7 (allowed); whitelisted ATNP imports: []
+number-theory layer constants: 16
+number-theory layer layer 2 (declaration calls, proofs not followed): closure size 4878; forbidden: 0
+number-theory layer layer 3 (proof dependencies): closure size 54179; forbidden: 0
+number-theory layer ATNP modules in the layer-3 closure (1): [ATNP.NumberTheory.PrimeExcess]
+number-theory layer ATNP modules outside the whitelist: 0
+number-theory layer positive controls [Chebyshev.psi_sub_theta_le,
+ Chebyshev.theta_le_psi,
+ isLittleO_log_rpow_atTop,
+ tendsto_rpow_atTop,
+ riemannZeta] in the layer-3 closure: true
+gain layer (ArithmeticGain) layer 1 (file imports): 2642 modules; other ATNP modules: 0; L-series/zeta modules: 0; whitelisted ATNP imports: []
+gain layer (ArithmeticGain) constants: 10
+gain layer (ArithmeticGain) layer 2 (declaration calls, proofs not followed): closure size 989; forbidden: 0
+gain layer (ArithmeticGain) layer 3 (proof dependencies): closure size 7380; forbidden: 0
+gain layer (ArithmeticGain) ATNP modules in the layer-3 closure (1): [ATNP.Tensor.ArithmeticGain]
+gain layer (ArithmeticGain) ATNP modules outside the whitelist: 0
+gain layer (ArithmeticGain) positive controls [div_le_iff₀, le_div_iff₀, div_lt_iff₀] in the layer-3 closure: true
+gain layer (GainContradiction) layer 1 (file imports): 2694 modules; other ATNP modules: 0; L-series/zeta modules: 0; whitelisted ATNP imports: [ATNP.Tensor.ArithmeticGain]
+gain layer (GainContradiction) constants: 19
+gain layer (GainContradiction) layer 2 (declaration calls, proofs not followed): closure size 1181; forbidden: 0
+gain layer (GainContradiction) layer 3 (proof dependencies): closure size 8699; forbidden: 0
+gain layer (GainContradiction) ATNP modules in the layer-3 closure (2): [ATNP.Tensor.ArithmeticGain,
+ ATNP.Tensor.GainContradiction]
+gain layer (GainContradiction) ATNP modules outside the whitelist: 0
+gain layer (GainContradiction) positive controls [Filter.Eventually.frequently,
+ Filter.frequently_atTop,
+ exists_nat_ge,
+ ATNP.normalizedGain] in the layer-3 closure: true
+constants depending on ATNP.LandauOscillationStatement: [ATNP.LandauOscillationStatement,
+ ATNP.thetaOscillation_of_landau]
+conditional use of LandauOscillationStatement: OK
+dependency audit OK

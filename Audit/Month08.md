@@ -25,7 +25,7 @@
 |---|---|
 | Lean kernel 检查 | 四个模块（第 2 周 1 个、第 3 周 1 个、第 4 周 2 个）在本地与 CI 中编译通过；`Month08AxiomsAll.lean` 扫描 139 个常量，非标准公理 0 |
 | 独立 worktree 构建 | 每周在独立 worktree 检出提交后运行 `scripts/verify_month08.sh`，日志首行为 `commit: <sha>`：`Week02-verify.log`、`Week03-verify.log`、`Week04-verify.log` |
-| CI | 第 2 周 [run 50495067678](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50495067678)、第 3 周 [run 50500095257](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50500095257) success；第 4 周见周报 §10 |
+| CI | 第 2 周 [run 50495067678](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50495067678)、第 3 周 [run 50500095257](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50500095257) success；第 4 周 [run 50508440339](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50508440339) success（`53837f9`） |
 | Python 有限样本 | 第 4 周块引理抽样（`Research/Experiments/Month08/Week04/`）；不构成证明 |
 | 手写证明 | 第 3 周 §1.3、§1.4；第 4 周修订的引理 3.2、3.3，命题 E′、S。**未经审核** |
 | 外部材料 | 「外部声明已读」与「本项目机械核对」，没有任何一项达到「独立数学验证」 |
@@ -72,7 +72,7 @@ ATNP/Tensor/GainContradiction.lean
 | M08-07 | 素数超额 Lean 接口 | **通过** | `PrimeExcess.lean`；`Week03-verify.log`；CI run 50500095257 | 已证（初等步骤）与未证（`LandauOscillationStatement`）分开；第 3 周审核：工程通过 |
 | M08-08 | 增益定义 | **通过**（抽象） | `GainComparison.md` §1；`ArithmeticGain.lean :: configGain` | 只有形状，没有具体价格 |
 | M08-09 | 抽象上下界接口 | **通过** | `GainComparison.md` §2、§3；`GainContradiction.lean :: UpperBound`、`LowerBound` | 完整的假设清单与量词结构；与外部比较定理逐步对应 |
-| M08-10 | 矛盾比较定理 | **通过** | `GainContradiction.lean :: gain_contradiction` 等；只依赖标准三公理 | 抽象定理；第 4 周 CI 与 worktree 日志见周报 §10 |
+| M08-10 | 矛盾比较定理 | **通过** | `GainContradiction.lean :: gain_contradiction` 等；只依赖标准三公理 | 抽象定理；`Week04-verify.log`（`53837f9`，exit 0）；CI [run 50508440339](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50508440339) |
 | M08-11 | 工程审计 | **通过** | `verify_month08.sh`；`Month08Axioms.lean`（111 个声明）、`Month08AxiomsAll.lean`（139 个常量）、`Month08DependencyAudit.lean`（四个模块三层）；逐周 worktree 日志与 CI | 审核者未重跑 |
 | M08-12 | 路线可行性 | **通过** | 本文件 | 判断见 §4–§6 |
 

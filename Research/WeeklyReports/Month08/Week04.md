@@ -139,8 +139,9 @@
 | 新声明只依赖标准三公理 | `Month08Axioms.lean` 111 个声明（第 2 周 71 + 第 3 周 15 + 第 4 周 25）；`Month08AxiomsAll.lean` 四个模块 139 个常量，非标准公理 0 |
 | 增益层闭包无 ζ、L 级数与其他层模块 | 三层均为 0（§5） |
 | Lean 中没有具体增益的界 | 是：没有任何价格、张量或超额的具体定义 |
-| verify 脚本在独立 worktree 上首行为 `commit: <sha>` | 见 §10 |
-| CI 成功 | 见 §10 |
+| verify 脚本在独立 worktree 上首行为 `commit: <sha>` | 完成：`Week04-verify.log` 首行 `commit: 53837f9…`，exit 0 |
+| CI 成功 | [run 50508440339](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50508440339) success |
+| 历史验证脚本（第三至八个月）仍通过 | 本地全部 exit 0 |
 
 ## 8. 审计边界
 
@@ -155,7 +156,10 @@
 
 ## 10. 提交与 CI
 
-（提交后补记。）
+- 代码提交 `53837f9`；CI [run 50508440339](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50508440339) success（`headSha` 一致，第三至八个月六个验证步骤均 success）。
+- 独立 worktree（检出 `53837f9`，重建 ATNP）运行 `scripts/verify_month08.sh`，exit 0；日志 [`Week04-verify.log`](Week04-verify.log)，首行 `commit: 53837f941d9c16df469b6442cab9cd4d778b51da`。
+- 历史验证脚本 `verify_month03.sh`–`verify_month08.sh` 在本地全部 exit 0。
+- 本节补记为只改文档的后续提交。
 
 ## 11. 不声称
 
