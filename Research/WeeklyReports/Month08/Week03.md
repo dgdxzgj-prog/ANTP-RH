@@ -117,9 +117,9 @@ Lean 中的条件完整命题：`ATNP/NumberTheory/PrimeExcess.lean :: thetaOsci
 | 新声明只依赖标准三公理 | `Month08Axioms.lean` 86 个声明（第 2 周 71 + 第 3 周 15）；`Month08AxiomsAll.lean` 两模块 110 个常量，非标准公理 0 |
 | 数论层闭包无 `ATNP.Weil`、`ATNP.Physics`、`BostConnes*`、`ATNP.Tensor`；张量层闭包无 ζ 与数论层 | 三层均为 0（§5） |
 | Lean 中没有无条件的素数超额定理 | 是（§4；依赖审计的条件化检查） |
-| verify 脚本在独立 worktree 上首行为 `commit: <sha>` | 见 §10 |
-| CI 成功 | 见 §10 |
-| 历史验证脚本（第三至七个月）仍通过 | 见 §10 |
+| verify 脚本在独立 worktree 上首行为 `commit: <sha>` | 完成：`Week03-verify.log` 首行 `commit: c584804…`，exit 0 |
+| CI 成功 | [run 50500095257](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50500095257) success |
+| 历史验证脚本（第三至七个月）仍通过 | 本地全部 exit 0 |
 
 ## 8. 审计边界
 
@@ -136,7 +136,10 @@ Lean 中的条件完整命题：`ATNP/NumberTheory/PrimeExcess.lean :: thetaOsci
 
 ## 10. 提交与 CI
 
-（代码提交后补记：提交号、CI run、独立 worktree 日志 `Week03-verify.log`。）
+- 代码提交 `c584804`；CI [run 50500095257](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50500095257) success（`headSha` 一致，第三至八个月六个验证步骤均 success）。
+- 独立 worktree（检出 `c584804`，重建 ATNP）运行 `scripts/verify_month08.sh`，exit 0；日志 [`Week03-verify.log`](Week03-verify.log)，首行 `commit: c5848047e85f72bbffd0772cd17574397d310e1e`。
+- 历史验证脚本 `verify_month03.sh`–`verify_month07.sh` 在本地全部 exit 0。
+- 本节补记为只改文档的后续提交。
 
 ## 11. 不声称
 
