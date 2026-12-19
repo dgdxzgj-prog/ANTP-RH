@@ -78,3 +78,5 @@ critical_line_of_comparison Primes.primeTarget hasDigitPrimes arithmeticBound ga
 3. **与本项目的关系**：研发方案 §4.4 的 \(\lfloor\sqrt{\log m}\rfloor\) 与双边夹逼来自该工作，但其 gain 是几何张量价格，不是 von Neumann 熵（X2）。本项目「把信息泛函实现为真正的量子信息量」的任务因此是一个**新问题**，而不是对外部结论的复述。
 4. **对第七个月的影响**：本月数学主线（有限维模型、整除结构、\(\Delta I\) 与维数障碍）在任一选择下都有意义，Week 01 不需要因外部工作改动。
 5. **需要用户决定（D1）**：第八个月起是否 (a) 维持「证明 RH」作为项目目标的表述并以外部工作为参照，(b) 把目标改为「外部几何增益的量子信息实现及其障碍」，或 (c) 其他方向。本文件不替用户作此决定。
+
+**D1 结果（2026-12-19）。** 用户以 [`研发方案V2.0.md`](../../研发方案V2.0.md) 作出决定：外部算术张量路线作为独立研究与独立审计对象进入主线 A；Weil 正性（主线 B）与阿代尔算子（主线 C）独立保留；有限维 von Neumann 熵增长目标降为基础研究支线。外部材料的地位不变：外部声称，本项目未复核；不复制、不导入。第八个月第 1 周起本文件迁入 `Research/External/OpenAIMath/Overview.md`。补充核对（2026-12-19，机械事实）：论文 `main.tex` 写明其构造建立在 Strassen 张量渐近谱之上；ERH Lean 目录 910 个文件约 7.8 万行，含 `Pressure/Tag/Dwork.lean`、`Primes/ChebotarevProof.lean`。
