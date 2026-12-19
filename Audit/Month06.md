@@ -1,20 +1,27 @@
 # Month 06 · 月末审计
 
-状态：**已提交，等待第 4 周独立审核与第六个月月末评审。** 第七个月未启动。  
+状态：**第六个月月末审计已完成，独立评审建议等级 A−，通过。第七个月尚未启动，等待用户批准。** 第 4 周评审与月末评审归档于 `Audit/Month06_Week04.md`；本文件按月末评审的必须修正项修订（§10）。  
 计划周期：2027-04-20 – 2027-05-19（实际提前执行：2026-12-18 – 12-19）。  
-依据：[`第六个月开发计划.md`](../第六个月开发计划.md)（版本 1.0）§3 交付物、§5 验收标准；第 1–3 周独立评审（`Audit/Month06_Week02.md`、`Audit/Month06_Week03.md`；第 1 周评审结果记于第 1 周周报状态行）；第 4 周任务单 `Research/MonthlyPlans/Month06_Week04.md`。  
+依据：[`第六个月开发计划.md`](../第六个月开发计划.md)（版本 1.0）§3 交付物、§5 验收标准；第 1–4 周独立评审（`Audit/Month06_Week02.md`、`Audit/Month06_Week03.md`、`Audit/Month06_Week04.md`；第 1 周评审结果记于第 1 周周报状态行）；第 4 周任务单 `Research/MonthlyPlans/Month06_Week04.md`。  
 工具链锁定：Lean `v4.37.0` / Mathlib `v4.37.0`（未升级）。
 
 > **数学边界（不变）**：本月没有证明 RH、Weil 正性、显式公式或「谱 = 零点」。关于 \(\zeta\)：只在实轴 \(\beta>1\) 上证明 \(Z(\beta)=\zeta(\beta)\)（`BostConnesZeta`，唯一导入 `riemannZeta` 的第六月模块，事后对接）。\(H\varepsilon_n=\log n\,\varepsilon_n\)、\(Z(\beta)=\operatorname{tr}e^{-\beta H}=\zeta(\beta)\)、\((H-i)^{-1}\) 紧——这些都**不**意味着 \(\operatorname{Spec}(H)\) 含有 \(\zeta\) 非平凡零点的信息；配分函数不是零点谱。
 
 ## 1. 四周交付总览
 
+| 周次 | 周报自评 | 独立评审 | 最终状态 |
+|---|---|---|---|
+| Week 01 | A− | A− | 通过 |
+| Week 02 | A− | A− | 通过 |
+| Week 03 | A− | A− | 通过 |
+| Week 04 | A− | A− | 通过 |
+
 | 周次 | 模块 | 审核评级 | 核心成果 |
 |---|---|---|---|
 | Week 01 | `BostConnesAlgebra.lean` | **A−**（有条件通过） | \(\mathbb C[\mathbb Q/\mathbb Z]\) 星结构；正则表示 \(\ell^2(\mathbb N^\times)\) 中全部 Bost–Connes 关系；表示接口 `BCRep` |
 | Week 02 | `BostConnesDynamics.lean` | **A−** | \(\sigma_t=\operatorname{Ad}U_t\)：星自同构、群律、生成元相位；`BCRep.twist`；`bcAlg` 及其闭包不变、闭包上范数连续；\(\beta>1\) 的 Gibbs 型态与生成元 / 单项式上的 KMS 关系 |
 | Week 03 | `ArithmeticSelfAdjoint.lean`、`BostConnesKMS.lean`、`BostConnesZeta.lean` | **A−** | \(H=M_{\log n}\) 自伴；第五月酉群生成元 \(=-H\)，`StoneGeneratorStatement` 第一个实例；解析元形式 KMS 条件与 C*-动力系统 \((\mathcal A,\sigma)\)；\(Z(\beta)=\zeta(\beta)\) 桥接隔离 |
-| Week 04 | `ScatteringRouteAudit.lean`、`Tensor/DensityMatrix.lean`、`BostConnesTruncation.lean`、`ArithmeticResolvent.lean` | 待审核（自评 A−） | 冻结清单；P25；散射路线暂停；有限维密度矩阵、部分迹、熵；有限截断 \(\omega_N\to\omega_\beta\) 及误差界，\(\omega_N\) 非 KMS；紧预解式（R13） |
+| Week 04 | `ScatteringRouteAudit.lean`、`Tensor/DensityMatrix.lean`、`BostConnesTruncation.lean`、`ArithmeticResolvent.lean` | **A−**（独立评审通过） | 冻结清单；P25；散射路线暂停；有限维密度矩阵、部分迹、熵；有限截断 \(\omega_N\to\omega_\beta\) 及误差界，\(\omega_N\) 非 KMS；紧预解式（R13） |
 
 ## 2. 交付物对照（计划 §3）
 
@@ -61,6 +68,8 @@
 | `DensityMatrix` | 闭包中其他 ATNP 模块常量 0 |
 | 结构字段 | `BCRep` 10 个字段、`StronglyContinuousUnitaryGroup` 5 个字段与已审定名单一致 |
 
+统计口径说明：7224 是无 \(\zeta\) 组（467 个根常量）的传递依赖闭包规模，5570 是截断组（55 个根常量）的传递依赖闭包规模，523 是第六月九个模块自身的常量数（§3.2）。三者对应不同的根集合，闭包之间大量重叠，**不能相加**，也**不是代码规模**（闭包包含 Lean 核心与 Mathlib 常量）。
+
 ### 3.4 CI（每个提交与其自己的 run 绑定）
 
 | 周 | 提交 | 内容 | CI run | 结论 |
@@ -73,8 +82,9 @@
 | W3 | `599b158` | 代码 | [50441571621](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50441571621) | success |
 | W3 | `7a662e3` | 文档 | [50442096600](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50442096600) | success |
 | W4 | `0606314` | 代码 | [50446913295](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50446913295) | success |
+| W4 | `effa3b4` | 文档与月末审计 | [50447589628](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50447589628) | success |
 
-每个代码提交都有干净工作树日志（`Research/WeeklyReports/Month06/Week0k-verify.log`，首行为该提交）。第 4 周文档提交的 CI 在提交后补记于 `PROJECT_STATUS.md`。
+每个代码提交都有干净工作树日志（`Research/WeeklyReports/Month06/Week0k-verify.log`，首行为该提交）。本次评审归档与月末修订的文档提交及其 CI 补记于 `PROJECT_STATUS.md`。
 
 ## 4. 依赖图（模块）
 
@@ -96,9 +106,11 @@ Mathlib ─► Tensor/DensityMatrix (W4) ─┐
 | P8 / P18 / P20 | Stone 定理一般形式未证；`StoneGeneratorStatement` 只对 `bcUnitaryGroup`；无界函数演算缺失 |
 | P22 | 泛 Bost–Connes C*-代数未构造；一切结论在正则表示的像及其闭包中 |
 | P23 | 解析元形式 KMS（W3）；带域形式（R12）、唯一性与分类（R14）、\(\beta\le1\)、相变未做。文献定位见 `Research/BostConnes.md` §8.1 |
-| P24 | 自伴、生成元（W3）、紧预解式（W4）已证；完整谱、离散性、重数开放 |
-| P25 | **关闭**（W4） |
-| P26–P28 | 复核后开放，**散射路线暂停**（`Research/PrimeScattering.md` §7.5） |
+| P24 | 紧预解式已证明，完整谱定理及其形式化仍开放（自伴、生成元 W3；紧预解式 W4；完整谱见 R16） |
+| P25 | **关闭**（W4，独立评审确认） |
+| P26–P28 | 复核后开放，**散射路线暂停**（`Research/PrimeScattering.md` §7.5；R19：不强行构造候选） |
+
+第 4 周评审新增改进事项（`Audit/Month06_Week04.md` §三）：R16（P1）完整谱 \(\sigma(H)\) 未形式化；R17（P2）泛函空间 `Tendsto` 未组装；R18（P2）熵次可加性等未形式化；R19（P2）方案 B 之后无替代散射路线，保持暂停；R20（P2）核心入口与完整入口拆分，第七个月决定。R13 关闭。
 
 ## 6. 审计发现
 
@@ -132,7 +144,7 @@ Mathlib ─► Tensor/DensityMatrix (W4) ─┐
 
 另有计划外：解析元形式 KMS 与 C*-动力系统（W3）、截断误差与收敛（W4）、紧预解式（W4）。
 
-建议月度评级 **A−**（待评审）。削弱因素：多项结果是标准内容或按 TauCeti 路线自证（星结构、乘法算子自伴、部分迹），不计原创；全部在正则表示中，泛代数、KMS 分类、带域形式未做；散射路线结论为否定；没有任何关于 \(\zeta\) 零点的进展（本月也不以此为目标）。
+独立评审建议评级 **A−，通过**。削弱因素：多项结果是标准内容或按 TauCeti 路线自证（星结构、乘法算子自伴、部分迹），不计原创；全部在正则表示中，泛代数、KMS 分类、带域形式未做；散射路线结论为否定，没有合格的局部算术通道；KMS 分类、泛 Bost–Connes C*-代数、完整谱以及与 \(\zeta\) 零点的任何联系仍未解决；没有任何关于 \(\zeta\) 零点的进展（本月也不以此为目标）。
 
 ## 9. 对第七个月的建议（不启动）
 
@@ -141,3 +153,22 @@ Mathlib ─► Tensor/DensityMatrix (W4) ─┐
 3. **谱**：由紧预解式推出 \(\sigma(H)=\overline{\{\log n\}}\)（离散）是可行的小项目，但只是乘法算子的谱，不涉及 \(\zeta\)。
 4. **KMS**：R12（带域形式）需要带域上的有界全纯函数与三线引理类工具；R14（分类）依赖 P22。两者都是长期项，不建议与第七月主线同时进行。
 5. **散射**：保持暂停，除非出现满足 `Research/PrimeScattering.md` §7.4 条件 1–3 的候选。
+
+## 10. 月末独立评审修订（2026-12-19）
+
+依据第 4 周独立评审与第六个月月末评审（用户粘贴；第 4 周 A−，通过；月末 A−，通过，批准月末验收；归档 `Audit/Month06_Week04.md`）。不修改任何 Lean 代码，不改动历史提交与 CI 记录。
+
+| 必须修正项 | 修订 |
+|---|---|
+| 状态行 | 文首改为「第六个月月末审计已完成，独立评审建议等级 A−，通过。第七个月尚未启动，等待用户批准。」 |
+| 周次表 | §1 新增「周报自评 / 独立评审 / 最终状态」表，Week01–04 均为 A− / A− / 通过；Week 04 审核评级改为「A−（独立评审通过）」 |
+| 月度评级 | §8 改为「独立评审建议评级 A−，通过」，保留原理由，补充散射路线无合格局部算术通道，以及 KMS 分类、泛 C*-代数、完整谱、与 \(\zeta\) 零点的联系仍未解决 |
+| 统计口径 | §3.3 表后补充：7224 / 5570 / 523 是不同根集合的闭包规模或模块常量数，不能相加，不是代码规模 |
+| 开放问题 | §5：P22、P23、P24、P26–P28 开放（P24 措辞按评审更新），P25 关闭；记录 R16–R20，R13 关闭 |
+| CI | §3.4 补入文档提交 `effa3b4` 的 CI run 50447589628（success） |
+
+**第六个月验收通过。第四、第五个月与第六个月第 1–3 周的冻结继续有效；第 4 周模块（`ScatteringRouteAudit`、`Tensor/DensityMatrix`、`BostConnesTruncation`、`ArithmeticResolvent`）按代码提交 `0606314` 的状态保留，未修改。**
+
+**第七个月尚未启动，等待用户批准。** 评审建议：在用户确认后，先重新审视原始 `研发方案.md` 与累计开放问题，再编写第七个月计划。
+
+持续警告（以后每次审计保留）：\(Z(\beta)=\operatorname{tr}e^{-\beta H}=\zeta(\beta)\) **不意味着** \(\operatorname{Spec}(H)\) 含有 \(\zeta\) 零点信息。第六个月没有证明 RH、Weil 正性、显式公式或「谱 = 零点」。

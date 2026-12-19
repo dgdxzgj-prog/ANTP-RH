@@ -262,3 +262,7 @@ Week03 审核评 **A−**，通过并冻结。按月计划第 4 周与审核建�
 ## 第六个月第 4 周与月末
 
 第 3 周审核 A−、通过后启动。先归档评审、写任务单（审核遗留项逐条对应，根入口拆分因影响 CI 留作月末建议）。按「P25 → 密度矩阵 → 截断 → 预解式」在临时文件中逐段编译。修正的错误主要是：`Fintype.card_unique` 改写到错误的项（改用 `card_subtype_eq`）；复数矩阵的 `PosSemidef` 需要 `open scoped ComplexOrder`；对角熵的 `simp` 递归过深（改用 `change` 到多重集形式）；`if_pos` 在 `Function.Embedding` 强制下决定性实例不匹配（改用 `split_ifs`）；泛函空间 `(B(ℓ²) →L[ℂ] ℂ)` 上 `squeeze_zero_norm'` 的实例合一超时（改为逐点收敛 + 算子范数误差界）；模块模式下证明项中的 `by split_ifs` 留下元变量（提出为具名引理 `norm_truncCoeff_le`）；`lp` 的数字投影 lint（`.memℓp'`、`.property`）。依赖审计新增截断组与 `DensityMatrix` 自足检查，均带正对照。删除临时文件后运行第三至第六月验证脚本，提交代码、等 CI、在干净工作树上生成验证日志，再写周报、月末审计与台账。
+
+## 第六个月第 4 周评审与月末评审收尾
+
+两项评审（均 A−、通过）后：评审归档 `Audit/Month06_Week04.md`；按月末评审的六项必须修正修订 `Audit/Month06.md`（新增 §10 对照表）；同步周报状态行、`PROJECT_STATUS.md`、`RESEARCH_LOG.md`、`Research/OpenProblems.md` P24。只改文档，运行 `verify_month06.sh` 确认冻结与构建不变后提交，绑定 CI。第七个月不启动。
