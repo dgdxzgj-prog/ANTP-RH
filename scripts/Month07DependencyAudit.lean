@@ -18,6 +18,9 @@ import ATNP
    `InformationLowerBound`) contains no Week 02 quotient-layer constant (`quotMap`, `quotMatrix`,
    `conjReduce`, `onesContract`, `vecContract`), and it contains `ATNP.ptrace`, `ATNP.entropy`,
    `ATNP.multiInfo` and `Real.concaveOn_negMulLog` (controls).
+5. **Week 04 control.** The closure of `ATNP.not_sqrt_log_lower_bound_primeMod` contains
+   `Chebyshev.theta_ge`, `Chebyshev.theta_eq_log_primorial` and `ATNP.gainRate_le_log` (the
+   Chebyshev bound and the Week 03 dimension bound are really used); items 1–2 cover it.
 
 Fails (non-zero exit) on any violation. -/
 
@@ -28,7 +31,7 @@ open Lean Elab Command
   let mods : Array Name :=
     #[`ATNP.Tensor.ArithmeticTensorModel, `ATNP.Tensor.ArithmeticDivisibility,
       `ATNP.Tensor.SharedIndexNetwork, `ATNP.Tensor.InformationGain,
-      `ATNP.Tensor.InformationLowerBound]
+      `ATNP.Tensor.InformationLowerBound, `ATNP.Tensor.MainModelObstruction]
   for m in mods do
     unless env.header.moduleNames.contains m do
       throwError "module not loaded: {m}"
@@ -113,3 +116,10 @@ open Lean Elab Command
   logInfo m!"Week 03 positive controls {controls3} in the closure: {used3}"
   unless used3 do
     throwError "Week 03 positive controls missing from the closure"
+  let seen4 := closure #[`ATNP.not_sqrt_log_lower_bound_primeMod]
+  let controls4 : Array Name :=
+    #[`Chebyshev.theta_ge, `Chebyshev.theta_eq_log_primorial, `ATNP.gainRate_le_log]
+  let used4 := controls4.all seen4.contains
+  logInfo m!"Week 04 positive controls {controls4} in the closure: {used4}"
+  unless used4 do
+    throwError "Week 04 positive controls missing from the closure"

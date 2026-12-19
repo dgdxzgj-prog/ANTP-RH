@@ -1,0 +1,45 @@
+Week 01
+  CRT (2, 3, 5) (m = 30): bijective, max |<phi,chi> - <U phi,U chi>| = 5.6e-15
+  CRT (3, 4, 5) (m = 60): bijective, max |<phi,chi> - <U phi,U chi>| = 7.9e-15
+  CRT (4, 9, 5, 7) (m = 1260): bijective, max |<phi,chi> - <U phi,U chi>| = 2.4e-13
+  product vectors on (2, 3, 5): max DeltaI = 2.2e-15 (claim 0)
+  GHZ on primes <= 3: max |S(rho_p) - log 2| = 1.1e-16, e = 0.693147 (log 2 = 0.693147)
+  GHZ on primes <= 5: max |S(rho_p) - log 2| = 1.1e-16, e = 0.693147 (log 2 = 0.693147)
+  GHZ on primes <= 7: max |S(rho_p) - log 2| = 1.1e-16, e = 0.693147 (log 2 = 0.693147)
+Week 02
+  quotMap_comp: max deviation 1.3e-15
+  quotMap = id (x) <1| under CRT: max deviation 1.3e-15
+  conjReduce = ptrace <=> off-diagonal sums vanish: 120/120 consistent, 60 strict cases
+  cover graph N = 30: reachability = divisibility on all 900 pairs (mismatches 0)
+  cover graph N = 60: reachability = divisibility on all 3600 pairs (mismatches 0)
+  gcd factorisation r_{g<-a} r_{a<-L} = r_{g<-b} r_{b<-L}: max deviation 2.0e-15
+Week 03
+  (2, 2)     min DeltaI = 0.0718, min(sum log d - DeltaI) = 0.2001, min(log max d - e) = 0.1001
+  (2, 3)     min DeltaI = 0.1601, min(sum log d - DeltaI) = 0.5908, min(log max d - e) = 0.4981
+  (2, 2, 2)  min DeltaI = 0.3672, min(sum log d - DeltaI) = 0.2218, min(log max d - e) = 0.0739
+  (2, 3, 2)  min DeltaI = 0.4077, min(sum log d - DeltaI) = 0.3460, min(log max d - e) = 0.3857
+  (3, 3)     min DeltaI = 0.2992, min(sum log d - DeltaI) = 0.3529, min(log max d - e) = 0.1765
+  Frobenius x -> x^(p^r) is the identity on Z/p for p <= 13, r <= 3: violations 0
+Week 04: extremal search for sup e with local dimension <= D
+  (2, 2)     pure-state search: max e = 0.693146, log D = 0.693147, gap 7.15e-07
+  (2, 2, 2)  pure-state search: max e = 0.693137, log D = 0.693147, gap 9.81e-06
+  (3, 3)     pure-state search: max e = 1.098587, log D = 1.098612, gap 2.58e-05
+  (2, 3)     pure-state search: max e = 0.693146, log D = 1.098612, gap 4.05e-01
+  (2, 2, 3)  pure-state search: max e = 0.828167, log D = 1.098612, gap 2.70e-01
+  (search restricted to pure states, heuristic only; GHZ_D attains e = log D exactly for equal dimensions D, so the bound e <= log D is attained there)
+Week 04: main model m = n#, local dimensions p <= n
+  theta(n) >= n log 2 / 2 for every 2 <= n <= 200000: True (theta(200000)/200000 = 0.9976)
+  log n <= 0.5 sqrt n holds for all n in (74, 200000]
+  log n <= 0.1 sqrt n holds for all n in (8099, 200000]
+  first n with c sqrt(log n#) > log n (so e(rho_n) <= log n < c sqrt(log n#)):
+    c = 1.0   n = 2
+    c = 0.3   n = 439
+    c = 0.1   n = 8263
+    c = 0.03  n = 159911
+  GHZ on the main model, e = log 2 (bounded) while log n# grows:
+    n =  3: |O| = 2, log n# = 1.792, e = 0.693147, log n = 1.099
+    n =  5: |O| = 3, log n# = 3.401, e = 0.693147, log n = 1.609
+    n =  7: |O| = 4, log n# = 5.347, e = 0.693147, log n = 1.946
+    n = 11: |O| = 5, log n# = 7.745, e = 0.693147, log n = 2.398
+
+counterexamples found: 0

@@ -17,8 +17,9 @@ Results (new this week):
 1. `entropy_le_log_card`: `S(ρ) ≤ log d`.
 2. `multiInfo_le_sum_log_card`: **`ΔI ≤ ∑_o log d_o`**.
 3. `gainRate_le_log`, `gainRate_le_log_max`: **`e ≤ log D`** whenever every local dimension is at
-   most `D`, in particular `e ≤ max_o log d_o`. For `|O| = 0` Lean's `x / 0 = 0` gives `e = 0`, so
-   the statement needs no hypothesis `N_out > 0`.
+   most `D`. For any `O`, `e ≤ log (sup_o d_o)` with the natural-number `Finset.sup` (the supremum
+   over the empty set is `0`); for `O ≠ ∅` this is `e ≤ max_{o ∈ O} log d_o`. For `|O| = 0`
+   Lean's `x / 0 = 0` gives `e = 0`, so the statements need no hypothesis `N_out > 0`.
 4. `not_sqrt_log_lower_bound`, `not_sqrt_log_lower_bound_gainRate`: **Obstruction (kept)**. For a
    family of networks with uniformly bounded local dimension there is no `c > 0` with
    `e ≥ c √(log m)` for all sufficiently large `m` (a fortiori not for all `m`). Any such lower

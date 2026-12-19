@@ -35,6 +35,7 @@ import ATNP.Tensor.ArithmeticDivisibility
 import ATNP.Tensor.SharedIndexNetwork
 import ATNP.Tensor.InformationGain
 import ATNP.Tensor.InformationLowerBound
+import ATNP.Tensor.MainModelObstruction
 import ATNP.Weil.TestFunctions
 import ATNP.Weil.MellinTransform
 import ATNP.Weil.QuadraticForm
@@ -112,4 +113,9 @@ only, single-site partial traces; no relative entropy, no quotient map), `ΔI �
 `ΔI ≤ ∑_o log d_o`, the gain rate `e = ΔI / |O| ≤ max_o log d_o`, hence no lower bound
 `e ≥ c √(log m)` for uniformly bounded local dimension; `ΔI = 0` for product states and
 `ΔI = |O| log 2` for GHZ. No `ζ`, no Euler factors, no infinite tensor product.
+
+The Month 07 Week 04 import `MainModelObstruction` proves the same obstruction in the main model
+(prime sites `p ≤ n`, unbounded local dimension, `m = n#`): `e ≤ log n` while `log n# = θ(n)`
+grows linearly (Mathlib's elementary Chebyshev bound, no L-series), so there is no lower bound
+`e ≥ c √(log n#)` for large `n`.
 -/

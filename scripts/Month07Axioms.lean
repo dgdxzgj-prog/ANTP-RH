@@ -164,3 +164,9 @@ import ATNP
 #print axioms ATNP.not_sqrt_log_lower_bound
 #print axioms ATNP.not_sqrt_log_lower_bound_gainRate
 #print axioms ATNP.frobenius_comp_eq
+
+-- Week 04 (MainModelObstruction)
+#print axioms ATNP.eventually_log_le_mul_sqrt
+#print axioms ATNP.eventually_theta_ge
+#print axioms ATNP.gainRate_le_log_primeMod
+#print axioms ATNP.not_sqrt_log_lower_bound_primeMod

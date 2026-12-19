@@ -10,6 +10,7 @@ D=ATNP/Tensor/ArithmeticDivisibility.lean
 S=ATNP/Tensor/SharedIndexNetwork.lean
 G=ATNP/Tensor/InformationGain.lean
 L=ATNP/Tensor/InformationLowerBound.lean
+O=ATNP/Tensor/MainModelObstruction.lean
 
 echo "== root imports"
 grep -n "^import ATNP.Tensor.ArithmeticTensorModel$" ATNP.lean
@@ -17,6 +18,7 @@ grep -n "^import ATNP.Tensor.ArithmeticDivisibility$" ATNP.lean
 grep -n "^import ATNP.Tensor.SharedIndexNetwork$" ATNP.lean
 grep -n "^import ATNP.Tensor.InformationGain$" ATNP.lean
 grep -n "^import ATNP.Tensor.InformationLowerBound$" ATNP.lean
+grep -n "^import ATNP.Tensor.MainModelObstruction$" ATNP.lean
 
 echo "== frozen modules (Month 04, Month 05, Month 06 incl. Week 04: 23 files) match the manifest"
 test "$(wc -l < scripts/Month07Frozen.sha256)" -eq 23
@@ -28,6 +30,15 @@ sha256sum -c scripts/Month07Week01.sha256
 echo "== Week 02 modules unchanged since the Week 03 wording fix (scripts/Month07Week02.sha256)"
 test "$(wc -l < scripts/Month07Week02.sha256)" -eq 2
 sha256sum -c scripts/Month07Week02.sha256
+
+echo "== Week 03 modules unchanged since the Week 04 wording fix (scripts/Month07Week03.sha256)"
+test "$(wc -l < scripts/Month07Week03.sha256)" -eq 2
+sha256sum -c scripts/Month07Week03.sha256
+
+echo "== month-end freeze: 23 historical + 6 Month 07 modules (scripts/Month07Final.sha256)"
+test "$(wc -l < scripts/Month07Final.sha256)" -eq 29
+diff <(head -23 scripts/Month07Final.sha256) scripts/Month07Frozen.sha256
+sha256sum -c scripts/Month07Final.sha256
 
 echo "== key declarations"
 grep -n "^def prodVec " "$M"
@@ -183,6 +194,10 @@ grep -n "^theorem gainRate_le_log_max " "$L"
 grep -n "^theorem not_sqrt_log_lower_bound " "$L"
 grep -n "^theorem not_sqrt_log_lower_bound_gainRate " "$L"
 grep -n "^theorem frobenius_comp_eq " "$L"
+grep -n "^theorem eventually_log_le_mul_sqrt " "$O"
+grep -n "^theorem eventually_theta_ge " "$O"
+grep -n "^theorem gainRate_le_log_primeMod " "$O"
+grep -n "^theorem not_sqrt_log_lower_bound_primeMod$" "$O"
 
 echo "== ArithmeticTensorModel imports DensityMatrix and Mathlib only"
 imports="$(grep -nE "^(public )?import " "$M")"
@@ -204,18 +219,27 @@ test "$(grep -cE "^(public )?import " "$L")" -eq 2
 grep -nE "^public import ATNP\.Tensor\.InformationGain$" "$L"
 grep -nE "^public import Mathlib\.FieldTheory\.Finite\.Basic$" "$L"
 
-echo "== ΔI uses entropies and partial traces only: no quotient map, no conjugation reduction, no relative entropy in $G $L"
-if grep -nE "quotMap|quotMatrix|conjReduce|onesContract|vecContract|relEntropy|relativeEntropy|klDiv|Matrix\.log|CFC\.log" "$G" "$L"; then
+echo "== MainModelObstruction imports InformationLowerBound, Mathlib.NumberTheory.Chebyshev and Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics only"
+test "$(grep -cE "^(public )?import " "$O")" -eq 3
+grep -nE "^public import ATNP\.Tensor\.InformationLowerBound$" "$O"
+grep -nE "^public import Mathlib\.NumberTheory\.Chebyshev$" "$O"
+grep -nE "^public import Mathlib\.Analysis\.SpecialFunctions\.Pow\.Asymptotics$" "$O"
+if grep -nE "^\s*(def|noncomputable def|abbrev|structure|class|instance) " "$O"; then
+  echo "FAIL: MainModelObstruction must not add definitions"; exit 1
+fi
+
+echo "== ΔI uses entropies and partial traces only: no quotient map, no conjugation reduction, no relative entropy in $G $L $O"
+if grep -nE "quotMap|quotMatrix|conjReduce|onesContract|vecContract|relEntropy|relativeEntropy|klDiv|Matrix\.log|CFC\.log" "$G" "$L" "$O"; then
   echo "FAIL: forbidden construction in the information-gain modules"; exit 1
 fi
 
-echo "== no zeta / L-series / zeros / spectrum / Weil / Bost–Connes / external code in $M $D $S $G $L"
-if grep -nE "riemannZeta|completedRiemannZeta|LSeries|ZetaFunction|riemannZetaZeros|nontrivialZero|ZeroSum|spectrum ℂ|spectrum\.[A-Za-z_]|ATNP\.Weil|ATNP\.Physics|BostConnes|gibbsState|partitionFn|OAI|[Oo]pen[Aa][Ii]" "$M" "$D" "$S" "$G" "$L"; then
+echo "== no zeta / L-series / zeros / spectrum / Weil / Bost–Connes / external code in $M $D $S $G $L $O"
+if grep -nE "riemannZeta|completedRiemannZeta|LSeries|ZetaFunction|riemannZetaZeros|nontrivialZero|ZeroSum|spectrum ℂ|spectrum\.[A-Za-z_]|ATNP\.Weil|ATNP\.Physics|BostConnes|gibbsState|partitionFn|OAI|[Oo]pen[Aa][Ii]" "$M" "$D" "$S" "$G" "$L" "$O"; then
   echo "FAIL: forbidden reference"; exit 1
 fi
 
-echo "== no structure / class declared in $M $D $S $G $L (no target property assumed as a field)"
-if grep -nE "^(structure|class) " "$M" "$D" "$S" "$G" "$L"; then
+echo "== no structure / class declared in $M $D $S $G $L $O (no target property assumed as a field)"
+if grep -nE "^(structure|class) " "$M" "$D" "$S" "$G" "$L" "$O"; then
   echo "FAIL: structure or class"; exit 1
 fi
 
@@ -224,7 +248,7 @@ grep -n "Everything is finite-dimensional" "$M"
 grep -n "No infinite tensor product, no limit" "$M"
 grep -n "no Euler factors" "$M"
 grep -n "is new this week" "$M"
-for f in "$D" "$S" "$G" "$L"; do
+for f in "$D" "$S" "$G" "$L" "$O"; do
   grep -n "Everything is finite-dimensional" "$f"
   grep -n "No infinite tensor product, no limit" "$f"
   grep -n "no Euler factors" "$f"
@@ -238,6 +262,9 @@ grep -n "not quantum" "$G"
 grep -n "Obstruction (kept)" "$L"
 grep -n "No qualified" "$L"
 grep -n "amplification channel is constructed" "$L"
+grep -n "the supremum" "$L"
+grep -n "Obstruction (kept)" "$O"
+grep -n "does not use L-series" "$O"
 grep -n "matrices" "$D"
 grep -n "diagonal in the second factor" "$D"
 if grep -n "States diagonal" "$D"; then echo "FAIL: old wording"; exit 1; fi
@@ -261,6 +288,8 @@ lake env lean "$G"
 echo "$G OK"
 lake env lean "$L"
 echo "$L OK"
+lake env lean "$O"
+echo "$O OK"
 
 echo "== Mathlib survey names (#check / #synth)"
 lake env lean scripts/Month07MathlibSurvey.lean > /dev/null
@@ -283,7 +312,7 @@ echo "axioms OK ($n_std within the standard three, $n_none with none; $n_expecte
 echo "== all constants of the Month 07 modules (collectAxioms)"
 all="$(lake env lean scripts/Month07AxiomsAll.lean)"
 echo "$all"
-for m in ArithmeticTensorModel ArithmeticDivisibility SharedIndexNetwork InformationGain InformationLowerBound; do
+for m in ArithmeticTensorModel ArithmeticDivisibility SharedIndexNetwork InformationGain InformationLowerBound MainModelObstruction; do
   grep -q "module ATNP.Tensor.$m: [1-9][0-9]* constants" <<<"$all" || { echo "FAIL: no constants scanned ($m)"; exit 1; }
 done
 grep -q "with non-standard axioms: 0$" <<<"$all" || { echo "FAIL: non-standard axioms in Month 07 constants"; exit 1; }
@@ -297,4 +326,10 @@ grep -q "ATNP modules outside the whitelist: 0$" <<<"$dep" || { echo "FAIL: modu
 grep -q "in the closure: true$" <<<"$dep" || { echo "FAIL: positive controls"; exit 1; }
 grep -q "Week 03 closure: quotient-layer constants: 0$" <<<"$dep" || { echo "FAIL: Week 03 uses the quotient layer"; exit 1; }
 grep -q "Week 03 positive controls .* in the closure: true$" <<<"$dep" || { echo "FAIL: Week 03 controls"; exit 1; }
+grep -q "Week 04 positive controls .* in the closure: true" <<<"$(tr '\n' ' ' <<<"$dep" | tr -s ' ')" || { echo "FAIL: Week 04 controls"; exit 1; }
+
+echo "== Month 07 dependency graph (scripts/Month07DependencyGraph.lean)"
+graph="$(lake env lean scripts/Month07DependencyGraph.lean)"
+echo "$graph"
+grep -q "graph roots: [1-9][0-9]*" <<<"$graph" || { echo "FAIL: dependency graph"; exit 1; }
 echo "dependency audit OK"
