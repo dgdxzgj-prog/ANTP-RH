@@ -258,3 +258,7 @@ Week03 审核评 **A−**，通过并冻结。按月计划第 4 周与审核建�
 ## 第六个月第 3 周
 
 第 2 周审核 A−、通过后启动。先归档评审（`Audit/Month06_Week02.md`），写任务单（R8–R11 对应关系、三个层次的验收区分）。在临时文件中分三段逐段编译：自伴与生成元 → 单项式、解析延拓、KMS 与 C*-动力系统 → \(\zeta\) 桥接。修正的错误主要是 API 名称与证明细节（`†` 需 `open scoped LinearPMap`；`lp.single` 需类型标注；`set` 引起 simp 循环，改用 `generalize` + `lift`；`0 ≤` 需 `open scoped ComplexOrder`）。整理为三个模块时，模块模式下需显式 `public import` 恒等定理所在的 Mathlib 文件（临时文件导入整个 `ATNP`，掩盖了这一点）。零警告，临时文件已删除。verify 脚本的禁用 `grep` 首次运行误匹配 docstring 中的 "spectrum.**"，模式收紧为 Lean 标识符用法。代码提交 `599b158` 接入 CI，干净工作树日志，再写文档。第 4 周等待审核。
+
+## 第六个月第 4 周与月末
+
+第 3 周审核 A−、通过后启动。先归档评审、写任务单（审核遗留项逐条对应，根入口拆分因影响 CI 留作月末建议）。按「P25 → 密度矩阵 → 截断 → 预解式」在临时文件中逐段编译。修正的错误主要是：`Fintype.card_unique` 改写到错误的项（改用 `card_subtype_eq`）；复数矩阵的 `PosSemidef` 需要 `open scoped ComplexOrder`；对角熵的 `simp` 递归过深（改用 `change` 到多重集形式）；`if_pos` 在 `Function.Embedding` 强制下决定性实例不匹配（改用 `split_ifs`）；泛函空间 `(B(ℓ²) →L[ℂ] ℂ)` 上 `squeeze_zero_norm'` 的实例合一超时（改为逐点收敛 + 算子范数误差界）；模块模式下证明项中的 `by split_ifs` 留下元变量（提出为具名引理 `norm_truncCoeff_le`）；`lp` 的数字投影 lint（`.memℓp'`、`.property`）。依赖审计新增截断组与 `DensityMatrix` 自足检查，均带正对照。删除临时文件后运行第三至第六月验证脚本，提交代码、等 CI、在干净工作树上生成验证日志，再写周报、月末审计与台账。

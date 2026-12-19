@@ -69,3 +69,27 @@
 **约定**：第四月生成元 \(Gv=i\lim\frac{U_tv-v}{t}\)；本群 \(G=-H\)（`generator_bcUnitaryGroup`），即 \(U_t=e^{itH}\)（只在生成元意义下）。KMS：\(\omega(a\,\sigma_{i\beta}(b))=\omega(ba)\)，与第 2 周 \(\omega(AB)=\omega(B\sigma_{i\beta}(A))\) 是同一恒等式。
 
 **边界**：一般 Stone 定理、函数演算、谱 / 预解式 / 紧预解式、带域形式的 KMS、KMS 分类、泛代数都不在本周。`BostConnesZeta` 只有一个定理（\(Z(\beta)=\zeta(\beta)\)，实 \(\beta>1\)），没有新定义。
+
+## 第 4 周：`ScatteringRouteAudit.lean`、`Tensor/DensityMatrix.lean`、`BostConnesTruncation.lean`、`ArithmeticResolvent.lean`
+
+第 1–3 周定义与第四、第五月定义均未改动（SHA-256 清单 `scripts/Month06Frozen.sha256`）；下表全部是新增定义。`ScatteringRouteAudit` 只有定理，没有新定义。
+
+| Lean 名称 | 数学含义 | 备注 |
+|---|---|---|
+| `IsDensityMatrix ρ` | \(\rho\succeq0\)，\(\operatorname{tr}\rho=1\) | `Matrix n n ℂ`，有限维 |
+| `ptrace Y` | \((\operatorname{Tr}_BY)_{ij}=\sum_kY_{(i,k),(j,k)}\) | `Matrix (m × n) (m × n) ℂ → Matrix m m ℂ`；TauCeti `partialTraceRight` 约定 |
+| `pureState ψ` | \(\lvert\psi\rangle\langle\psi\rvert\) | `vecMulVec ψ (star ψ)` |
+| `reducedState A ρ` | \(\rho\) 在位点集 \(A\subseteq\iota\) 上的约化态 | 指标 `ι → n` 经 `Equiv.piEquivPiSubtypeProd` 拆成 \((A\to n)\times(A^c\to n)\) 后取 `ptrace` |
+| `entropy hρ` | \(S(\rho)=\sum_i\eta(\lambda_i)\)，\(\eta=\) `Real.negMulLog` | 对 Hermite 矩阵定义（`hρ : ρ.IsHermitian`）；与 TauCeti `vonNeumannEntropy` 在 Hermite 矩阵上相等（不依赖） |
+| `maxMixed` | \(I/d\) | `diagonal (1/card n)` |
+| `truncWeight β N n` | \(n^{-\beta}/Z_N(\beta)\)（\(n\le N\)），否则 0 | \(Z_N=\) 第五月 `partitionFn β N` \(=\sum_{j<N}(j+1)^{-\beta}\)；任意实 \(\beta\) |
+| `truncState β N` | \(\omega_N(a)=\sum_n\texttt{truncWeight}\,\langle\varepsilon_n,a\varepsilon_n\rangle\) | `(L2PNat →L[ℂ] L2PNat) →L[ℂ] ℂ`；\(N\ge1\) 时是态 |
+| `compress N a` | \(P_NaP_N\) 在 \(\varepsilon_1,\dots,\varepsilon_N\) 下的矩阵 | `Matrix (Fin N) (Fin N) ℂ`，\((j,k)\mapsto\langle\varepsilon_{j+1},a\varepsilon_{k+1}\rangle\) |
+| `gibbsDensity β N` | \(\rho_N=\operatorname{diag}(p_j)\)，\(p_j=(j+1)^{-\beta}/Z_N\) | \(=e^{-\beta H_N}/Z_N\)（\(H_N=\) 第五月 `truncEnergy`），本周未单独陈述该等式 |
+| `diagOp d hd` | \(f\mapsto(d_nf_n)\)，\(\lVert d_n\rVert\le C\) | `L2PNat →L[ℂ] L2PNat`，\(\lVert\cdot\rVert\le C\) |
+| `resolventCoeff n` | \((\log n-i)^{-1}\) | \(\lvert\cdot\rvert\le1\) |
+| `bcResolvent` | \(R=(H-i)^{-1}\) | `diagOp resolventCoeff`；与第 3 周 `bcHam` 的关系由 `bcHam_bcResolvent`、`bcResolvent_bcHam` 给出 |
+| `finSupp N` | \(\{f:f_n=0\ (n>N)\}\) | 有限维子空间（实例 `finiteDimensional_finSupp`） |
+| `restrictFin N` | \(f\mapsto(f_1,\dots,f_N)\) | 线性映射，证明 `finSupp N` 有限维用 |
+
+**边界**：`entropy` 只对有限维 Hermite 矩阵定义；`truncState` 的熵、\(\omega_\beta\) 的熵都没有定义。`bcResolvent` 只在一点 \(i\)；预解集、谱没有定义。没有无限张量积。

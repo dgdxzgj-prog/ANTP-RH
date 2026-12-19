@@ -214,3 +214,44 @@ Lean 代码：`ATNP/Physics/BostConnesAlgebra.lean`。两层结构分开陈述�
 | (iii) | 带域函数形式在整个 \(\mathcal A\) 上 | **未形式化**；(ii) ⇔ (iii) 是文献结果（待核对） |
 
 §6 表中「\(\beta>1\) 的 KMS\(_\beta\) 态」一行更新为：\(\chi=1\) 的态在层次 (ii) 意义下是 \((\mathcal A,\sigma)\) 的 KMS 态；其他 \(\chi\)、极端性、唯一性、分类、相变仍未做（P23）。
+
+## 8. 第六个月第 4 周：文献定位（R15）、有限截断与紧预解式
+
+### 8.1 KMS 条件的文献出处（R15）
+
+- **书目**：O. Bratteli, D. W. Robinson, *Operator Algebras and Quantum Statistical Mechanics 2: Equilibrium States. Models in Quantum Statistical Mechanics*, 第 2 版, Springer (Texts and Monographs in Physics), Berlin–Heidelberg 1997, ISBN 3-540-61443-5。
+- **位置**：第 5.3 节 "KMS States"，第 5.3.1 小节 "The KMS Condition"（第 77 页起）。
+- **Definition 5.3.1**：\((\mathfrak A,\tau)\) 为 C*-动力系统，\(\omega\) 为态，\(\beta\in\mathbb R\)。若对 \(A,B\) 属于 \(\mathfrak A\) 的某个范数稠密、\(\tau\)-不变的整解析元 \(*\)-子代数，有 \(\omega(A\,\tau_{i\beta}(B))=\omega(BA)\)，则称 \(\omega\) 为 \((\tau,\beta)\)-KMS 态。本项目 `BCKMSCondition`（第 3 周，`ATNP/Physics/BostConnesKMS.lean`）是这一定义在 \(\mathcal A=\overline{\texttt{bcAlg}}\) 上的写法，约定一致（\(\omega(a\,\sigma_{i\beta}(b))=\omega(ba)\)）。
+- **与带域函数形式等价**：Proposition 5.3.7（与 Proposition 5.3.3 的整解析元准备结果配合），即 §7.4 层次 (ii) ⇔ (iii)。**本项目没有形式化这一等价**（R12 仍开放）。
+- **核对方式**：上述编号与页码经二手来源核对——D. Ruelle, arXiv:math-ph/0107009 §7（引用 Definition 5.3.1 的形式）；K. Them, 汉堡大学博士论文（2014）附录 A.23（引用定义与命题编号）；出版社目录（dandelon.com 收录的第 2 版目录，5.3.1 小节起始页 77）。**原书页面未直接核对**：定义本身所在的确切页码（第 77 页或其后一两页）以及 Proposition 5.3.7 的页码未经原书确认。
+
+### 8.2 有限截断与无限维态（`ATNP/Physics/BostConnesTruncation.lean`）
+
+| 陈述 | Lean | 条件 |
+|---|---|---|
+| \(\omega_N(a)=Z_N^{-1}\sum_{n\le N}n^{-\beta}\langle\varepsilon_n,a\varepsilon_n\rangle\) 是 \(B(\ell^2)\) 上的态、\(\sigma_t\)-不变 | `truncState`、`truncState_one`、`truncState_star_mul_self_nonneg`、`truncState_bcEvol` | 任意实 \(\beta\)，\(N\ge1\) |
+| \(\omega_N(a)=\) 第五月有限 Gibbs 态作用于 \(P_NaP_N\) 的 \(N\times N\) 矩阵 | `gibbsState_compress` | |
+| \(\omega_N(a)=\operatorname{tr}(\rho_NP_NaP_N)\)，\(\rho_N\) 是密度矩阵 | `truncState_eq_trace`、`isDensityMatrix_gibbsDensity` | |
+| \(S(\rho_N)=\beta\sum_jp_j\log(j+1)+\log Z_N\) | `entropy_gibbsDensity` | 有限维 |
+| \(\lVert\omega_N-\omega_\beta\rVert\le2(1-Z_N/Z)\)（算子范数） | `norm_truncState_sub_kmsState_le` | \(\beta>1\)，\(N\ge1\) |
+| \(Z_N\to Z\)，误差界 \(\to0\)，\(\omega_N(a)\to\omega_\beta(a)\) | `tendsto_partitionFn_bcPartition`、`tendsto_truncError`、`tendsto_truncState_apply` | \(\beta>1\)；不经 \(\zeta\) |
+| \(\omega_N\) **不是** KMS：\(\omega_N(\mu_{N+1}\mu_{N+1}^*)=0\ne(N+1)^{-\beta}\omega_N(\mu_{N+1}^*\mu_{N+1})\) | `not_kms_truncState` | 任意 \(\beta\)，\(N\ge1\) |
+
+说明：
+
+1. 范数收敛以「算子范数误差界 + 界趋于 0」两条定理给出；在 Lean 中把它合成 `Tendsto truncState atTop (𝓝 (kmsState hβ))` 时，泛函空间 `(B(ℓ²) →L[ℂ] ℂ)` 上两个范数实例的合一超时，所以只陈述逐点收敛 `tendsto_truncState_apply`，其一致性由误差界体现。
+2. **有限 ≠ 无限**：\(\omega_N\) 由有限维密度矩阵给出，但不满足 KMS 关系；KMS 只在极限 \(\omega_\beta\) 上成立（第 2、3 周）。
+3. **有限熵不是无限维熵**：\(S(\rho_N)\) 是 \(N\) 维密度矩阵的 von Neumann 熵。没有定义 \(\omega_\beta\) 的熵（\(\omega_\beta\) 在 \(B(\ell^2)\) 上是正规态，其密度算子 \(\operatorname{diag}(n^{-\beta}/Z)\) 的熵是否有限、是否为 \(\lim S(\rho_N)\) 都没有证明），也没有陈述 \(N\to\infty\) 的极限。
+4. 收敛需要 \(\beta>1\)；\(\beta\le1\) 时 \(Z_N\to\infty\)，本周不讨论。
+
+### 8.3 紧预解式（R13，`ATNP/Physics/ArithmeticResolvent.lean`）
+
+\(R=(H-i)^{-1}=\operatorname{diag}((\log n-i)^{-1})\)（`bcResolvent`）：有界，映入 \(D(H)\)，\((H-i)R=I\)、\(R(H-i)=I_{D(H)}\)（`bcHam_bcResolvent`、`bcResolvent_bcHam`）；\(\lVert R-R_N\rVert\le1/\log(N+1)\)，\(R_N\) 有限秩，故 \(R\) **紧**（`isCompactOperator_bcResolvent`）。
+
+**不能**由此推出：\(H\) 的谱等于 \(\{\log n\}\) 的闭包或离散（标准推论，未形式化）；与 \(\zeta\) 零点的任何关系。\(H\) 的本征值 \(\log n\) 是 \(\zeta\) 的 Euler 乘积中的对数，不是零点；\(Z(\beta)=\operatorname{tr}e^{-\beta H}=\zeta(\beta)\)（实 \(\beta>1\)，第 3 周桥接）也不意味着 \(\operatorname{Spec}(H)\) 含有零点信息。紧预解式不是 RH 所需的谱性质。
+
+### 8.4 仍开放
+
+- **R12**（带域函数形式的 KMS 条件）：未形式化；8.1 给出文献等价的出处。
+- **R14**（KMS 唯一性与分类、\(\hat{\mathbb Z}^\times\) 参数化、相变）：未做（P23）。
+- 泛 Bost–Connes C*-代数（P22）。

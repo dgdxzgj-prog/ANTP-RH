@@ -155,3 +155,59 @@ C*-动力系统
 **审计（R11）**：`scripts/Month06DependencyAudit.lean` 对前四个第六月模块 389 个常量的传递闭包（5568 个常量）检查 \(\zeta\) / L 级数（名称、前缀、大小写不敏感子串、Mathlib 模块前缀）、第五月 `partitionFn` / `gibbsState`、`ATNP.Weil`、ATNP 模块白名单（7 个）与桥接隔离（正反对照）。依赖 `bcIso_mul_bcPhase_mul_adjoint` 的仍只有 `BCRep.regular`、`regular_twist_μ`：本周的单项式、KMS、自伴定理都不依赖它。
 
 无条件定理；KMS 定理只以 `1 < β` 为前提；`StoneGeneratorStatement` 只对 `bcUnitaryGroup` 证明，没有未证 `Prop` 作为前提。
+
+## 第 4 周
+
+```
+P25（ScatteringRouteAudit）
+  Fintype.card_fun + card_subtype_compl + card_subtype_eq ─► card_subtype_ne_fun
+  Equiv.funSplitAt + Fintype.prod_eq_mul_prod_subtype_ne + piTensor_one（第五月）─► reindex_piTensor_update
+  det_reindex_self + det_kronecker + card_subtype_ne_fun ─► det_piTensor_update
+  Finset.induction_on + piTensor_mul（第五月）+ det_mul + det_piTensor_update ─► det_piTensor
+  det_piTensor + det_localS + localS_denom_ne_zero（第五月）─► det_localSchemeB
+
+有限维密度矩阵（DensityMatrix，只依赖 Mathlib）
+  Matrix.sum_apply ─► ptrace_apply ─► trace_ptrace, ptrace_kronecker
+  posSemidef_sum + PosSemidef.submatrix ─► posSemidef_ptrace ─► IsDensityMatrix.ptrace
+  PosSemidef.kronecker + trace_kronecker ─► IsDensityMatrix.kronecker
+  posSemidef_vecMulVec_self_star ─► isDensityMatrix_pureState;  pureState_mul_self
+  Equiv.piEquivPiSubtypeProd + Equiv.sum_comp + IsDensityMatrix.ptrace ─► IsDensityMatrix.reducedState
+  trace_eq_sum_eigenvalues + PosSemidef.eigenvalues_nonneg ─► IsDensityMatrix.eigenvalues_le_one
+     + Real.negMulLog_nonneg ─► entropy_nonneg
+  mulVec_eigenvectorBasis + smul_eq_zero ─► eigenvalues_sq_of_idempotent ─► entropy_eq_zero_of_idempotent
+     + pureState_mul_self ─► entropy_pureState
+  roots_charpoly_eq_eigenvalues + charpoly_diagonal + Polynomial.roots_prod + Multiset.map_injective
+     ─► map_eigenvalues_diagonal ─► entropy_diagonal ─► entropy_maxMixed
+
+截断（BostConnesTruncation；第五月 partitionFn / gibbsWeight / gibbsState 与第 2 周 kmsState）
+  tsum_eq_sum ─► tsum_ite_le ─► partitionFn_eq_tsum ─► tsum_truncWeight, tsum_ite_le_bcWeight
+  norm_diag_le（第 2 周）─► summable_truncState ─► truncState（LinearMap.mkContinuous）
+  diag_eq_inner + adjoint_inner_right（同第 2 周路线）─► truncState_star_mul_self_nonneg
+  star_bcU_basis + phase_mul_phase_neg ─► bcEvol_diag ─► truncState_bcEvol
+  tsum_ite_le + Fin.sum_univ_eq_sum_range ─► truncState_eq_sum ─► gibbsState_compress ─► truncState_eq_trace
+  PosSemidef.diagonal + trace_gibbsWeight（第五月）─► isDensityMatrix_gibbsDensity
+     + entropy_diagonal + Real.log_div + Real.log_rpow ─► entropy_gibbsDensity
+  tsum_ite_le_bcWeight + tsum_bcWeight ─► partitionFn_le_bcPartition, tsum_tail_bcWeight
+     ─► abs_truncWeight_sub_bcWeight ─► tsum_abs_truncWeight_sub_bcWeight
+     + tsum_of_norm_bounded ─► norm_truncState_sub_kmsState_apply_le
+     + ContinuousLinearMap.opNorm_le_bound ─► norm_truncState_sub_kmsState_le
+  tsum_pnat_eq_tsum_succ + HasSum.tendsto_sum_nat ─► tendsto_partitionFn_bcPartition（不经 ζ）
+     ─► tendsto_truncError ─► tendsto_truncState_apply
+  bcIsoAdj_basis_of_not_dvd（第 2 周）─► truncState_bcIso_mul_adjoint
+     + adjoint_bcIso_mul_bcIso + truncState_one ─► not_kms_truncState
+
+紧预解式（ArithmeticResolvent，R13）
+  memℓp_gen_iff ─► memℓp_mul_of_bounded;  lp.norm_le_of_tsum_le ─► norm_diag_mul_le ─► diagOp, norm_diagOp_le
+  Complex.abs_im_le_norm / abs_re_le_norm ─► norm_resolventCoeff_le, norm_arithEnergy_mul_resolventCoeff_le
+     ─► bcResolvent_mem_domain ─► bcHam_bcResolvent;  bcResolvent_bcHam（multOp_apply，第 3 周）
+  Module.Finite.of_injective（restrictFin）─► finiteDimensional_finSupp
+     + isCompactOperator_of_locallyCompactSpace_dom + IsCompactOperator.clm_comp ─► isCompactOperator_diagOp_trunc
+  Real.log_le_log ─► norm_resolventCoeff_le_of_lt ─► norm_bcResolvent_sub_trunc_le
+     + Real.tendsto_log_atTop + isCompactOperator_of_tendsto ─► isCompactOperator_bcResolvent
+```
+
+**模块依赖**：`ScatteringRouteAudit` 导入第五月 `LocalScattering`、`PrimeScattering`；`Tensor/DensityMatrix` 只导入 Mathlib（依赖审计第 7 项：闭包中无其他 ATNP 模块的常量）；`BostConnesTruncation` 导入第五月 `ArithmeticHamiltonian`、第 2 周 `BostConnesDynamics`、`DensityMatrix`；`ArithmeticResolvent` 导入第 3 周 `ArithmeticSelfAdjoint` 与 Mathlib `Analysis.Normed.Operator.Compact.Basic`。均不导入 `BostConnesZeta`。
+
+**审计**：`ScatteringRouteAudit`、`ArithmeticResolvent`、`DensityMatrix` 加入无 \(\zeta\) 组（闭包 7224 个常量，ATNP 模块白名单 12 个，新增 `LocalScattering`、`PrimeScattering`）；`BostConnesTruncation` 单独一组：允许第五月 `partitionFn` / `gibbsState`（正对照：闭包中确实出现），其余禁止项不变（闭包 5570 个常量，ATNP 模块 6 个）。`tendsto_partitionFn_riemannZeta`（第五月）不在任何闭包中。
+
+无条件定理；收敛与误差定理以 `1 < β`、`0 < N` 为前提，没有未证 `Prop` 作为前提。

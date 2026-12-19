@@ -47,7 +47,7 @@ S(z)=(1-z^2c)^{-1}\big((1+z^2c)I+2zK\big)=(1-zK)^{-1}(1+zK)\quad(\texttt{cayleyS
 |---|---|---|
 | 定义 | `schemeA` \(S_\infty S_{p_1}\cdots S_{p_k}\)，\(p_1<\dots<p_k\le N\)（`primesUpTo`） | `piTensor` / `schemeB`：\((\bigotimes_pS_p)_{x,y}=\prod_pS_p(x_p,y_p)\)，空间 \((\mathbb C^n)^{\otimes k}\) |
 | 幺正 | `schemeA_mem_unitary`（酉群是子幺半群） | `piTensor_mem_unitary`（由 `piTensor_mul`、`piTensor_one`、`piTensor_conjTranspose`） |
-| 行列式 | \(\det S_N=\det S_\infty\prod_p\det S_p\)（`det_schemeA`） | 两因子：\(\det(A\otimes B)=\det A^{n}\det B^{n}\)（Mathlib `Matrix.det_kronecker`）；任意有限族的公式**未证**（P25） |
+| 行列式 | \(\det S_N=\det S_\infty\prod_p\det S_p\)（`det_schemeA`） | 两因子：\(\det(A\otimes B)=\det A^{n}\det B^{n}\)（Mathlib `Matrix.det_kronecker`）；任意有限族的公式**未证**（P25）。**第六月 W4：已证**（`ATNP/Physics/ScatteringRouteAudit.lean :: det_piTensor`，§7.1） |
 | 顺序 | 只有在因子两两交换时可以重排（`schemeA_perm`）；Cayley 模型中 \(S_3S_2\ne S_2S_3\)（`localSchemeA_three_ne_reverse`），顺序确实有关 | 张量因子作用在不同位置上，顺序只是指标的重新排列（未形式化） |
 | 维数 | 固定 \(n\) | 随 \(N\) 增长；无限张量积缺失（第 4 周障碍报告） |
 
@@ -192,3 +192,45 @@ S_p(\tfrac12+it)=\begin{pmatrix}\frac{2-g}{g}+i\frac{2tL}{g} & i\frac{2t}{g}\\ i
 2. 第 3 周的 Cayley 模型的原始乘积**不收敛**（Lean），任何对角归一化都不绝对收敛（Lean）。
 3. 四条路线中只有 Archimedean 因子被采用，且 \(\Gamma_{\mathbb R}\) 来自输入的 Gaussian 的积分计算。
 4. 第五月的阶段性关键问题（能否不预先写入 \(\xi\) 而由算子理论导出谱行列式）：**对本月的模型，答案是否定的**——Cayley 模型 \(\det\equiv1\) 且无极限；标量模型的行列式就是输入的 Euler 因子，且临界线上绝对收敛失败，正则化需引入 \(\zeta\)。按研发方案的表述，这条路线需要重新设计（第六月的事，本周不启动）。这是对本月模型的结论，不是不可能性定理。
+
+## 7. 第六个月第 4 周：P25 与散射路线复核（P26–P28）
+
+### 7.1 P25 已证
+
+`ATNP/Physics/ScatteringRouteAudit.lean :: ATNP.det_piTensor`：对有限族 \(S:\iota\to M_n(\mathbb C)\)，
+\[
+\det\Big(\bigotimes_{p\in\iota}S_p\Big)=\prod_p(\det S_p)^{\,n^{|\iota|-1}}.
+\]
+路线：单点算子（\(a\) 处为 \(S_a\)，其余为 \(1\)）经 `Equiv.funSplitAt a` 重排为 \(S_a\otimes1\)（`reindex_piTensor_update`），`det_kronecker` 给出 \((\det S_a)^{n^{|\iota|-1}}\)（`det_piTensor_update`）；再对 `Finset` 归纳（`piTensor_mul`）。推论 `det_localSchemeB`：第五月 Cayley 通道的方案 B 在临界线上对一切 \(N,t\) 有 \(\det=1\)。§2 表中「任意有限族的公式未证（P25）」一格由此更新为已证。
+
+### 7.2 现有局部通道复核
+
+| 通道 | 定义（Lean） | 算子性质 | 行列式 / 算术信息 | 是否合格 |
+|---|---|---|---|---|
+| Cayley 通道 | `LocalScattering.lean :: localS p s`，只用 \(\log p\) | \(2\times2\)，有限维，处处有界；临界线上酉（第五月） | \(\det\equiv1\)（`det_localS`）；方案 B 也 \(\equiv1\)（`det_localSchemeB`，本周）；**无算术信息** | 否：P26 的「携带算术信息」不满足 |
+| 标量 Euler 通道 | `LocalScattering.lean :: eulerRatio p s` | \(1\times1\)，临界线上模 1 | 行列式就是**输入的** Euler 比 \(\zeta_p(s)/\zeta_p(1-s)\) | 否：循环（局部因子预先写入；第六月禁止清单「无循环局部散射因子」） |
+| Archimedean 通道 | `ArchimedeanChannel.lean :: archS s` | 标量，临界线上模 1（`norm_archS_criticalLine`） | \(\Gamma_{\mathbb R}(1-s)/\Gamma_{\mathbb R}(s)\) 是 Gaussian 输入的积分结果（`archS_eq_Gammaℝ_div`） | 只是一个位，不是素数族；不回答 P26 |
+
+所有通道都是有限维、有界的；没有出现无界算子或定义域问题。定义域问题只会在组合的极限（无限乘积 / 无限张量积）中出现。
+
+### 7.3 局部与全局组合条件
+
+| 组合 | 已有的充分条件 | Cayley 通道是否满足 |
+|---|---|---|
+| 方案 A（同一空间上的有序乘积） | `GlobalScattering.lean :: tendsto_orderedProd_unitary`：各因子酉且 \(\sum_k\lVert a_k-1\rVert<\infty\) ⇒ 乘积收敛到酉矩阵，行列式随之收敛 | 否：\(S_p\to-I\)（`tendsto_localS_criticalLine`），原始乘积不收敛（`not_tendsto_localSchemeA`）；任何对角酉归一化都不绝对可和（`not_summable_norm_diagonal_mul_localS_sub_one`）。条件收敛未判定（P27） |
+| 方案 B（张量积） | 有限：P25（本周）。无限：von Neumann 构造的充分条件 \(\sum_p\lvert1-\langle\xi_p,U_p\xi_p\rangle\rvert<\infty\)（文献，待核对） | 有限层 \(\det\equiv1\)；无限层：§6.4 手算对任意参考向量不满足（P28）。Mathlib / TauCeti 均无无限张量积 |
+
+### 7.4 合格候选的条件与失败条件
+
+合格的局部通道族 \(\{S_p\}\) 必须**同时**满足：
+
+1. 定义中不出现 \(\zeta_p\)、Euler 因子、\(\xi\)、\(\Gamma\) 因子（可以用 \(p\)、\(\log p\) 等算术输入）；
+2. 行列式（或其他谱不变量）随 \(s\) 的变化携带素数信息，不恒为常数；
+3. 在临界线上至少有一种组合（方案 A 的可和性，或方案 B 的 von Neumann 条件）成立，或者有不依赖目标函数的正则化；
+4. 归一化 / 正则化不由 \(\xi\) 反向设计（P27 的规定）。
+
+失败模式（已证或已手算）：Cayley 模型满足 1、不满足 2、不满足 3；标量 Euler 模型满足 2、违反 1；Archimedean 通道不是素数族。
+
+### 7.5 结论
+
+**目前没有合格候选，散射路线暂停。** P26、P27、P28 保持开放并登记在 `Research/OpenProblems.md`；P25 关闭。重新启动的前提是出现同时满足 7.4 条件 1–3 的候选通道（含 Lean 定义与有界性 / 酉性证明），而不是对现有模型再加归一化。第五月的阶段性关键问题对现有模型的回答仍是否定的（§6.5 第 4 条）。
