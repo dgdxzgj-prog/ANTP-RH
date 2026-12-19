@@ -8,11 +8,15 @@ echo "commit: $(git rev-parse HEAD 2>/dev/null || echo unknown)"
 M=ATNP/Tensor/ArithmeticTensorModel.lean
 D=ATNP/Tensor/ArithmeticDivisibility.lean
 S=ATNP/Tensor/SharedIndexNetwork.lean
+G=ATNP/Tensor/InformationGain.lean
+L=ATNP/Tensor/InformationLowerBound.lean
 
 echo "== root imports"
 grep -n "^import ATNP.Tensor.ArithmeticTensorModel$" ATNP.lean
 grep -n "^import ATNP.Tensor.ArithmeticDivisibility$" ATNP.lean
 grep -n "^import ATNP.Tensor.SharedIndexNetwork$" ATNP.lean
+grep -n "^import ATNP.Tensor.InformationGain$" ATNP.lean
+grep -n "^import ATNP.Tensor.InformationLowerBound$" ATNP.lean
 
 echo "== frozen modules (Month 04, Month 05, Month 06 incl. Week 04: 23 files) match the manifest"
 test "$(wc -l < scripts/Month07Frozen.sha256)" -eq 23
@@ -20,6 +24,10 @@ sha256sum -c scripts/Month07Frozen.sha256
 
 echo "== Week 01 module unchanged (scripts/Month07Week01.sha256)"
 sha256sum -c scripts/Month07Week01.sha256
+
+echo "== Week 02 modules unchanged since the Week 03 wording fix (scripts/Month07Week02.sha256)"
+test "$(wc -l < scripts/Month07Week02.sha256)" -eq 2
+sha256sum -c scripts/Month07Week02.sha256
 
 echo "== key declarations"
 grep -n "^def prodVec " "$M"
@@ -134,6 +142,47 @@ grep -n "^theorem factor_gcd_unique " "$S"
 grep -n "^theorem gcd_four_six " "$S"
 grep -n "^theorem gcd_four_nine " "$S"
 grep -n "^theorem quotMap_one_apply " "$S"
+grep -n "^theorem sum_negMulLog_le_of_gibbs " "$G"
+grep -n "^theorem sum_negMulLog_le_doublyStochastic " "$G"
+grep -n "^theorem IsDensityMatrix.sum_eigenvalues " "$G"
+grep -n "^theorem sum_normSq_row " "$G"
+grep -n "^theorem sum_normSq_col " "$G"
+grep -n "^theorem diag_conj_hermitian " "$G"
+grep -n "^theorem entropy_le_sum_negMulLog_diag " "$G"
+grep -n "^theorem conj_apply' " "$G"
+grep -n "^theorem ptrace_conj_kronecker " "$G"
+grep -n "^abbrev siteSplit " "$G"
+grep -n "^theorem siteSplit_symm_self " "$G"
+grep -n "^theorem siteSplit_symm_ne " "$G"
+grep -n "^def siteMarg " "$G"
+grep -n "^theorem siteMarg_apply " "$G"
+grep -n "^theorem IsDensityMatrix.siteMarg " "$G"
+grep -n "^def prodUnitary " "$G"
+grep -n "^theorem prodUnitary_mem " "$G"
+grep -n "^theorem reindex_prodUnitary " "$G"
+grep -n "^theorem siteMarg_conj_prodUnitary " "$G"
+grep -n "^theorem star_eigenvectorUnitary_conj " "$G"
+grep -n "^theorem re_diag_conj " "$G"
+grep -n "^theorem sum_re_diag_conj " "$G"
+grep -n "^noncomputable def multiInfo " "$G"
+grep -n "^theorem multiInfo_nonneg " "$G"
+grep -n "^theorem entropy_congr " "$G"
+grep -n "^theorem siteMarg_pureState_prodVec " "$G"
+grep -n "^theorem multiInfo_pureState_prodVec " "$G"
+grep -n "^noncomputable def gainRate " "$G"
+grep -n "^theorem ghzVec_split " "$G"
+grep -n "^theorem siteMarg_pureState_ghzVec " "$G"
+grep -n "^theorem entropy_siteMarg_ghzVec " "$G"
+grep -n "^theorem multiInfo_ghzVec " "$G"
+grep -n "^theorem gainRate_ghzVec " "$G"
+grep -n "^theorem gainRate_ghzVec_primeMod " "$G"
+grep -n "^theorem entropy_le_log_card " "$L"
+grep -n "^theorem multiInfo_le_sum_log_card " "$L"
+grep -n "^theorem gainRate_le_log " "$L"
+grep -n "^theorem gainRate_le_log_max " "$L"
+grep -n "^theorem not_sqrt_log_lower_bound " "$L"
+grep -n "^theorem not_sqrt_log_lower_bound_gainRate " "$L"
+grep -n "^theorem frobenius_comp_eq " "$L"
 
 echo "== ArithmeticTensorModel imports DensityMatrix and Mathlib only"
 imports="$(grep -nE "^(public )?import " "$M")"
@@ -148,13 +197,25 @@ grep -nE "^public import ATNP\.Tensor\.ArithmeticTensorModel$" "$D"
 test "$(grep -cE "^(public )?import " "$S")" -eq 1
 grep -nE "^public import ATNP\.Tensor\.ArithmeticDivisibility$" "$S"
 
-echo "== no zeta / L-series / zeros / spectrum / Weil / Bost–Connes / external code in $M $D $S"
-if grep -nE "riemannZeta|completedRiemannZeta|LSeries|ZetaFunction|riemannZetaZeros|nontrivialZero|ZeroSum|spectrum ℂ|spectrum\.[A-Za-z_]|ATNP\.Weil|ATNP\.Physics|BostConnes|gibbsState|partitionFn|OAI|[Oo]pen[Aa][Ii]" "$M" "$D" "$S"; then
+echo "== InformationGain imports ArithmeticTensorModel only; InformationLowerBound imports InformationGain and Mathlib.FieldTheory.Finite.Basic only"
+test "$(grep -cE "^(public )?import " "$G")" -eq 1
+grep -nE "^public import ATNP\.Tensor\.ArithmeticTensorModel$" "$G"
+test "$(grep -cE "^(public )?import " "$L")" -eq 2
+grep -nE "^public import ATNP\.Tensor\.InformationGain$" "$L"
+grep -nE "^public import Mathlib\.FieldTheory\.Finite\.Basic$" "$L"
+
+echo "== ΔI uses entropies and partial traces only: no quotient map, no conjugation reduction, no relative entropy in $G $L"
+if grep -nE "quotMap|quotMatrix|conjReduce|onesContract|vecContract|relEntropy|relativeEntropy|klDiv|Matrix\.log|CFC\.log" "$G" "$L"; then
+  echo "FAIL: forbidden construction in the information-gain modules"; exit 1
+fi
+
+echo "== no zeta / L-series / zeros / spectrum / Weil / Bost–Connes / external code in $M $D $S $G $L"
+if grep -nE "riemannZeta|completedRiemannZeta|LSeries|ZetaFunction|riemannZetaZeros|nontrivialZero|ZeroSum|spectrum ℂ|spectrum\.[A-Za-z_]|ATNP\.Weil|ATNP\.Physics|BostConnes|gibbsState|partitionFn|OAI|[Oo]pen[Aa][Ii]" "$M" "$D" "$S" "$G" "$L"; then
   echo "FAIL: forbidden reference"; exit 1
 fi
 
-echo "== no structure / class declared in $M $D $S (no target property assumed as a field)"
-if grep -nE "^(structure|class) " "$M" "$D" "$S"; then
+echo "== no structure / class declared in $M $D $S $G $L (no target property assumed as a field)"
+if grep -nE "^(structure|class) " "$M" "$D" "$S" "$G" "$L"; then
   echo "FAIL: structure or class"; exit 1
 fi
 
@@ -163,7 +224,7 @@ grep -n "Everything is finite-dimensional" "$M"
 grep -n "No infinite tensor product, no limit" "$M"
 grep -n "no Euler factors" "$M"
 grep -n "is new this week" "$M"
-for f in "$D" "$S"; do
+for f in "$D" "$S" "$G" "$L"; do
   grep -n "Everything is finite-dimensional" "$f"
   grep -n "No infinite tensor product, no limit" "$f"
   grep -n "no Euler factors" "$f"
@@ -172,6 +233,14 @@ done
 grep -n "It is \*\*not\*\* a partial trace" "$D"
 grep -n "Counterexample (kept)" "$D"
 grep -n "Obstruction (kept)" "$D"
+grep -n "no relative entropy" "$G"
+grep -n "not quantum" "$G"
+grep -n "Obstruction (kept)" "$L"
+grep -n "No qualified" "$L"
+grep -n "amplification channel is constructed" "$L"
+grep -n "matrices" "$D"
+grep -n "diagonal in the second factor" "$D"
+if grep -n "States diagonal" "$D"; then echo "FAIL: old wording"; exit 1; fi
 
 echo "== no sorry / axiom in ATNP sources"
 if grep -rnE "\bsorry\b|^axiom " ATNP ATNP.lean; then
@@ -188,6 +257,10 @@ lake env lean "$D"
 echo "$D OK"
 lake env lean "$S"
 echo "$S OK"
+lake env lean "$G"
+echo "$G OK"
+lake env lean "$L"
+echo "$L OK"
 
 echo "== Mathlib survey names (#check / #synth)"
 lake env lean scripts/Month07MathlibSurvey.lean > /dev/null
@@ -210,7 +283,7 @@ echo "axioms OK ($n_std within the standard three, $n_none with none; $n_expecte
 echo "== all constants of the Month 07 modules (collectAxioms)"
 all="$(lake env lean scripts/Month07AxiomsAll.lean)"
 echo "$all"
-for m in ArithmeticTensorModel ArithmeticDivisibility SharedIndexNetwork; do
+for m in ArithmeticTensorModel ArithmeticDivisibility SharedIndexNetwork InformationGain InformationLowerBound; do
   grep -q "module ATNP.Tensor.$m: [1-9][0-9]* constants" <<<"$all" || { echo "FAIL: no constants scanned ($m)"; exit 1; }
 done
 grep -q "with non-standard axioms: 0$" <<<"$all" || { echo "FAIL: non-standard axioms in Month 07 constants"; exit 1; }
@@ -222,4 +295,6 @@ echo "$dep"
 grep -q "forbidden in closure: 0$" <<<"$dep" || { echo "FAIL: dependency audit"; exit 1; }
 grep -q "ATNP modules outside the whitelist: 0$" <<<"$dep" || { echo "FAIL: module whitelist"; exit 1; }
 grep -q "in the closure: true$" <<<"$dep" || { echo "FAIL: positive controls"; exit 1; }
+grep -q "Week 03 closure: quotient-layer constants: 0$" <<<"$dep" || { echo "FAIL: Week 03 uses the quotient layer"; exit 1; }
+grep -q "Week 03 positive controls .* in the closure: true$" <<<"$dep" || { echo "FAIL: Week 03 controls"; exit 1; }
 echo "dependency audit OK"

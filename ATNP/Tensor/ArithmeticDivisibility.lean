@@ -25,8 +25,9 @@ Month 06 partial trace `ptrace`. Both are fixed-vector reductions
 `Tr_c ρ = ∑_z (id ⊗ ⟨z|) ρ (id ⊗ |z⟩)` sums over the standard basis
 (`ptrace_eq_sum_vecContract`). Hence
 `R ρ R† = Tr_c ρ + (sum of the entries off the diagonal of the ℤ/c factor)`
-(`conjReduce_apply_eq_ptrace_add`, `conjReduce_eq_ptrace_iff`), with equality for states diagonal
-in the `ℤ/c` factor (`conjReduce_eq_ptrace_of_diag`). On a product state:
+(`conjReduce_apply_eq_ptrace_add`, `conjReduce_eq_ptrace_iff`), with equality for matrices
+diagonal in the second factor (`conjReduce_eq_ptrace_of_diag`; no density-matrix
+hypothesis). On a product state:
 `R |φ⊗χ⟩⟨φ⊗χ| R† = |∑ χ|² |φ⟩⟨φ|` but `Tr_c = ⟨χ|χ⟩ |φ⟩⟨φ|`
 (`conjReduce_pureState_tensorVec`, `ptrace_pureState_tensorVec`).
 
@@ -300,7 +301,8 @@ theorem conjReduce_eq_ptrace_iff (ρ : Matrix (ZMod a × ZMod c) (ZMod a × ZMod
     ext y y'
     rw [conjReduce_apply_eq_ptrace_add, h0, add_zero]
 
-/-- **States diagonal in the `ℤ/c` factor**: conjugation reduction = partial trace. -/
+/-- **Matrices diagonal in the second factor** (`ρ_{(y,z),(y',z')} = 0` for `z ≠ z'`; any matrix,
+not necessarily a density matrix): conjugation reduction = partial trace. -/
 theorem conjReduce_eq_ptrace_of_diag (ρ : Matrix (ZMod a × ZMod c) (ZMod a × ZMod c) ℂ)
     (hρ : ∀ y y' z z', z ≠ z' → ρ (y, z) (y', z') = 0) : conjReduce ρ = ptrace ρ := by
   rw [conjReduce_eq_ptrace_iff]

@@ -1,0 +1,21 @@
+1. random mixed states: 0 <= DeltaI <= sum log d_o, e <= max log d_o
+  dims (2, 3, 2): min DeltaI = 0.438182, min (bound - DeltaI) = 0.264711
+  dims (2, 3, 5): min DeltaI = 0.463093, min (bound - DeltaI) = 0.448265
+2. Schur: S(rho) <= H(diag(U^dag rho U))
+  min (H(diag) - S) over 10 samples = 0.686009 (>= 0)
+3. product state and GHZ on prime sites
+  product state on (2, 3, 5): DeltaI = 1.48e-14
+  n =  3, m = n# =      6, |O| = 2: DeltaI = 1.386294 = |O| log 2 = 1.386294, e = 0.693147
+  n =  5, m = n# =     30, |O| = 3: DeltaI = 2.079442 = |O| log 2 = 2.079442, e = 0.693147
+  n =  7, m = n# =    210, |O| = 4: DeltaI = 2.772589 = |O| log 2 = 2.772589, e = 0.693147
+  n = 11, m = n# =   2310, |O| = 5: DeltaI = 3.465736 = |O| log 2 = 3.465736, e = 0.693147
+4. maximally entangled pair: DeltaI = 2 log d (bound attained; numeric only)
+  d = 2: DeltaI = 1.386294, 2 log d = 1.386294
+  d = 3: DeltaI = 2.197225, 2 log d = 2.197225
+  d = 4: DeltaI = 2.772589, 2 log d = 2.772589
+5. obstruction: e <= log D, but c sqrt(log m) is unbounded
+  m ~ 10^1: c sqrt(log m) = 0.167 vs log D = 1.609
+  m ~ 10^10: c sqrt(log m) = 0.485 vs log D = 1.609
+  m ~ 10^100: c sqrt(log m) = 1.519 vs log D = 1.609
+  m ~ 10^1000: c sqrt(log m) = 4.799 vs log D = 1.609
+  first exceedance below m* = exp((log D / c + 1)^2) = 10^126.9

@@ -119,3 +119,48 @@ import ATNP
 #print axioms ATNP.gcd_four_six
 #print axioms ATNP.gcd_four_nine
 #print axioms ATNP.quotMap_one_apply
+
+-- Week 03 (InformationGain)
+#print axioms ATNP.sum_negMulLog_le_of_gibbs
+#print axioms ATNP.sum_negMulLog_le_doublyStochastic
+#print axioms ATNP.IsDensityMatrix.sum_eigenvalues
+#print axioms ATNP.sum_normSq_row
+#print axioms ATNP.sum_normSq_col
+#print axioms ATNP.diag_conj_hermitian
+#print axioms ATNP.entropy_le_sum_negMulLog_diag
+#print axioms ATNP.conj_apply'
+#print axioms ATNP.ptrace_conj_kronecker
+#print axioms ATNP.siteSplit
+#print axioms ATNP.siteSplit_symm_self
+#print axioms ATNP.siteSplit_symm_ne
+#print axioms ATNP.siteMarg
+#print axioms ATNP.siteMarg_apply
+#print axioms ATNP.IsDensityMatrix.siteMarg
+#print axioms ATNP.prodUnitary
+#print axioms ATNP.prodUnitary_mem
+#print axioms ATNP.reindex_prodUnitary
+#print axioms ATNP.siteMarg_conj_prodUnitary
+#print axioms ATNP.star_eigenvectorUnitary_conj
+#print axioms ATNP.re_diag_conj
+#print axioms ATNP.sum_re_diag_conj
+#print axioms ATNP.multiInfo
+#print axioms ATNP.multiInfo_nonneg
+#print axioms ATNP.entropy_congr
+#print axioms ATNP.siteMarg_pureState_prodVec
+#print axioms ATNP.multiInfo_pureState_prodVec
+#print axioms ATNP.gainRate
+#print axioms ATNP.ghzVec_split
+#print axioms ATNP.siteMarg_pureState_ghzVec
+#print axioms ATNP.entropy_siteMarg_ghzVec
+#print axioms ATNP.multiInfo_ghzVec
+#print axioms ATNP.gainRate_ghzVec
+#print axioms ATNP.gainRate_ghzVec_primeMod
+
+-- Week 03 (InformationLowerBound)
+#print axioms ATNP.entropy_le_log_card
+#print axioms ATNP.multiInfo_le_sum_log_card
+#print axioms ATNP.gainRate_le_log
+#print axioms ATNP.gainRate_le_log_max
+#print axioms ATNP.not_sqrt_log_lower_bound
+#print axioms ATNP.not_sqrt_log_lower_bound_gainRate
+#print axioms ATNP.frobenius_comp_eq

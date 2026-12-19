@@ -1,7 +1,8 @@
 import ATNP
 
 /-! Month-07 audit: collect the axioms of **every** constant declared in the Month-07 modules
-(Week 01: `ArithmeticTensorModel`; Week 02: `ArithmeticDivisibility`, `SharedIndexNetwork`),
+(Week 01: `ArithmeticTensorModel`; Week 02: `ArithmeticDivisibility`, `SharedIndexNetwork`;
+Week 03: `InformationGain`, `InformationLowerBound`),
 not only the declarations listed in `Month07Axioms.lean`.
 Fails (non-zero exit) if a module is not loaded in the environment, if a loaded module contributes
 no constants, or if any constant depends on an axiom other than the standard three.
@@ -13,7 +14,8 @@ open Lean Elab Command
   let env ← getEnv
   let mods : Array Name :=
     #[`ATNP.Tensor.ArithmeticTensorModel, `ATNP.Tensor.ArithmeticDivisibility,
-      `ATNP.Tensor.SharedIndexNetwork]
+      `ATNP.Tensor.SharedIndexNetwork, `ATNP.Tensor.InformationGain,
+      `ATNP.Tensor.InformationLowerBound]
   let std : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   for m in mods do
     unless env.header.moduleNames.contains m do

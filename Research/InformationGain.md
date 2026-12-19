@@ -39,6 +39,6 @@
 ## 4. 本周得到的、与信息增益直接相关的事实（Week 02）
 
 1. **约化态只能用部分迹。** 算术上自然的商映射 \(r_{a\leftarrow b}\) 在算子层给出 \(R\rho R^\dagger\)，它不保迹（`exists_conjReduce_trace_zero`），不是量子通道；所以 Week 03 的 \(S(\rho_o)\)、\(S(\rho_O)\) 一律用部分迹（`ptrace` / `reducedStateDep`），**不**用商映射共轭。
-2. **商映射 = 后选择的一项。** \(R\) 只保留 \(\mathbb Z/c\) 因子上沿 \(\mathbf 1\) 的分量；对在 \(\mathbb Z/c\) 因子上对角的（经典）态，二者相等（`conjReduce_eq_ptrace_of_diag`）。整除结构因此只对「经典」关联与部分迹一致，对相干叠加不一致。
+2. **商映射 = 后选择的一项。** \(R\) 只保留 \(\mathbb Z/c\) 因子上沿 \(\mathbf 1\) 的分量；对在第二因子 \(\mathbb Z/c\) 上对角的矩阵（不要求是密度矩阵；含「经典」态），二者相等（`conjReduce_eq_ptrace_of_diag`）。整除结构因此只对「经典」关联与部分迹一致，对相干叠加不一致。
 3. **共享指标由 \(\gcd\) 决定。** 两个位点 \(\mathbb Z/a\)、\(\mathbb Z/b\) 的公共商是 \(\mathbb Z/\gcd(a,b)\)，且是唯一的泛分解（`quotMap_factor_gcd`、`factor_gcd_unique`）。主模型中不同素数位点的 \(\gcd=1\)，共享指标平凡；这与 Week 01 第 3 条（GHZ 熵 \(\log2\) 与位点数无关）一起，只作为 Week 03 维数障碍讨论的背景，不作推论。
 

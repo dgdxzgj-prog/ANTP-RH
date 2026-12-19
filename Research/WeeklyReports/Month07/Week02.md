@@ -48,7 +48,7 @@
 2. **部分迹 = 基上固定向量收缩之和。** \(\operatorname{Tr}_c\rho=\sum_z V_{e_z}\rho V_{e_z}^\dagger\)（`ptrace_eq_sum_vecContract`）。
 3. **精确差异。**
    \[(R\rho R^\dagger)_{yy'}=(\operatorname{Tr}_c\rho)_{yy'}+\sum_{z\ne z'}\rho_{(y,z),(y',z')}\quad(\texttt{conjReduce\_apply\_eq\_ptrace\_add}),\]
-   故 \(R\rho R^\dagger=\operatorname{Tr}_c\rho\iff\) 对所有 \(y,y'\)，\(\sum_{z\ne z'}\rho_{(y,z),(y',z')}=0\)（`conjReduce_eq_ptrace_iff`）。充分条件：\(\rho\) 在 \(\mathbb Z/c\) 因子上对角（`conjReduce_eq_ptrace_of_diag`）。
+   故 \(R\rho R^\dagger=\operatorname{Tr}_c\rho\iff\) 对所有 \(y,y'\)，\(\sum_{z\ne z'}\rho_{(y,z),(y',z')}=0\)（`conjReduce_eq_ptrace_iff`）。充分条件：矩阵 \(\rho\) 在第二因子 \(\mathbb Z/c\) 上对角（`conjReduce_eq_ptrace_of_diag`；对任意矩阵成立，不要求密度矩阵。第 3 周按审核意见四.1 修订措辞）。
 4. **乘积纯态。** \(R\,|\varphi\otimes\chi\rangle\langle\varphi\otimes\chi|\,R^\dagger=\lvert\textstyle\sum_z\chi_z\rvert^2\,|\varphi\rangle\langle\varphi|\)（`conjReduce_pureState_tensorVec`），而 \(\operatorname{Tr}_c=\langle\chi|\chi\rangle\,|\varphi\rangle\langle\varphi|\)（`ptrace_pureState_tensorVec`）。
 5. **反例（保留）。** \(c=2\)，\(\chi=(|0\rangle-|1\rangle)/\sqrt2\)（`minusVec`）：\(\sum\chi=0\)、\(\langle\chi|\chi\rangle=1\)，所以 \(R\rho R^\dagger=0\)、\(\operatorname{Tr}_2\rho=|\varphi\rangle\langle\varphi|\)（`conjReduce_pureState_minusVec`、`ptrace_pureState_minusVec`）。取 \(\varphi=e_0\)：存在密度矩阵 \(\rho\) 使 \(\operatorname{Tr}(R\rho R^\dagger)=0\)、\(\operatorname{Tr}(\operatorname{Tr}_2\rho)=1\)、二者不等（`exists_conjReduce_trace_zero`）。反方向：\(\chi=(|0\rangle+|1\rangle)/\sqrt2\) 时迹为 2（数值，`output.txt`）。故共轭约化**既不保迹、也不是迹的压缩**，不是量子通道。
 

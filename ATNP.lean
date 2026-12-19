@@ -33,6 +33,8 @@ import ATNP.Physics.ArithmeticResolvent
 import ATNP.Tensor.ArithmeticTensorModel
 import ATNP.Tensor.ArithmeticDivisibility
 import ATNP.Tensor.SharedIndexNetwork
+import ATNP.Tensor.InformationGain
+import ATNP.Tensor.InformationLowerBound
 import ATNP.Weil.TestFunctions
 import ATNP.Weil.MellinTransform
 import ATNP.Weil.QuadraticForm
@@ -103,4 +105,11 @@ fixed-vector contraction `id ⊗ ⟨1|`), their exact comparison with the partia
 level (equal only when the off-diagonal sums in the traced factor vanish; a `c = 2` counterexample
 with trace `0`), the obstruction `ℤ/p² ≇ ℤ/p × ℤ/p`, and the divisibility graph `G_N` with the
 instance `N = 12` and `gcd` shared indices. The quotient map is not a partial trace.
+
+The Month 07 Week 03 imports `InformationGain` and `InformationLowerBound` are finite-dimensional:
+the multi-information `ΔI = ∑_o S(ρ_o) − S(ρ)` of a density matrix on `⨂_o ℂ^{d_o}` (entropies
+only, single-site partial traces; no relative entropy, no quotient map), `ΔI ≥ 0`,
+`ΔI ≤ ∑_o log d_o`, the gain rate `e = ΔI / |O| ≤ max_o log d_o`, hence no lower bound
+`e ≥ c √(log m)` for uniformly bounded local dimension; `ΔI = 0` for product states and
+`ΔI = |O| log 2` for GHZ. No `ζ`, no Euler factors, no infinite tensor product.
 -/

@@ -3,7 +3,8 @@ import ATNP
 /-! Month-07 dependency audit. Run: `lake env lean scripts/Month07DependencyAudit.lean`.
 
 1. **Dependency closure.** For every constant declared in the Month-07 modules, the transitive
-   closure of constants occurring in its type and value must contain no `ζ` / L-series constant
+   closure of constants occurring in its type and value (including theorem proofs, read from
+   `.thmInfo`: `ConstantInfo.value?` omits them; added in Week 03) must contain no `ζ` / L-series constant
    (exact names, the `LSeries` / `riemannZeta` prefixes, and any constant whose name contains
    `zeta` or `lseries` case-insensitively), no constant from a Mathlib `NumberTheory.LSeries` /
    `ZetaAsymp` / `ZetaValues` / `EulerProduct` module, no Month-05 finite partition function or
@@ -13,6 +14,10 @@ import ATNP
 3. **Positive control.** The closure contains `ZMod.prodEquivPi` and `ZMod.chineseRemainder`
    (the CRT is really used) and
    `ATNP.ptrace` / `ATNP.entropy` (the Month-06 density-matrix layer is really used).
+4. **Week 03 separation.** The closure of the Week 03 constants alone (`InformationGain`,
+   `InformationLowerBound`) contains no Week 02 quotient-layer constant (`quotMap`, `quotMatrix`,
+   `conjReduce`, `onesContract`, `vecContract`), and it contains `ATNP.ptrace`, `ATNP.entropy`,
+   `ATNP.multiInfo` and `Real.concaveOn_negMulLog` (controls).
 
 Fails (non-zero exit) on any violation. -/
 
@@ -22,7 +27,8 @@ open Lean Elab Command
   let env ← getEnv
   let mods : Array Name :=
     #[`ATNP.Tensor.ArithmeticTensorModel, `ATNP.Tensor.ArithmeticDivisibility,
-      `ATNP.Tensor.SharedIndexNetwork]
+      `ATNP.Tensor.SharedIndexNetwork, `ATNP.Tensor.InformationGain,
+      `ATNP.Tensor.InformationLowerBound]
   for m in mods do
     unless env.header.moduleNames.contains m do
       throwError "module not loaded: {m}"
@@ -54,7 +60,10 @@ open Lean Elab Command
       if seen.contains c then continue
       seen := seen.insert c
       if let some ci := env.find? c then
-        let deps := ci.type.getUsedConstants ++ (ci.value?.map (·.getUsedConstants)).getD #[]
+        let body : Array Name := match ci with
+          | .thmInfo v => v.value.getUsedConstants
+          | _ => (ci.value?.map (·.getUsedConstants)).getD #[]
+        let deps := ci.type.getUsedConstants ++ body
         for d in deps do
           unless seen.contains d do stack := stack.push d
     return seen
@@ -85,3 +94,22 @@ open Lean Elab Command
   logInfo m!"positive controls {controls} in the closure: {used}"
   unless used do
     throwError "positive controls missing from the closure"
+  let w3 : Array Name := #[`ATNP.Tensor.InformationGain, `ATNP.Tensor.InformationLowerBound]
+  let roots3 : Array Name := env.constants.toList.toArray.filterMap fun (c, _) =>
+    match modOf c with
+    | some m => if w3.contains m then some c else none
+    | none => none
+  let seen3 := closure roots3
+  let quotLayer : Array Name :=
+    #[`ATNP.quotMap, `ATNP.quotMatrix, `ATNP.conjReduce, `ATNP.onesContract, `ATNP.vecContract]
+  let hits := quotLayer.filter seen3.contains
+  logInfo m!"Week 03 constants: {roots3.size}; Week 03 closure: quotient-layer constants: \
+    {hits.size}"
+  unless hits.isEmpty do
+    throwError "Week 03 depends on the quotient layer: {hits}"
+  let controls3 : Array Name :=
+    #[`ATNP.ptrace, `ATNP.entropy, `ATNP.multiInfo, `Real.concaveOn_negMulLog]
+  let used3 := controls3.all seen3.contains
+  logInfo m!"Week 03 positive controls {controls3} in the closure: {used3}"
+  unless used3 do
+    throwError "Week 03 positive controls missing from the closure"
