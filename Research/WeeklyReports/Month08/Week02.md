@@ -106,8 +106,8 @@
 | 29 个冻结模块不变 | `sha256sum -c scripts/Month07Final.sha256` 通过 |
 | 全部新声明只依赖标准三公理 | 71 / 71 个声明；模块 90 个常量 |
 | 依赖闭包无 ζ、L 级数、`ATNP.Weil`、`BostConnes*`、`ATNP.Physics`、第七个月熵层 | 三层均为 0 |
-| verify 脚本在独立 worktree 上首行为 `commit: <sha>` | 见 `Week02-verify.log` |
-| CI 新步骤成功 | 提交后补记（§10） |
+| verify 脚本在独立 worktree 上首行为 `commit: <sha>` | 完成：`Week02-verify.log` 首行 `commit: 0bc1396…`，exit 0 |
+| CI 新步骤成功 | [run 50495067678](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50495067678) success（§10） |
 | 历史验证脚本（第三至七个月）仍通过 | 本地全部 exit 0 |
 
 ## 8. 没有做的内容
@@ -127,7 +127,9 @@
 
 ## 10. 提交与 CI
 
-提交后补记。
+- 代码提交 `0bc1396`；CI [run 50495067678](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50495067678) success（`headSha` 一致，第三至八个月六个验证步骤均 success，含新步骤「Month 08」）。
+- 独立 worktree（检出 `0bc1396`，重建 ATNP）运行 `scripts/verify_month08.sh`，exit 0；日志 [`Week02-verify.log`](Week02-verify.log)，首行 `commit: 0bc1396814abc314c24f505db70e15117e954128`。
+- 本节补记为只改文档的后续提交。
 
 ## 11. 自评
 
