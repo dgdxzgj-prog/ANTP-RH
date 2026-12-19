@@ -26,6 +26,10 @@ import ATNP.Physics.BostConnesDynamics
 import ATNP.Physics.ArithmeticSelfAdjoint
 import ATNP.Physics.BostConnesKMS
 import ATNP.Physics.BostConnesZeta
+import ATNP.Physics.ScatteringRouteAudit
+import ATNP.Tensor.DensityMatrix
+import ATNP.Physics.BostConnesTruncation
+import ATNP.Physics.ArithmeticResolvent
 import ATNP.Weil.TestFunctions
 import ATNP.Weil.MellinTransform
 import ATNP.Weil.QuadraticForm
@@ -74,4 +78,14 @@ monomial description of `bcAlg`, entire analytic extensions of its elements, the
 closure of `bcAlg` with the restricted state (no uniqueness, classification or phase transition;
 not the universal C*-algebra). `BostConnesZeta` alone imports `riemannZeta` and proves
 `Z(β) = ζ(β)` for real `β > 1` after the fact; no other Month 06 module depends on it.
+
+The Month 06 Week 04 imports: `ScatteringRouteAudit` proves the Scheme B determinant formula
+(P25) and `det = 1` for the Cayley model (no arithmetic information; P26–P28 stay open).
+`DensityMatrix` is finite-dimensional: density matrices, partial trace, reduced states, von
+Neumann entropy with `S ≥ 0`, `S(pure) = 0`, `S(I/d) = log d` (no subadditivity, no infinite
+tensor product). `BostConnesTruncation` relates the Month 05 finite Gibbs state to the truncated
+states `ω_N` of `B(ℓ²(ℕ+))`, bounds `‖ω_N - ω_β‖ ≤ 2 (1 - Z_N/Z)` and proves `ω_N(a) → ω_β(a)`
+for `β > 1`; the `ω_N` are not KMS, and the finite entropy `S(ρ_N)` is not an entropy of `ω_β`.
+`ArithmeticResolvent` proves that `(H - i)^{-1}` is compact; it computes no spectrum and says
+nothing about `ζ`.
 -/

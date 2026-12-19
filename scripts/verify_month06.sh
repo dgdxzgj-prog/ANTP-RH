@@ -11,6 +11,13 @@ grep -n "^import ATNP.Physics.BostConnesDynamics$" ATNP.lean
 grep -n "^import ATNP.Physics.ArithmeticSelfAdjoint$" ATNP.lean
 grep -n "^import ATNP.Physics.BostConnesKMS$" ATNP.lean
 grep -n "^import ATNP.Physics.BostConnesZeta$" ATNP.lean
+grep -n "^import ATNP.Physics.ScatteringRouteAudit$" ATNP.lean
+grep -n "^import ATNP.Tensor.DensityMatrix$" ATNP.lean
+grep -n "^import ATNP.Physics.BostConnesTruncation$" ATNP.lean
+grep -n "^import ATNP.Physics.ArithmeticResolvent$" ATNP.lean
+
+echo "== frozen modules (Month 04, Month 05, Month 06 Weeks 01–03) match the manifest"
+sha256sum -c scripts/Month06Frozen.sha256
 
 echo "== key declarations"
 grep -n "^abbrev BCGroupAlg " ATNP/Physics/BostConnesAlgebra.lean
@@ -102,6 +109,43 @@ grep -n "^theorem bcKMSCondition_kmsStateA " ATNP/Physics/BostConnesKMS.lean
 grep -n "^def IsBCKMSState " ATNP/Physics/BostConnesKMS.lean
 grep -n "^theorem isBCKMSState_kmsStateA " ATNP/Physics/BostConnesKMS.lean
 grep -n "^theorem ofReal_bcPartition_eq_riemannZeta " ATNP/Physics/BostConnesZeta.lean
+grep -n "^theorem det_piTensor_update " ATNP/Physics/ScatteringRouteAudit.lean
+grep -n "^theorem det_piTensor " ATNP/Physics/ScatteringRouteAudit.lean
+grep -n "^theorem det_localSchemeB " ATNP/Physics/ScatteringRouteAudit.lean
+grep -n "^def IsDensityMatrix " ATNP/Tensor/DensityMatrix.lean
+grep -n "^def ptrace " ATNP/Tensor/DensityMatrix.lean
+grep -n "^theorem trace_ptrace " ATNP/Tensor/DensityMatrix.lean
+grep -n "^theorem posSemidef_ptrace " ATNP/Tensor/DensityMatrix.lean
+grep -n "^theorem ptrace_kronecker " ATNP/Tensor/DensityMatrix.lean
+grep -n "^theorem IsDensityMatrix.kronecker " ATNP/Tensor/DensityMatrix.lean
+grep -n "^theorem isDensityMatrix_pureState " ATNP/Tensor/DensityMatrix.lean
+grep -n "^theorem IsDensityMatrix.reducedState " ATNP/Tensor/DensityMatrix.lean
+grep -n "^def entropy " ATNP/Tensor/DensityMatrix.lean
+grep -n "^theorem entropy_nonneg " ATNP/Tensor/DensityMatrix.lean
+grep -n "^theorem entropy_pureState " ATNP/Tensor/DensityMatrix.lean
+grep -n "^theorem entropy_diagonal " ATNP/Tensor/DensityMatrix.lean
+grep -n "^theorem entropy_maxMixed " ATNP/Tensor/DensityMatrix.lean
+grep -n "^def truncWeight " ATNP/Physics/BostConnesTruncation.lean
+grep -n "^def truncState " ATNP/Physics/BostConnesTruncation.lean
+grep -n "^theorem truncState_one " ATNP/Physics/BostConnesTruncation.lean
+grep -n "^theorem truncState_star_mul_self_nonneg " ATNP/Physics/BostConnesTruncation.lean
+grep -n "^theorem truncState_bcEvol " ATNP/Physics/BostConnesTruncation.lean
+grep -n "^def compress " ATNP/Physics/BostConnesTruncation.lean
+grep -n "^theorem gibbsState_compress " ATNP/Physics/BostConnesTruncation.lean
+grep -n "^def gibbsDensity " ATNP/Physics/BostConnesTruncation.lean
+grep -n "^theorem isDensityMatrix_gibbsDensity " ATNP/Physics/BostConnesTruncation.lean
+grep -n "^theorem truncState_eq_trace " ATNP/Physics/BostConnesTruncation.lean
+grep -n "^theorem entropy_gibbsDensity " ATNP/Physics/BostConnesTruncation.lean
+grep -n "^theorem norm_truncState_sub_kmsState_le " ATNP/Physics/BostConnesTruncation.lean
+grep -n "^theorem tendsto_partitionFn_bcPartition " ATNP/Physics/BostConnesTruncation.lean
+grep -n "^theorem tendsto_truncState_apply " ATNP/Physics/BostConnesTruncation.lean
+grep -n "^theorem not_kms_truncState " ATNP/Physics/BostConnesTruncation.lean
+grep -n "^def diagOp " ATNP/Physics/ArithmeticResolvent.lean
+grep -n "^def bcResolvent " ATNP/Physics/ArithmeticResolvent.lean
+grep -n "^theorem bcHam_bcResolvent " ATNP/Physics/ArithmeticResolvent.lean
+grep -n "^theorem bcResolvent_bcHam " ATNP/Physics/ArithmeticResolvent.lean
+grep -n "^theorem norm_bcResolvent_sub_trunc_le " ATNP/Physics/ArithmeticResolvent.lean
+grep -n "^theorem isCompactOperator_bcResolvent " ATNP/Physics/ArithmeticResolvent.lean
 
 echo "== frozen Month 05 modules untouched by Weeks 01–02 (no star instance added there)"
 if grep -nE "instance .*Star" ATNP/Physics/BostConnes.lean ATNP/Physics/ArithmeticHamiltonian.lean; then
@@ -125,6 +169,23 @@ for f in ArithmeticSelfAdjoint BostConnesKMS; do
   fi
 done
 
+for f in Physics/ScatteringRouteAudit Physics/ArithmeticResolvent Tensor/DensityMatrix; do
+  echo "== no zeta / L-series / zeros / spectrum API / Month 05 Gibbs data in $f"
+  if grep -nE "riemannZeta|completedRiemannZeta|LSeries|ZetaFunction|riemannZetaZeros|nontrivialZero|ZeroSum|spectrum ℂ|spectrum\\.[A-Za-z_]|gibbsState|partitionFn|BostConnesZeta" "ATNP/$f.lean"; then
+    echo "FAIL: forbidden reference in $f.lean"; exit 1
+  fi
+done
+
+echo "== no zeta / L-series / zeros / spectrum API in BostConnesTruncation (Month 05 Gibbs data allowed)"
+if grep -nE "riemannZeta|completedRiemannZeta|LSeries|ZetaFunction|riemannZetaZeros|nontrivialZero|ZeroSum|spectrum ℂ|spectrum\\.[A-Za-z_]|BostConnesZeta" ATNP/Physics/BostConnesTruncation.lean; then
+  echo "FAIL: forbidden reference in BostConnesTruncation.lean"; exit 1
+fi
+
+echo "== DensityMatrix imports Mathlib only"
+if grep -nE "^(public )?import ATNP" ATNP/Tensor/DensityMatrix.lean; then
+  echo "FAIL: DensityMatrix imports an ATNP module"; exit 1
+fi
+
 echo "== BostConnesZeta imported only by the root module"
 if grep -rln "ATNP.Physics.BostConnesZeta" ATNP; then
   echo "FAIL: BostConnesZeta imported by an ATNP module"; exit 1
@@ -142,6 +203,14 @@ grep -n "universal Bost–Connes C\*-algebra" ATNP/Physics/BostConnesKMS.lean
 grep -n "Only the analytic-element form of the KMS condition is proved" ATNP/Physics/BostConnesKMS.lean
 grep -n "no phase transition" ATNP/Physics/BostConnesKMS.lean
 grep -n "Real \`β > 1\` only: no analytic continuation, no zeros" ATNP/Physics/BostConnesZeta.lean
+grep -n "carries \*\*no\*\* arithmetic information" ATNP/Physics/ScatteringRouteAudit.lean
+grep -n "progress on P26" ATNP/Physics/ScatteringRouteAudit.lean
+grep -n "are \*\*not\*\* proved" ATNP/Tensor/DensityMatrix.lean
+grep -n "No infinite tensor product, no" ATNP/Tensor/DensityMatrix.lean
+grep -n "it is \*\*not\*\*" ATNP/Physics/BostConnesTruncation.lean
+grep -n "The finite states" ATNP/Physics/BostConnesTruncation.lean
+grep -n "the spectrum \`σ(H)\`, discreteness of the spectrum" ATNP/Physics/ArithmeticResolvent.lean
+grep -n "not a spectral property" ATNP/Physics/ArithmeticResolvent.lean
 
 echo "== no sorry / axiom in ATNP sources"
 if grep -rnE "\bsorry\b|^axiom " ATNP ATNP.lean; then
@@ -154,7 +223,9 @@ lake env lean ATNP.lean
 echo "root module OK"
 for f in ATNP/Physics/BostConnesAlgebra.lean ATNP/Physics/BostConnesDynamics.lean \
     ATNP/Physics/ArithmeticSelfAdjoint.lean ATNP/Physics/BostConnesKMS.lean \
-    ATNP/Physics/BostConnesZeta.lean; do
+    ATNP/Physics/BostConnesZeta.lean ATNP/Physics/ScatteringRouteAudit.lean \
+    ATNP/Tensor/DensityMatrix.lean ATNP/Physics/BostConnesTruncation.lean \
+    ATNP/Physics/ArithmeticResolvent.lean; do
   lake env lean "$f"
   echo "$f OK"
 done
@@ -180,8 +251,10 @@ echo "axioms OK ($n_std with the standard three, $n_none with none; $n_expected 
 echo "== all constants of the Month 06 modules (collectAxioms)"
 all="$(lake env lean scripts/Month06AxiomsAll.lean)"
 echo "$all"
-for m in BostConnesAlgebra BostConnesDynamics ArithmeticSelfAdjoint BostConnesKMS BostConnesZeta; do
-  grep -q "module ATNP.Physics.$m: [1-9][0-9]* constants" <<<"$all" || { echo "FAIL: no constants scanned for $m"; exit 1; }
+for m in Physics.BostConnesAlgebra Physics.BostConnesDynamics Physics.ArithmeticSelfAdjoint \
+    Physics.BostConnesKMS Physics.BostConnesZeta Physics.ScatteringRouteAudit Tensor.DensityMatrix \
+    Physics.BostConnesTruncation Physics.ArithmeticResolvent; do
+  grep -q "module ATNP.$m: [1-9][0-9]* constants" <<<"$all" || { echo "FAIL: no constants scanned for $m"; exit 1; }
 done
 grep -q "with non-standard axioms: 0$" <<<"$all" || { echo "FAIL: non-standard axioms in Month 06 constants"; exit 1; }
 echo "all-constants axioms OK"
@@ -194,4 +267,8 @@ grep -q "^BCRep fields (10)" <<<"$dep" || { echo "FAIL: BCRep fields"; exit 1; }
 grep -q "ATNP modules outside the whitelist: 0$" <<<"$dep" || { echo "FAIL: module whitelist"; exit 1; }
 grep -q "^zeta bridge isolated: true$" <<<"$dep" || { echo "FAIL: zeta bridge isolation"; exit 1; }
 grep -q "^StronglyContinuousUnitaryGroup fields (5)" <<<"$dep" || { echo "FAIL: unitary group fields"; exit 1; }
+grep -q "zeta-forbidden in truncation closure: 0$" <<<"$dep" || { echo "FAIL: truncation closure"; exit 1; }
+grep -q "^Month-05 Gibbs data in the truncation closure (positive control): true$" <<<"$dep" || { echo "FAIL: truncation positive control"; exit 1; }
+grep -q "ATNP modules outside the truncation whitelist: 0$" <<<"$dep" || { echo "FAIL: truncation whitelist"; exit 1; }
+grep -q "constants from other ATNP modules: 0$" <<<"$dep" || { echo "FAIL: DensityMatrix self-containment"; exit 1; }
 echo "dependency audit OK"

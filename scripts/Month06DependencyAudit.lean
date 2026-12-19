@@ -3,7 +3,7 @@ import ATNP
 /-! Month-06 dependency audit. Run: `lake env lean scripts/Month06DependencyAudit.lean`.
 
 1. **Dependency closure.** For every constant declared in the zeta-free Month-06 modules (all
-   Month-06 modules except the bridge `BostConnesZeta`), the transitive closure of constants
+   Month-06 modules except the bridge `BostConnesZeta` and the Week-04 truncation module), the transitive closure of constants
    occurring in its type and value must contain no `ζ` / L-series constant (exact names, the
    `LSeries` / `riemannZeta` prefixes, and any constant whose name contains `zeta` or `lseries`
    case-insensitively), no constant from a Mathlib `NumberTheory.LSeries` / `ZetaAsymp` /
@@ -18,6 +18,12 @@ import ATNP
    fields of `ATNP.StronglyContinuousUnitaryGroup` are the Month-04 list.
 5. **Uses of `bcIso_mul_bcPhase_mul_adjoint`.** Lists the Month-06 constants whose closure
    contains this relation (record requested by the Week-01 review).
+6. **Week-04 truncation group.** `BostConnesTruncation` connects the Month-05 finite Gibbs data
+   with the Week-02 state, so `ATNP.partitionFn` / `ATNP.gibbsState` are allowed in its closure;
+   every other item of (1) stays forbidden (no `ζ`, L-series, bridge, `ATNP.Weil`), with its own
+   module whitelist.
+7. **Density matrices are self-contained.** The closure of `ATNP.Tensor.DensityMatrix` contains
+   no constant from any other `ATNP` module.
 
 Fails (non-zero exit) on any violation. -/
 
@@ -27,9 +33,12 @@ open Lean Elab Command
   let env ← getEnv
   let mods : Array Name :=
     #[`ATNP.Physics.BostConnesAlgebra, `ATNP.Physics.BostConnesDynamics,
-      `ATNP.Physics.ArithmeticSelfAdjoint, `ATNP.Physics.BostConnesKMS]
+      `ATNP.Physics.ArithmeticSelfAdjoint, `ATNP.Physics.BostConnesKMS,
+      `ATNP.Physics.ScatteringRouteAudit, `ATNP.Physics.ArithmeticResolvent,
+      `ATNP.Tensor.DensityMatrix]
   let bridge : Name := `ATNP.Physics.BostConnesZeta
-  for m in mods.push bridge do
+  let truncMod : Name := `ATNP.Physics.BostConnesTruncation
+  for m in (mods.push bridge).push truncMod do
     unless env.header.moduleNames.contains m do
       throwError "module not loaded: {m}"
   let modOf (c : Name) : Option Name :=
@@ -43,6 +52,14 @@ open Lean Elab Command
   let nameHit (c : Name) : Bool :=
     let l := c.toString.toLower
     (l.splitOn "zeta").length > 1 || (l.splitOn "lseries").length > 1
+  let gibbsNames : Array Name := #[`ATNP.partitionFn, `ATNP.gibbsState]
+  let forbiddenZeta (c : Name) : Bool :=
+    (forbiddenNames.contains c && !gibbsNames.contains c) ||
+    (`LSeries).isPrefixOf c || (`riemannZeta).isPrefixOf c || nameHit c ||
+    (match modOf c with
+      | some m => (`ATNP.Weil).isPrefixOf m || m == bridge ||
+          badMathlib.any (·.isPrefixOf m)
+      | none => false)
   let forbidden (c : Name) : Bool :=
     forbiddenNames.contains c ||
     (`LSeries).isPrefixOf c || (`riemannZeta).isPrefixOf c || nameHit c ||
@@ -76,7 +93,8 @@ open Lean Elab Command
   -- ATNP module whitelist
   let whitelist : Array Name :=
     #[`ATNP.Physics.StoneGenerator, `ATNP.Physics.BostConnes,
-      `ATNP.Physics.ArithmeticHamiltonian] ++ mods
+      `ATNP.Physics.ArithmeticHamiltonian, `ATNP.Physics.LocalScattering,
+      `ATNP.Physics.PrimeScattering] ++ mods
   let mut atnpMods : Std.HashSet Name := {}
   for c in seen do
     if let some m := modOf c then
@@ -133,3 +151,39 @@ open Lean Elab Command
     if found then users := users.push r
   let sorted := users.qsort (·.toString < ·.toString)
   logInfo m!"constants depending on {key}: {sorted.size}: {sorted}"
+  -- Week-04 truncation group: Month-05 finite Gibbs data allowed, zeta still forbidden
+  let truncRoots : Array Name := env.constants.toList.toArray.filterMap fun (c, _) =>
+    if modOf c == some truncMod then some c else none
+  let seenT := closure truncRoots
+  let badT := seenT.toArray.filter forbiddenZeta
+  logInfo m!"{truncMod} constants: {truncRoots.size}; dependency closure size: {seenT.size}; \
+    zeta-forbidden in truncation closure: {badT.size}"
+  unless badT.isEmpty do
+    throwError "forbidden constants in the truncation closure: {badT}"
+  let gibbsUsed := seenT.contains `ATNP.partitionFn && seenT.contains `ATNP.gibbsState
+  logInfo m!"Month-05 Gibbs data in the truncation closure (positive control): {gibbsUsed}"
+  unless gibbsUsed do
+    throwError "truncation closure does not use the Month-05 Gibbs data"
+  let whitelistT : Array Name := whitelist ++ #[truncMod]
+  let mut atnpModsT : Std.HashSet Name := {}
+  for c in seenT do
+    if let some m := modOf c then
+      if (`ATNP).isPrefixOf m then atnpModsT := atnpModsT.insert m
+  let foundT := atnpModsT.toArray.qsort (·.toString < ·.toString)
+  let outsideT := foundT.filter (!whitelistT.contains ·)
+  logInfo m!"ATNP modules in the truncation closure ({foundT.size}): {foundT}"
+  logInfo m!"ATNP modules outside the truncation whitelist: {outsideT.size}"
+  unless outsideT.isEmpty do
+    throwError "ATNP modules outside the truncation whitelist: {outsideT}"
+  -- density matrices: no other ATNP module
+  let dmMod : Name := `ATNP.Tensor.DensityMatrix
+  let dmRoots : Array Name := env.constants.toList.toArray.filterMap fun (c, _) =>
+    if modOf c == some dmMod then some c else none
+  let dmOther := (closure dmRoots).toArray.filter fun c =>
+    match modOf c with
+    | some m => (`ATNP).isPrefixOf m && m != dmMod
+    | none => false
+  logInfo m!"{dmMod} constants: {dmRoots.size}; constants from other ATNP modules: \
+    {dmOther.size}"
+  unless dmOther.isEmpty do
+    throwError "DensityMatrix depends on other ATNP modules: {dmOther}"

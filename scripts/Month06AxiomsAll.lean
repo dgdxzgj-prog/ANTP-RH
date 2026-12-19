@@ -2,7 +2,8 @@ import ATNP
 
 /-! Month-06 audit: collect the axioms of **every** constant declared in the Month-06 modules
 (Week 01: `BostConnesAlgebra`; Week 02: `BostConnesDynamics`; Week 03: `ArithmeticSelfAdjoint`,
-`BostConnesKMS`, `BostConnesZeta`), not only the declarations listed in `Month06Axioms.lean`.
+`BostConnesKMS`, `BostConnesZeta`; Week 04: `ScatteringRouteAudit`, `DensityMatrix`,
+`BostConnesTruncation`, `ArithmeticResolvent`), not only the declarations listed in `Month06Axioms.lean`.
 Fails (non-zero exit) if a module is not loaded in the environment, if a loaded module contributes
 no constants, or if any constant depends on an axiom other than the standard three.
 Run: `lake env lean scripts/Month06AxiomsAll.lean`. -/
@@ -14,7 +15,9 @@ open Lean Elab Command
   let mods : Array Name :=
     #[`ATNP.Physics.BostConnesAlgebra, `ATNP.Physics.BostConnesDynamics,
       `ATNP.Physics.ArithmeticSelfAdjoint, `ATNP.Physics.BostConnesKMS,
-      `ATNP.Physics.BostConnesZeta]
+      `ATNP.Physics.BostConnesZeta, `ATNP.Physics.ScatteringRouteAudit,
+      `ATNP.Tensor.DensityMatrix, `ATNP.Physics.BostConnesTruncation,
+      `ATNP.Physics.ArithmeticResolvent]
   let std : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   for m in mods do
     unless env.header.moduleNames.contains m do
