@@ -21,7 +21,8 @@ Results (new this week):
    the statement needs no hypothesis `N_out > 0`.
 4. `not_sqrt_log_lower_bound`, `not_sqrt_log_lower_bound_gainRate`: **Obstruction (kept)**. For a
    family of networks with uniformly bounded local dimension there is no `c > 0` with
-   `e ≥ c √(log m)` for all `m`. Any such lower bound needs unbounded local dimension.
+   `e ≥ c √(log m)` for all sufficiently large `m` (a fortiori not for all `m`). Any such lower
+   bound needs unbounded local dimension.
 5. `frobenius_comp_eq`: on a prime site `ℤ/p` the Frobenius `x ↦ x^{p^r}` is the identity, so the
    induced relabelling of `ℂ[ℤ/p]` is the identity and cannot amplify `ΔI`. No qualified
    amplification channel is constructed; `m` enters no theorem except through the bound in 4.
@@ -89,19 +90,21 @@ theorem gainRate_le_log_max {ρ : Matrix (∀ i, σ i) (∀ i, σ i) ℂ} (h : I
 
 end Bounds
 
-/-- **Obstruction**: a function bounded by `log D` admits no lower bound `c √(log m)`, `c > 0`. -/
+/-- **Obstruction**: a function bounded by `log D` admits no eventual lower bound `c √(log m)`,
+`c > 0`. -/
 theorem not_sqrt_log_lower_bound (E : ℕ → ℝ) (D : ℕ) (hE : ∀ m, E m ≤ Real.log D) :
-    ¬ ∃ c > 0, ∀ m : ℕ, c * √(Real.log m) ≤ E m := by
-  rintro ⟨c, hc, hlow⟩
+    ¬ ∃ c > 0, ∃ M₀ : ℕ, ∀ m ≥ M₀, c * √(Real.log m) ≤ E m := by
+  rintro ⟨c, hc, M₀, hlow⟩
   set K := Real.log D / c
-  have hK : 0 ≤ K := div_nonneg (Real.log_natCast_nonneg D) hc.le
-  obtain ⟨m, hm⟩ := exists_nat_ge (Real.exp ((K + 1) ^ 2))
+  obtain ⟨m', hm'⟩ := exists_nat_ge (Real.exp ((K + 1) ^ 2))
+  set m := max M₀ m'
+  have hm : Real.exp ((K + 1) ^ 2) ≤ m := hm'.trans (by exact_mod_cast le_max_right M₀ m')
   have hmpos : (0 : ℝ) < m := (Real.exp_pos _).trans_le hm
   have hlog : (K + 1) ^ 2 ≤ Real.log m := by
     rw [← Real.log_exp ((K + 1) ^ 2)]
     exact Real.log_le_log (Real.exp_pos _) hm
   have hsqrt : K + 1 ≤ √(Real.log m) := Real.le_sqrt_of_sq_le hlog
-  have h1 := hlow m
+  have h1 := hlow m (le_max_left M₀ m')
   have h2 := hE m
   have h3 : c * (K + 1) ≤ c * √(Real.log m) := mul_le_mul_of_nonneg_left hsqrt hc.le
   have h4 : c * K = Real.log D := by simp only [K]; field_simp
@@ -112,7 +115,7 @@ theorem not_sqrt_log_lower_bound_gainRate {ι : ℕ → Type*} [∀ m, Fintype (
     [∀ m, DecidableEq (ι m)] {σ : ∀ m, ι m → Type*} [∀ m i, Fintype (σ m i)]
     [∀ m i, DecidableEq (σ m i)] {ρ : ∀ m, Matrix (∀ i, σ m i) (∀ i, σ m i) ℂ}
     (h : ∀ m, IsDensityMatrix (ρ m)) (D : ℕ) (hD : ∀ m o, Fintype.card (σ m o) ≤ D) :
-    ¬ ∃ c > 0, ∀ m : ℕ, c * √(Real.log m) ≤ gainRate (h m) :=
+    ¬ ∃ c > 0, ∃ M₀ : ℕ, ∀ m ≥ M₀, c * √(Real.log m) ≤ gainRate (h m) :=
   not_sqrt_log_lower_bound _ D fun m => gainRate_le_log (h m) D (hD m)
 
 /-- **Frobenius is trivial on prime sites**: `x ↦ x^{p^r}` is the identity of `ℤ/p`, so the induced
