@@ -10,7 +10,8 @@ import ATNP
    Gibbs state, nothing from the `ATNP.Weil` modules and nothing from any `BostConnes*` module.
 2. **Module whitelist.** The only `ATNP` modules contributing a constant to that closure are the
    Month-07 modules and `ATNP.Tensor.DensityMatrix` (printed).
-3. **Positive control.** The closure contains `ZMod.prodEquivPi` (the CRT is really used) and
+3. **Positive control.** The closure contains `ZMod.prodEquivPi` and `ZMod.chineseRemainder`
+   (the CRT is really used) and
    `ATNP.ptrace` / `ATNP.entropy` (the Month-06 density-matrix layer is really used).
 
 Fails (non-zero exit) on any violation. -/
@@ -19,7 +20,9 @@ open Lean Elab Command
 
 #eval show CommandElabM Unit from do
   let env ← getEnv
-  let mods : Array Name := #[`ATNP.Tensor.ArithmeticTensorModel]
+  let mods : Array Name :=
+    #[`ATNP.Tensor.ArithmeticTensorModel, `ATNP.Tensor.ArithmeticDivisibility,
+      `ATNP.Tensor.SharedIndexNetwork]
   for m in mods do
     unless env.header.moduleNames.contains m do
       throwError "module not loaded: {m}"
@@ -76,7 +79,8 @@ open Lean Elab Command
   logInfo m!"ATNP modules outside the whitelist: {outside.size}"
   unless outside.isEmpty do
     throwError "ATNP modules outside the whitelist: {outside}"
-  let controls : Array Name := #[`ZMod.prodEquivPi, `ATNP.ptrace, `ATNP.entropy]
+  let controls : Array Name :=
+    #[`ZMod.prodEquivPi, `ZMod.chineseRemainder, `ATNP.ptrace, `ATNP.entropy]
   let used := controls.all seen.contains
   logInfo m!"positive controls {controls} in the closure: {used}"
   unless used do

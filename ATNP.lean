@@ -31,6 +31,8 @@ import ATNP.Tensor.DensityMatrix
 import ATNP.Physics.BostConnesTruncation
 import ATNP.Physics.ArithmeticResolvent
 import ATNP.Tensor.ArithmeticTensorModel
+import ATNP.Tensor.ArithmeticDivisibility
+import ATNP.Tensor.SharedIndexNetwork
 import ATNP.Weil.TestFunctions
 import ATNP.Weil.MellinTransform
 import ATNP.Weil.QuadraticForm
@@ -94,4 +96,11 @@ The Month 07 Week 01 import `ArithmeticTensorModel` is finite-dimensional: the C
 `ℓ²(ℤ/M) ≅ ⨂_i ℓ²(ℤ/a_i)` for pairwise coprime `a_i` (main model `a_p = p`, `p ≤ n`, `M = n#`;
 control model `a_i = 2`), product and entangled (GHZ) examples, and reduced states with entropy
 `0` and `log 2`. No `ζ`, no Euler factors, no infinite tensor product.
+
+The Month 07 Week 02 imports `ArithmeticDivisibility` and `SharedIndexNetwork` are
+finite-dimensional: the vector-level quotient maps `r_{a ← b}` (functorial; under the CRT the
+fixed-vector contraction `id ⊗ ⟨1|`), their exact comparison with the partial trace at the operator
+level (equal only when the off-diagonal sums in the traced factor vanish; a `c = 2` counterexample
+with trace `0`), the obstruction `ℤ/p² ≇ ℤ/p × ℤ/p`, and the divisibility graph `G_N` with the
+instance `N = 12` and `gcd` shared indices. The quotient map is not a partial trace.
 -/
