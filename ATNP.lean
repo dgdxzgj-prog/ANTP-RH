@@ -23,6 +23,9 @@ import ATNP.Physics.GlobalScattering
 import ATNP.Physics.ArchimedeanChannel
 import ATNP.Physics.BostConnesAlgebra
 import ATNP.Physics.BostConnesDynamics
+import ATNP.Physics.ArithmeticSelfAdjoint
+import ATNP.Physics.BostConnesKMS
+import ATNP.Physics.BostConnesZeta
 import ATNP.Weil.TestFunctions
 import ATNP.Weil.MellinTransform
 import ATNP.Weil.QuadraticForm
@@ -60,4 +63,15 @@ unitary), its action on the generators, the abstract twist of `BCRep`, norm cont
 closure of the generated `⋆`-subalgebra, and one KMS state `ω_β` (`β > 1`) with
 `Z(β) = ∑ n^{-β}` defined as a series: same regular representation, no `ζ`, no classification
 of KMS states, no phase transition.
+
+The Month 06 Week 03 imports: `ArithmeticSelfAdjoint` has the unbounded multiplication operator
+`H f(n) = log n · f(n)` on its maximal domain (dense; self-adjoint, proved with the
+`LinearPMap` adjoint) and shows that the generator of the Month 05 diagonal unitary group is
+`-H` in the Month 04 convention; eigenvalues are exactly `log n`. It does not prove the general
+Stone theorem and does not compute the full spectrum or the resolvent. `BostConnesKMS` has the
+monomial description of `bcAlg`, entire analytic extensions of its elements, the KMS condition
+`ω_β(a σ_{iβ}(b)) = ω_β(b a)` in analytic-element form, and the C*-dynamical system on the norm
+closure of `bcAlg` with the restricted state (no uniqueness, classification or phase transition;
+not the universal C*-algebra). `BostConnesZeta` alone imports `riemannZeta` and proves
+`Z(β) = ζ(β)` for real `β > 1` after the fact; no other Month 06 module depends on it.
 -/
