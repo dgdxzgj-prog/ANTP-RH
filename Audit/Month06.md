@@ -83,8 +83,9 @@
 | W3 | `7a662e3` | 文档 | [50442096600](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50442096600) | success |
 | W4 | `0606314` | 代码 | [50446913295](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50446913295) | success |
 | W4 | `effa3b4` | 文档与月末审计 | [50447589628](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50447589628) | success |
+| 月末 | `ff9652f` | 评审归档与月末修订 | [50451108487](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50451108487) | success |
 
-每个代码提交都有干净工作树日志（`Research/WeeklyReports/Month06/Week0k-verify.log`，首行为该提交）。本次评审归档与月末修订的文档提交及其 CI 补记于 `PROJECT_STATUS.md`。
+每个代码提交都有干净工作树日志（`Research/WeeklyReports/Month06/Week0k-verify.log`，首行为该提交）。本 CI 记录提交自身的 CI 见 `PROJECT_STATUS.md` 与提交历史。
 
 ## 4. 依赖图（模块）
 
