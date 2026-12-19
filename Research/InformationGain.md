@@ -4,7 +4,7 @@
 
 **用途。** 每周维护一次。每行写明数学对象、对应的 Lean 声明（`文件路径 :: 声明名`）与验证状态。「验证状态」只记录已在提交中编译通过并经 verify 脚本检查的事实；`#print axioms` 只说明没有 `sorry` 和非标准公理，**不代替**正确性审查（定义是否与数学对象一致、假设是否过强、结论是否被定义或结构体字段直接假定、是否只是重述标准定理、是否有隐含类型转换错误）。正确性审查逐条写在对应周报中。
 
-**边界。** 全部为有限维。不陈述极限、无限张量积，不出现 \(\zeta\)、Euler 因子或 \(n^{-s}\) 权重；不声称 RH、Weil 正性、显式公式或「谱 = 零点」。警告保留：\(Z(\beta)=\operatorname{tr}e^{-\beta H}=\zeta(\beta)\) 不意味着谱含零点信息。外部工作 `openai/math` 中的 gain 是几何张量泛函，不是这里的 von Neumann 熵量，二者之间的映射不预先假定（见 `Research/External/OpenAIMath.md`）。
+**边界。** 全部为有限维。不陈述极限、无限张量积，不出现 \(\zeta\)、Euler 因子或 \(n^{-s}\) 权重；不声称 RH、Weil 正性、显式公式或「谱 = 零点」。警告保留：\(Z(\beta)=\operatorname{tr}e^{-\beta H}=\zeta(\beta)\) 不意味着谱含零点信息。外部工作 `openai/math` 中的 gain 是几何张量泛函，不是这里的 von Neumann 熵量，二者之间的映射不预先假定（见 `Research/External/OpenAIMath/Overview.md`）。
 
 ## 1. 记号
 
