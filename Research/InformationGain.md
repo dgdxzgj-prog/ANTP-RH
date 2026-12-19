@@ -1,6 +1,6 @@
 # 量子信息增益：数学对象与 Lean 定义对应表（第七个月）
 
-版本：Week 03（2026-12-19 提前启动；名义 2027-06-03 – 06-09；Week 01 版本见提交 `5774aa7`，Week 02 版本见提交 `00c6cbb`）。依据：[`第七个月开发计划.md`](../第七个月开发计划.md) v1.1 §4、§12；计划评审 `Audit/Month07_Plan.md` 三.2。
+版本：Week 04（月末归档版；2026-12-19 提前启动；名义 2027-06-10 – 06-18；Week 01、02、03 版本分别见提交 `5774aa7`、`00c6cbb`、`67f733a`）。证明依赖图见 `Audit/Month07.md` §5（`scripts/Month07DependencyGraph.lean`）。依据：[`第七个月开发计划.md`](../第七个月开发计划.md) v1.1 §4、§12；计划评审 `Audit/Month07_Plan.md` 三.2。
 
 **用途。** 每周维护一次。每行写明数学对象、对应的 Lean 声明（`文件路径 :: 声明名`）与验证状态。「验证状态」只记录已在提交中编译通过并经 verify 脚本检查的事实；`#print axioms` 只说明没有 `sorry` 和非标准公理，**不代替**正确性审查（定义是否与数学对象一致、假设是否过强、结论是否被定义或结构体字段直接假定、是否只是重述标准定理、是否有隐含类型转换错误）。正确性审查逐条写在对应周报中。
 
@@ -28,7 +28,7 @@
 | 商映射 \(r_{a\leftarrow b}\)（**向量层**，命题 A） | `ATNP/Tensor/ArithmeticDivisibility.lean :: quotMatrix`、`quotMap`；函子性 `quotMap_comp`、`quotMap_self`、满射 `quotMap_surjective`；CRT 下 \(=\mathrm{id}\otimes\langle\mathbf 1\rvert\) `quotMatrix_eq_onesContract`、`quotMap_eq_sum_crt`；\(G_N\) 与共享指标 `ATNP/Tensor/SharedIndexNetwork.lean :: dvd_iff_reflTransGen`、`coverEdges_twelve`、`quotMap_gcd_comm`、`quotMap_factor_gcd`、`factor_gcd_unique` | Week 02 已证。**不是部分迹**：作用在向量上、不是等距。CRT 描述需要 \(\gcd(a,b/a)=1\)；\(\mathbb Z/p^2\not\cong\mathbb Z/p\times\mathbb Z/p\)（`not_nonempty_ringEquiv_zmod_sq`）记为障碍 |
 | 商映射共轭 \(R\rho R^\dagger\) 与部分迹 \(\operatorname{Tr}_c\rho\)（**算子层**，命题 B） | `conjReduce`、`vecContract`；\(R\) 是单个固定向量 \(\mathbf 1\) 的收缩，\(\operatorname{Tr}_c\) 是标准基上全部收缩之和 `vecContract_conj_apply`、`ptrace_eq_sum_vecContract`；差异 `conjReduce_apply_eq_ptrace_add`、`conjReduce_eq_ptrace_iff`、`conjReduce_eq_ptrace_of_diag`；乘积态 `conjReduce_pureState_tensorVec`、`ptrace_pureState_tensorVec`；反例 `exists_conjReduce_trace_zero` | Week 02 已证。二者**一般不等**：相等当且仅当 \(\mathbb Z/c\) 因子的非对角和为零；\(c=2\) 反例中 \(R\rho R^\dagger\) 迹为 0。\(\tfrac1cR\rho R^\dagger\le\operatorname{Tr}_c\rho\) 只是手算，未形式化。信息增益（Week 03）只用部分迹，不用 \(R\rho R^\dagger\) |
 | 信息增益 \(\Delta I(T)=\sum_{o\in O}S(\rho_o)-S(\rho_O)\)，\(e(T)=\Delta I/\lvert O\rvert\) | `ATNP/Tensor/InformationGain.lean :: multiInfo`、`gainRate`；单点边缘 `siteMarg`（\(\operatorname{Tr}_{\ne o}\)，`Equiv.piSplitAt` + 第六月 `ptrace`），密度矩阵性 `IsDensityMatrix.siteMarg`；非负 `multiInfo_nonneg`（经 Schur 凹性 `entropy_le_sum_negMulLog_diag`、乘积基边缘 `siteMarg_conj_prodUnitary`、Gibbs `sum_negMulLog_le_of_gibbs`）；乘积态 `multiInfo_pureState_prodVec`（\(=0\)）；GHZ `multiInfo_ghzVec`（\(=\lvert O\rvert\log2\)）、`gainRate_ghzVec`、主模型 `gainRate_ghzVec_primeMod`（\(e=\log2\)） | Week 03 已证。**只用熵表达式**，不定义相对熵、不用矩阵对数；\(\Delta I=D(\rho\Vert\bigotimes\rho_o)\) 未形式化、不引用（P31）。各 \(\rho_o\) 的密度矩阵性是定理，不是假设。不用商映射层（依赖闭包检查）。\(\rho_o\) 用 `siteMarg`，与第 1 周 `reducedStateDep {o}` 的对应未形式化（P31）。四项验收：(1) 只用熵并说明；(2)(3)(4) 已证 |
-| 维数障碍 \(e(T)\le\max_o\log d_o\) | `ATNP/Tensor/InformationLowerBound.lean :: entropy_le_log_card`、`multiInfo_le_sum_log_card`（\(\Delta I\le\sum_o\log d_o\)）、`gainRate_le_log`、`gainRate_le_log_max`；障碍 `not_sqrt_log_lower_bound`、`not_sqrt_log_lower_bound_gainRate`；Frobenius `frobenius_comp_eq` | Week 03 已证（P0）。局部维数一致 \(\le D\) 的网络族不存在 \(c>0,M_0\) 使 \(m\ge M_0\) 时 \(e\ge c\sqrt{\log m}\)。\(\lvert O\rvert=0\) 时 \(e=0\)（\(x/0=0\)）。主模型（局部维数无界）中的同一结论只有手算（需 \(\vartheta(n)\ge c_0n\)，P31）。没有合格的放大通道：素数位点上 Frobenius 是恒等 |
+| 维数障碍 \(e(T)\le\log(\sup_od_o)\)（\(O\ne\varnothing\) 时即 \(\max_o\log d_o\)） | `ATNP/Tensor/InformationLowerBound.lean :: entropy_le_log_card`、`multiInfo_le_sum_log_card`（\(\Delta I\le\sum_o\log d_o\)）、`gainRate_le_log`、`gainRate_le_log_max`；障碍 `not_sqrt_log_lower_bound`、`not_sqrt_log_lower_bound_gainRate`；Frobenius `frobenius_comp_eq`；主模型 `ATNP/Tensor/MainModelObstruction.lean :: gainRate_le_log_primeMod`（\(e\le\log n\)）、`not_sqrt_log_lower_bound_primeMod`（辅助 `eventually_log_le_mul_sqrt`、`eventually_theta_ge`） | Week 03 已证（P0）。局部维数一致 \(\le D\) 的网络族不存在 \(c>0,M_0\) 使 \(m\ge M_0\) 时 \(e\ge c\sqrt{\log m}\)。**空集表述（Week 04 按复核三修订）**：对任意 \(O\)，\(e\le\log(\sup_od_o)\)，\(\sup\) 为自然数 `Finset.sup`，空集上确界约定为 0；若 \(O\ne\varnothing\)，则 \(e\le\max_{o\in O}\log d_o\)。\(\lvert O\rvert=0\) 时 \(e=0\)（\(x/0=0\)）。**主模型（局部维数无界）Week 04 已证**：对任意密度矩阵族 \(\rho_n\)，不存在 \(c>0,N_0\) 使 \(n\ge N_0\) 时 \(e(\rho_n)\ge c\sqrt{\log n\#}\)；算术输入只有 Mathlib 初等 Chebyshev 下界 `Chebyshev.theta_ge`（不经 L 级数，依赖审计确认）。上界在不等维时数值上不可达（Week 04 实验，P31）。没有合格的放大通道：素数位点上 Frobenius 是恒等 |
 
 ## 3. 本周得到的、与信息增益直接相关的事实（Week 01）
 
@@ -48,3 +48,10 @@
 2. **GHZ 是「\(m\) 增长而 \(e\) 不增长」的实例。** 主模型中 \(e\equiv\log2\)，而 \(m=n\#\to\infty\)。
 3. **次可加性无需相对熵。** \(\Delta I\ge0\) 由「乘积特征基下的对角分布」+ Schur 凹性 + 经典 Gibbs 得到，避开矩阵对数与支撑条件。
 4. **上界可达**（数值，未形式化）：\(d\times d\) 最大纠缠对 \(\Delta I=2\log d\)（`Research/Experiments/Month07/Week03/output.txt`）。
+
+## 6. 本周得到的、与信息增益直接相关的事实（Week 04）
+
+1. **主模型中同样没有 \(\sqrt{\log m}\) 型下界。** \(e\le\log n\)，而 \(\log m=\vartheta(n)\ge\tfrac{\log2}{2}n\)（充分大 \(n\)），故 \(c\sqrt{\log n\#}\) 终将超过 \(e\)（`not_sqrt_log_lower_bound_primeMod`）。第 3 周复核中标为「手算」的障碍 (b) 现在是已形式化的障碍 (a)。
+2. **候选族的必要条件。** 由两条障碍，任何要满足 \(e\ge c\sqrt{\log m}\) 的族都必须有 \(\max_o\log d_o\gtrsim\sqrt{\log m}\)；主模型 \(\log n\ll\sqrt n\) 不满足。这只是必要条件，不是存在性结论。
+3. **上界在不等维时不紧**（数值，未形式化）：纯态爬山在 \(2\times3\) 只到 \(\log2\)、\(2\times2\times3\) 约 \(0.828<\log3\)；等维时逼近 \(\log D\)（`Research/Experiments/Month07/Week04/output.txt`）。
+4. **学术定位。** \(\Delta I\ge0\)（`multiInfo_nonneg`）是标准定理（多体次可加性）的**本项目首次形式化**，不是首次证明；本月全部障碍都是标准事实（\(S\le\log d\)、Chebyshev 下界）的直接推论，按 Check 级计，其价值在于把目标下界的不成立变成机器检查的陈述。

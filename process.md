@@ -278,3 +278,7 @@ Week03 审核评 **A−**，通过并冻结。按月计划第 4 周与审核建�
 ## 第七个月第 3 周
 
 第 2 周审核 A−、通过后启动。先归档审核（`Audit/Month07_Week02.md`），写任务单 `Month07_Week03.md`（§0 逐条对应审核意见，§1 固定定义）。Lean 在单个草稿文件中分段编译：Gibbs 与双随机引理 → 熵上界 → Schur 凹性 → 部分迹的 Kronecker 协变 → 单点边缘与乘积酉 → \(\Delta I\ge0\) → 实例 → 上界与障碍，最后拆成两个模块并删除草稿。修正的错误主要是：`open Real` 下 `π` 是 `Real.pi` 的记号，不能作变量名（改为 `σ`）；谱定理的 `conjStarAlgAut` 形式需 `simpa [Unitary.conjStarAlgAut_apply]` 展开，且 `rw [hspec]` 因 `hρ` 依赖 `ρ` 而出现 motive 错误（改为把右端改写回去）；`Finset.prod_univ_sum` 带 `piFinset`，全空间求积应用 `Fintype.prod_sum`；`ZMod.pow_card_pow` 需导入 `Mathlib.FieldTheory.Finite.Basic`（只在下界模块导入）；`omit … in` 与实际用到的节变量冲突；数字投影、长行 linter。依赖审计的正对照 `Real.concaveOn_negMulLog` 起初不在闭包中，追查发现 `value?` 不返回定理证明，改为读取 `.thmInfo`。障碍定理从「对所有 \(m\)」加强为「对充分大的 \(m\)」后单独提交。每个代码提交都等 CI、在该提交的独立 git worktree 上生成验证日志，再写周报与台账，停止等待审核。
+
+## 第七个月第 4 周与月末
+
+第 3 周复核 A−、通过后启动；先归档复核（`Audit/Month07_Week03.md`），写任务单 `Month07_Week04.md`（§0 逐条对应复核意见）。Lean：新模块 `MainModelObstruction.lean`，先在 Mathlib 中定位 `Chebyshev.theta_ge`、`theta_eq_log_primorial`（`Mathlib/NumberTheory/Chebyshev.lean`，不导入 L 级数）与 `isLittleO_log_rpow_atTop`（根命名空间，在 `Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics`，起初误写为 `Real.` 前缀）。脚本：第 3 周与月末哈希清单、依赖图脚本（读 `.thmInfo` 遍历证明）、verify 扩充。两处 grep 问题：边界句被折行导致 grep 失败（重新折行文档并更新月末清单哈希）；Lean 输出把长列表折行导致正对照 grep 失败（先用 `tr` 拼平）。独立反例搜索脚本按数学陈述重写，不复用旧脚本。代码提交后等 CI、在该提交的独立 git worktree 上生成验证日志（先删符号链接再移除 worktree），再写周报、月末审计与台账，停止等待审核。
