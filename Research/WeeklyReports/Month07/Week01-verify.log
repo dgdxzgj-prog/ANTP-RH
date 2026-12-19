@@ -1,0 +1,204 @@
+commit: 827f80e6cbc9f49256f17677a8941835cd710c5b
+== root imports
+33:import ATNP.Tensor.ArithmeticTensorModel
+== frozen modules (Month 04, Month 05, Month 06 incl. Week 04: 23 files) match the manifest
+ATNP/Physics/Padic.lean: OK
+ATNP/Physics/Adeles.lean: OK
+ATNP/Physics/AdelicMeasure.lean: OK
+ATNP/Physics/UnitaryDilation.lean: OK
+ATNP/Physics/StrongContinuity.lean: OK
+ATNP/Physics/StoneGenerator.lean: OK
+ATNP/Physics/MellinDynamics.lean: OK
+ATNP/Physics/AdelicScaling.lean: OK
+ATNP/Physics/BostConnes.lean: OK
+ATNP/Physics/ArithmeticHamiltonian.lean: OK
+ATNP/Physics/LocalScattering.lean: OK
+ATNP/Physics/PrimeScattering.lean: OK
+ATNP/Physics/GlobalScattering.lean: OK
+ATNP/Physics/ArchimedeanChannel.lean: OK
+ATNP/Physics/BostConnesAlgebra.lean: OK
+ATNP/Physics/BostConnesDynamics.lean: OK
+ATNP/Physics/ArithmeticSelfAdjoint.lean: OK
+ATNP/Physics/BostConnesKMS.lean: OK
+ATNP/Physics/BostConnesZeta.lean: OK
+ATNP/Physics/ScatteringRouteAudit.lean: OK
+ATNP/Tensor/DensityMatrix.lean: OK
+ATNP/Physics/BostConnesTruncation.lean: OK
+ATNP/Physics/ArithmeticResolvent.lean: OK
+== key declarations
+68:def prodVec (φ : ∀ i, π i → ℂ) : (∀ i, π i) → ℂ := fun x => ∏ i, φ i (x i)
+71:def IsProductVec (ψ : (∀ i, π i) → ℂ) : Prop := ∃ φ : ∀ i, π i → ℂ, ψ = prodVec φ
+73:theorem dotProduct_prodVec (φ χ : ∀ i, π i → ℂ) :
+80:theorem dotProduct_prodVec_self {φ : ∀ i, π i → ℂ} (hφ : ∀ i, star (φ i) ⬝ᵥ φ i = 1) :
+88:theorem prodVec_mul_swap (φ : ∀ i, π i → ℂ) (x y : ∀ i, π i) (i : ι) :
+99:theorem IsProductVec.mul_swap {ψ : (∀ i, π i) → ℂ} (hψ : IsProductVec ψ) (x y : ∀ i, π i)
+107:def reducedStateDep (A : Set ι) [DecidablePred (· ∈ A)] (ρ : Matrix (∀ i, π i) (∀ i, π i) ℂ) :
+112:theorem reducedStateDep_apply (A : Set ι) [DecidablePred (· ∈ A)]
+119:theorem reducedStateDep_const {n : Type*} [Fintype n] (A : Set ι) [DecidablePred (· ∈ A)]
+123:theorem IsDensityMatrix.reducedStateDep (A : Set ι) [DecidablePred (· ∈ A)]
+132:def prodVecOn (A : Set ι) [DecidablePred (· ∈ A)] (φ : ∀ i, π i → ℂ) : (∀ i : A, π i) → ℂ :=
+135:theorem dotProduct_prodVecOn_self (A : Set ι) [DecidablePred (· ∈ A)] {φ : ∀ i, π i → ℂ}
+140:theorem reducedStateDep_pureState_prodVec (A : Set ι) [DecidablePred (· ∈ A)]
+170:theorem entropy_reducedStateDep_prodVec (A : Set ι) [DecidablePred (· ∈ A)]
+187:abbrev SiteIdx := (i : ι) → ZMod (a i)
+190:def crtEquiv (h : Pairwise (Nat.Coprime on a)) : ZMod (∏ i, a i) ≃+* SiteIdx a :=
+194:theorem crtEquiv_apply (h : Pairwise (Nat.Coprime on a)) (k : ZMod (∏ i, a i)) (i : ι) :
+199:instance neZero_prod : NeZero (∏ i, a i) :=
+204:theorem crtEquiv_apply_val (h : Pairwise (Nat.Coprime on a)) (k : ZMod (∏ i, a i)) (i : ι) :
+210:theorem card_siteIdx : Fintype.card (SiteIdx a) = ∏ i, a i := by
+214:def crtVec (h : Pairwise (Nat.Coprime on a)) (ψ : ZMod (∏ i, a i) → ℂ) : SiteIdx a → ℂ :=
+219:theorem crtVec_single (h : Pairwise (Nat.Coprime on a)) (k : ZMod (∏ i, a i)) :
+227:theorem dotProduct_crtVec (h : Pairwise (Nat.Coprime on a)) (φ ψ : ZMod (∏ i, a i) → ℂ) :
+235:theorem crtVec_indicator_conj (h : Pairwise (Nat.Coprime on a)) (A : ∀ i, Set (ZMod (a i)))
+247:theorem crtVec_unitIndicator (h : Pairwise (Nat.Coprime on a)) :
+259:theorem isProductVec_unitIndicator (h : Pairwise (Nat.Coprime on a)) :
+264:def invSqrtTwo : ℂ := ((Real.sqrt 2)⁻¹ : ℝ)
+266:theorem star_invSqrtTwo_mul_self : star invSqrtTwo * invSqrtTwo = 1 / 2 := by
+274:def ghzVec : SiteIdx a → ℂ := fun x => if x = 0 ∨ x = 1 then invSqrtTwo else 0
+279:theorem crtVec_zeroOne (h : Pairwise (Nat.Coprime on a)) :
+288:theorem dotProduct_ghzVec (h01 : (0 : SiteIdx a) ≠ 1) : star (ghzVec a) ⬝ᵥ ghzVec a = 1 := by
+302:theorem not_isProductVec_ghzVec {i j : ι} (hij : i ≠ j) (hi : 1 < a i) (hj : 1 < a j) :
+324:theorem ghzVec_join (A : Set ι) [DecidablePred (· ∈ A)] (u : ∀ i : A, ZMod (a i))
+337:theorem reducedStateDep_pureState_ghzVec (A : Set ι) [DecidablePred (· ∈ A)]
+354:def halfHalf (A : Set ι) [DecidablePred (· ∈ A)] : (∀ i : A, ZMod (a i)) → ℝ :=
+359:theorem entropy_reducedStateDep_ghzVec (A : Set ι) [DecidablePred (· ∈ A)]
+395:theorem pi_zero_ne_one {κ : Type*} {β : κ → Type*} [∀ k, Zero (β k)] [∀ k, One (β k)] (k : κ)
+399:theorem zmod_zero_ne_one {m : ℕ} (hm : 1 < m) : (0 : ZMod m) ≠ 1 := by
+408:abbrev PrimeSites (n : ℕ) := {p // p ∈ Nat.primesLE n}
+411:abbrev primeMod (n : ℕ) : PrimeSites n → ℕ := Subtype.val
+416:theorem primeMod_one_lt {n : ℕ} (p : PrimeSites n) : 1 < primeMod n p :=
+420:theorem pairwise_coprime_primeMod (n : ℕ) : Pairwise (Nat.Coprime on primeMod n) := by
+427:theorem prod_primeMod (n : ℕ) : ∏ p, primeMod n p = primorial n := by
+431:theorem card_siteIdx_primeMod (n : ℕ) : Fintype.card (SiteIdx (primeMod n)) = primorial n := by
+435:def primeCrtEquiv (n : ℕ) : ZMod (∏ p, primeMod n p) ≃+* SiteIdx (primeMod n) :=
+438:theorem two_mem_primesLE {n : ℕ} (hn : 3 ≤ n) : 2 ∈ Nat.primesLE n :=
+441:theorem three_mem_primesLE {n : ℕ} (hn : 3 ≤ n) : 3 ∈ Nat.primesLE n :=
+446:theorem not_isProductVec_ghzVec_primeMod {n : ℕ} (hn : 3 ≤ n) :
+453:theorem crtVec_coprimeIndicator_primeMod (n : ℕ) :
+468:theorem entropy_reducedStateDep_ghzVec_primeMod {n : ℕ} (A : Set (PrimeSites n))
+485:def sixMod : Fin 2 → ℕ := ![2, 3]
+489:theorem pairwise_coprime_sixMod : Pairwise (Nat.Coprime on sixMod) := by
+497:theorem prod_sixMod : ∏ i, sixMod i = 6 := by decide
+501:theorem crtEquiv_sixMod_table : (List.range 6).map (fun k : ℕ =>
+517:abbrev qubitMod : ι → ℕ := fun _ => 2
+520:theorem card_siteIdx_qubitMod : Fintype.card (SiteIdx (qubitMod ι)) = 2 ^ Fintype.card ι := by
+525:theorem reducedStateDep_qubitMod (A : Set ι) [DecidablePred (· ∈ A)]
+== ArithmeticTensorModel imports DensityMatrix and Mathlib only
+3:public import ATNP.Tensor.DensityMatrix
+4:public import Mathlib.Algebra.Field.ZMod
+5:public import Mathlib.Data.ZMod.QuotientRing
+6:public import Mathlib.NumberTheory.Primorial
+7:public import Mathlib.NumberTheory.PrimeCounting
+== no zeta / L-series / zeros / spectrum / Weil / Bost–Connes / external code in ATNP/Tensor/ArithmeticTensorModel.lean
+== no structure / class declared in ATNP/Tensor/ArithmeticTensorModel.lean (no target property assumed as a field)
+== boundaries stated in the module docstring
+14:Everything is finite-dimensional. For pairwise coprime moduli `a : ι → ℕ` the Chinese
+49:**Boundary.** No infinite tensor product, no limit `n → ∞`, no `ζ`, no Euler factors, no `n^{-s}`
+49:**Boundary.** No infinite tensor product, no limit `n → ∞`, no `ζ`, no Euler factors, no `n^{-s}`
+47:there). Everything else is new this week.
+== no sorry / axiom in ATNP sources
+== build
+⚠ [7905/7973] Replayed ATNP.Physics.ArithmeticHamiltonian
+warning: ATNP/Physics/ArithmeticHamiltonian.lean:198:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: ATNP/Physics/ArithmeticHamiltonian.lean:236:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: ATNP/Physics/ArithmeticHamiltonian.lean:404:46: Numeric projections are disallowed.
+
+  [apply] Instead, use `.memℓp'`.
+
+To allow numeric projections for all terms of type `lp`, add `@[allow_numeric_proj]` at the declaration site of `lp`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: ATNP/Physics/ArithmeticHamiltonian.lean:467:49: Numeric projections are disallowed.
+
+  [apply] Instead, use `.memℓp'`.
+
+To allow numeric projections for all terms of type `lp`, add `@[allow_numeric_proj]` at the declaration site of `lp`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: ATNP/Physics/ArithmeticHamiltonian.lean:462:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: ATNP/Physics/ArithmeticHamiltonian.lean:468:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: ATNP/Physics/ArithmeticHamiltonian.lean:472:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+Build completed successfully (7973 jobs).
+root module OK
+ATNP/Tensor/ArithmeticTensorModel.lean OK
+== Mathlib survey names (#check / #synth)
+survey names OK
+== axioms
+'ATNP.prodVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.IsProductVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.dotProduct_prodVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.dotProduct_prodVec_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.prodVec_mul_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.IsProductVec.mul_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.reducedStateDep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.reducedStateDep_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.reducedStateDep_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.IsDensityMatrix.reducedStateDep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.prodVecOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.dotProduct_prodVecOn_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.reducedStateDep_pureState_prodVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.entropy_reducedStateDep_prodVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.SiteIdx' does not depend on any axioms
+'ATNP.crtEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.crtEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.neZero_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.crtEquiv_apply_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.card_siteIdx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.crtVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.crtVec_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.dotProduct_crtVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.crtVec_indicator_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.crtVec_unitIndicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.isProductVec_unitIndicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.invSqrtTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.star_invSqrtTwo_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.ghzVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.crtVec_zeroOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.dotProduct_ghzVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.not_isProductVec_ghzVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.ghzVec_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.reducedStateDep_pureState_ghzVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.halfHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.entropy_reducedStateDep_ghzVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.pi_zero_ne_one' does not depend on any axioms
+'ATNP.zmod_zero_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.PrimeSites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.primeMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.primeMod_one_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.pairwise_coprime_primeMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.prod_primeMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.card_siteIdx_primeMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.primeCrtEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.two_mem_primesLE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.three_mem_primesLE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.not_isProductVec_ghzVec_primeMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.crtVec_coprimeIndicator_primeMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.entropy_reducedStateDep_ghzVec_primeMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.sixMod' depends on axioms: [propext]
+'ATNP.pairwise_coprime_sixMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.prod_sixMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.crtEquiv_sixMod_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.qubitMod' does not depend on any axioms
+'ATNP.card_siteIdx_qubitMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.reducedStateDep_qubitMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+axioms OK (54 within the standard three, 3 with none; 57 declarations)
+== all constants of the Month 07 modules (collectAxioms)
+module ATNP.Tensor.ArithmeticTensorModel: 77 constants
+constants scanned: 77; with non-standard axioms: 0
+all-constants axioms OK
+== dependency closure, module whitelist, positive controls
+Month 07 constants: 77; dependency closure size: 5413; forbidden in closure: 0
+ATNP modules in the closure (2): [ATNP.Tensor.ArithmeticTensorModel, ATNP.Tensor.DensityMatrix]
+ATNP modules outside the whitelist: 0
+positive controls [ZMod.prodEquivPi, ATNP.ptrace, ATNP.entropy] in the closure: true
+dependency audit OK

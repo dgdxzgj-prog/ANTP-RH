@@ -266,3 +266,7 @@ Week03 审核评 **A−**，通过并冻结。按月计划第 4 周与审核建�
 ## 第六个月第 4 周评审与月末评审收尾
 
 两项评审（均 A−、通过）后：评审归档 `Audit/Month06_Week04.md`；按月末评审的六项必须修正修订 `Audit/Month06.md`（新增 §10 对照表）；同步周报状态行、`PROJECT_STATUS.md`、`RESEARCH_LOG.md`、`Research/OpenProblems.md` P24。只改文档，运行 `verify_month06.sh` 确认冻结与构建不变后提交，绑定 CI。第七个月不启动。
+
+## 第七个月计划修订与第 1 周
+
+计划评审（A−，有条件通过）后先归档评审（`Audit/Month07_Plan.md`），逐条修订计划、月度任务书与第 1 周任务单为 v1.1（新增 §12 修订对照表）。第 1 周第一步核对 23 个冻结文件（路径、SHA-256、最后修改提交），合并为 `scripts/Month07Frozen.sha256`。Lean 模块分段编译。修正的错误主要是：模块内 `omit ... in` 去掉了后续证明实际用到的节变量（`cannot omit referenced section variable`）；`star` 与 `starRingEnd` 的形式不一致（先把辅助等式改写为 `invSqrtTwo * starRingEnd ℂ invSqrtTwo = 1/2`，再 `split_ifs <;> simp_all`）；`Finset.prod_coe_sort` 改写失败（改用 `exact` 让定义展开对齐 `primorial`）；单点集 `{p}` 的 `Fintype` 实例与一般 `Subtype.fintype` 不一致导致 `whnf` 超时（把主模型熵定理改为对任意二分 \(A\)、\(p\in A\)、\(q\notin A\) 陈述，既避开实例不一致又更一般）；\(\mathbb Z/p\) 的域结构需 `Mathlib.Algebra.Field.ZMod`；`ZMod.cast_eq_val` 需要 `NeZero` 实例在其后声明；风格 linter（数字投影改 `.property`、长行、flexible `simp` 改 `simp only`、`unusedDecidableInType` 改用 `classical`）。\(M=6\) 的 CRT 表用 `decide` 在内核中核对。verify 脚本的公理计数正则起初不接受只依赖 `[propext]` 的声明，已放宽为标准三项的任意子集。支线 X3 在 `/tmp` 的只读副本中限时重建，不进入本仓库。提交代码、等 CI、在该提交的独立 git worktree 上生成验证日志，再写周报与台账，停止等待审核。
