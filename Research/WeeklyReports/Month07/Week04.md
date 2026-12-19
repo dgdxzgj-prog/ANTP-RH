@@ -2,7 +2,7 @@
 
 日期：2026-12-19（**提前启动**；名义周期 2027-06-10 – 06-18）。第 3 周独立复核 A−、通过、允许启动第 4 周；复核意见先归档（`Audit/Month07_Week03.md`）再启动。  
 任务单：`Research/MonthlyPlans/Month07_Week04.md`（版本 1.0）。月末审计：`Audit/Month07.md`。  
-状态：**第 4 周与月末自审完成，停止，等待独立审核与月末验收。** 第八个月未启动。
+状态：第 4 周独立审核 **A−，通过**，允许进入月末最终验收（归档 `Audit/Month07_Week04.md`；注意事项五.1–五.3 已在文档中处理，见 `Audit/Month07.md` §13）。**等待月末最终验收。** 第八个月未启动。
 
 ## 1. 证据
 
@@ -47,6 +47,8 @@
 3. `gainRate_le_log_primeMod`：第 3 周 `gainRate_le_log` 取 \(D=n\)，每个位点 \(\lvert\mathbb Z/p\rvert=p\le n\)（`Nat.mem_primesLE`）。
 4. `not_sqrt_log_lower_bound_primeMod`：设有 \(c,N_0\)。取 \(\varepsilon=c\sqrt{\log2/2}/2\)，由 1、2 与 \(n\ge\max(N_0,2)\) 三个终极性质的合取得到一个 \(n\)。\(\vartheta(n)=\log n\#\)（`Chebyshev.theta_eq_log_primorial`，`Nat.floor_natCast`），故 \(c\sqrt{\log n\#}\ge c\sqrt{\log2/2}\sqrt n=2\varepsilon\sqrt n\ge2\log n\)；与 \(e\le\log n\)、\(\log n>0\) 矛盾。
 
+**来源与原创性边界（第 4 周审核五.2）。** 对外表述为「基于 Mathlib 的 Chebyshev 初等估计得到的主模型障碍形式化」。本项目完成的是对标准估计的调用、误差项吸收、与 `primorial` 及第 3 周上界的组合、最终定理的形式化；Chebyshev 线性下界本身不是原创。
+
 **不经 L 级数。** `Chebyshev.theta_ge` 是 Mathlib 的初等 Chebyshev 估计（`Mathlib/NumberTheory/Chebyshev.lean`：\(\psi(n)=\log\operatorname{lcm}(1,\dots,n)\ge n\log2-\log(n+1)\)，再减去 \(\psi-\vartheta\le2\sqrt n\log n\)），该文件不直接导入 `LSeries`；依赖审计实测闭包中 `zeta` / L 级数常量为 0。Mathlib 的 `WeakPNT` 等 L 级数路线**未使用**。
 
 ## 4. 正确性审查（新定理；`#print axioms` 不代替此项）
@@ -68,7 +70,7 @@
 
 ## 6. 独立反例搜索（W4-T6）
 
-`Research/Experiments/Month07/Week04/independent_search.py` + `output.txt`（标准库；按数学陈述重写，不复用前三周脚本与 Lean 代码；同一开发者编写，不是第三方复核；数值不是证据）。覆盖四周全部主定理，**反例 0**。结果表见 `Audit/Month07.md` §6。
+`Research/Experiments/Month07/Week04/independent_search.py` + `output.txt`（标准库；按数学陈述重写，不复用前三周脚本与 Lean 代码；同一开发者编写，不是第三方复核；数值不是证据）。覆盖四周全部主定理，**反例 0**。这是有限样本辅助检查，不能证明对所有维数、所有态成立；与 Lean kernel 检查、独立工作树构建、第三方审计（尚未完成）分列，不合并为「独立验证通过」（`Audit/Month07.md` §2.1）。结果表见 `Audit/Month07.md` §6。
 
 本周数值新发现：\(e\le\max_o\log d_o\) 在不等维体系中不紧（纯态爬山：\(2\times3\) 只到 \(\log2\)，\(2\times2\times3\) 约 \(0.828<\log3\)），等维时逼近 \(\log D\)。记入 P31 的可达性条目；不影响障碍定理。
 
@@ -89,7 +91,7 @@
 
 ## 9. 自评
 
-第 4 周：**A−（待独立审核）**。复核要求的四项（归档、空集措辞、冻结与依赖闭包、障碍台账）全部完成，主模型障碍由手算变为已形式化（不经 L 级数）；整合检查、依赖图、独立反例搜索、逐条对照完成。新定理数学上都是标准事实的推论（Check 级），不以数量提高等级。
+第 4 周：**A−（独立审核 A−，通过）**。复核要求的四项（归档、空集措辞、冻结与依赖闭包、障碍台账）全部完成，主模型障碍由手算变为已形式化（不经 L 级数）；整合检查、依赖图、独立反例搜索、逐条对照完成。新定理数学上都是标准事实的推论（Check 级），不以数量提高等级。
 
 月末：见 `Audit/Month07.md` §11，自评 **A−**。
 

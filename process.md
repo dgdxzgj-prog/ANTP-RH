@@ -282,3 +282,7 @@ Week03 审核评 **A−**，通过并冻结。按月计划第 4 周与审核建�
 ## 第七个月第 4 周与月末
 
 第 3 周复核 A−、通过后启动；先归档复核（`Audit/Month07_Week03.md`），写任务单 `Month07_Week04.md`（§0 逐条对应复核意见）。Lean：新模块 `MainModelObstruction.lean`，先在 Mathlib 中定位 `Chebyshev.theta_ge`、`theta_eq_log_primorial`（`Mathlib/NumberTheory/Chebyshev.lean`，不导入 L 级数）与 `isLittleO_log_rpow_atTop`（根命名空间，在 `Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics`，起初误写为 `Real.` 前缀）。脚本：第 3 周与月末哈希清单、依赖图脚本（读 `.thmInfo` 遍历证明）、verify 扩充。两处 grep 问题：边界句被折行导致 grep 失败（重新折行文档并更新月末清单哈希）；Lean 输出把长列表折行导致正对照 grep 失败（先用 `tr` 拼平）。独立反例搜索脚本按数学陈述重写，不复用旧脚本。代码提交后等 CI、在该提交的独立 git worktree 上生成验证日志（先删符号链接再移除 worktree），再写周报、月末审计与台账，停止等待审核。
+
+## 第七个月第 4 周审核后
+
+审核 A−、通过后先归档（`Audit/Month07_Week04.md`），再逐条处理三项注意事项。全部是文档修订，不改 Lean，冻结清单不变，因此只做一次文档提交并等 CI。核对参数化时发现：按素数个数 \(N\) 的子序列版本障碍不能由现有定理直接得到（其假设要求对所有 \(n\ge N_0\)），如实记为未形式化，而不是写成推论。

@@ -1,7 +1,7 @@
 # Month 07 · 月末审计
 
 日期：2026-12-19（第 4 周**提前启动**；名义周期 2027-05-20 – 06-18）。依据：[`第七个月开发计划.md`](../第七个月开发计划.md)（v1.1）§3、§4、§5、§11；第 3 周独立复核 `Audit/Month07_Week03.md`（A−，通过；第十节第 4 周建议）。  
-状态：**月末自审完成，停止，等待第 4 周 / 月末独立审核。** 第八个月未启动。
+状态：第 4 周独立审核 **A−，通过**，允许进入月末最终验收（归档 `Audit/Month07_Week04.md`）；审核注意事项已按 §13 处理。**等待月末最终验收。** 第八个月未启动。
 
 **结论先行。** 本月在有限维中完成了三件事：(1) 算术张量模型（CRT：\(\ell^2(\mathbb Z/M)\cong\bigotimes_p\ell^2(\mathbb Z/p)\)）、乘积态与 GHZ 纠缠态、依赖类型约化态；(2) 整除结构到向量层商映射的函子，以及「商映射共轭 ≠ 部分迹」的严格刻画；(3) 信息增益 \(\Delta I=\sum_oS(\rho_o)-S(\rho)\ge0\)（标准多体次可加性，**本项目首次形式化**），以及目标下界 \(e\ge c\sqrt{\log m}\) 的**障碍**：局部维数有界时不可能（第 3 周），主模型 \(d_p=p\le n\)、\(m=n\#\) 中同样不可能（第 4 周）。没有得到任何信息增益下界。本月没有证明 RH，也没有任何可称为 RH 证明步骤的定理。
 
@@ -12,7 +12,7 @@
 | 1 | `ATNP/Tensor/ArithmeticTensorModel.lean` | CRT 张量同构（基到基、保内积）；主模型 / 对照模型；乘积态（互素指示）；GHZ 非乘积、二分边缘熵 \(\log2\)；`reducedStateDep` | `827f80e` / [50457806820](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50457806820) | A−，通过（`Audit/Month07_Week01.md`） |
 | 2 | `ArithmeticDivisibility.lean`、`SharedIndexNetwork.lean` | 命题 A：商映射函子、经 CRT 为 \(\mathrm{id}\otimes\langle\mathbf 1\rvert\)；命题 B：\(R\rho R^\dagger=\operatorname{Tr}_c\rho\) 当且仅当非对角和为零，\(c=2\) 反例；整除 ⟺ 覆盖图可达；gcd 泛性质 | `ebfcdd8` / [50466385200](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50466385200) | A−，通过（`Audit/Month07_Week02.md`） |
 | 3 | `InformationGain.lean`、`InformationLowerBound.lean` | \(\Delta I\ge0\)；\(\Delta I\le\sum_o\log d_o\)；\(e\le\max_o\log d_o\)；有界维数障碍；乘积态 \(\Delta I=0\)，GHZ \(\Delta I=\lvert O\rvert\log2\)；Frobenius 在素数位点为恒等 | `a1eae9b` / [50470686252](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50470686252)；`17bce0b` / [50471099344](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50471099344) | A−，通过（`Audit/Month07_Week03.md`） |
-| 4 | `MainModelObstruction.lean` | 主模型障碍 `not_sqrt_log_lower_bound_primeMod`（Mathlib Chebyshev \(\vartheta\) 下界，不经 L 级数）；整合、冻结、依赖图、独立反例搜索 | `019ea1b` / [50475246940](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50475246940) | 待审 |
+| 4 | `MainModelObstruction.lean` | 主模型障碍 `not_sqrt_log_lower_bound_primeMod`（Mathlib Chebyshev \(\vartheta\) 下界，不经 L 级数）；整合、冻结、依赖图、独立反例搜索 | `019ea1b` / [50475246940](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50475246940) | A−，通过（`Audit/Month07_Week04.md`） |
 
 文档提交：`5774aa7`（[50463144629](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50463144629)）、`00c6cbb`（[50466784363](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50466784363)）、`67f733a`（[50471703878](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50471703878)，本次补记）。所有 run 的 `headSha` 与提交一致，第三至第七月五个验证步骤均 success。
 
@@ -30,6 +30,15 @@
 | 导入白名单 | `MainModelObstruction` 只导入 `InformationLowerBound`、`Mathlib.NumberTheory.Chebyshev`、`Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics`；且不新增定义（verify grep） |
 | 警告 | 第七月模块零警告；日志中 7 条警告全部来自冻结的第五月 `ArithmeticHamiltonian.lean`（长行 / 数值投影 linter），冻结不改 |
 | `sorry` / `axiom` / `native_decide` | 无 |
+
+### 2.1 证据类型（分列，不合并为「独立验证通过」；第 4 周审核五.3）
+
+| 证据类型 | 证明什么 | 不证明什么 | 本月状态 |
+|---|---|---|---|
+| Lean kernel 检查（`lake build`、`#print axioms`、全常量扫描、依赖闭包） | 已陈述的定理在给定定义下成立，只依赖标准公理，闭包无禁用项 | 定义是否与数学对象一致、陈述是否表达计划命题（由周报五问审查与 §4 对照承担） | 完成 |
+| 独立工作树构建（干净 worktree 运行 verify；CI） | 工程可复现：该提交本身即可通过全部检查 | 数学正确性之外的任何内容；与 kernel 检查是同一套工具 | 完成（`019ea1b`） |
+| Python 有限样本搜索（`Research/Experiments/Month07/Week0k/`） | 在所测样本上未发现反例；提供研究方向（如不等维不紧） | 对所有维数、所有态成立；同一开发者编写，不是独立复核 | 完成，反例 0 |
+| 第三方审计 | — | — | **尚未完成**。每周独立审核是对报告与代码的人工审阅，审核人未在独立环境重跑闭包扫描（第 4 周审核三）；不等同于第三方重建验证 |
 
 ## 3. 交付清单（计划 §11）
 
@@ -55,7 +64,7 @@
 | 计划陈述 | Lean | 是否表达 | 差异 |
 |---|---|---|---|
 | 0. 23 个冻结文件核对 | `scripts/Month07Frozen.sha256` + verify `sha256sum -c` | 是 | — |
-| 1. \(P_N\) = 前 \(N\) 个素数，\(d_p=p\)；对照 \(d_p=2\) | `PrimeSites n`（素数 \(p\le n\)）、`primeMod`、`qubitMod` | 是 | 参数化为「\(p\le n\)」；取 \(n=p_N\) 即同一集合（`InformationGain.md` §1 已说明） |
+| 1. \(P_N\) = 前 \(N\) 个素数，\(d_p=p\)；对照 \(d_p=2\) | `PrimeSites n`（素数 \(p\le n\)）、`primeMod`、`qubitMod` | 是 | 参数化为「\(p\le n\)」（\(n\) 是素数的数值上界，\(N\) 是素数个数；只在 \(n=p_N\) 时位点集相同）。按 \(N\) 参数化的障碍（子序列版本）不是现有定理的直接推论，未形式化（`InformationGain.md` §1 参数约定，第 4 周审核五.1） |
 | 2. \(\dim\mathcal H_N=M_N\)；CRT 酉同构（基到基） | `card_siteIdx_primeMod`、`finrank_siteIdx`；`crtVec_single`、`dotProduct_crtVec` | 是 | 酉性以「双射换元保内积」陈述，未打包为 `unitaryGroup` 元素 |
 | 3(a). 乘积态 | `prodVec`、`dotProduct_prodVec_self` | 是 | 归一化假设逐位点归一，强于整体归一（P29） |
 | 3(b). 纠缠态；观察「乘性 ⇒ 乘积，加性 / 序 ⇒ 一般纠缠」 | 乘性：`isProductVec_unitIndicator`、`crtVec_coprimeIndicator_primeMod`（Check 级）；加性：只有 \(L=2\)（`not_isProductVec_ghzVec_primeMod`） | 部分 | 一般区间态 \(L\ge3\) 未形式化（P29）；「一般」一词只有 \(L=2\) 的实例 |
@@ -157,7 +166,7 @@ graph roots: 18
 | 类别 | 内容 | 依据 |
 |---|---|---|
 | (a) 已形式化的障碍 | 局部维数一致 \(\le D\) 的网络族：不存在 \(c>0,M_0\) 使 \(m\ge M_0\) 时 \(e\ge c\sqrt{\log m}\) | `ATNP/Tensor/InformationLowerBound.lean :: not_sqrt_log_lower_bound_gainRate` |
-| (a) 已形式化的障碍（**第 4 周由 (b) 移入**） | 主模型（素数位点 \(p\le n\)，\(d_p=p\)，\(m=n\#\)）：对任意密度矩阵族 \(\rho_n\)，不存在 \(c>0,N_0\) 使 \(n\ge N_0\) 时 \(e(\rho_n)\ge c\sqrt{\log n\#}\) | `ATNP/Tensor/MainModelObstruction.lean :: not_sqrt_log_lower_bound_primeMod` |
+| (a) 已形式化的障碍（**第 4 周由 (b) 移入**） | 主模型（素数位点 \(p\le n\)，\(d_p=p\)，\(m=n\#\)）：对任意密度矩阵族 \(\rho_n\)，不存在 \(c>0,N_0\) 使 \(n\ge N_0\) 时 \(e(\rho_n)\ge c\sqrt{\log n\#}\)。对外表述：**基于 Mathlib 的 Chebyshev 初等估计得到的主模型障碍形式化**；Chebyshev 线性下界本身不是本项目成果 | `ATNP/Tensor/MainModelObstruction.lean :: not_sqrt_log_lower_bound_primeMod` |
 | (a) 已形式化的障碍 | 商映射共轭不是部分迹（一般不保迹） | `ATNP/Tensor/ArithmeticDivisibility.lean :: exists_conjReduce_trace_zero` |
 | (a) 已形式化的障碍 | \(\mathbb Z/p^2\not\cong\mathbb Z/p\times\mathbb Z/p\)（CRT 张量分解只对无平方因子） | `ATNP/Tensor/ArithmeticDivisibility.lean :: not_nonempty_ringEquiv_zmod_sq` |
 | (b) 有数学依据、未形式化 | 上界 \(\Delta I=\sum_o\log d_o\) 在等维时可达（最大纠缠对、GHZ\(_D\)），不等维时不可达（§6） | 数值 + 手算（P31） |
@@ -212,10 +221,12 @@ R18（熵次可加性）：两方次可加性 \(S(\rho)\le S(\rho_1)+S(\rho_2)\)
 |---|---|---|
 | B | 具体有限维算术张量模型（局部维数有独立动机），维数、归一化、约化态、熵与基础定理通过 Lean | 满足（第 1 周） |
 | B+ | 整除关系与张量共享指标之间可验证的映射（函子性等）与非平凡实例 | 满足（第 2 周：函子性、CRT 收缩、gcd 泛性质、\(N=12\)） |
-| A− | 一条非平凡信息增益定理，**或**严格证明目标下界的反例 / 障碍；通过独立审计 | 两者都有：`multiInfo_nonneg`（标准多体次可加性的本项目首次形式化）；障碍在有界维数族与主模型中均已形式化。独立审计：第 1–3 周均 A−，第 4 周待审 |
+| A− | 一条非平凡信息增益定理，**或**严格证明目标下界的反例 / 障碍；通过独立审计 | 两者都有：`multiInfo_nonneg`（标准多体次可加性的本项目首次形式化）；障碍在有界维数族与主模型中均已形式化。独立审计：第 1–4 周均 A−、通过（人工审阅，不是第三方重建，§2.1） |
 | A | 一般且自然的模型条件下有实质意义的信息增益**下界** | 不满足：本月没有任何下界；障碍表明在本定义与这两类模型中该下界不成立 |
 
-**自评：A−（待独立审核）。** 不评 A：没有下界（且已证明在本月模型中不可能）；相对熵形式、`reducedStateDep` 对应、可达性未形式化；纠缠态只有 GHZ。按计划 §5 说明，新增文件或定理数量不提高等级；标准结论（熵非负、\(S\le\log d\)、次可加性、部分迹、CRT、Chebyshev 下界）不计为原创。
+**原创性边界（第 4 周审核五.2）。** 主模型障碍中，本项目完成的是：对 Mathlib `Chebyshev.theta_ge` 的调用、误差项吸收（`eventually_theta_ge`）、与 `primorial` 及第 3 周上界的组合、最终定理的 Lean 形式化。Chebyshev 线性下界 \(\vartheta(n)\gg n\) 是经典结果，其形式化属于 Mathlib。
+
+**自评：A−（第 4 周独立审核 A−、通过；月末最终验收待定）。** 不评 A：没有下界（且已证明在本月模型中不可能）；相对熵形式、`reducedStateDep` 对应、可达性未形式化；纠缠态只有 GHZ。按计划 §5 说明，新增文件或定理数量不提高等级；标准结论（熵非负、\(S\le\log d\)、次可加性、部分迹、CRT、Chebyshev 下界）不计为原创。
 
 ## 12. 边界核对（计划 §7）
 
@@ -233,3 +244,24 @@ R18（熵次可加性）：两方次可加性 \(S(\rho)\le S(\rho_1)+S(\rho_2)\)
 | 10 五级证明状态 | `Research/InformationGain.md` 与各周报分列「已形式化 / 文献 / 手算 / 数值」 |
 
 本月成果属于有限维量子信息与算术张量模型研究，没有建立与 Weil 正性、\(\zeta\) 零点或 RH 的数学联系。**本月没有证明 RH**，不声称 Weil 正性、显式公式、「谱 = 零点」，也不声称 Spec(H) 含 \(\zeta\) 零点信息。
+
+## 13. 第 4 周审核后的修订与月末验收项确认（2026-12-19）
+
+审核归档：`Audit/Month07_Week04.md`（A−，通过；建议月末维持 A−，不再增加新的数学任务）。本次修订只改文档；Lean 代码与 29 个冻结模块未动（`scripts/Month07Final.sha256` 不变）。
+
+| 审核注意事项 | 处理 |
+|---|---|
+| 五.1 \(n\)（素数数值上界）与 \(N\)（素数个数）的参数化 | `Research/InformationGain.md` §1 增加参数约定；§4.1 对照表注明；按 \(N\) 参数化的子序列版本不是现有定理的直接推论，记为未形式化（P31） |
+| 五.2 Chebyshev 来源 | §7、§11 与周报 §3 统一表述为「基于 Mathlib 的 Chebyshev 初等估计得到的主模型障碍形式化」；线性下界本身不计原创 |
+| 五.3 证据类型 | §2.1 分列 kernel 检查 / 独立工作树构建 / Python 有限样本 / 第三方审计（尚未完成） |
+| 六 开放问题不因月末关闭 | `Research/OpenProblems.md`：P29（区间态 \(L\ge3\)）、P30（lcm、Loewner 序）、P31（相对熵、不等维可达性、\(N\) 参数化子序列版本）保持开放；新增 P32（自然算术网络中增长型信息增益的构造）、P33（Frobenius 放大通道） |
+
+| 月末验收项（审核八） | 状态 |
+|---|---|
+| 四周审核意见归档 | `Audit/Month07_Week01.md`、`Month07_Week02.md`、`Month07_Week03.md`、`Month07_Week04.md`；计划评审 `Audit/Month07_Plan.md` |
+| 29 个模块冻结 | 保持；`scripts/Month07Final.sha256` 由 verify 检查 |
+| 月末依赖图 | §5，作为正式工程证据保存（`scripts/Month07DependencyGraph.lean` 输出，`019ea1b` 干净树日志） |
+| 三类障碍台账 | §7，分类不变 |
+| 第八个月计划 | 未启动；等待月末验收与用户的方向决定（D1、R20） |
+| OpenAI 外部成果 | 继续只读对照，外部声称，本项目未复核，不计入本项目成果 |
+| RH 证明状态 | **未证明**。本月没有证明 RH、没有证明 Weil 正性，也没有建立算术张量信息增益与 \(\zeta\) 零点之间的联系 |
