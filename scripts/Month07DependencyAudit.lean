@@ -1,0 +1,83 @@
+import ATNP
+
+/-! Month-07 dependency audit. Run: `lake env lean scripts/Month07DependencyAudit.lean`.
+
+1. **Dependency closure.** For every constant declared in the Month-07 modules, the transitive
+   closure of constants occurring in its type and value must contain no `ζ` / L-series constant
+   (exact names, the `LSeries` / `riemannZeta` prefixes, and any constant whose name contains
+   `zeta` or `lseries` case-insensitively), no constant from a Mathlib `NumberTheory.LSeries` /
+   `ZetaAsymp` / `ZetaValues` / `EulerProduct` module, no Month-05 finite partition function or
+   Gibbs state, nothing from the `ATNP.Weil` modules and nothing from any `BostConnes*` module.
+2. **Module whitelist.** The only `ATNP` modules contributing a constant to that closure are the
+   Month-07 modules and `ATNP.Tensor.DensityMatrix` (printed).
+3. **Positive control.** The closure contains `ZMod.prodEquivPi` (the CRT is really used) and
+   `ATNP.ptrace` / `ATNP.entropy` (the Month-06 density-matrix layer is really used).
+
+Fails (non-zero exit) on any violation. -/
+
+open Lean Elab Command
+
+#eval show CommandElabM Unit from do
+  let env ← getEnv
+  let mods : Array Name := #[`ATNP.Tensor.ArithmeticTensorModel]
+  for m in mods do
+    unless env.header.moduleNames.contains m do
+      throwError "module not loaded: {m}"
+  let modOf (c : Name) : Option Name :=
+    (env.getModuleIdxFor? c).map fun idx => env.header.moduleNames[idx.toNat]!
+  let forbiddenNames : Array Name :=
+    #[`riemannZeta, `completedRiemannZeta, `riemannCompletedZeta, `ATNP.partitionFn,
+      `ATNP.gibbsState]
+  let badMathlib : Array Name :=
+    #[`Mathlib.NumberTheory.LSeries, `Mathlib.NumberTheory.Harmonic.ZetaAsymp,
+      `Mathlib.NumberTheory.ZetaValues, `Mathlib.NumberTheory.EulerProduct]
+  let nameHit (c : Name) : Bool :=
+    let l := c.toString.toLower
+    (l.splitOn "zeta").length > 1 || (l.splitOn "lseries").length > 1
+  let isBostConnes (m : Name) : Bool :=
+    (m.toString.splitOn "BostConnes").length > 1
+  let forbidden (c : Name) : Bool :=
+    forbiddenNames.contains c ||
+    (`LSeries).isPrefixOf c || (`riemannZeta).isPrefixOf c || nameHit c ||
+    (match modOf c with
+      | some m => (`ATNP.Weil).isPrefixOf m || isBostConnes m || badMathlib.any (·.isPrefixOf m)
+      | none => false)
+  let closure (rs : Array Name) : Std.HashSet Name := Id.run do
+    let mut seen : Std.HashSet Name := {}
+    let mut stack : Array Name := rs
+    while !stack.isEmpty do
+      let c := stack.back!
+      stack := stack.pop
+      if seen.contains c then continue
+      seen := seen.insert c
+      if let some ci := env.find? c then
+        let deps := ci.type.getUsedConstants ++ (ci.value?.map (·.getUsedConstants)).getD #[]
+        for d in deps do
+          unless seen.contains d do stack := stack.push d
+    return seen
+  let roots : Array Name := env.constants.toList.toArray.filterMap fun (c, _) =>
+    match modOf c with
+    | some m => if mods.contains m then some c else none
+    | none => none
+  let seen := closure roots
+  let bad := seen.toArray.filter forbidden
+  logInfo m!"Month 07 constants: {roots.size}; dependency closure size: {seen.size}; \
+    forbidden in closure: {bad.size}"
+  unless bad.isEmpty do
+    throwError "forbidden constants in the dependency closure: {bad}"
+  let whitelist : Array Name := #[`ATNP.Tensor.DensityMatrix] ++ mods
+  let mut atnpMods : Std.HashSet Name := {}
+  for c in seen do
+    if let some m := modOf c then
+      if (`ATNP).isPrefixOf m then atnpMods := atnpMods.insert m
+  let found := atnpMods.toArray.qsort (·.toString < ·.toString)
+  let outside := found.filter (!whitelist.contains ·)
+  logInfo m!"ATNP modules in the closure ({found.size}): {found}"
+  logInfo m!"ATNP modules outside the whitelist: {outside.size}"
+  unless outside.isEmpty do
+    throwError "ATNP modules outside the whitelist: {outside}"
+  let controls : Array Name := #[`ZMod.prodEquivPi, `ATNP.ptrace, `ATNP.entropy]
+  let used := controls.all seen.contains
+  logInfo m!"positive controls {controls} in the closure: {used}"
+  unless used do
+    throwError "positive controls missing from the closure"

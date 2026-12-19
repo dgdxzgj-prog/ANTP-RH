@@ -30,6 +30,7 @@ import ATNP.Physics.ScatteringRouteAudit
 import ATNP.Tensor.DensityMatrix
 import ATNP.Physics.BostConnesTruncation
 import ATNP.Physics.ArithmeticResolvent
+import ATNP.Tensor.ArithmeticTensorModel
 import ATNP.Weil.TestFunctions
 import ATNP.Weil.MellinTransform
 import ATNP.Weil.QuadraticForm
@@ -44,7 +45,7 @@ import ATNP.Weil.HilbertRepresentation
 /-!
 # ATNP
 
-Root import for the month-1–6 library.
+Root import for the month-1–7 library.
 The Weil imports do not assert positivity, the Riemann Hypothesis, or the explicit formula.
 The Month 04 adelic imports do not define the adele class space `𝔸_ℚ / ℚ^×` or any measure on it;
 the unitary dilation group lives on `L²((0, ∞), dx/x)` only.
@@ -88,4 +89,9 @@ states `ω_N` of `B(ℓ²(ℕ+))`, bounds `‖ω_N - ω_β‖ ≤ 2 (1 - Z_N/Z)`
 for `β > 1`; the `ω_N` are not KMS, and the finite entropy `S(ρ_N)` is not an entropy of `ω_β`.
 `ArithmeticResolvent` proves that `(H - i)^{-1}` is compact; it computes no spectrum and says
 nothing about `ζ`.
+
+The Month 07 Week 01 import `ArithmeticTensorModel` is finite-dimensional: the CRT identification
+`ℓ²(ℤ/M) ≅ ⨂_i ℓ²(ℤ/a_i)` for pairwise coprime `a_i` (main model `a_p = p`, `p ≤ n`, `M = n#`;
+control model `a_i = 2`), product and entangled (GHZ) examples, and reduced states with entropy
+`0` and `log 2`. No `ζ`, no Euler factors, no infinite tensor product.
 -/

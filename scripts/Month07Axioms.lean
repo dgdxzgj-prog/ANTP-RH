@@ -1,0 +1,62 @@
+import ATNP
+
+/-! Axiom audit for Month 07 declarations. Run: `lake env lean scripts/Month07Axioms.lean`. -/
+
+-- Week 01 (ArithmeticTensorModel)
+#print axioms ATNP.prodVec
+#print axioms ATNP.IsProductVec
+#print axioms ATNP.dotProduct_prodVec
+#print axioms ATNP.dotProduct_prodVec_self
+#print axioms ATNP.prodVec_mul_swap
+#print axioms ATNP.IsProductVec.mul_swap
+#print axioms ATNP.reducedStateDep
+#print axioms ATNP.reducedStateDep_apply
+#print axioms ATNP.reducedStateDep_const
+#print axioms ATNP.IsDensityMatrix.reducedStateDep
+#print axioms ATNP.prodVecOn
+#print axioms ATNP.dotProduct_prodVecOn_self
+#print axioms ATNP.reducedStateDep_pureState_prodVec
+#print axioms ATNP.entropy_reducedStateDep_prodVec
+#print axioms ATNP.SiteIdx
+#print axioms ATNP.crtEquiv
+#print axioms ATNP.crtEquiv_apply
+#print axioms ATNP.neZero_prod
+#print axioms ATNP.crtEquiv_apply_val
+#print axioms ATNP.card_siteIdx
+#print axioms ATNP.crtVec
+#print axioms ATNP.crtVec_single
+#print axioms ATNP.dotProduct_crtVec
+#print axioms ATNP.crtVec_indicator_conj
+#print axioms ATNP.crtVec_unitIndicator
+#print axioms ATNP.isProductVec_unitIndicator
+#print axioms ATNP.invSqrtTwo
+#print axioms ATNP.star_invSqrtTwo_mul_self
+#print axioms ATNP.ghzVec
+#print axioms ATNP.crtVec_zeroOne
+#print axioms ATNP.dotProduct_ghzVec
+#print axioms ATNP.not_isProductVec_ghzVec
+#print axioms ATNP.ghzVec_join
+#print axioms ATNP.reducedStateDep_pureState_ghzVec
+#print axioms ATNP.halfHalf
+#print axioms ATNP.entropy_reducedStateDep_ghzVec
+#print axioms ATNP.pi_zero_ne_one
+#print axioms ATNP.zmod_zero_ne_one
+#print axioms ATNP.PrimeSites
+#print axioms ATNP.primeMod
+#print axioms ATNP.primeMod_one_lt
+#print axioms ATNP.pairwise_coprime_primeMod
+#print axioms ATNP.prod_primeMod
+#print axioms ATNP.card_siteIdx_primeMod
+#print axioms ATNP.primeCrtEquiv
+#print axioms ATNP.two_mem_primesLE
+#print axioms ATNP.three_mem_primesLE
+#print axioms ATNP.not_isProductVec_ghzVec_primeMod
+#print axioms ATNP.crtVec_coprimeIndicator_primeMod
+#print axioms ATNP.entropy_reducedStateDep_ghzVec_primeMod
+#print axioms ATNP.sixMod
+#print axioms ATNP.pairwise_coprime_sixMod
+#print axioms ATNP.prod_sixMod
+#print axioms ATNP.crtEquiv_sixMod_table
+#print axioms ATNP.qubitMod
+#print axioms ATNP.card_siteIdx_qubitMod
+#print axioms ATNP.reducedStateDep_qubitMod
