@@ -38,6 +38,8 @@ import ATNP.Tensor.InformationLowerBound
 import ATNP.Tensor.MainModelObstruction
 import ATNP.Tensor.ArithmeticTensorSpectrum
 import ATNP.NumberTheory.PrimeExcess
+import ATNP.Tensor.ArithmeticGain
+import ATNP.Tensor.GainContradiction
 import ATNP.Weil.TestFunctions
 import ATNP.Weil.MellinTransform
 import ATNP.Weil.QuadraticForm
@@ -134,4 +136,10 @@ unconditionally: it proves that prime powers are negligible above exponent `1/2`
 (`ψ`-excess ⇒ `θ`-excess), that a frequent excess rules out `O(x^α)`, and bounds for the weight
 `(p - 1) / p² · log p`; the Landau–Ingham oscillation theorem is the unproven `Prop`
 `LandauOscillationStatement`, and `thetaOscillation_of_landau` is conditional on it.
+
+The Month 08 Week 04 imports `ArithmeticGain` and `GainContradiction` (tensor layer, no `ζ`) are
+logical interfaces: the normalized gain `(J - H - B) / n` (with `n = 0` giving `0`), and the
+abstract comparison `UpperBound`, `LowerBound`, frequent excess ⇒ `False`, together with concrete
+instances showing that weaker quantifier orders do not yield a contradiction. They construct no
+price, no tensor, no upper bound and no lower bound; nothing there is an arithmetic statement.
 -/

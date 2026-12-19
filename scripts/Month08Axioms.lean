@@ -91,3 +91,32 @@ import ATNP
 #print axioms ATNP.not_isBigO_of_thetaExcess
 #print axioms ATNP.LandauOscillationStatement
 #print axioms ATNP.thetaOscillation_of_landau
+
+-- Week 04 (ArithmeticGain)
+#print axioms ATNP.normalizedGain
+#print axioms ATNP.configGain
+#print axioms ATNP.normalizedGain_zero_outputs
+#print axioms ATNP.normalizedGain_le_iff
+#print axioms ATNP.le_normalizedGain_iff
+#print axioms ATNP.normalizedGain_neg_iff
+#print axioms ATNP.normalizedGain_anti_charge
+#print axioms ATNP.normalizedGain_shift
+#print axioms ATNP.normalizedGain_smul
+
+-- Week 04 (GainContradiction)
+#print axioms ATNP.UpperBound
+#print axioms ATNP.LowerBound
+#print axioms ATNP.SwappedLowerBound
+#print axioms ATNP.FrequentLowerBound
+#print axioms ATNP.UnconditionalUpperBound
+#print axioms ATNP.gain_contradiction_pointwise
+#print axioms ATNP.eventually_not_excess
+#print axioms ATNP.gain_contradiction
+#print axioms ATNP.UpperBound.of_forall
+#print axioms ATNP.not_unconditionalUpper_and_lower
+#print axioms ATNP.gain_contradiction_configGain
+#print axioms ATNP.reviewGain
+#print axioms ATNP.swappedLower_consistent
+#print axioms ATNP.frequentLower_consistent
+#print axioms ATNP.separateAdmissible_consistent
+#print axioms ATNP.upper_lower_consistent_without_excess

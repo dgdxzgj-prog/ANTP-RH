@@ -1,0 +1,7 @@
+min over sampled (b, theta) of max_[0,L] f
+admissible: distinct pairs, gamma > 0: L=1: +0.7822, L=5: +2.9097, L=20: +124.8231
+admissible: equal lambda, close gammas: L=1: -1.8728, L=5: -0.0859, L=20: +2.7802
+dropped gamma > 0 (gamma_1 = 0): L=1: -1.0000, L=5: -1.0000, L=20: -1.0000
+dropped distinctness (repeated pair): L=1: -0.1452, L=5: +0.0000, L=20: +0.0334
+witness gamma = 0, theta = pi: max_[0,20] f = -1.0000
+witness repeated pair, theta = (0, pi): max_[0,20] f = +0.0000

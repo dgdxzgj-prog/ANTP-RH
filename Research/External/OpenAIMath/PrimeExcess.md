@@ -13,6 +13,8 @@
 | **外部声称** | `openai/math @ d8a83e95` 中的声明；本项目只读了陈述（「外部声明已读」）或核对了声明与证明文本的存在（「本项目机械核对」），均未做独立数学验证 |
 | **条件化** | 在列出的未证假设下成立 |
 
+**第 4 周修订（2026-12-19，依据第 3 周审核 B+ 有条件通过）。** §2.4、§3 重写：原命题 E 的证明量词方向错误，已撤回（§3.7）；以固定尺度、对伸缩参数的块引理（§3.3）给出命题 E′（§3.4）与命题 S（§3.5，\(\mathbb Q\) 的 `Selects` 结论，条件化于 H1(\(\mathbb Q\))）；新增 §2.5 区分 Landau 与 Gaussian 两条路线。下方结论表已按修订更新。
+
 记号：\(\rho=\beta+i\gamma\) 为 \(\zeta\) 的非平凡零点，\(m_\rho\) 为其重数；\(T=\log X\)。
 
 ---
@@ -21,17 +23,17 @@
 
 | 问题（计划 §4.3 / 审核六） | 回答 |
 |---|---|
-| 非临界零点能否导出所需的素数超额？ | **频繁意义下能**：Landau–Ingham 定理给出 \(\psi(x)-x\ge c\,x^{\beta_0}\) 对无穷多个 \(x\) 成立（文献，未核对）。**外部所需形式（每个大尺度上、一族伸缩上同时成立、阈值约 \(X^{-1/2}\)）本项目未证明**：§3 给出机制（Gaussian 光滑 + 支配零点族 + 正密度引理），其中正密度引理为手写证明，其余依赖未证的 Gaussian 显式公式（条件化） |
-| 显式公式中的零点贡献是否有稳定的正向下界？ | **逐点没有**。一对共轭零点贡献 \(2x^\beta|\rho|^{-1}\cos(\gamma\log x-\arg\rho)\)，在对数尺度上一半时间为负（§2.1）。稳定的只有「正密度集合上的正下界」（§3.3） |
-| 其他零点是否会抵消？ | 在给定 \(x\) 上无法排除（§2.2）。Landau 型定理用解析论证绕开逐点抵消，但只给「无穷多个 \(x\)」。Gaussian 光滑把有效零点压到一个有限支配族，族内仍可能在给定尺度抵消，只能在正密度集合上排除 |
-| 是否需要平滑权重与区间平均？ | **需要**。Landau 型结论不需要光滑，但不控制尺度。要在每个大尺度上得到超额，需要方差 \(\propto\log X\) 的 Gaussian 光滑（使支配族有限）和对伸缩参数的平均（正密度） |
-| 误差项能否严格控制？ | 条件化地能：误差为 \(X^{-1/2+O(\delta)}\) 加支配族之外零点的贡献，后者需要零点计数的多项式界（本项目 P11 未证） |
+| 非临界零点能否导出所需的素数超额？ | **频繁意义下能**：Landau–Ingham 定理给出 \(\psi(x)-x\ge c\,x^{\beta_0}\) 对无穷多个 \(x\) 成立（文献，未核对）。**外部所需形式（每个大尺度上、一族伸缩上同时成立、阈值约 \(X^{-1/2}\)）本项目没有无条件证明**。第 4 周修订：在 H1(\(\mathbb Q\))（外部 `Gaussian.Explicit` 对 \(\mathbb Q\) 的实例，未复核）下，命题 E′ 与命题 S 给出这一形式（手写证明，待审核；§3.4、§3.5）。第 3 周的命题 E 证明有误，已撤回（§3.7） |
+| 显式公式中的零点贡献是否有稳定的正向下界？ | **逐点没有**。一对共轭零点贡献 \(2x^\beta|\rho|^{-1}\cos(\gamma\log x-\arg\rho)\)，在对数尺度上一半时间为负（§2.1）。稳定的只有「固定尺度下、伸缩参数的一族区间上的正下界」（§3.3–§3.4，条件化） |
+| 其他零点是否会抵消？ | 在给定 \(x\) 上无法排除（§2.2）。Landau 型定理用解析论证绕开逐点抵消，但只给「无穷多个 \(x\)」。外部 Gaussian 公式只涉及一个有限极点集 \(S\)；在固定 \(T\) 的 \(u\) 变量中，\(S\) 中不同零点的项线性无关，抵消只可能发生在个别 \(u\) 上，块引理保证每块都有不被抵消的区间（§2.4、§3.3） |
+| 是否需要平滑权重与区间平均？ | **需要**。Landau 型结论不需要光滑，但不控制尺度。要在每个大尺度上得到超额，需要方差 \(\propto\log X\) 的 Gaussian 光滑（使有关极点有限）和对伸缩参数 \(u\) 的逐块选取（§3.3–§3.5） |
+| 误差项能否严格控制？ | 条件化地能：在 H1 下误差只有 \(X^{-1/2+5\delta}\)，对 \(|u|\le\delta T\) 一致；H1 的有限集 \(S\) 不需要尾部估计（外部声称；第 3 周「需要零点计数 P11」的说法已更正，§2.4） |
 | 超额是否与外部权重一致？ | 是。外部 \(K=\mathbb Q\) 时的权重 \(w(p)=\frac{p-1}{p^2}\log p\)，其 Dirichlet 级数 \(D(z)=\sum_pw(p)p^{1-z}\) 在 \(\Re z>\tfrac12\) 上的极点恰为 \(z=1\)（留数 1）与 \(\zeta\) 的零点（留数 \(-m_\rho\)）（§1.3，手写证明，依赖 \(\zeta'/\zeta\) 的亚纯延拓）。外部要求的「实极点留数和为 0」对 \(\mathbb Q\) 成立：\(\zeta\) 在 \((0,1)\) 中没有零点（§1.4，手写证明） |
-| 参数能否与后续张量构造兼容？ | 指数层面兼容：超额尺度 \(X^{E^*}\)，\(E^*>-\tfrac12\)，高于外部阈值 \(b/m\approx X^{-1/2+O(1/J)}\)（\(J\) 充分大）。代价：\(E^*<\Theta-1\le0\)（\(\Theta=\sup_\rho\Re\rho\)），Gaussian 惩罚使指数严格小于 \(\Theta-1\)；\(E^*\) 可以来自 \(\rho_0\) 以外实部更大的零点 |
-| 能否获得统一常数？ | **不能**。\(c,\delta,\kappa,E^*\) 依赖 \(\rho_0\) 与整个零点配置，不能事先给出；外部陈述也只断言存在（`∃ g c, 0 < c ∧ …`） |
-| 是否存在振荡造成的障碍？ | 存在：任何**指定**尺度都可能是负超额；结论只能是「每个大尺度上，在正比例的伸缩参数上」。这是外部 `Selects` 中伸缩带 \(\mathcal H\) 随尺度选取的原因 |
+| 参数能否与后续张量构造兼容？ | 指数层面兼容：超额尺度 \(X^{E_0}\)，\(E_0=E_c(\rho_0)\in(-\tfrac12+51\kappa_J,\beta_0-1)\)，高于外部阈值 \(2b/m=2X^{-1/2+51\kappa_J}\)，\(\kappa_J=\frac1{2J+100}\)（\(J\) 充分大；§3.6）。正则带的区间个数 \(\asymp\log m\)、每段长度 \(\ge\ell\)（§3.5） |
+| 能否获得统一常数？ | **不能**。\(c,S,L_1,\tau,\ell,c_H\) 依赖 \(\rho_0\)、\(J\) 与 H1 给出的极点集，且块引理是紧性论证，常数不有效；外部陈述也只断言存在（`∃ g c, 0 < c ∧ …`） |
+| 是否存在振荡造成的障碍？ | 存在：任何**指定**尺度都可能是负超额；结论只能是「每个大尺度上，在一族（个数 \(\asymp\log m\)、长度有下界的）伸缩区间上」。这是外部 `Selects` 中伸缩带 \(\mathcal H\) 随尺度选取的原因 |
 
-**不得写成**：「存在非临界零点 ⇒ 已得到正素数超额」。本项目已证的只有 §5 列出的初等步骤。
+**不得写成**：「存在非临界零点 ⇒ 已得到正素数超额」。本项目 Lean 已证的只有 §5 列出的初等步骤；命题 E′、S 是条件化于 H1(\(\mathbb Q\)) 的手写证明，未经审核。
 
 ---
 
@@ -109,51 +111,62 @@ D(z)=-\frac{\zeta'}{\zeta}(z)-H(z)-G(z+1)
 - **Mathlib v4.37.0 现状**：无 Landau 定理（全库检索 `Landau`、`Pringsheim`：`NumberTheory` 与 `Analysis/Complex` 下无匹配）。本项目把它写成**未证 `Prop`** `ATNP.LandauOscillationStatement`。
 - **结论的强度**：「对无穷多个 \(x\)」。不控制这些 \(x\) 的位置，不保证任何指定尺度、任何指定区间内有超额；也不给出超额集合的密度。
 
-### 2.4 Gaussian 光滑：支配零点族（条件化，手写草图）
+### 2.4 Gaussian 光滑：固定尺度下的两变量主导项（第 4 周修订）
 
-外部 `Gaussian.Explicit`（外部声明已读）对 \(T=\log X\) 与偏移 \(|u|\le\delta T\)，给出窗口和的下界
+> 第 3 周版本把主导项写成单变量三角多项式 \(P(T)\)，并对 \(T\) 使用正密度引理。第 3 周审核指出：命题 E 需要的是**固定 \(T\)、对伸缩参数 \(u\)** 的正密度，二者量词方向不同。本节改写为两变量形式；原命题 E 撤回（§3.7）。
+
+**输入 H1（外部声明已读）。** 外部 `ERH/Primes/Gaussian/Spec.lean :: Gaussian.Explicit` 的陈述（`Primes/Gaussian/Proof.lean` 声称证明，本项目未复核）：对 \(0<\delta<\tfrac1{1000}\)、满足 \(\tfrac12+10\delta<\Re\rho<1\) 且 \(r(\rho)\ne0\) 的 \(\rho\)，对一切充分小的 \(c>0\)，存在有限集 \(S\ni\rho\)（共轭封闭，\(S\subset\{\tfrac12<\Re z<1\}\)，\(S\) 上 \(r\ne0\)），使对每个周期 \(b_E>0\) 存在 \(A\)（\(S\) 上 \(A\ne0\)，\(A(\bar z)=\overline{A(z)}\)），并且对一切充分大的 \(T\) 存在权 \(W\)（非负、1-Lipschitz、沿 \(b_E\) 平移求和 \(\le1\)），使对一切 \(|u|\le\delta T\)、\(R\ge\delta T/10000\)：
 \[
-\text{窗口和}\ \ge\ b\,\Re r(1)+\sum_{z\in S}\Re\Big(r(z)A(z)\,e^{(z-1)(T-u)+\frac{cT}2(z-1)^2}\Big)-e^{(-\frac12+5\delta)T},
+\sum_pw(p)\,W(\log p-T+u)\,\mathbf 1_{|\log p-T+u|\le R}\ \ge\ b_E\,\Re r(1)+\underbrace{\sum_{z\in S}\Re\Big(r(z)A(z)\,e^{(z-1)(T-u)+\frac{cT}2(z-1)^2}\Big)}_{=:M_T(u)}-e^{(-\frac12+5\delta)T}.
 \]
-其中 \(S\) 是有限的极点集，\(A(z)\ne0\)。光滑核的方差 \(cT\propto\log X\)。一个极点 \(z=\beta+i\gamma\) 的项的量级为 \(e^{E_c(z)T}\)，
+**H1(\(\mathbb Q\))** 指：上式对单元素族、\(w(p)=\frac{p-1}{p^2}\log p\)、\(r\) 为 §1.3 中 \(D\) 的留数函数（\(r(1)=1\)，\(r(\rho)=-m_\rho\)，其余为 0）成立。
+
+**对第 3 周的更正。** 外部公式中的 \(S\) 是**一个固定的有限集**（外部文档：固定高度的矩形围道，「No zero-counting estimate … is needed」，外部声称）。所以在 H1 的形式下**没有尾部估计**；第 3 周 §2.4 第 3 步「尾部需要零点计数（P11）」是本项目自己的路线，不是外部路线的需要。H1 本身是否成立仍未证（P42）。
+
+**两变量展开（手写证明，初等计算）。** 记 \(z=\beta+i\gamma\)，\(\lambda_z=1-\beta\in(0,\tfrac12)\)，\(a_z=r(z)A(z)\)。由 \(z-1=-\lambda_z+i\gamma\)：
 \[
-E_c(z)=(\beta-1)+\frac c2\big((1-\beta)^2-\gamma^2\big).
+\Re\Big(a_z\,e^{(z-1)(T-u)+\frac{cT}2(z-1)^2}\Big)=|a_z|\,e^{E_c(z)T}\,e^{\lambda_zu}\cos\big(\gamma u-\theta_z(T)\big),\qquad \theta_z(T)=\omega_zT+\arg a_z,
 \]
+其中 \(E_c(z)=(\beta-1)+\frac c2\big((1-\beta)^2-\gamma^2\big)\)，\(\omega_z=\gamma(1-c(1-\beta))\)。
 
-本项目的分析（手写草图）：
-
-1. 对固定 \(c>0\)，\(E_c(\rho)\le\frac c2-\frac c2\gamma^2\to-\infty\)（\(|\gamma|\to\infty\)），而 \(|\gamma|\) 有界的零点只有有限个（零点孤立）。故 \(E^*=\max_\rho E_c(\rho)\) 在有限集 \(S^*\) 上取到。
-2. 取 \(c<(\beta_0-\tfrac12)/\gamma_0^2\)，则 \(E_c(\rho_0)>\beta_0-1-\tfrac12(\beta_0-\tfrac12)\ge-\tfrac12\)，故 \(E^*>-\tfrac12\)。\(\beta\le\tfrac12\) 的零点（\(|\gamma|\ge1\)，文献）有 \(E_c<-\tfrac12\)，不进入 \(S^*\)。另一方面，每个零点都有 \(\gamma^2>(1-\beta)^2\)（\(|\gamma|\ge1\)），故 \(E_c(\rho)<\beta-1\)；\(S^*\) 有限，所以 \(E^*<\Theta-1\le0\)，\(\Theta=\sup_\rho\Re\rho\)。\(E^*\) 不一定由 \(\rho_0\) 取到。
-3. \(S^*\) 之外零点的贡献之和为 \(O(e^{(E^*-\eta)T})\)：需要对 \(\sum_\rho e^{-cT\gamma^2/2}\) 求和，用到零点计数的多项式界（**本项目 P11，未证**）。
-4. 支配部分为 \(e^{E^*T}P(T)\)，\(P(T)=\sum_{z\in S^*}\Re\big(r(z)A(z)e^{i\omega_zT+i\phi_z}\big)\) 是实三角多项式，频率 \(\omega_z=\gamma(1-c(1-\beta))\)，相位含 \(u\)。由 §1.4，\(S^*\) 中没有实极点，故没有零频项。
-5. **通用性条件（未完成）**：不同零点可能给出相同的 \(\omega\) 与 \(E\)，合并后系数可能抵消，使 \(P\equiv0\)。外部对 \(c\) 取「\(0\) 右侧的充分小值」（`∀ᶠ c in 𝓝[>] 0`），本项目没有核对这一步如何排除抵消。本文把「\(P\not\equiv0\)」列为条件（H2）。
-
-## 3. 可利用形式（W08-11）
-
-### 3.1 外部所需的形式（外部声明已读）
-
-- `Smoothed b m q H d w`：存在非负、1-Lipschitz、沿 \(\log q\) 平移求和 \(\le1\) 的权 \(W\)，使对一切 \(s\in\mathcal H\)，窗口和 \(\ge\log q/d+2b/m\)。
-- `Selects`：在 `Gaussian.Explicit`、\(r(1)=1/d\)、共轭对称、实极点留数和为 0、存在 \(\tfrac12<\Re z<1\) 的极点的前提下，\(\forall^\infty J\)、\(\forall q>1\)、\(\exists g,c>0\)、\(\forall^\infty b\)：存在正则伸缩带 \(\mathcal H\)（区间数在 \(c\log m\) 与 \(c^{-1}\log m\) 之间、每段对数长度 \(\ge c\)）满足 `Smoothed`。
-- 注意量词：**对每个充分大的尺度 \(b\)**（不是「无穷多个」），伸缩带 \(\mathcal H\) 随尺度选取。这比 Landau 型结论强，也正是 §3.3 的正密度机制所给出的形状。
-
-### 3.2 \(E\ge cF-R\) 形式的命题（条件化）
-
-**命题 E**（\(K=\mathbb Q\)；条件化）。假设
-
-- (H1) 外部形式的 Gaussian 光滑显式公式对 \(w(p)=\frac{p-1}{p^2}\log p\)、\(r\) 如 §1.3 成立，并且 §2.4 第 3 步的尾部估计成立；
-- (H2) §2.4 第 5 步的通用性条件：支配三角多项式 \(P\not\equiv0\)。
-
-若 \(\zeta\) 有零点 \(\rho_0\)，\(\tfrac12<\beta_0<1\)，则存在 \(c>0\)、\(E^*\in(-\tfrac12,\Theta-1)\)（\(\Theta=\sup_\rho\Re\rho\)）、\(\delta_1>0\)、\(\kappa>0\)、\(L_0\)，使对一切充分大的 \(T\) 与 \(L_0\le L\le\delta T\)：
+- \(S\) 中没有实点：\(S\) 上 \(r\ne0\)，而 \(r(x)=0\)（\(x\in(\tfrac12,1)\) 实数，§1.4）。
+- \(r\)、\(A\) 共轭对称，\(z\) 与 \(\bar z\) 的项相等。记 \(S^+=\{z\in S:\gamma>0\}\)，则
 \[
-\big|\{u\in[0,L]:\ E(T,u)\ \ge\ \delta_1e^{E^*T}-R(T)\}\big|\ \ge\ \kappa L,
+M_T(u)=2\sum_{z\in S^+}|a_z|\,e^{E_c(z)T+\lambda_zu}\cos\big(\gamma_zu-\theta_z(T)\big).
 \]
-其中 \(E(T,u)\) 为窗口和减主项 \(b\,r(1)\)，\(R(T)=e^{(-1/2+5\delta)T}+O(e^{(E^*-\eta)T})\)。即 \(F(X)=X^{E^*}\)，误差 \(R\) 明确，常数 \(\delta_1,\kappa\) 存在但依赖零点配置。
 
-**证明**：§2.4（手写草图，依赖 H1、H2）加 §3.3（手写证明）。
+审核指出的两点在此形式中都显式可见：
 
-### 3.3 正密度引理（手写证明）
+1. **固定 \(u\)、变化 \(T\)**：频率为 \(\omega_z\)，振幅指数为 \(E_c(z)\)。第 3 周的引理处理的是这一方向。
+2. **固定 \(T\)、变化 \(u\)**：频率为 \(\gamma_z\)，振幅含 \(e^{\lambda_zu}\)，不同零点增长速度不同。命题 E 需要的是这一方向，由 §3.3 的块引理处理。
 
-**引理.** 设 \(P(t)=\sum_{j=1}^na_j\cos(\omega_jt+\phi_j)\)，\(\omega_j>0\) 两两不同，\(a=(a_j)\ne0\)。令 \(A=\sum_j|a_j|\)，\(Q=\tfrac12\sum_ja_j^2>0\)，\(\tau=Q/(16A)\)。则存在 \(L_0\)，使对一切 \(t_0\in\mathbb R\) 与 \(L\ge L_0\)：
+**不同零点不会合并（取代 H2）。** \(S^+\) 中不同的 \(z\) 给出不同的数对 \((\lambda_z,\gamma_z)\)。在 \(u\) 变量中，函数 \(e^{\lambda_zu}\cos\gamma_zu\)、\(e^{\lambda_zu}\sin\gamma_zu\) 线性无关（§3.3 第 1 步），所以系数不会合并抵消。第 3 周的通用性条件 H2 来自 \(T\) 变量中频率 \(\omega_z\) 可能重合；在固定 \(T\) 的 \(u\) 变量表述中**不再需要**。
+
+### 2.5 两条路线分开（审核八.4）
+
+| | Landau 路线（§2.3） | Gaussian 路线（§2.4、§3） |
+|---|---|---|
+| 输入 | \(\zeta'/\zeta\) 的延拓；Landau 型奇点定理（文献，未核对；Lean 中为未证 `Prop`） | H1（外部 `Gaussian.Explicit` 对 \(\mathbb Q\) 的实例；外部声称，本项目未复核） |
+| 结论的量词 | \(\exists^\infty x\)：\(\psi(x)-x\ge c\,x^{\beta_0}\)（频繁） | \(\forall^\infty T\)：每个块内存在长度 \(\ge\ell\) 的 \(u\)-区间，在其上光滑窗口和有超额（逐尺度） |
+| 控制尺度 | 否 | 是 |
+| 光滑 | 否 | 方差 \(cT\) 的 Gaussian |
+| Lean | `LandauOscillationStatement`、`thetaOscillation_of_landau` | 无（审核八.5：暂不接入） |
+
+两条路线的结论互不推出，本文不混用：§3 的任何一步都不使用 Landau 定理；`PrimeExcess.lean` 中的 Landau 条件化推论也不被 §3 引用。
+
+## 3. 可利用形式（W08-11；第 4 周修订）
+
+### 3.1 外部所需的形式与参数对应（外部声明已读）
+
+- `Smoothed b m q H d w`（`Round/Statement.lean`）：存在非负、1-Lipschitz、沿 \(\log q\) 平移求和 \(\le1\) 的 \(W\)，使对一切 \(s\in H\)：\(\frac{\log q}d+\frac{2b}m\le\sum_pw(p)\,W(\log p-\log X+\log s)\mathbf 1_{|\log p-\log X+\log s|\le\frac{\log b}2}\)，\(X=m^2b^{100}\)。
+- `RegularH b m c H`（`Scale.lean`）：\(H\subset[1/b,b]\)；区间个数在 \(c\log m\) 与 \(c^{-1}\log m\) 之间；每段对数长度 \(\ge c\)。`Band`（`Band.lean`）：有限个非退化闭区间，允许端点相接。外部注释说明 Lean 版去掉了论文中「未使用的」正则条件（如间隙长度下界），本文只对 Lean 版陈述。
+- `Selects`：在 H1 与若干留数条件下，\(\forall^\infty J\)、\(\forall q>1\)、\(\exists g,c>0\)、\(\forall^\infty b\)：\(\exists H\)，`RegularH b m c H ∧ Smoothed b m q H d (w g)`，\(m=b^J\)。
+
+**参数对应。** \(T=\log X=(2J+100)\log b\)，\(u=\log s\)，\(\log m=J\log b\)。记 \(\kappa_J=\frac1{2J+100}\)，则 \(\log b=\kappa_JT\)；截断 \(R=\frac{\log b}2=\frac{\kappa_J}2T\)；阈值 \(\frac{2b}m=2e^{-(J-1)\log b}=2e^{(-\frac12+51\kappa_J)T}\)。H1 的周期取 \(b_E=\log q\)，主项 \(b_E\,r(1)=\log q\)，对应 \(d=1\)。
+
+### 3.2 单变量正密度引理（手写证明；只作 §3.3 的工具）
+
+**引理 3.2.** 设 \(P(t)=\sum_{j=1}^na_j\cos(\omega_jt+\phi_j)\)，\(\omega_j>0\) 两两不同，\(a=(a_j)\ne0\)。令 \(A=\sum_j|a_j|\)，\(Q=\tfrac12\sum_ja_j^2>0\)，\(\tau=Q/(16A)\)。则存在 \(L_0\)，使对一切 \(t_0\in\mathbb R\) 与 \(L\ge L_0\)：
 \[
 \big|\{t\in[t_0,t_0+L]:P(t)\ge\tau\}\big|\ \ge\ \frac{Q}{16A^2}\,L.
 \]
@@ -161,26 +174,124 @@ E_c(z)=(\beta-1)+\frac c2\big((1-\beta)^2-\gamma^2\big).
 **证明.** 记 \(\langle f\rangle=\frac1L\int_{t_0}^{t_0+L}f\)。对 \(\omega>0\) 有 \(|\langle\cos(\omega t+\phi)\rangle|\le\frac2{\omega L}\)。
 
 1. \(|\langle P\rangle|\le\frac{2A}{\omega_{\min}L}\)。
-2. 展开 \(P^2\)：\(\cos^2x=\tfrac12+\tfrac12\cos2x\)，\(\cos x\cos y=\tfrac12\cos(x-y)+\tfrac12\cos(x+y)\)。由于 \(\omega_j\) 两两不同，除常数项 \(\tfrac12\sum_ja_j^2=Q\) 外，所有项的频率都非零。故 \(|\langle P^2\rangle-Q|\le C_P/L\)，\(C_P\) 只依赖 \(a,\omega\)。
-3. 两个估计都与 \(t_0\) 无关。取 \(L_0\) 使 \(L\ge L_0\) 时 \(|\langle P\rangle|\le\frac Q{4A}\)，\(\langle P^2\rangle\ge\frac Q2\)。
-4. 由 \(|P|\le A\)：\(\langle|P|\rangle\ge\langle P^2\rangle/A\ge\frac Q{2A}\)。于是 \(\langle P_+\rangle=\tfrac12(\langle|P|\rangle+\langle P\rangle)\ge\frac Q{8A}\)。
-5. 令 \(M=\{t\in[t_0,t_0+L]:P(t)\ge\tau\}\)。在 \(M\) 上 \(P_+\le A\)，在 \(M\) 外 \(P_+<\tau\)，故 \(\langle P_+\rangle\le\frac{|M|}LA+\tau\)。结合第 4 步：\(\frac{|M|}L\ge\frac{Q/(8A)-Q/(16A)}A=\frac Q{16A^2}\)。∎
+2. 展开 \(P^2\)：除常数项 \(Q\) 外所有项频率非零（\(\omega_j\) 两两不同），故 \(|\langle P^2\rangle-Q|\le C_P/L\)。
+3. 两个估计与 \(t_0\) 无关。取 \(L_0\) 使 \(L\ge L_0\) 时 \(|\langle P\rangle|\le\frac Q{4A}\)、\(\langle P^2\rangle\ge\frac Q2\)。
+4. \(|P|\le A\) 给出 \(\langle|P|\rangle\ge\frac Q{2A}\)，于是 \(\langle P_+\rangle=\tfrac12(\langle|P|\rangle+\langle P\rangle)\ge\frac Q{8A}\)。
+5. 令 \(M=\{P\ge\tau\}\cap[t_0,t_0+L]\)，则 \(\langle P_+\rangle\le\frac{|M|}LA+\tau\)，故 \(\frac{|M|}L\ge\frac Q{16A^2}\)。∎
 
-**要点**：估计对窗口起点 \(t_0\) **一致**。所以在**每个**大尺度 \(T\) 附近、长度 \(L\) 的伸缩参数窗口中，都有正比例的 \(u\) 使支配项 \(\ge\tau e^{E^*T}\)。这是从「无穷多个 \(x\)」（Landau）到「每个大尺度、部分伸缩」（外部 `Selects`）的关键差别。\(P\) 是 Lipschitz 的，所以正值集合包含长度有下界的区间，对应外部正则带「每段对数长度 \(\ge c\)」的要求（手写草图，区间数的上下界未核对）。
+**适用范围（审核四）。** 这是关于**单个变量**的平均。它不能直接用于「固定 \(T\)、对 \(u\)」的问题，因为 \(u\) 方向的振幅含 \(e^{\lambda_zu}\)。本文只在 §3.3 第 2 步中、对**同一个 \(\lambda\)** 的那组项使用它（那里振幅因子是公共的，可以提出）。
 
-### 3.4 与外部阈值的对照
+### 3.3 块引理（手写证明，第 4 周新增）
 
-- 外部阈值：\(2b/m\)，\(m=b^J\)，\(X=m^2b^{100}\)，故 \(b/m=X^{-(J-1)/(2J+100)}=X^{-1/2+O(1/J)}\)。
-- 命题 E 的超额：\(\tau e^{E^*T}=\tau X^{E^*}\)，\(E^*>-\tfrac12\)。当 \(J\) 充分大使 \(-\tfrac12+O(1/J)<E^*\) 时，超额压过阈值。外部 `Selects` 的 `∀ᶠ J in atTop` 正对应这一点。
-- 误差：\(e^{(-1/2+5\delta)T}\) 需 \(5\delta<E^*+\tfrac12\)，外部要求 \(\tfrac12+10\delta<\Re\rho\)（`Gaussian.Explicit` 的前提）。
+**引理 3.3（块引理）.** 设 \((\lambda_j,\gamma_j)_{j=1}^n\) 两两不同，\(\lambda_j\in\mathbb R\)，\(\gamma_j>0\)。则存在 \(L_1>0\)、\(\tau>0\)、\(\ell\in(0,L_1]\)，使对一切 \(b\in[0,1]^n\)（\(\max_jb_j=1\)）与一切 \(\theta\in\mathbb R^n\)，函数
+\[
+f_{b,\theta}(v)=\sum_{j=1}^nb_j\,e^{\lambda_jv}\cos(\gamma_jv-\theta_j)
+\]
+在 \([0,L_1]\) 的某个长度为 \(\ell\) 的闭区间上处处 \(\ge\tau\)。
+
+**证明.**
+
+1. **线性无关.** 令 \(V=\operatorname{span}_{\mathbb R}\{e^{\lambda_jv}\cos\gamma_jv,\ e^{\lambda_jv}\sin\gamma_jv\}_j\)。这 \(2n\) 个函数是 \(e^{(\lambda_j\pm i\gamma_j)v}\) 的实部与虚部；由于 \(\gamma_j>0\) 且数对两两不同，\(2n\) 个复指数 \(\lambda_j\pm i\gamma_j\) 两两不同，指数函数线性无关，故这 \(2n\) 个实函数线性无关。\(f_{b,\theta}\) 的坐标为 \((b_j\cos\theta_j,\,b_j\sin\theta_j)_j\)，因某个 \(b_j=1\) 而非零，所以 \(f_{b,\theta}\in V\setminus\{0\}\)。
+2. **\(V\) 中非零元在长区间上必取负值.** 断言：存在 \(L_1\)，使每个 \(\varphi\in V\setminus\{0\}\) 满足 \(\min_{[0,L_1]}\varphi<0\)。反设对每个 \(L\) 有坐标单位化的 \(\varphi_L\ge0\) 于 \([0,L]\)。取 \(L\to\infty\) 的子列，坐标收敛到单位向量，对应 \(\varphi\ne0\) 且 \(\varphi\ge0\) 于 \([0,\infty)\)（逐点极限）。令 \(\lambda^*\) 为 \(\varphi\) 中系数非零的最大 \(\lambda\)。则 \(e^{-\lambda^*v}\varphi(v)=P(v)+\varepsilon(v)\)，其中 \(P\) 是 \(\lambda_j=\lambda^*\) 那组项（各 \(\gamma_j\) 两两不同、均 \(>0\)）组成的非零三角多项式，\(|\varepsilon(v)|\le Ce^{-\mu v}\)，\(\mu>0\)。对 \(-P\) 用引理 3.2：在任意足够长的窗口中有 \(v\) 使 \(-P(v)\ge\tau_P>0\)。取窗口起点使 \(Ce^{-\mu v}<\tau_P/2\)，得 \(\varphi(v)<0\)，矛盾。
+3. **紧性.** \(K=\{b\in[0,1]^n:\max_jb_j=1\}\times(\mathbb R/2\pi\mathbb Z)^n\) 紧，\((b,\theta,v)\mapsto f_{b,\theta}(v)\) 连续，故 \(m(b,\theta)=\max_{[0,L_1]}f_{b,\theta}\) 在 \(K\) 上连续。对 \(\varphi=-f_{b,\theta}\in V\setminus\{0\}\) 用第 2 步：\(m(b,\theta)>0\)。所以 \(\min_Km=:2\tau>0\)。
+4. **Lipschitz.** 在 \([0,L_1]\) 上 \(|f_{b,\theta}'|\le\Lambda:=\sum_je^{|\lambda_j|L_1}(|\lambda_j|+\gamma_j)\)。取 \(v^*\) 使 \(f_{b,\theta}(v^*)=m(b,\theta)\)，\(\ell=\min(\tau/\Lambda,L_1)\)，区间取 \([v^*,v^*+\ell]\) 或 \([v^*-\ell,v^*]\)（取落在 \([0,L_1]\) 内的那个）。其上 \(f_{b,\theta}\ge2\tau-\Lambda\ell\ge\tau\)。∎
+
+**要点.**
+
+- 常数 \(L_1,\tau,\ell\) 只依赖数对 \((\lambda_j,\gamma_j)\)，对振幅比例 \(b\) 与相位 \(\theta\) **一致**。不同零点的增长速度 \(e^{\lambda_jv}\) 不同，这一点由「在每块内按最大振幅归一化、对一切比例 \(b\) 一致」吸收（§3.4）。
+- 常数**不有效**：第 2、3 步是紧性论证，不给出 \(L_1,\tau\) 的数值。
+
+### 3.4 命题 E′：固定尺度、对伸缩参数（条件化；取代命题 E）
+
+**命题 E′**（\(K=\mathbb Q\)；条件化于 H1(\(\mathbb Q\))）。设 \(\zeta(\rho_0)=0\)，\(\rho_0=\beta_0+i\gamma_0\)，\(\tfrac12<\beta_0<1\)，\(\gamma_0>0\)（必要时取共轭）。参数依次选取：
+
+1. \(\delta\)：任取 \(0<\delta<\min\big(\tfrac1{1000},\tfrac{\beta_0-1/2}{10}\big)\)。
+2. \(c\)：取 \(c>0\) 足够小，使 H1 对 \((\delta,\rho_0,c)\) 适用，且 \(E_0:=E_c(\rho_0)>-\tfrac12+5\delta\)。（可行：\(c\to0^+\) 时 \(E_c(\rho_0)\to\beta_0-1>-\tfrac12+10\delta\)。）
+3. \(S\)：由 H1 给出；\(S^+\)、\((\lambda_z,\gamma_z)_{z\in S^+}\) 随之确定。
+4. \(L_1,\tau,\ell\)：对 \((\lambda_z,\gamma_z)_{z\in S^+}\) 用引理 3.3。只依赖 \(S\)，不依赖 \(b_E\)、\(A\)、\(T\)。
+5. \(b_E>0\) 与 \(A\)：由 H1 给出；令 \(a_*=|r(\rho_0)A(\rho_0)|>0\)。
+
+**结论.** 存在 \(T_0\)，使对一切 \(T\ge T_0\)（\(W\) 取 H1 在 \(T\) 处给出的权）与一切整数 \(k\ge0\)（\((k+1)L_1\le\delta T\)），存在闭区间 \(I_k\subset[kL_1,(k+1)L_1]\)，\(|I_k|=\ell\)，对一切 \(u\in I_k\)、\(R\ge\delta T/10000\)：
+\[
+\sum_pw(p)\,W(\log p-T+u)\,\mathbf 1_{|\log p-T+u|\le R}-b_E\ \ge\ 2\tau a_*\,e^{E_0T}-e^{(-\frac12+5\delta)T}\ \ge\ \tau a_*\,e^{E_0T}.
+\]
+特别地，对 \(L_1\le L\le\delta T\)，\([0,L]\) 中这样的 \(u\) 的测度 \(\ge\ell\lfloor L/L_1\rfloor\ge\frac{\ell}{2L_1}L\)。
+
+**证明.** 取 \(T\) 大于 H1 的门槛。对块 \(k\) 写 \(u=kL_1+v\)，\(v\in[0,L_1]\)。由 §2.4，
+\[
+M_T(kL_1+v)=2N_k\,f_{b^{(k)},\theta^{(k)}}(v),\quad N_k=\max_{z\in S^+}|a_z|e^{E_c(z)T+\lambda_zkL_1},\quad b^{(k)}_z=\frac{|a_z|e^{E_c(z)T+\lambda_zkL_1}}{N_k},\quad \theta^{(k)}_z=\theta_z(T)-\gamma_zkL_1 .
+\]
+\(b^{(k)}\in[0,1]^{S^+}\) 且最大分量为 1。引理 3.3 给出 \(I\subset[0,L_1]\)，\(|I|=\ell\)，其上 \(f\ge\tau\)；令 \(I_k=kL_1+I\)。由于 \(\lambda_{\rho_0}>0\)、\(k\ge0\)，\(N_k\ge a_*e^{E_0T}\)，故 \(I_k\) 上 \(M_T\ge2\tau a_*e^{E_0T}\)。又 \(|u|\le(k+1)L_1\le\delta T\)，H1 适用，且其误差项对这些 \(u\) 一致。最后一个不等式在 \(E_0>-\tfrac12+5\delta\) 下对大 \(T\) 成立。∎
+
+**审核八.1–八.2 的对照.**
+
+| 审核要求 | 处理 |
+|---|---|
+| 主导项写成 \(P_T(u)\) | \(M_T(u)\)，§2.4 |
+| 分别展开 \(T\)、\(u\) 的振幅与相位 | §2.4：振幅 \(e^{E_c(z)T}\cdot e^{\lambda_zu}\)，相位 \(\omega_zT\) 与 \(\gamma_zu\) |
+| 对固定 \(T\) 一致的正密度 | 引理 3.3 的常数与 \(T\)、\(k\) 无关 |
+| 不同零点项随 \(u\) 变化的抵消 | 线性无关（引理 3.3 第 1 步）+ 对一切振幅比例一致（第 3 步） |
+| 误差项对整个 \(u\) 区间一致 | H1 的误差项对 \(|u|\le\delta T\) 一致；\(S\) 有限，没有尾部 |
+| \(\delta\)、\(E^*\)、\(\eta\) 的量词与约束 | \(\delta\) 是自由参数，先于 \(c\) 选取，约束 \(\delta<\min(\frac1{1000},\frac{\beta_0-1/2}{10})\) 来自 H1；\(c\) 依赖 \(\delta\)；指数用 \(E_0=E_c(\rho_0)\)，约束 \(E_0>-\frac12+5\delta\)。不再需要第 3 周的 \(E^*\) 与尾部参数 \(\eta\)（没有尾部） |
+
+### 3.5 正则伸缩带与 \(\mathbb Q\) 的 `Selects` 结论（命题 S；条件化，手写证明）
+
+**命题 S.** 假设 H1(\(\mathbb Q\))，且 \(\zeta\) 有零点 \(\rho_0\)，\(\tfrac12<\beta_0<1\)。则外部 `Selects` 的结论对 \(\mathbb Q\) 的单元素族成立：存在 \(J_0\)，使对一切 \(J\ge J_0\) 与一切整数 \(q>1\)，存在 \(c_H>0\)，使对一切充分大的整数 \(b\)（\(m=b^J\)）存在 \(H\) 满足 `RegularH b m c_H H` 与 `Smoothed b m q H 1 w`。
+
+**证明.**
+
+1. **选 \(J_0\).** 要求 \(\kappa_J<\frac1{1000}\) 且 \(\beta_0>\tfrac12+51\kappa_J\)。取 \(\delta=\kappa_J\)，则 \(\delta<\min(\frac1{1000},\frac{\beta_0-1/2}{10})\)。
+2. **选 \(c\)、\(S\)、\(A\).** 按命题 E′ 的第 2–5 步，周期 \(b_E=\log q\)，并加强对 \(c\) 的要求为 \(E_0>-\tfrac12+51\kappa_J\)（同样可行）。
+3. **构造 \(H\).** 对整数 \(b\)，\(T=(2J+100)\log b\)，\(u\)-范围取 \([0,\log b]=[0,\delta T]\)。块 \(k=0,\dots,K-1\)，\(K=\lfloor\log b/L_1\rfloor\)。命题 E′ 给出 \(I_k=[x_k,x_k+\ell]\subset[kL_1,(k+1)L_1]\)。令 \(H\) 的区间为 \([e^{x_k},e^{x_k+\ell}]\)。
+4. **`Band` 与 `RegularH`.**
+   - 区间端点为正，且左端点小于右端点。
+   - 不同块的区间至多端点相接，满足 `separated`。
+   - \(H\subset[1,b]\subset[1/b,b]\)。
+   - 个数 \(K\le\frac{\log b}{L_1}=\frac{\log m}{JL_1}\)；\(b\ge e^{2L_1}\) 时 \(K\ge\frac{\log b}{2L_1}=\frac{\log m}{2JL_1}\)。
+   - 每段对数长度为 \(\ell\)。
+
+   取 \(c_H=\min\big(\ell,\frac1{2JL_1},JL_1\big)\)，`RegularH` 的四条全部满足。\(c_H\) 依赖 \(J\)，并经 \(S\) 依赖 \(\rho_0\)；不依赖 \(b\)。外部量词 `∀ q, ∃ g c` 允许这一点。
+5. **`Smoothed`.** 取 H1 在该 \(T\) 给出的 \(W\)：非负、1-Lipschitz、沿 \(\log q\) 平移求和 \(\le1\)，正是 `Smoothed` 的要求。对 \(s\in H\)：
+   - \(u=\log s\in I_k\)，满足 \(|u|\le\delta T\)；
+   - 截断 \(R=\frac{\log b}2=\frac{\delta T}2\ge\frac{\delta T}{10000}\)；
+   - `Smoothed` 中的和正是 H1 左端。
+
+   由命题 E′，该和 \(\ge\log q+2\tau a_*e^{E_0T}-e^{(-\frac12+5\delta)T}\)。因为 \(E_0>-\tfrac12+51\kappa_J\ge-\tfrac12+5\delta\)，对充分大的 \(b\)，它 \(\ge\log q+2e^{(-\frac12+51\kappa_J)T}=\frac{\log q}1+\frac{2b}m\)。∎
+
+**状态与限度.**
+
+- 命题 S 是**手写证明、条件化于 H1(\(\mathbb Q\))**。H1(\(\mathbb Q\)) 是外部 `Gaussian.Explicit` 对 \(\mathbb Q\) 的实例，外部声称已证，本项目未复核（P42）。
+- 命题 S 只给出外部 `Selects` 的**结论形状**。外部要求的另外几项前提，对 \(\mathbb Q\) 由 §1.3、§1.4（手写）给出：\(r(1)=1/d\)、共轭对称、实极点留数和为 0。
+- 从 `Smoothed` 到带状超额 `BandExcess` 还需外部 `RoundStatement`（外部声称，本项目未复核）。之后再到频繁超额 `Excess`，本文都没有处理。
+- 外部 `RegularH` 是 Lean 版（去掉了论文中的部分正则条件）；论文 Definition `a:regular` 的完整条件本文未核对。
+- 引理 3.3 与命题 E′、S 都没有经过独立审核；常数不有效。
+
+### 3.6 与外部阈值的对照
+
+- 外部阈值：\(\frac{2b}m=2X^{-\frac12+51\kappa_J}\)，\(\kappa_J=\frac1{2J+100}\)。
+- 超额：\(\tau a_*X^{E_0}\)，\(E_0=E_c(\rho_0)\in(-\tfrac12+51\kappa_J,\ \beta_0-1)\)。\(J\) 越大，阈值越接近 \(X^{-1/2}\)，对 \(\beta_0\) 的要求 \(\beta_0>\tfrac12+51\kappa_J\) 越弱。这对应外部 `Selects` 的 `∀ᶠ J in atTop`。
+- 误差：\(e^{(-\frac12+5\delta)T}\)，\(\delta=\kappa_J\)。
+
+### 3.7 撤回记录：第 3 周的命题 E
+
+第 3 周 §3.2 原文：「在 (H1) Gaussian 显式公式及尾部估计、(H2) 支配三角多项式 \(P\not\equiv0\) 下，存在 \(c,E^*,\delta_1,\kappa,L_0\)，使对一切充分大的 \(T\) 与 \(L_0\le L\le\delta T\)，\(|\{u\in[0,L]:E(T,u)\ge\delta_1e^{E^*T}-R(T)\}|\ge\kappa L\)」；证明引用 §2.4（\(P(T)\)）与单变量正密度引理。
+
+**撤回原因**（第 3 周审核四）：引理是对 \(T\) 的平均，结论却要对 \(u\) 的正密度；\(u\) 方向振幅含 \(e^{\lambda_zu}\)，不是固定系数三角多项式。该证明**不成立**。
+
+**取代**：命题 E′（§3.4）。主要变化：
+
+- 结论改为每个长度 \(L_1\) 的块中有一个长度 \(\ell\) 的区间，由此得到正密度 \(\ell/(2L_1)\)；
+- 指数 \(E^*\) 改为 \(E_0=E_c(\rho_0)\)；
+- 去掉 H2 与尾部估计；
+- H1 改为外部 `Explicit` 的确切形式。
 
 ## 4. 障碍与限度
 
-1. **指定伸缩不可控**：命题 E 只保证每个大尺度上**正比例**的伸缩参数 \(u\) 有超额；任何指定的 \(u\)（例如 \(u=0\)，即指定的 \(X\)）都可能是负超额。若后续构造需要指定尺度或指定伸缩，本结论不够。
-2. **指数损失**：\(E^*<\Theta-1\)，Gaussian 惩罚使其严格小于；\(\rho_0\) 自身只保证 \(E^*\ge E_c(\rho_0)>-\tfrac12\)。\(\beta_0\) 越接近 \(\tfrac12\)，可用的 \(c\) 越小，\(\kappa\) 与 \(L_0\) 越差。
-3. **非有效常数**：\(c,E^*,\tau,\kappa,L_0\) 依赖整个零点配置中的有限支配族，事先不可知；与「统一常数」不兼容。
-4. **未证的输入**：Gaussian 显式公式（H1）、零点计数（P11）、通用性（H2）、Landau 定理（Mathlib 无）。
-5. **一般数域**：本文只处理 \(\mathbb Q\)。外部对一般数域需要 Chebotarev 与类域论（PE-6），不在本周范围。
+1. **指定伸缩不可控**：命题 E′ 只保证每个块中**某个**长度 \(\ell\) 的区间有超额；任何指定的 \(u\)（例如 \(u=0\)，即指定的 \(X\)）都可能是负超额。若后续构造需要指定尺度或指定伸缩，本结论不够。
+2. **指数损失**：\(E_0=E_c(\rho_0)<\beta_0-1\)；\(\beta_0\) 越接近 \(\tfrac12\)，所需的 \(J\) 越大、可用的 \(c\) 越小。
+3. **非有效常数**：\(L_1,\tau,\ell\) 来自紧性论证（引理 3.3），\(S\) 来自 H1；都事先不可知，与「统一常数」不兼容。
+4. **未证的输入**：H1(\(\mathbb Q\))（外部 `Gaussian.Explicit` 对 \(\mathbb Q\) 的实例，P42）；从 `Smoothed` 到 `BandExcess` 的外部 `RoundStatement`；Landau 定理（Mathlib 无，P41，属另一条路线）。第 3 周列出的 H2 与尾部零点计数在修订后不再需要。
+5. **一般数域**：本文只处理 \(\mathbb Q\)。外部对一般数域需要 Chebotarev 与类域论（PE-6），不在本月范围。
 
 ## 5. Lean 覆盖范围
 
@@ -195,7 +306,7 @@ E_c(z)=(\beta-1)+\frac c2\big((1-\beta)^2-\gamma^2\big).
 | Landau 型振荡 | `LandauOscillationStatement` | **未证 `Prop`**（文献，未核对） |
 | 条件化推论 | `thetaOscillation_of_landau` | Lean 已证（**条件化**：假设 `LandauOscillationStatement`） |
 
-Lean 中没有任何定理无条件地断言素数超额。命题 E、正密度引理、§1.3 的延拓、§1.4 都没有形式化。
+Lean 中没有任何定理无条件地断言素数超额。命题 E′、命题 S、引理 3.2、引理 3.3、§1.3 的延拓、§1.4 都没有形式化；按第 3 周审核八.5，命题 E′ 暂不接入 Lean。
 
 ## 6. 不声称
 
