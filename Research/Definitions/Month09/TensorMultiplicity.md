@@ -240,8 +240,9 @@ Lean：`ATNP/Tensor/LocalGlobalGain.lean`（桥接层，导入恰好 `ATNP.Numbe
 **这条链说明了什么、没说明什么.**
 
 1. Frobenius 迭代（\(x\mapsto x^{p^r}\) 在 \(\mathbb Z\) 上）确实使一个张量展平的关键子式获得**额外的 \(p\)-进赋值**：每迭代一次 \(+1\)，且在 \(p\) 奇时精确。这回答了第 3 周审核第六节第 2 项的字面问题：**能**。
-2. 但改变的是 \(w_p^{(2)}\)，即模 \(p^k\) 下子式为零的精度；C6 的测量（任意域上的展平秩、张量秩、限制预序）**对 \(r\) 完全不变**：\(\mathbb Q\) 上恒为 2，\(\mathbb F_p\) 上恒为 1，下降在 \(r=0\)（没有 Frobenius）时已经存在（Lean 定理）。
+2. 但改变的是 \(w_p^{(2)}\)，即模 \(p^k\) 下子式为零的精度；在 `frobPair` 族上，C6 的测量（任意域上的展平秩、张量秩、限制预序）**对 \(r\) 完全不变**：\(\mathbb Q\) 上恒为 2，\(\mathbb F_p\) 上恒为 1，下降在 \(r=0\)（没有 Frobenius）时已经存在（Lean 定理，只对该族）。
 3. 输入是同余增长 \(a\equiv b\ (p^j)\Rightarrow a^{p^r}\equiv b^{p^r}\ (p^{j+r})\) 与升幂引理（Mathlib `Int.emultiplicity_pow_sub_pow`），属于计划 §八停止条件所说的初等性质一类；Artin–Hasse 系数与 Dwork 引理不出现（依赖审计负对照）。
-4. 由第 3 周 `castT_zmod_pow`：在 \(\mathbb F_p\) 上 Frobenius 是恒等，任何模 \(p\) 测量都看不到它；能看到它的只有 \(\mathbb Z/p^k\)（\(k\ge2\)）上的精度，而那不是域上的秩。
+4. 由第 3 周 `castT_zmod_pow`：在 \(\mathbb F_p\) 上 Frobenius 是恒等，任何模 \(p\) 测量都看不到它；在 `frobPair` 族上，能看到它的只有 \(\mathbb Z/p^k\)（\(k\ge2\)）上的精度，而那不是域上的秩。
+5. **审核后修订（第 2、4 项的范围）.** 对一般族，\(\mathbb Q\) 秩可以随迭代增长：Hadamard 幂 \(A_{ij}=(1+x_iy_j)^k\) 的 \(\mathbb Q\) 秩为 \(k+1\)，\(\mathbb F_p\) 秩 \(\le p\) 且只依赖 \(k\bmod(p-1)\)。因此 \(k=p^r\) 时模 \(p\) 亏量 \(p^r-1\) 随 \(r\) 增长；但非 \(p\) 幂的 \(k\equiv1\pmod{p-1}\) 给出同样的 \(\mathbb F_p\) 秩 2，所以亏量增长来自次数与有限域大小，不是 Frobenius 特有（有限样本，`scripts/month09_postreview_checks.py` 检查 1，不是证明）。同一 \(\mathbb Q\) 秩 \(k+1\) 下，指数选择对 \(\mathbb F_p\) 秩的影响只在 \(2,\dots,p\) 之间，即至多 \(p-2\)，且最小值 2 由一切 \(k\equiv1\pmod{p-1}\) 共享。
 
 所以这是两个独立结果之间的一座**窄桥**：Frobenius ⇒ 子式精度（辅助量）成立；子式精度 ⇒ C6 测量只在 \(k=1\) 处起作用（候选 1），而 \(k=1\) 处的信息与 Frobenius 无关。Gate C 判定见 `Audit/Month09.md` §1。

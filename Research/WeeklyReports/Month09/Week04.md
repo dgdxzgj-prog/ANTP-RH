@@ -2,11 +2,11 @@
 
 **日期。** 实际执行 2026-12-20；名义周期 2027-08-09 至 08-17（提前执行）。Git 提交时间为实际执行时间。
 
-第 3 周审核：B+，有条件通过，无需返工 Lean，先修订两处数学表述（已完成）；审核意见归档于 [`Audit/Month09_Week03.md`](../../../Audit/Month09_Week03.md)。任务单：[`Month09_Week04.md`](../../MonthlyPlans/Month09_Week04.md)。月末审计：[`Audit/Month09.md`](../../../Audit/Month09.md)。状态：**待审核（月末）**。
+第 3 周审核：B+，有条件通过，无需返工 Lean，先修订两处数学表述（已完成）；审核意见归档于 [`Audit/Month09_Week03.md`](../../../Audit/Month09_Week03.md)。任务单：[`Month09_Week04.md`](../../MonthlyPlans/Month09_Week04.md)。月末审计：[`Audit/Month09.md`](../../../Audit/Month09.md)。状态：**已审核：A−，通过；第九个月按阶段性完成归档，Gate C 未通过**（[`Audit/Month09_Week04.md`](../../../Audit/Month09_Week04.md)）。第十个月暂停启动，等待 P61 方向决策（[`Month10_Proposal.md`](../../MonthlyPlans/Month10_Proposal.md)）。
 
 29 + 4 个冻结模块未动；`ATNP/Weil/*` 已有文件只导入；已审核的 `MulConvolution`、`TensorMultiplicity`、`RestrictedGram` 未改动（本周新建模块）。外部 `openai/math` 本周未使用。
 
-**一句话.** 张量积与直和下的展平秩与模 \(p\) 下降已精确刻画（Lean），子式整除在 Kronecker 积下有上界、1 阶精确与反例（Lean），精确公式手写；Frobenius 迭代使展平子式的 \(p\)-进精度精确增加 \(r\)（Lean），但域上的展平秩对迭代不变（Lean）；主线 B 证明了 Gram 展开等式（P59）。**Gate C 判定：未通过。**
+**一句话.** 张量积与直和下的展平秩与模 \(p\) 下降已精确刻画（Lean），子式整除在 Kronecker 积下有上界、1 阶精确与反例（Lean），精确公式手写；Frobenius 迭代使展平子式的 \(p\)-进精度精确增加 \(r\)（Lean），但在该族（`frobPair`）上域上的展平秩对迭代不变（Lean；一般族的情形见 §3 审核后修订）；主线 B 证明了 Gram 展开等式（P59）。**Gate C 判定：未通过。**
 
 ## 1. 交付
 
@@ -57,7 +57,7 @@
 
 - **能**，但只对第 2 周的同余增长 / 升幂部分：`frobPair` 的关键子式精确获得额外赋值 \(r\)。
 - **Dwork 部分不能**：Artin–Hasse 系数与 Dwork 引理不进入（P57，所需系数范围连续两周为空；依赖审计负对照机械确认）。
-- 额外赋值**不改变任何 C6 测量**（域秩盲，Lean 定理）；它只改变精度，而精度增加的代价是元素高度指数增长（手写，`Audit/Month09.md` §1 障碍 2）。
+- 在 `frobPair` 族上，额外赋值**不改变任何 C6 测量**（域秩盲，Lean 定理，只对该族成立）。**审核后修订：** 一般族上模 \(p\) 亏量可以随迭代增长（Hadamard 幂 \((1+x_iy_j)^{p^r}\) 的 \(\mathbb Q\) 秩为 \(p^r+1\)，\(\mathbb F_p\) 秩为 2），但非 \(p\) 幂指数 \(k\equiv1\pmod{p-1}\) 表现相同，所以这不是 Frobenius 特有的效应（有限样本，`scripts/month09_postreview_checks.py`；`Audit/Month09.md` §1 障碍 1）；它只改变精度，而精度增加的代价是元素高度指数增长（手写，`Audit/Month09.md` §1 障碍 2）。
 - 因此按审核要求，**不拼接成 Gate C 的证明**：候选 1、2（测量约束，无 Frobenius）与候选 3（Frobenius，无 C6 测量变化）如实分开记录。
 
 **P57.** 不进入第 4 周依赖链；所需系数范围：空集。证据：`scripts/Month09DependencyAudit.lean`「LocalGlobalGain bridge」负对照（`ahCoeff` / `IsPIntegral` / `DivWeightGE` 常量 0 个）。
@@ -130,3 +130,5 @@ P37 展平部分解决（Strassen 部分保留，并入 P39）；P58 直和 / �
 ## 11. 下一步
 
 **停止，等待用户审核（月末）。** 不启动第十个月；第十个月计划须在用户审核本月判定、并对 Gate A 转向与 P61 的重新设计选项作出决定后再写。
+
+**审核后（A−，通过）.** 审核意见与处理记录见 [`Audit/Month09_Week04.md`](../../../Audit/Month09_Week04.md)；本报告 §1 一句话与 §3 的域秩表述已收窄到 `frobPair` 族。第十个月方向建议（决策文档，不是计划）见 [`Month10_Proposal.md`](../../MonthlyPlans/Month10_Proposal.md)；仍不启动第十个月，等待用户就 P61 作出决定。

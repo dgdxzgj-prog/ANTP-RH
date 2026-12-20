@@ -1,3 +1,18 @@
+"""Month 09 Week 04: numerical check of the Kronecker minor-weight formula (P60).
+
+Finite random sample, NOT a proof.  This script is the only reproducible record of the check:
+it produces the 7920-case count cited in Research/WeeklyReports/Month09/Week04.md and
+Audit/Month09.md §4.1.  The figure 2056 that appeared in the Week 04 task sheet came from an
+earlier exploratory run whose script was not saved; it is not reproducible and is not evidence.
+
+P60 stays open until all four of the following exist:
+  1. a complete handwritten mathematical proof of the Smith-exponent minimal-sum formula;
+  2. a Lean formalization of Smith normal form over Z (or Z_(p)) usable here;
+  3. a proof that invariant factors combine under the Kronecker product as the formula states;
+  4. a Lean formalization of the exact minor-weight formula itself.
+
+Run: python3 scripts/month09_smith_check.py
+"""
 import itertools, random
 from fractions import Fraction
 

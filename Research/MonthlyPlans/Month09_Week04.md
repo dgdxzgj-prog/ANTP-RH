@@ -63,7 +63,7 @@
 1. **新增张量层模块 `KroneckerRank.lean`.** 计划 §十三只列了 `LocalGlobalGain.lean`。张量积 / 直和的展平秩（P37）与子式整除（P58）属于张量层，按 C8 不应放在桥接层；单独成模块后，桥接层只做「数论输入 ⇒ 张量结论」。
 2. **桥接层白名单.** 计划 C8 列出 `FrobeniusStructure`、`DworkDivisibility`、`TensorMultiplicity`、`ArithmeticTensorSpectrum`、`ArithmeticGain`。实际导入：`DworkDivisibility`（列出）与 `KroneckerRank`（**新增，张量层，计划未列**；它只传递导入 `TensorMultiplicity`、`ArithmeticTensorSpectrum`）。`FrobeniusStructure` 与 `ArithmeticGain` 未导入：前者本周无用；后者的接口只在文档中比较（W09-17），没有可以喂给它的上下界。
 3. **新增 Weil 层模块 `GramExpansion.lean`.** `RestrictedGram.lean` 已审核，按约定新建模块而不修改。
-4. **手写结论未形式化.** 精确的 Kronecker 子式权重公式（Smith 指数最小和）只手写并数值核对（2056 个随机实例，0 个不符），列为 P60。
+4. **手写结论未形式化.** 精确的 Kronecker 子式权重公式（Smith 指数最小和）只手写并数值核对，列为 P60。（审核后更正：原写「2056 个随机实例」来自一次未保存脚本的早期探索运行，不可复现，不作证据；正式记录为 `scripts/month09_smith_check.py` 的 7920 例、0 个不符，见 `Audit/Month09_Week04.md` §3。）
 
 ## 8. 文档交付
 
