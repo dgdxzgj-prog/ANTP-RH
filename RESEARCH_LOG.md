@@ -259,3 +259,7 @@ Week03 审核 <https://chatgpt.com/s/t_6b24de0a3170819180c83d5e68994b1a> 评 **A
 
 复审 A−、修改后通过：块引理 3.3 的四步、命题 E′（分块归一化、主导项下界、量词次序）与命题 S（八项构造条件）的手写证明通过；E′、S 仍条件化于 H1(\(\mathbb Q\))，S ⇒ `BandExcess` 仍条件化于外部 `RoundStatement`，二者都未独立验证。复审指出权重实例化（外部 `primeWeight` 在 \(\mathbb Q\) 时是否恰为 `dLog`）仍需核实。据此把各处「待审核」改为「复审通过（条件化）」，P43 关闭，P42、P46、P50、P51 按复审意见保留；月末审计 §12 作最终归档，列出本月证据链各环节的状态。只改文档，冻结清单不变。第九个月未启动。RH 未由本项目证明。
 
+
+## 2026-12-20　第九个月研发计划
+
+按用户意见写 `Research/MonthlyPlans/Month09.md`（V1.0）。制定前核对 V2.0 §4 第九个月与 §10.2、第八个月月末审计的 Gate 判定（A、B 首次未通过，C11 规定本月须说明有无新数学输入）。在本机 Mathlib v4.37.0 中检索：数域算术 Frobenius（`AlgHom.IsArithFrobAt`、`arithFrobAt`、`isConj_arithFrobAt`）已有，故第 1 周不自建；Legendre 公式、Wilson 定理、升幂引理、`PowerSeries.exp` 已有；Artin–Hasse 与 Dwork 没有。`p ≡ 1 (mod N)` 的素数无穷多有不经 L 级数的初等证明，可在张量侧可导入的模块中使用。外部上游 HEAD 已前进到 `25d68c0`，只读副本仍是 `d8a83e9`；外部已有 Artin–Hasse 整性的 Lean 证明（Dwork 判别法），本项目只读文件头，计划要求先写独立草稿再对照陈述。第 2 周的最小可证子集候选：\(n<p\) 的系数与经 Wilson 的 \(a_p\)；第 4 周的桥梁候选：整数张量约化后展平秩下降当且仅当 \(p\) 整除全部子式，以及按算术基本定理的全局累计。计划写明这两项不经 Frobenius / Dwork，能否满足 Gate C 须月末判断。主线 B、C 具体任务待用户确认。第九个月未启动。RH 未由本项目证明。
