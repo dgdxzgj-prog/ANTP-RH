@@ -1,6 +1,6 @@
 # 第十个月第 1 周周报：B-0，饱和斜率的数学基础
 
-日期：2026-12-20（**提前执行**；名义 2027-08-18 至 08-24）。依据：[`Month10.md`](../../MonthlyPlans/Month10.md) V1.0（用户 2026-12-20 批准并要求启动第 1 周）；任务单 [`Month10_Week01.md`](../../MonthlyPlans/Month10_Week01.md)。状态：**待审核**。
+日期：2026-12-20（**提前执行**；名义 2027-08-18 至 08-24）。依据：[`Month10.md`](../../MonthlyPlans/Month10.md) V1.0（用户 2026-12-20 批准并要求启动第 1 周）；任务单 [`Month10_Week01.md`](../../MonthlyPlans/Month10_Week01.md)。状态：~~待审核~~ **审核 A−，通过**（[`Audit/Month10_Week01.md`](../../../Audit/Month10_Week01.md)）；B-1 有条件启动（先固定 \(\mathcal H\) 并做非循环性审查）。四项修订见第 2 周任务单 [`Month10_Week02.md`](../../MonthlyPlans/Month10_Week02.md) §1。
 
 **一句话.** B-0 的九项都有手写证明（[`Month10_SaturatedSlope.md`](../../Definitions/Month10_SaturatedSlope.md)），未发现使方向 B 停止的数学问题。饱和斜率 \(\iota\) 在张量积下可加、直和下加权平均、保秩整数限制下不减（不是谱点），且与 `configGain` 精确相等。把 Hadamard 高度预算放进 `charge` 后得到超额量 \(g_2=\iota-h-\tfrac12\log n\)，它对一切整数矩阵 \(\le0\)，且被 Hadamard 矩阵取到 0；量词因此对任意可容许族一致，算术假设只能进入下界一侧。主线 B 得到一个**初等的受限正性定理**：支撑比 \(b/a\le e^{0.08}\) 时 \(W(g*\tilde g)\ge0.068\|g\|^2\)（手写，不含素数信息）。本周没有 Lean 模块。RH 未由本项目证明。
 

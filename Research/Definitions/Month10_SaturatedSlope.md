@@ -37,7 +37,9 @@
 
 *证明.* 由 Cauchy–Binet，\(UMV\) 的每个 \(t\) 阶子式是 \(M\) 的 \(t\) 阶子式的整系数组合，故 \(\Delta_t(M)\mid\Delta_t(UMV)\)；对 \(U^{-1},V^{-1}\) 同理得反向整除。二者非负，故相等。∎（整除方向在 Lean 中已有：`TensorMultiplicity.lean :: MinorDvd.mul_mul`，等价形式 `KroneckerRank.lean :: minorDvd_mul_mul_iff`。）
 
-**Smith 标准形（标准定理，\(\mathbb Z\) 为主理想整环）.** 存在 \(U\in GL_m(\mathbb Z)\)、\(V\in GL_n(\mathbb Z)\) 使 \(UMV=D\)，\(D_{ii}=d_i\)（\(1\le i\le\rho\)），\(d_i\ge1\)，\(d_i\mid d_{i+1}\)，其余元素为 0。（Mathlib v4.37.0 只有子模形式 `Submodule.smithNormalForm`，没有矩阵形式；P60。）
+**引理 2.S（矩阵 Smith 标准形，含长方形；标准定理）.** 对任意 \(M\in\mathbb Z^{m\times n}\)（\(m,n\ge1\)，不要求 \(m=n\)），存在 \(U\in GL_m(\mathbb Z)\)、\(V\in GL_n(\mathbb Z)\) 使 \(UMV=D\)，\(D_{ii}=d_i\)（\(1\le i\le\rho\)），\(d_i\ge1\)，\(d_i\mid d_{i+1}\)，其余元素（包括 \(i>\rho\) 的对角元与全部非对角元）为 0。
+
+*证明要点.* 对 \(M\ne0\) 归纳于 \(\min(m,n)\)。在全部非零元中取绝对值最小者 \(a\)，经行列交换移到 \((1,1)\)。若第一行或第一列有元素不被 \(a\) 整除，用带余除法的初等行（列）变换得到绝对值更小的非零余数，重新开始；若某元素 \(b\) 不被 \(a\) 整除而第一行、第一列都已被 \(a\) 整除，先把 \(b\) 所在行加到第一行再做上一步。每次重开都使 \(|a|\) 严格下降，故有限步后 \(a\) 整除全部元素，再消去第一行、第一列其余元素，得 \(\mathrm{diag}(a)\oplus M'\)，\(a\) 整除 \(M'\) 的全部元素，对 \(M'\)（尺寸 \((m-1)\times(n-1)\)，可以是 \(0\times k\) 或零矩阵）归纳。所用初等变换（交换、加倍数、乘 \(-1\)）都是幺模的，非零对角元个数等于 \(\mathrm{rk}_{\mathbb Q}M=\rho\)。∎（Mathlib v4.37.0 只有子模形式 `Submodule.smithNormalForm`，没有矩阵形式；P60。）
 
 **引理 2.1′（广义对角矩阵的子式）.** 若矩阵 \(E\) 每行每列至多一个非零元，则其任一方子矩阵的行列式或为 0，或为 \(\pm\) 所含非零元之积（子矩阵非奇异当且仅当所选行列恰好配成非零元的完美匹配）。特别地，若 \(E\) 恰有 \(\rho\) 个非零元 \(e_1,\dots,e_\rho\)，则 \(\Delta_\rho(E)=|e_1\cdots e_\rho|\)，因为唯一可能非零的 \(\rho\) 阶子式必须包含全部 \(\rho\) 个非零元。∎
 
@@ -51,12 +53,18 @@
 
 \(M\otimes N\) 指 Kronecker 积（\(M\in\mathbb Z^{m\times n}\)，\(N\in\mathbb Z^{m'\times n'}\)），\(\rho=\mathrm{rk}M\)，\(\rho'=\mathrm{rk}N\)。秩可乘：`ATNP/Tensor/KroneckerRank.lean :: rank_kronecker`（Lean，任意域）。
 
+**引理 3.0（幺模矩阵的 Kronecker 积仍幺模）.** 若 \(U\in GL_m(\mathbb Z)\)、\(U'\in GL_{m'}(\mathbb Z)\)，则 \(U\otimes U'\in GL_{mm'}(\mathbb Z)\)。
+
+*证明.* 元素是整数乘积，故为整数矩阵；\(\det(U\otimes U')=\det(U)^{m'}\det(U')^{m}=\pm1\)（Mathlib `Matrix.det_kronecker`）。也可直接给出逆：由混合积 \((U\otimes U')(U^{-1}\otimes U'^{-1})=I_m\otimes I_{m'}=I_{mm'}\)，而 \(U^{-1}\otimes U'^{-1}\) 是整数矩阵。∎
+
+**引理 3.0′（混合积）.** 对尺寸相容的矩阵，\((A\otimes A')(B\otimes B')=(AB)\otimes(A'B')\)。特别地 \((U\otimes U')(M\otimes N)(V\otimes V')=(UMV)\otimes(U'NV')\)。（标准恒等式，逐元素展开即得；Mathlib `Matrix.mul_kronecker_mul`。）
+
 **定理 3.1.** \(\rho,\rho'>0\) 时 \(G(M\otimes N)=G(M)^{\rho'}G(N)^{\rho}\)，从而
 \[
 \iota(M\otimes N)=\iota(M)+\iota(N),\qquad \iota_p(M\otimes N)=\iota_p(M)+\iota_p(N).
 \]
 
-*证明.* 取 Smith 形 \(UMV=D\)、\(U'NV'=D'\)。由混合积，\((U\otimes U')(M\otimes N)(V\otimes V')=D\otimes D'\)；\(\det(U\otimes U')=\det(U)^{m'}\det(U')^{m}=\pm1\)（Mathlib `Matrix.det_kronecker`），\(V\otimes V'\) 同理，均幺模。\(D\otimes D'\) 每行每列至多一个非零元，恰有 \(\rho\rho'\) 个非零元 \(d_id'_j\)。由引理 2.0、2.1′：
+*证明.* 由引理 2.S（长方形情形）取 Smith 形 \(UMV=D\)、\(U'NV'=D'\)。由引理 3.0′，\((U\otimes U')(M\otimes N)(V\otimes V')=D\otimes D'\)；由引理 3.0，\(U\otimes U'\)、\(V\otimes V'\) 均幺模，故由引理 2.0，\(G(M\otimes N)=\Delta_{\rho\rho'}(D\otimes D')\)（秩可乘见上）。\(D\otimes D'\) 每行每列至多一个非零元，恰有 \(\rho\rho'\) 个非零元 \(d_id'_j\)。由引理 2.1′：
 \[
 G(M\otimes N)=\Delta_{\rho\rho'}(D\otimes D')=\prod_{i\le\rho,\,j\le\rho'}d_id'_j=\Big(\prod_id_i\Big)^{\rho'}\Big(\prod_jd'_j\Big)^{\rho}.
 \]
@@ -149,6 +157,12 @@ Sylvester–Hadamard 矩阵 \(H_{2^k}=\begin{psmallmatrix}1&1\\1&-1\end{psmallma
 
 ## 8. 量词设计（T8，强制交付）
 
+> **结论（第 1 周审核后补，`Audit/Month10_Week01.md` §三第 1 项）.** 对一切正秩整数矩阵 \(M\) 与一切素数集 \(S\)：
+> \[
+> \boxed{\;g_2^S(M)\le g_2(M)\le0\;}
+> \]
+> （第一个不等式：\(\sum_{p\in S}\iota_p\le\iota\)；第二个：定理 6.1。）所以**不存在**无条件满足 \(g_2^S(M)>0\) 的整数矩阵。B-1 只能以反证形式出现：证明某个独立、精确、非平凡的算术假设 \(\mathcal H\) 蕴含某个固定规则族中出现不可能的严格正值，从而得到 \(\neg\mathcal H\)。B-1 不是「寻找正增益实例」；\(\mathcal H\) 不得定义为（或按定义展开等价于）\(g_2^S(M)>0\)。张量幂 \(g_2(M^{\otimes s})=s\,g_2(M)\) 只在反证 \(\mathcal H\) 时使用，不解释为发现了正增益。\(\mathcal H\) 的容许条件见 `Research/Definitions/Month10_B1_Excess.md` §1。
+
 第八个月接口（`ATNP/Tensor/GainContradiction.lean`，冻结）：
 
 - `UpperBound F adm G E` ：\(\exists x\,\forall c\,\exists B\,\forall^{F}s,\ E\,s\to\forall y\in\mathrm{adm}\,x\,c\,s,\ G\,x\,y\le B\)；
@@ -185,6 +199,8 @@ Sylvester–Hadamard 矩阵 \(H_{2^k}=\begin{psmallmatrix}1&1\\1&-1\end{psmallma
 g_2(M)=\tfrac12\log(N^2-1)-\log N-\tfrac12\log2=\tfrac12\log(1-N^{-2})-\tfrac12\log2\to-\tfrac12\log2\approx-0.3466,
 \]
 而 \(\sum_S\iota_p/h\ge\tfrac12\log P/\log(P+1)\to\tfrac12\)（检查 7：\(|S|=2,\dots,10\) 时 \(g_2=-0.357,-0.347,\dots\)，比值 \(0.995,0.629,0.634,0.543,0.561\)）。任意规定的局部整除都能以这种代价买到，所以**比值型下界没有信息**，判据只能是 \(g_2^S\) 的符号。
+
+**注（第 2 周补）.** 上面的 \(-\tfrac12\log2\) 是 \(g_2\)（全部素数）。只计 \(S\) 时 \(G\) 的 \(S\) 外部分 \(P+2\) 不计入，\(g_2^S=\tfrac12\log P-\log(P+1)-\tfrac12\log2\to-\infty\)（\(S=\{2,3,5,7\}\) 时 \(-2.33\)，`scripts/month10_b1_checks.py` 检查 5）。另外 \(g_2=0\) 已被 \(1\times1\) 矩阵与 Sylvester 矩阵无条件取到（\(S\) 取其全部素因子时 \(g_2^S=0\)），所以「高于 \(-\tfrac12\log2\)」不是有意义的门槛；唯一的门槛是**严格**正值，它只能在 \(\mathcal H\) 下以反证形式出现（§8 开头）。
 
 **局限（如实记录）.**
 

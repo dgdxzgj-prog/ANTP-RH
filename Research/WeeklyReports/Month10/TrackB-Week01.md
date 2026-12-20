@@ -46,7 +46,14 @@ K(\ell)=\int_0^\ell\frac{e^{u/2}-1}{\sinh u}\,du .
 
 *证明.* 命题 2.1 的积分项写成 \(\int_0^\ell\frac{\Phi(0)-\mathrm{Re}\Phi(u)}{\sinh u}du-\int_0^\ell\frac{(e^{u/2}-1)\mathrm{Re}\Phi(u)}{\sinh u}du\)。第一项 \(\ge0\)（\(|\Phi(u)|\le\Phi(0)\)）；第二项 \(\le\Phi(0)K(\ell)\)。再用引理 3.1。初等下界：\(\coth x\ge1/x\)；\(e^{u/2}-1\le\tfrac u2e^{u/2}\)、\(\sinh u\ge u\)，故 \(u\le0.1\) 时被积函数 \(\le e^{0.05}/2<0.526\)；\(2\sinh(\ell/2)-\ell=\ell^3/24+\dots\le\ell^3/20\)；\(C=2.531024\ldots+0.577215\ldots<3.1084\)。\(\ell=0.08\)：\(\log25-3.1084-0.0421-0.00003>0.068\)。∎
 
-**推论 3.3.** 对支撑在同一 \([a,b]\)（\(b/a\le e^{0.08}\)）中的任意有限族 \(g_1,\dots,g_k\)，Gram 矩阵 \((W(g_i,g_j))\) 正半定，\(g_i\) 线性无关时正定。*证明.* 由 Lean `ATNP/Weil/GramExpansion.lean :: weilGram_sum_sum`，\(\sum c_i\bar c_jW(g_i,g_j)=W(\sum c_ig_i)\)，而 \(\sum c_ig_i\) 仍支撑在 \([a,b]\)，用定理 3.2（\(\sum c_ig_i\ne0\) 时严格为正）；再用 `posSemidef_weilGramMatrix_iff`。∎
+**推论 3.3（第 1 周审核后分开陈述，`Audit/Month10_Week01.md` §三第 4 项）.** 适用条件：\(0<a\)，\(b/a\le e^{0.08}\)，\(g_1,\dots,g_k\)（\(k\ge1\)）均为 `WeilTestFunction` 且支撑在**同一个**区间 \([a,b]\) 中。\(G=(W(g_i,g_j))_{i,j}\) 为 Gram 矩阵。
+
+- **(a) 正半定（对任意这样的有限族）.** \(G\) 正半定。
+- **(b) 正定（只在 \(g_1,\dots,g_k\) 线性无关时）.** \(G\) 正定；更强地，\(\sum c_i\bar c_jW(g_i,g_j)\ge0.068\,\|\sum c_ig_i\|^2\)。若 \(g_i\) 线性相关，取 \(c\ne0\) 使 \(\sum c_ig_i=0\)，则二次型在 \(c\) 处为 0，\(G\) 不正定——(b) 不能无条件推广。
+
+*证明.* 由 Lean `ATNP/Weil/GramExpansion.lean :: weilGram_sum_sum`，\(\sum c_i\bar c_jW(g_i,g_j)=W(\sum c_ig_i)\)，而 \(\sum c_ig_i\) 仍是支撑在 \([a,b]\) 中的测试函数，定理 3.2 给出 \(W(\sum c_ig_i)\ge0.068\|\sum c_ig_i\|^2\ge0\)，得 (a)（再用 `posSemidef_weilGramMatrix_iff`）。线性无关时 \(c\ne0\Rightarrow\sum c_ig_i\ne0\Rightarrow\|\sum c_ig_i\|>0\)，得 (b)。∎
+
+**适用范围.** 定理 3.2 与推论 3.3 只覆盖 \(b/a\le e^{0.08}\)（初等下界在 \(\ell\le0.085\) 时仍为正）；\(e^{0.08}<b/a<2\) 不由本文覆盖。不同支撑区间上的函数混合成族时，须取包含全部支撑的一个区间，并检查它满足 \(b/a\le e^{0.08}\)。
 
 这是主线 B 的第一个受限正性结果（第九个月验收 §7.1 第 (3) 项「受限正性结果」当时未达到）。它是**初等的**：正性来自阿基米德项在窄支撑上的 \(\log\coth(\ell/2)\approx\log(2/\ell)\) 增长压过常数 \(C\)；没有用到任何素数或零点信息。
 
@@ -80,6 +87,6 @@ K(\ell)=\int_0^\ell\frac{e^{u/2}-1}{\sinh u}\,du .
 
 ## 5. P62 状态与下一步
 
-- **P62 部分回答（手写）**：\(b/a\le e^{0.08}\) 时正定（定理 3.2）。\(e^{0.08}<b/a<2\) 仍开放；数值至 \(\ell=0.5\) 为正，接近 \(\log2\) 时不确定。
+- **P62 部分回答（手写）**：\(b/a\le e^{0.08}\) 时 \(W(g)\ge0.068\|g\|^2\)（定理 3.2）；Gram 矩阵正半定，线性无关时正定（推论 3.3 (a)(b)）。文献核对见 [`TrackB-Week02.md`](TrackB-Week02.md)。\(e^{0.08}<b/a<2\) 仍开放；数值至 \(\ell=0.5\) 为正，接近 \(\log2\) 时不确定。
 - 下一步（第 2 周起，仍 20%）：(1) 保留 \(\int(\Phi(0)-\mathrm{Re}\Phi)/\sinh u\)，用 \(\Phi(0)-\mathrm{Re}\Phi(u)\ge\) 某个依赖 \(\ell\) 的谱间隙下界改进 \(\ell_0\)；(2) 核对文献的支撑条件与规范，比较本定理与文献结论（外部声称，未复核）；(3) 是否形式化定理 3.2（需要 \(\log\coth\) 积分、Cauchy–Schwarz 型 \(|\Phi|\le\Phi(0)\)、秩 2 形式的特征值）由用户决定，计划 §7.1 规定「没有严格定理不增加 Lean 模块」，现在有了手写定理，但本月资源中未列这一项。
 - 边界：小支撑族上素数项为 0，本结果不含素数信息，不是 RH 的证据，不是完整 Weil 正性。
