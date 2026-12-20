@@ -41,6 +41,25 @@ controls: `Matrix.detRowAlternating`, `Matrix.rank_submatrix_le`, `ZMod.intCast_
 `Real.one_half_lt_eulerMascheroniConstant`, `ATNP.primePowerContribution_mulConv_invol`,
 `ATNP.testMellin_mulConv_invol`.
 
+**Week 04, main line A.** `ATNP.Tensor.KroneckerRank` is a tensor-layer module audited like
+`TensorMultiplicity`, with `TensorMultiplicity` added to the whitelist. Positive controls:
+`Matrix.det_kronecker`, `Matrix.mul_kronecker_mul`, `Matrix.det_fromBlocks_zero₂₁`,
+`Submodule.mem_span_range_iff_exists_fun`, `ATNP.le_rank_iff_exists_det_ne_zero`.
+`ATNP.Tensor.LocalGlobalGain` is the bridge (plan C8): no `ζ`, no L-series, and the only other
+`ATNP` modules allowed on any layer are `ArithmeticTensorSpectrum`, `TensorMultiplicity`,
+`KroneckerRank` and `NumberTheory.DworkDivisibility` (in particular not `PrimeExcess`). The
+positive controls require that the Week 02 congruence growth and its lifting-the-exponent
+exactness are really used: `ATNP.pow_dvd_pow_pow_sub_pow_pow`,
+`ATNP.not_pow_dvd_pow_pow_sub_pow_pow`, `ATNP.rank_map_zmod_lt_iff`,
+`ATNP.minorDvd_iflat₁_iTensorProd_iff`, `Finset.prod_dvd_of_coprime`. Negative control: no
+constant whose name contains `ahCoeff`, `IsPIntegral`, `isPIntegral` or `DivWeightGE` is in the
+layer-3 closure (Artin–Hasse coefficients and Dwork's lemma do not enter the bridge, P57).
+
+**Week 04, main line B.** `ATNP.Weil.GramExpansion` is audited like `RestrictedGram`, with
+`RestrictedGram` added to both whitelists. Positive controls: `ATNP.archimedeanIntegrable`,
+`ATNP.summable_primePowerTerm`, `ATNP.testMellin_add`, `ATNP.weilGram_swap`,
+`LinearMap.mk₂'ₛₗ`.
+
 Fails (non-zero exit) on any violation. -/
 
 open Lean Elab Command
@@ -175,3 +194,33 @@ def auditModule (label : String) (mod : Name) (zetaFree : Bool) (controls : Arra
       `ATNP.Weil.ExplicitFormula, `ATNP.Weil.MellinTransform, `ATNP.Weil.QuadraticForm,
       `ATNP.Weil.TestFunctions, `ATNP.Weil.ZeroSum, `ATNP.Weil.ZeroSumConvergence,
       `ATNP.Weil.ZeroSymmetry, `ATNP.Weil.MulConvolution])
+#eval show CommandElabM Unit from do
+  let _ ← auditModule "KroneckerRank layer" `ATNP.Tensor.KroneckerRank true
+    #[`Matrix.det_kronecker, `Matrix.mul_kronecker_mul, `Matrix.det_fromBlocks_zero₂₁,
+      `Submodule.mem_span_range_iff_exists_fun, `ATNP.le_rank_iff_exists_det_ne_zero]
+    (allowed := #[`ATNP.Tensor.ArithmeticTensorSpectrum, `ATNP.Tensor.TensorMultiplicity])
+#eval show CommandElabM Unit from do
+  let seen ← auditModule "LocalGlobalGain bridge" `ATNP.Tensor.LocalGlobalGain true
+    #[`ATNP.pow_dvd_pow_pow_sub_pow_pow, `ATNP.not_pow_dvd_pow_pow_sub_pow_pow,
+      `ATNP.rank_map_zmod_lt_iff, `ATNP.minorDvd_iflat₁_iTensorProd_iff,
+      `Finset.prod_dvd_of_coprime]
+    (allowed := #[`ATNP.Tensor.ArithmeticTensorSpectrum, `ATNP.Tensor.TensorMultiplicity,
+      `ATNP.Tensor.KroneckerRank, `ATNP.NumberTheory.DworkDivisibility])
+  let dwork := seen.toArray.filter fun c =>
+    let s := c.toString
+    (s.splitOn "ahCoeff").length > 1 || (s.splitOn "IsPIntegral").length > 1 ||
+      (s.splitOn "isPIntegral").length > 1 || (s.splitOn "DivWeightGE").length > 1
+  logInfo m!"LocalGlobalGain bridge Artin–Hasse / p-integrality constants in the layer-3 \
+    closure: {dwork.size}"
+  unless dwork.isEmpty do
+    throwError "LocalGlobalGain bridge uses Artin–Hasse constants: {dwork}"
+#eval show CommandElabM Unit from do
+  let _ ← auditModule "Weil Gram expansion" `ATNP.Weil.GramExpansion true
+    #[`ATNP.archimedeanIntegrable, `ATNP.summable_primePowerTerm, `ATNP.testMellin_add,
+      `ATNP.weilGram_swap, `LinearMap.mk₂'ₛₗ]
+    (allowed := #[`ATNP.Weil.TestFunctions, `ATNP.Weil.MellinTransform,
+      `ATNP.Weil.ExplicitFormula, `ATNP.Weil.MulConvolution, `ATNP.Weil.RestrictedGram])
+    (allowedFiles := some #[`ATNP.Analysis.CompletedZeta, `ATNP.Basic.Definitions,
+      `ATNP.Weil.ExplicitFormula, `ATNP.Weil.MellinTransform, `ATNP.Weil.QuadraticForm,
+      `ATNP.Weil.TestFunctions, `ATNP.Weil.ZeroSum, `ATNP.Weil.ZeroSumConvergence,
+      `ATNP.Weil.ZeroSymmetry, `ATNP.Weil.MulConvolution, `ATNP.Weil.RestrictedGram])

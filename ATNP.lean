@@ -55,6 +55,9 @@ import ATNP.Weil.HilbertRepresentation
 import ATNP.Weil.MulConvolution
 import ATNP.Tensor.TensorMultiplicity
 import ATNP.Weil.RestrictedGram
+import ATNP.Tensor.KroneckerRank
+import ATNP.Tensor.LocalGlobalGain
+import ATNP.Weil.GramExpansion
 
 /-!
 # ATNP
@@ -180,4 +183,21 @@ The Month 09 Week 03 import `RestrictedGram` (Weil layer, main line B) only impo
 `MulConvolution`. It defines `weilGram g h = explicitFormulaRHS (g * h̃)`, proves it Hermitian,
 and computes the diagonal pole and constant Archimedean terms. It proves no positivity, and the
 explicit formula is neither proved nor assumed.
+
+The Month 09 Week 04 import `KroneckerRank` (tensor layer, imports only `TensorMultiplicity`)
+proves that flattening ranks of integer tensors are multiplicative under tensor products and
+additive under direct sums over every field, and describes the rank drop mod `p` of both. The
+minor weight of a Kronecker product is bounded by product-type minors; the naive additive formula
+is false. Nothing there is a Strassen spectral point.
+
+The Month 09 Week 04 import `LocalGlobalGain` (bridge, imports `DworkDivisibility` and
+`KroneckerRank`) shows that Frobenius iteration raises the precision at which the `2 × 2` minors of
+a two-row integer tensor vanish (exactly by `r` for odd `p`), while every field rank of that
+tensor stays the same; and that primes of rank drop multiply to at most a nonzero minor. It is
+not a gain inequality and does not use `ζ`.
+
+The Month 09 Week 04 import `GramExpansion` (Weil layer, imports `RestrictedGram`) proves that
+`explicitFormulaRHS` is linear and `W(g, h)` sesquilinear, so `W(∑ cᵢ gᵢ)` expands into the Gram
+matrix, and `W ≥ 0` on a span iff that matrix is positive semidefinite. It proves no positivity,
+and the explicit formula is neither proved nor assumed.
 -/

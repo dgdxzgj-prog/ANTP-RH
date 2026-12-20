@@ -335,3 +335,7 @@ Week03 审核评 **A−**，通过并冻结。按月计划第 4 周与审核建�
 ## 第九个月第 3 周
 
 先归档第 2 周审核，把五项要求逐条写成任务单的落实表，并先判定 P57（张量层不能导入数论层，Dwork 不进入本周依赖链）。主线 A 先在草稿文件中试写未求和 Cauchy–Binet（行列式按行多重线性展开），通过后再写子式整除谓词及其退化情形、乘积与限制下的单调性，最后写域上的秩判据与模 \(p\) / \(\mathbb Q\) 对照。遇到的问题：`Field (ZMod p)` 需导入 `Mathlib.Algebra.Field.ZMod`；改写秩不等式时类型类搜索超时，改为显式给出域参数并单独证明 `det` 与 `map` 交换；`ZMod.pow_card` 需导入 `Mathlib.FieldTheory.Finite.Basic`；`push_neg` 已弃用改 `push Not`。转为正式模块（`module` / `public import`）后出现未使用实例假设的 linter 警告，按提示把只在证明中用到的 `Fintype` 换成 `Finite` 并在证明内 `Fintype.ofFinite`，未用的 `DecidableEq` 改用 `classical`。主线 B 先写每一项的共轭对称（对数坐标中的变量替换），`simp` 在对称引理上循环，改为显式参数与 `rw`；再写 \(f(1)\) 的积分式与常数项的符号。主线 C 只写文档，逐项查冻结模块中的声明名，Mathlib 无迹类定义。审计脚本加入两个模块，依赖审计的正向对照先用错了 `rank_submatrix_le` 的命名空间，修正后通过。最后跑 verify 03–09，提交、等 CI，用独立 worktree 生成验证日志，停止等待审核。
+
+## 第九个月第 4 周与月末
+
+先归档第 3 周审核并修订两处表述，再在任务单中固定 Gate C 的三条判定准则，避免事后调整标准。主线 A 先在草稿文件中试证 Kronecker 秩（经秩分解，而非子式），通过后再推广到整数张量积与直和的三个展平；直和的展平不是分块对角而是嵌入在更大列集中的分块对角，先证「去掉零列不改变秩」再归约。子式权重在张量积下的公式先用 Python 暴力搜索检验朴素猜想，找到反例后写成 Lean 定理，精确公式只手写并用独立脚本做数值核对。桥接模块按 C8 只导入两个模块；精确性定理用 `section` 变量与 `include` / `omit` 管理条件，使每条定理只带实际用到的假设。遇到的问题：`Submodule.mem_span_range_iff_exists_fun` 显式取环参数；`fromBlocks` 的零实例使 `rw` 失败，改用 `convert`；`nlinarith` 证不出自然数乘积的严格不等式，改为显式 `calc`；Gram 展开中 `simp` 与对称引理循环，改用显式 `rw`；`PosSemidef` 需要 `open scoped ComplexOrder`。依赖审计除正对照外加入 Artin–Hasse 负对照。最后写月末审计，按开工时的准则判定 Gate C 未通过；跑 verify 03–09，提交、等 CI，用独立 worktree 生成验证日志，停止等待审核。

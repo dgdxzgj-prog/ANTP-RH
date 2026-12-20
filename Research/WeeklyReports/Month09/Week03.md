@@ -2,7 +2,7 @@
 
 **日期。** 实际执行 2026-12-20；名义周期 2027-08-02 至 08-08（提前执行）。Git 提交时间为实际执行时间。
 
-第 2 周审核：A−，有条件通过，无需返工，允许进入第 3 周；审核意见归档于 [`Audit/Month09_Week02.md`](../../../Audit/Month09_Week02.md)。任务单：[`Month09_Week03.md`](../../MonthlyPlans/Month09_Week03.md)。状态：**待审核**。
+第 2 周审核：A−，有条件通过，无需返工，允许进入第 3 周；审核意见归档于 [`Audit/Month09_Week02.md`](../../../Audit/Month09_Week02.md)。任务单：[`Month09_Week03.md`](../../MonthlyPlans/Month09_Week03.md)。状态：**已审核（B+，有条件通过；两处表述已修订）**，审核意见归档于 [`Audit/Month09_Week03.md`](../../../Audit/Month09_Week03.md)。
 
 29 + 4 个冻结模块（`scripts/Month07Final.sha256`、`scripts/Month08Final.sha256`）未动；`ATNP/Weil/*` 只导入、未修改；第 2 周的 `MulConvolution.lean` 已审核，未改动（新建模块）。外部 `openai/math` 本周未使用；外部数学结论一律为「外部声称，本项目未复核」。
 
@@ -24,11 +24,11 @@
 
 | 对象 | 声明 | 内容 |
 |---|---|---|
-| **子式权重** | `MinorDvd` | \(d\) 整除全部 \(r\times r\) 子式；\(w_p^{(r)}\ge k\iff\) `MinorDvd (p^k) r` |
+| **子式权重（整除谓词表达）** | `MinorDvd` | \(d\) 整除全部 \(r\times r\) 子式；\(w_p^{(r)}\ge k\iff\) `MinorDvd (p^k) r`。Lean 没有数值函数 \(w_p^{(r)}\)（审核修订） |
 | 退化情形 | `minorDvd_zero_iff`、`minorDvd_zero_iff_forall_pow`、`minorDvd_size_zero_iff`、`minorDvd_of_card_lt` | \(w=\infty\iff\) 全部子式为 0 \(\iff\forall k\)；\(r=0\) 时 \(d\mid1\)；\(r\) 超过行数时空真 |
 | 基本性质 | `MinorDvd.dvd`、`.submatrix`、`minorDvd_submatrix_equiv_iff`、`.succ`、`.mono`、`.transpose` | 对 \(d\)、\(r\) 单调（Laplace）；子矩阵；重新标号不变；转置 |
 | **Cauchy–Binet（未求和）** | `det_mul_eq_sum_fun` | \(\det(XY)=\sum_f(\prod_iY_{f(i)i})\det X_{\cdot f}\)，任意交换环 |
-| 乘积与限制 | `submatrix_mul_submatrix`、`MinorDvd.mul_right/mul_left/mul_mul`、`iflat₁/₂/₃_iRestrict`、`IntRestricts.minorDvd₁/₂/₃` | 子式权重在整数矩阵乘积与**整数张量限制**下单调，三个展平都成立 |
+| 乘积与限制 | `submatrix_mul_submatrix`、`MinorDvd.mul_right/mul_left/mul_mul`、`iflat₁/₂/₃_iRestrict`、`IntRestricts.minorDvd₁/₂/₃` | 子式权重在整数矩阵乘积与**整数张量限制**下单调，三个展平都成立。（审核修订：保持的是固定阶数 \(r\) 的整除条件；限制若改变 \(\mathbb Q\) 秩，不能推出相对自身 \(\mathbb Q\) 秩的模 \(p\) 下降，见 `TensorMultiplicity.md` §4） |
 | 内容 vs 子式 | `minorDvd_pow_of_dvd_entries`、`minorDvd_zero_ones` | 元素被 \(d\) 整除 ⇒ 子式被 \(d^r\) 整除；反之不成立 |
 | **秩判据** | `exists_linearIndependent_rows`、`le_rank_iff_exists_det_ne_zero`、`rank_lt_iff_det_eq_zero` | 域上 \(\mathrm{rank}<r\iff\) 全部 \(r\times r\) 子式为 0 |
 | **局部整除 ⇔ 秩下降** | `rank_map_zmod_lt_iff`、`rank_map_rat_lt_iff`、`rank_map_zmod_le_rank_map_rat`、`rank_map_zmod_lt_rank_map_rat_iff` | \(\mathrm{rank}_{\mathbb F_p}<\mathrm{rank}_{\mathbb Q}=r\iff p\) 整除全部 \(r\times r\) 子式 |

@@ -27,7 +27,7 @@ W(g)=\underbrace{\widehat f(0)+\widehat f(1)}_{\text{极点项}}\;-\;\underbrace
 
 **常数项的符号.** \(-(\log4\pi+\gamma)\|g\|_2^2\le0\)，且 \(g\ne0\) 时严格为负（严格性手写：\(f(1)=\|g\|_2^2>0\) 需要 \(g\) 连续且非零；Lean 只证 \(\le0\)）。数值：\(\log4\pi+\gamma\approx2.531+0.577=3.108\)。所以阿基米德常数项对正性**不利**；正性若在某个族上成立，必须来自极点项或积分项。
 
-**积分项的单侧界（手写证明，未形式化）.** 对数坐标中 \(f(e^u)=\int G(t)\,e^{t-u}\,\overline{G(t-u)}\,dt\)。把 \(e^{t-u}\) 写成 \(e^{t/2}\cdot e^{(t-u)/2}\cdot e^{-u/2}\)，Cauchy–Schwarz 给出
+**积分项的单侧界（手写数学论证，非形式化定理）.** 对数坐标中 \(f(e^u)=\int G(t)\,e^{t-u}\,\overline{G(t-u)}\,dt\)。把 \(e^{t-u}\) 写成 \(e^{t/2}\cdot e^{(t-u)/2}\cdot e^{-u/2}\)，Cauchy–Schwarz 给出
 \[
 |f(x)|\le x^{-1/2}f(1)\qquad(x>0).
 \]
