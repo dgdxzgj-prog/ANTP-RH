@@ -377,6 +377,94 @@ M_T(kL_1+v)=2N_k\,f_{b^{(k)},\theta^{(k)}}(v),\quad N_k=\max_{z\in S^+}|a_z|e^{E
 
 **P42 状态**：问题本身部分改写，没有关闭。外部路线不需要 \(\mathbb Q\) 实例化，(a) 为本项目机械核对；\(\mathbb Q\) 情形的等式是外部声明已读加手写展开，不是独立数学验证。剩余部分是 H1(\(\mathbb Q\)) 本身，即对 \(\mathbb Q\) 的 Gaussian 显式公式，未复核。
 
+**第 2 周补记（2026-12-20）.** 本周没有新的 P42 核验。原因：外部路线不在 \(\mathbb Q\) 上实例化（(a)），所以 P42 剩下的只是 H1(\(\mathbb Q\)) 本身，即 Gaussian 显式公式对 \(\mathbb Q\) 的证明；这属于 P42 的数学部分，本周排在主线 A、P46、P51 之后，没有时间开始。
+
+### 3.10 P46：`RoundStatement` 的假设、量词与证明依赖（第九个月第 2 周，2026-12-20）
+
+只读副本 `d8a83e95`，前缀 `lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Primes/`。读了 `Round/Statement.lean`、`Round/Proof.lean` 全文，`Scale.lean`、`Band.lean` 中用到的定义，`Round/Numerics.lean :: Fits`、`eventually_fits` 的陈述，以及 `Round/` 其余四个文件的文件头与声明列表。外部工具链是 Lean `v4.34.1`，与本项目 `v4.37.0` 不同，**没有构建**外部仓库，也没有运行 `#print axioms`。
+
+**(a) 完整陈述（外部声明已读）.**
+
+```text
+RoundStatement : ∀ q J : ℕ, 1 < q → 100000 ≤ J →
+  ∀ᶠ b : ℕ in atTop, let m := b ^ J;
+    ∀ (H : Band) (d : ℕ) (w : Nat.Primes → ℝ),
+      H.carrier ⊆ Icc (1/b) b → (∀ p, 0 ≤ w p) → (∀ p, w p ≤ log p / p) →
+      Smoothed b m q H d w → ∃ L core, RegularL b m q L core ∧ BandExcess b m q H core d w
+```
+
+其中（`Xval b m = m² b¹⁰⁰`）：
+
+| 对象 | 定义 |
+|---|---|
+| `Smoothed b m q H d w` | \(\exists W:\mathbb R\to\mathbb R\)：\(W\ge0\)；1-Lipschitz（\(W(x)\le W(y)+|x-y|\)）；沿 \(\log q\) 的平移和 \(\sum_{k\in s}W(x+k\log q)\le1\)（对一切有限 \(s\subset\mathbb Z\)）；且对一切 \(s\in H\)：\(\frac{\log q}d+\frac{2b}m\le\sum_pw(p)\,W(y_p)\,\mathbf 1_{|y_p|\le\frac{\log b}2}\)，\(y_p=\log p-\log X+\log s\) |
+| `BandExcess b m q H core d w` | 对一切 \(s\in H\)：\(\frac{\log q}d+\frac bm\le\) `core.weight (s/X) w` \(=\sum_{p:\,(s/X)p\in\mathrm{core}}w(p)\) |
+| `RegularL b m q L core` | \(L\subset[1/b,b]\)；区间数 \(\le m^{100}\)；`L.Fundamental q`（覆盖 \(\mathbb R_{>0}\) 模 \(q^{\mathbb Z}\)，且对数长度恰为 \(\log q\)）；\(\mathrm{core}\subset L\)；core 的 \(m^{-100}\) 邻域在 \(L\) 的内部；core 的对数长度 \(\ge\log q-m^{-3}\) |
+| `Band` | 有限个闭区间 \([a_i,b_i]\)，\(0<a_i<b_i\)，至多端点相接 |
+
+**(b) 量词与假设的审查（本项目机械核对：逐字读陈述）.**
+
+| 项 | 观察 |
+|---|---|
+| 阈值的依赖 | `∀ᶠ b` 位于 `∀ q J` 之后、`∀ H d w` 之前：门槛 \(b_0\) 只依赖 \((q,J)\)，对一切 \(H,d,w\) **一致**。证明中门槛来自 `Round.eventually_fits (B := log q)`，确实只依赖 \(\log q\) 与 \(J\) |
+| \(H\) | 只要求 \(H\subset[1/b,b]\)；**不要求** `RegularH`（区间数、区间长度都不限制）。空带也允许，此时结论只剩 `RegularL` 的存在 |
+| \(d\) | 任意自然数，不要求 \(d\ge1\)。\(d=0\) 时 Lean 的 \(\log q/0=0\)，前提与结论中的 \(\log q/d\) 同时变为 0；陈述仍有意义（只比较 \(2b/m\) 与 \(b/m\)）。本项目的命题 S 取 \(d=1\)（§3.5），不受影响 |
+| 权重 | \(0\le w(p)\le\log p/p\)：本项目 Lean 已证（`ATNP/NumberTheory/PrimeExcess.lean :: mertensWeight_nonneg`、`mertensWeight_le`，§3.8） |
+| `Smoothed` 的 \(W\) | 只要求次概率（平移和 \(\le1\)），不要求支撑或归一化；外部注释说「缺失的概率可以任意分配」。截断窗口 \(|y_p|\le\frac{\log b}2\) 与 \(s\in[1/b,b]\) 合起来把相关素数限制在 \([X/b^2,Xb^2]\)（`Round/Proof.lean` 中的 private 引理 `smooth_support`） |
+| 损失 | 前提的余量 \(2b/m\)，结论只剩 \(b/m\)：取整损失 \(b/(2m)\) 加 Lipschitz / 边界误差 \(b/(2m)\)（`Fits.errors` 与 `g.sample` 的误差项） |
+| 结论的一致性 | \(L\)、core **不依赖** \(s\)：同一对 \((L,\mathrm{core})\) 对 \(H\) 中一切 \(s\) 给出超额（证明中 \(L\)、core 在 `intro s hs` 之前选定） |
+| 与本项目命题 S 的衔接 | 命题 S 的量词是 \(\forall J\ge J_0\,\forall q\,\exists c_H\,\forall^\infty b\,\exists H\)；`RoundStatement` 是 \(\forall q\,J\,\forall^\infty b\,\forall H\)。两个「最终」滤子取交即可，外部 `Primes/Theorem.lean :: frequently_of_smoothed`（private）就是这样组合的。取 \(J_0\ge10^5\)；\(H\subset[1,b]\subset[1/b,b]\)（§3.5 第 4 步）。**陈述层面的衔接完整**（结论与 §3.8 相同，本周补齐了量词次序） |
+
+**(c) 证明依赖（本项目机械核对：读 `import` 行与文本扫描）.**
+
+| 层 | 结果 |
+|---|---|
+| 文件导入 | `Round/Statement` ← `Scale` ← `Band` ← `Mathlib.Analysis.SpecialFunctions.Log.Basic`；`Round/Proof` 另导入 `Round/BandLift`、`Round/Numerics`；其余 `Round/*` 只导入 `Mathlib.Analysis.Complex.Exponential`、`Mathlib.Algebra.Order.Archimedean.Real.Basic`、`Mathlib.Data.Finset.Prod`、`Mathlib.Order.Fin.Basic` 与彼此。**闭包中没有 \(\zeta\)、L 级数、Dirichlet、Chebotarev、Frobenius、`Gaussian`、`Select` 模块** |
+| 声明调用 / 证明依赖 | 未机械核对（没有构建外部仓库，无法遍历常量闭包）。文本扫描：`Round/`、`Scale.lean`、`Band.lean` 中无 `sorry`、`axiom`、`admit`、`native_decide` |
+| 证明结构（读 `Round/Proof.lean` 全文与其余文件头） | 1. 相关素数取 \([X/b^2,Xb^2]\) 中的素数，个数 \(\le U=Xb^2\)，对数间隔 \(\ge1/U\)（`primeWindow`、`log_separation`：只用到不同正整数的对数间隔，**不用素数定理**），单个权重 \(\le M=b^3/X\)（`weight_bound`）。2. 在周长 \(\log q\) 的对数圆上取 \(N=Xb^4\) 格的网格，切点去随机化，使任意平移下边界损失分散（`Round/Mesh.lean :: exists_dispersing_mesh`）。3. 每格选一个提升，使每个平移下的计分近似 \(W\) 给出的期望（`Round/Sampling.lean :: sample`）；集中性用指数矩方法加网上的并集界，以确定性贪心证明代替概率空间（`Round/Choice.lean :: choose_options`，「Hoeffding + union bound」）。4. 指数化网格得到 \(L\) 与 core，计分由 core 中素数权重控制（`Round/BandLift.lean :: realize`）。5. 参数 \(\delta=m^{-32}\)、倾斜 \(m\)、误差 \((b/m)/2\) 的数值相容性（`Round/Numerics.lean :: Fits`，16 个不等式） |
+
+**(d) 结论与三级状态.**
+
+| 级别 | 状态 |
+|---|---|
+| 外部声明已读 | 是（陈述、全部定义、证明主文件） |
+| 本项目机械核对 | 量词次序、假设、与命题 S 的衔接、文件导入层的闭包（读 `import` 行）、文本扫描：**完成**。声明调用层与证明依赖层：未做（外部工具链不同，未构建） |
+| 独立数学验证 | **未做**。本周读懂了证明的五步结构，但没有逐个核对 `Fits` 的 16 个不等式、`sample` 的期望估计与指数矩论证 |
+
+**两个对后续有用的观察.**
+
+1. `RoundStatement` 是**纯组合 / 实分析**的引理：素数在其中只作为一个对数间隔 \(\ge1/U\)、权重 \(\le M\) 的有限点集出现。因此它对任何满足这两个条件的加权点集都成立的可能性很大；若要独立验证，可以先把它抽象成「有限加权点集的取整引理」，与素数无关。这一抽象本周未写成陈述。
+2. 它不依赖 \(\zeta\)，所以它不是 Gate A 的数学瓶颈；Gate A 的瓶颈仍是 H1(\(\mathbb Q\))（P42）。
+
+**P46 状态**：从「条件化推导」推进到「`RoundStatement` 的陈述、量词、文件依赖已机械核对；证明未独立验证」。P46 中 `Selects ⇒ Smoothed` 的部分仍条件化于 H1(\(\mathbb Q\))（§3.5）。不关闭。
+
+### 3.11 P51：有效常数的评估（第九个月第 2 周，2026-12-20）
+
+台账 P51 是块引理 3.3 的有效常数（\(n\ge2\)）。另按审核意见单独记录第 1 周辅助素数构造中的有效界（§3.11.3）。两者不是同一问题。
+
+**3.11.1 块引理 3.3 中哪些步骤不有效.**
+
+| 步 | 有效性 | 原因 |
+|---|---|---|
+| 1 线性无关 | 定性，不需要常数 | — |
+| 2 非零元在长区间上取负值 | **不有效** | 反证 + 子列极限；且「最大 \(\lambda\) 组」的系数在单位化后可以任意小，压制较低组所需的 \(v\) 不一致 |
+| 3 紧性 | **不有效** | \(\min_Km\) 由紧性取得 |
+| 4 Lipschitz | 有效（给定 \(\tau,L_1\)） | \(\Lambda\) 显式 |
+
+**3.11.2 有效化的可能路线（手写评估，未证明）.**
+
+- **单一 \(\lambda\)（所有 \(\lambda_j\) 相等）.** 这时 \(f=e^{\lambda v}P(v)\)，\(P\) 是频率两两不同、全为正的三角多项式。均方论证可以有效：在长度 \(L\) 的窗口上，\(\frac1L\int P=O\big(\frac{\sum|c_j|}{L\gamma_{\min}}\big)\)，\(\frac1L\int P^2=\frac12\sum|c_j|^2+O\big(\frac{(\sum|c_j|)^2}{L\delta}\big)\)，\(\delta\) 为频率最小间隔（含 \(\gamma_j\) 与 \(\gamma_i\pm\gamma_j\)）。配合 \(|P|\le\sum|c_j|\le\sqrt n\) 的 Paley–Zygmund 型论证，得到 \(\{P\ge\tau\}\) 的测度下界，\(L_1,\tau\) 显式依赖 \(n,\gamma_{\min},\delta\)。这只覆盖单一 \(\lambda\)，本项目没有写出完整证明。
+- **多个 \(\lambda\).** 需要按 \(\lambda\) 分层归纳，每层给出「上层系数相对下层系数的大小」与「压制所需的 \(v\)」之间的显式关系。困难在第 2 步指出的不一致性：单位化坐标下上层系数可任意小。可能需要 Turán–Nazarov 型不等式（文献，未核对）。
+- **与 \(\zeta\) 零点的关系.** 显式常数只依赖 \((\lambda_j,\gamma_j)\) 的间隔与范围，**不需要** \(\gamma_j\) 的线性无关性（那是 Kronecker 型论证才需要的，块引理没有用）。这一点使有效化原则上可行。
+
+**评估结论.** 有效化不阻塞任何逻辑链条：外部 `Selects` 只要常数存在，抽象比较定理只用「有界 / 任意大」（§3.3）。成本：单一 \(\lambda\) 情形约一周手写；一般情形未知。本月不继续，P51 保持登记；若第十个月需要显式的尺度门槛 \(J_0\)、\(c_H\)，再重启。
+
+**3.11.3 第 1 周辅助素数构造的有效界（单独记录）.** 第 1 周 `ATNP/NumberTheory/FrobeniusStructure.lean :: exists_auxPrimes` 经 Mathlib `Nat.exists_prime_gt_modEq_one`。读该定理的证明（`Mathlib/NumberTheory/PrimesCongruentOne.lean`，本项目机械核对）：它取 \(b=k\cdot n!\)，令 \(p\) 为 \(|\Phi_k(b)|\) 的最小素因子，所以证明是构造性的，并给出显式上界
+\[
+p\le|\Phi_k(k\cdot n!)|\le(k\cdot n!+1)^{\varphi(k)}
+\]
+（第二个不等式是 Mathlib `Polynomial.cyclotomic_eval_le_add_one_pow_totient`，实数版本，\(q>1\)）。这个界是显式的，但非常大（\(n!\) 的 \(\varphi(k)\) 次幂）。第 1 周取 \(t\) 个互不相同的辅助素数时逐个迭代，上界按 \(n\mapsto\) 上一个素数递推，是塔式增长。**本周没有把这个界写成 Lean 定理**；它说明辅助素数的选择是有效的，但没有可用的数值规模。
+
 ## 4. 障碍与限度
 
 1. **指定伸缩不可控**：命题 E′ 只保证每个块中**某个**长度 \(\ell\) 的区间有超额；任何指定的 \(u\)（例如 \(u=0\)，即指定的 \(X\)）都可能是负超额。若后续构造需要指定尺度或指定伸缩，本结论不够。

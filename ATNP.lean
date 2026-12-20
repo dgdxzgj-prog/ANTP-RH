@@ -41,6 +41,7 @@ import ATNP.NumberTheory.PrimeExcess
 import ATNP.Tensor.ArithmeticGain
 import ATNP.Tensor.GainContradiction
 import ATNP.NumberTheory.FrobeniusStructure
+import ATNP.NumberTheory.DworkDivisibility
 import ATNP.Weil.TestFunctions
 import ATNP.Weil.MellinTransform
 import ATNP.Weil.QuadraticForm
@@ -51,6 +52,7 @@ import ATNP.Weil.ExplicitFormula
 import ATNP.Weil.WeilQuadraticForm
 import ATNP.Weil.Positivity
 import ATNP.Weil.HilbertRepresentation
+import ATNP.Weil.MulConvolution
 
 /-!
 # ATNP
@@ -150,4 +152,18 @@ powers on finite fields, the failure of finite-field properties on `ℤ/p^r` (no
 ring map, iterates stabilise after `r - 1` steps), the identity as an arithmetic Frobenius iff the
 residue degree is `1`, and the existence of auxiliary primes `≡ 1` modulo `N`. Nothing there is
 about tensors, and nothing there amplifies anything.
+
+The Month 09 Week 02 import `DworkDivisibility` (number-theory layer, same restrictions) defines
+the Artin–Hasse coefficients by their recurrence and proves their `p`-integrality only in finite
+ranges (`n < 2p` for every prime, and `p = 2, 3` a little further); Dwork's lemma, hence
+integrality of all coefficients, is not proved. Its divisibility weights on integer arrays and the
+linear growth of congruence precision under iterated `p`-th powers do not mention the rank of any
+tensor.
+
+The Month 09 Week 02 import `MulConvolution` (Weil layer, main line B) only imports the earlier
+Weil modules. It shows that multiplicative convolution and the involution `g̃(x) = x⁻¹ conj g(x⁻¹)`
+preserve Weil test functions, proves `M(g * h̃)(s) = M g (s) · conj (M h (1 - conj s))`, and
+evaluates the pole and prime-power terms of the explicit-formula side on `g * g̃` (the latter
+vanishes for supports `[a, b]` with `b < 2a`). It proves no positivity, and the explicit
+formula is neither proved nor assumed.
 -/

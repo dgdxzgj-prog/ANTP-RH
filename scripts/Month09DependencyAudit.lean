@@ -2,8 +2,8 @@ import ATNP
 
 /-! Month-09 dependency audit. Run: `lake env lean scripts/Month09DependencyAudit.lean`.
 
-Week 01 audits the number-theory module `ATNP.NumberTheory.FrobeniusStructure`. By the Month 09
-plan (C8) it is held to a **stricter** rule than the V2.0 number-theory layer, so that the
+Week 01 audits the number-theory module `ATNP.NumberTheory.FrobeniusStructure`, Week 02 the module
+`ATNP.NumberTheory.DworkDivisibility`. By the Month 09 plan (C8) both are held to a **stricter** rule than the V2.0 number-theory layer, so that the
 Week 04 bridge may import it: no `ζ`, no L-series, no other `ATNP` module (in particular not
 `ATNP.NumberTheory.PrimeExcess`). Three dependency layers are reported separately:
 
@@ -17,9 +17,18 @@ Forbidden on layers 2 and 3: any `ζ` / L-series constant (the `LSeries` / `riem
 any name containing `zeta` or `lseries` case-insensitively), constants from the Mathlib modules
 above, and constants of any other `ATNP` module.
 
-**Positive controls** (layer 3): `Function.IsPeriodicPt.gcd`, `ZMod.pow_totient`,
+**Positive controls** (layer 3). Week 01: `Function.IsPeriodicPt.gcd`, `ZMod.pow_totient`,
 `RingHom.ext_zmod`, `Polynomial.card_le_degree_of_subset_roots`, `Nat.exists_prime_gt_modEq_one`,
-`isConj_arithFrobAt`.
+`isConj_arithFrobAt`. Week 02: `ZMod.wilsons_lemma`, `PowerSeries.coeff_exp`, `Rat.add_den_dvd`,
+`dvd_geom_sum₂_self`, `Int.emultiplicity_pow_sub_pow`, `multiplicity_factorial_lt_of_ne_zero`.
+
+**Week 02, main line B.** `ATNP.Weil.MulConvolution` is a Weil-layer module. Its file imports
+reach `ζ` through `ATNP.Weil.ExplicitFormula` → `ZeroSymmetry` → `ATNP.Analysis.CompletedZeta`;
+this is tolerated on layer 1 (explicit whitelist of the nine `ATNP` modules in that closure).
+On layers 2 and 3 the stricter rule applies: no `ζ` / L-series name, and no `ATNP` module other
+than `TestFunctions`, `MellinTransform`, `ExplicitFormula`. Positive controls:
+`HasCompactSupport.contDiff_convolution_left`, `MeasureTheory.integral_convolution`,
+`MeasureTheory.support_convolution_subset`, `ATNP.testMellin_eq_logIntegral`.
 
 Fails (non-zero exit) on any violation. -/
 
@@ -47,9 +56,13 @@ def badMathlib : Array Name :=
     `Mathlib.NumberTheory.ZetaValues, `Mathlib.NumberTheory.EulerProduct]
 
 /-- Audit one module. `zetaFree`: forbid ζ / L-series names and modules. `allowed`: other
-`ATNP` modules the module may depend on. Returns the layer-3 closure. -/
+`ATNP` modules the module may depend on. `allowedFiles`: if given, the file-import layer is
+checked against this list instead of `allowed`, and ζ / L-series *modules* are tolerated there
+(declarations on layers 2 and 3 are still checked against `allowed` and, if `zetaFree`, against
+ζ / L-series names). Returns the layer-3 closure. -/
 def auditModule (label : String) (mod : Name) (zetaFree : Bool) (controls : Array Name)
-    (allowed : Array Name := #[]) : CommandElabM (Std.HashSet Name) := do
+    (allowed : Array Name := #[]) (allowedFiles : Option (Array Name) := none) :
+    CommandElabM (Std.HashSet Name) := do
   let env ← getEnv
   unless env.header.moduleNames.contains mod do
     throwError "module not loaded: {mod}"
@@ -66,14 +79,16 @@ def auditModule (label : String) (mod : Name) (zetaFree : Bool) (controls : Arra
     if let some i := env.header.moduleNames.idxOf? m then
       for imp in env.header.moduleData[i]!.imports do
         unless seenMods.contains imp.module do stackM := stackM.push imp.module
+  let fileAllowed := allowedFiles.getD allowed
   let atnpImports := seenMods.toArray.filter fun m =>
-    (`ATNP).isPrefixOf m && m != mod && !allowed.contains m
+    (`ATNP).isPrefixOf m && m != mod && !fileAllowed.contains m
   let zetaImports := seenMods.toArray.filter fun m => badMathlib.any (·.isPrefixOf m)
-  let badImports := if zetaFree then zetaImports else #[]
-  let whiteImports := seenMods.toArray.filter allowed.contains
+  let badImports := if zetaFree && allowedFiles.isNone then zetaImports else #[]
+  let whiteImports := seenMods.toArray.filter fileAllowed.contains
   logInfo m!"{label} layer 1 (file imports): {seenMods.size} modules; other ATNP modules: \
     {atnpImports.size}; L-series/zeta modules: {zetaImports.size}\
-    {if zetaFree then "" else " (allowed)"}; whitelisted ATNP imports: {whiteImports}"
+    {if zetaFree && allowedFiles.isNone then "" else " (allowed)"}; whitelisted ATNP imports: \
+    {whiteImports}"
   unless atnpImports.isEmpty && badImports.isEmpty do
     throwError "{label} layer 1 violation: {atnpImports} {badImports}"
   -- Layers 2 and 3.
@@ -120,3 +135,17 @@ def auditModule (label : String) (mod : Name) (zetaFree : Bool) (controls : Arra
     #[`Function.IsPeriodicPt.gcd, `ZMod.pow_totient, `RingHom.ext_zmod,
       `Polynomial.card_le_degree_of_subset_roots, `Nat.exists_prime_gt_modEq_one,
       `isConj_arithFrobAt]
+#eval show CommandElabM Unit from do
+  let _ ← auditModule "Dwork layer" `ATNP.NumberTheory.DworkDivisibility true
+    #[`ZMod.wilsons_lemma, `PowerSeries.coeff_exp, `Rat.add_den_dvd, `dvd_geom_sum₂_self,
+      `Int.emultiplicity_pow_sub_pow, `multiplicity_factorial_lt_of_ne_zero]
+#eval show CommandElabM Unit from do
+  let _ ← auditModule "Weil convolution" `ATNP.Weil.MulConvolution true
+    #[`HasCompactSupport.contDiff_convolution_left, `MeasureTheory.integral_convolution,
+      `MeasureTheory.support_convolution_subset, `ATNP.testMellin_eq_logIntegral]
+    (allowed := #[`ATNP.Weil.TestFunctions, `ATNP.Weil.MellinTransform,
+      `ATNP.Weil.ExplicitFormula])
+    (allowedFiles := some #[`ATNP.Analysis.CompletedZeta, `ATNP.Basic.Definitions,
+      `ATNP.Weil.ExplicitFormula, `ATNP.Weil.MellinTransform, `ATNP.Weil.QuadraticForm,
+      `ATNP.Weil.TestFunctions, `ATNP.Weil.ZeroSum, `ATNP.Weil.ZeroSumConvergence,
+      `ATNP.Weil.ZeroSymmetry])
