@@ -71,7 +71,8 @@
 | 冻结清单 | `Month07Final.sha256`（29 个）、`Month08Final.sha256`（4 个）校验通过 |
 | 旧月份 | `verify_month03.sh` 至 `verify_month08.sh` 在新根导入下全部 exit 0 |
 | `verify_month09.sh` | exit 0 |
-| CI | 提交后补记 |
+| CI | 代码提交 `95f59f5`：[run 50576011916](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50576011916) success（含 Month 03–09 七个 verify 步骤） |
+| 独立 worktree | 在 `95f59f5` 的独立 git worktree 上 `lake build` 后运行 `verify_month09.sh`，exit 0；日志 [`Week01-verify.log`](Week01-verify.log)（首行 `commit: 95f59f5…`） |
 
 ## 6. 第 1 周验收（计划 §2.4）
 
@@ -84,7 +85,7 @@
 | 至少一个非平凡有限域实例 | 达到：\(\mathbb F_4\) |
 | 不把费马小定理写成 Frobenius 放大 | 达到（`Frobenius.md` §7） |
 
-月度验收表的对应：M09-01、M09-02 本周有证据；M09-05 只有辅助素数条件，数字位与退化反例在第 3 周；M09-08 中 P50 部分关闭、P42 部分改写、P46 与 P51 未开始；M09-09 本周部分完成（CI 待补记）；M09-10、M09-11 各有第 1 份周报。**Gate C 本周不判定**：本周没有任何「局部整除 ⇒ 张量测量」的结果。
+月度验收表的对应：M09-01、M09-02 本周有证据；M09-05 只有辅助素数条件，数字位与退化反例在第 3 周；M09-08 中 P50 部分关闭、P42 部分改写、P46 与 P51 未开始；M09-09 本周完成（构建、公理、三层依赖、冻结清单、CI；月末冻结清单待第 4 周）；M09-10、M09-11 各有第 1 份周报。**Gate C 本周不判定**：本周没有任何「局部整除 ⇒ 张量测量」的结果。
 
 ## 7. 没有做、也不声称的内容
 
