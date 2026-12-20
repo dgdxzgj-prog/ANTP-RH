@@ -331,3 +331,7 @@ Week03 审核评 **A−**，通过并冻结。按月计划第 4 周与审核建�
 ## 第九个月第 2 周
 
 先归档第 1 周审核并完成三处文字修订，再按审核规定的五项顺序工作。开工时逐个 `#check` 赋值、Wilson、LTE、阶乘赋值与卷积相关声明，记录弃用名的替代名与两个缺口（Cauchy–Binet、Dwork）。主线 A 先在草稿中写系数递推与手写整性论证，再写 Lean：整性用谓词 `IsPIntegral`（避开 `padicValRat p 0 = 0`），先证封闭性，再证 Wilson 一步与 \(p\nmid n\) 的归约，最后用 `decide` 做 \(p=2,3\) 的实例；用 Python 精确有理数计算只作数值证据，定位 \(n=2p\) 处逐项论证的失效。草稿与 Lean 完成后才读外部 `ArtinHasse.lean` 的声明签名，按三级状态写对照表。P46、P51 只读外部陈述与证明结构，写入 `PrimeExcess.md`。主线 B 发现 Mathlib 只有加法群卷积，改在对数坐标中卷积再推回 \((0,\infty)\)，复用第二个月的对数拉回与 Mellin 积分表示；依赖审计中 `ExplicitFormula` 的文件导入带入 \(\zeta\) 模块，脚本只在文件导入层放行，声明调用层与证明依赖层仍禁止。主线 C 只写文档，逐个算子查冻结模块中的声明名。最后跑 verify 03–09，提交、等 CI，用独立 worktree 生成验证日志，停止等待审核。
+
+## 第九个月第 3 周
+
+先归档第 2 周审核，把五项要求逐条写成任务单的落实表，并先判定 P57（张量层不能导入数论层，Dwork 不进入本周依赖链）。主线 A 先在草稿文件中试写未求和 Cauchy–Binet（行列式按行多重线性展开），通过后再写子式整除谓词及其退化情形、乘积与限制下的单调性，最后写域上的秩判据与模 \(p\) / \(\mathbb Q\) 对照。遇到的问题：`Field (ZMod p)` 需导入 `Mathlib.Algebra.Field.ZMod`；改写秩不等式时类型类搜索超时，改为显式给出域参数并单独证明 `det` 与 `map` 交换；`ZMod.pow_card` 需导入 `Mathlib.FieldTheory.Finite.Basic`；`push_neg` 已弃用改 `push Not`。转为正式模块（`module` / `public import`）后出现未使用实例假设的 linter 警告，按提示把只在证明中用到的 `Fintype` 换成 `Finite` 并在证明内 `Fintype.ofFinite`，未用的 `DecidableEq` 改用 `classical`。主线 B 先写每一项的共轭对称（对数坐标中的变量替换），`simp` 在对称引理上循环，改为显式参数与 `rw`；再写 \(f(1)\) 的积分式与常数项的符号。主线 C 只写文档，逐项查冻结模块中的声明名，Mathlib 无迹类定义。审计脚本加入两个模块，依赖审计的正向对照先用错了 `rank_submatrix_le` 的命名空间，修正后通过。最后跑 verify 03–09，提交、等 CI，用独立 worktree 生成验证日志，停止等待审核。

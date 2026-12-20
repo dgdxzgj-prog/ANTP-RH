@@ -1,7 +1,8 @@
 import ATNP
 
 /-! Month-09 audit: collect the axioms of **every** constant declared in the Month-09 modules
-(Week 01: `FrobeniusStructure`; Week 02: `DworkDivisibility`, `MulConvolution`), not only the declarations listed in `Month09Axioms.lean`.
+(Week 01: `FrobeniusStructure`; Week 02: `DworkDivisibility`, `MulConvolution`; Week 03:
+`TensorMultiplicity`, `RestrictedGram`), not only the declarations listed in `Month09Axioms.lean`.
 Fails (non-zero exit) if a module is not loaded in the environment, if a loaded module contributes
 no constants, or if any constant depends on an axiom other than the standard three.
 Run: `lake env lean scripts/Month09AxiomsAll.lean`. -/
@@ -12,7 +13,7 @@ open Lean Elab Command
   let env ← getEnv
   let mods : Array Name :=
     #[`ATNP.NumberTheory.FrobeniusStructure, `ATNP.NumberTheory.DworkDivisibility,
-      `ATNP.Weil.MulConvolution]
+      `ATNP.Weil.MulConvolution, `ATNP.Tensor.TensorMultiplicity, `ATNP.Weil.RestrictedGram]
   let std : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   for m in mods do
     unless env.header.moduleNames.contains m do

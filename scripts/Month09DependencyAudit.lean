@@ -30,6 +30,17 @@ than `TestFunctions`, `MellinTransform`, `ExplicitFormula`. Positive controls:
 `HasCompactSupport.contDiff_convolution_left`, `MeasureTheory.integral_convolution`,
 `MeasureTheory.support_convolution_subset`, `ATNP.testMellin_eq_logIntegral`.
 
+**Week 03, main line A.** `ATNP.Tensor.TensorMultiplicity` is a tensor-layer module: no `ζ`, no
+L-series, and the only other `ATNP` module allowed on any layer is the frozen
+`ATNP.Tensor.ArithmeticTensorSpectrum` (in particular no `ATNP.NumberTheory.*`). Positive
+controls: `Matrix.detRowAlternating`, `Matrix.rank_submatrix_le`, `ZMod.intCast_zmod_eq_zero_iff_dvd`,
+`exists_linearIndependent'`, `ATNP.flatRank₁`.
+
+**Week 03, main line B.** `ATNP.Weil.RestrictedGram` is audited like `MulConvolution`, with
+`MulConvolution` added to both whitelists. Positive controls: `Complex.conj_tsum`,
+`Real.one_half_lt_eulerMascheroniConstant`, `ATNP.primePowerContribution_mulConv_invol`,
+`ATNP.testMellin_mulConv_invol`.
+
 Fails (non-zero exit) on any violation. -/
 
 open Lean Elab Command
@@ -149,3 +160,18 @@ def auditModule (label : String) (mod : Name) (zetaFree : Bool) (controls : Arra
       `ATNP.Weil.ExplicitFormula, `ATNP.Weil.MellinTransform, `ATNP.Weil.QuadraticForm,
       `ATNP.Weil.TestFunctions, `ATNP.Weil.ZeroSum, `ATNP.Weil.ZeroSumConvergence,
       `ATNP.Weil.ZeroSymmetry])
+#eval show CommandElabM Unit from do
+  let _ ← auditModule "TensorMultiplicity layer" `ATNP.Tensor.TensorMultiplicity true
+    #[`Matrix.detRowAlternating, `Matrix.rank_submatrix_le, `ZMod.intCast_zmod_eq_zero_iff_dvd,
+      `exists_linearIndependent', `ATNP.flatRank₁]
+    (allowed := #[`ATNP.Tensor.ArithmeticTensorSpectrum])
+#eval show CommandElabM Unit from do
+  let _ ← auditModule "Weil Gram" `ATNP.Weil.RestrictedGram true
+    #[`Complex.conj_tsum, `Real.one_half_lt_eulerMascheroniConstant,
+      `ATNP.primePowerContribution_mulConv_invol, `ATNP.testMellin_mulConv_invol]
+    (allowed := #[`ATNP.Weil.TestFunctions, `ATNP.Weil.MellinTransform,
+      `ATNP.Weil.ExplicitFormula, `ATNP.Weil.MulConvolution])
+    (allowedFiles := some #[`ATNP.Analysis.CompletedZeta, `ATNP.Basic.Definitions,
+      `ATNP.Weil.ExplicitFormula, `ATNP.Weil.MellinTransform, `ATNP.Weil.QuadraticForm,
+      `ATNP.Weil.TestFunctions, `ATNP.Weil.ZeroSum, `ATNP.Weil.ZeroSumConvergence,
+      `ATNP.Weil.ZeroSymmetry, `ATNP.Weil.MulConvolution])

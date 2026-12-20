@@ -53,6 +53,8 @@ import ATNP.Weil.WeilQuadraticForm
 import ATNP.Weil.Positivity
 import ATNP.Weil.HilbertRepresentation
 import ATNP.Weil.MulConvolution
+import ATNP.Tensor.TensorMultiplicity
+import ATNP.Weil.RestrictedGram
 
 /-!
 # ATNP
@@ -166,4 +168,16 @@ preserve Weil test functions, proves `M(g * h̃)(s) = M g (s) · conj (M h (1 - 
 evaluates the pole and prime-power terms of the explicit-formula side on `g * g̃` (the latter
 vanishes for supports `[a, b]` with `b < 2a`). It proves no positivity, and the explicit
 formula is neither proved nor assumed.
+
+The Month 09 Week 03 import `TensorMultiplicity` (tensor layer, main line A) imports only
+`ArithmeticTensorSpectrum` and Mathlib, not `ATNP.NumberTheory.*`. It defines minor
+divisibility of integer matrices and flattenings, shows it survives integer restriction
+(unsummed Cauchy–Binet), and proves that a flattening rank drops mod `p` iff `p` divides all
+minors of size the rank over `ℚ`. That is a reduction statement; it does not go through Frobenius
+or Dwork, and it is not a spectral point.
+
+The Month 09 Week 03 import `RestrictedGram` (Weil layer, main line B) only imports
+`MulConvolution`. It defines `weilGram g h = explicitFormulaRHS (g * h̃)`, proves it Hermitian,
+and computes the diagonal pole and constant Archimedean terms. It proves no positivity, and the
+explicit formula is neither proved nor assumed.
 -/

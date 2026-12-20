@@ -8,11 +8,15 @@ echo "commit: $(git rev-parse HEAD 2>/dev/null || echo unknown)"
 F=ATNP/NumberTheory/FrobeniusStructure.lean
 G=ATNP/NumberTheory/DworkDivisibility.lean
 H=ATNP/Weil/MulConvolution.lean
+I=ATNP/Tensor/TensorMultiplicity.lean
+J=ATNP/Weil/RestrictedGram.lean
 
 echo "== root import"
 grep -n "^import ATNP.NumberTheory.FrobeniusStructure$" ATNP.lean
 grep -n "^import ATNP.NumberTheory.DworkDivisibility$" ATNP.lean
 grep -n "^import ATNP.Weil.MulConvolution$" ATNP.lean
+grep -n "^import ATNP.Tensor.TensorMultiplicity$" ATNP.lean
+grep -n "^import ATNP.Weil.RestrictedGram$" ATNP.lean
 
 echo "== month-07 freeze: 29 modules unchanged (scripts/Month07Final.sha256)"
 test "$(wc -l < scripts/Month07Final.sha256)" -eq 29
@@ -145,6 +149,86 @@ grep -n "is not proved or assumed; Weil positivity and RH are not claimed" "$H"
 grep -n "That family therefore carries no prime" "$H"
 grep -n "It proves no positivity, and the explicit" ATNP.lean
 
+echo "== week 03 (main line A): key declarations in $I"
+for d in "theorem det_mul_eq_sum_fun" "def MinorDvd" "theorem minorDvd_zero_iff" \
+  "theorem minorDvd_size_zero_iff" "theorem minorDvd_of_card_lt" "theorem MinorDvd.dvd" \
+  "theorem MinorDvd.submatrix" "theorem minorDvd_submatrix_equiv_iff" \
+  "theorem MinorDvd.succ" "theorem MinorDvd.mono" \
+  "theorem minorDvd_zero_iff_forall_pow" "theorem submatrix_mul_submatrix" \
+  "theorem MinorDvd.mul_right" "theorem MinorDvd.transpose" "theorem MinorDvd.mul_left" \
+  "theorem MinorDvd.mul_mul" "theorem minorDvd_pow_of_dvd_entries" \
+  "theorem exists_linearIndependent_rows" "theorem le_rank_iff_exists_det_ne_zero" \
+  "theorem rank_lt_iff_det_eq_zero" "theorem rank_map_zmod_lt_iff" "theorem rank_map_rat_lt_iff" \
+  "theorem rank_map_zmod_le_rank_map_rat" "theorem rank_map_zmod_lt_rank_map_rat_iff" "def iflat₁" \
+  "def iflat₂" "def iflat₃" "def castT" "theorem flatRank₁_castT" "theorem flatRank₂_castT" \
+  "theorem flatRank₃_castT" "def iRestrict" "def IntRestricts" "theorem iflat₁_iRestrict" \
+  "theorem iflat₂_iRestrict" "theorem iflat₃_iRestrict" "theorem IntRestricts.minorDvd₁" \
+  "theorem IntRestricts.minorDvd₂" "theorem IntRestricts.minorDvd₃" \
+  "theorem flatRank₁_castT_zmod_lt_iff" "theorem flatRank₂_castT_zmod_lt_iff" \
+  "theorem flatRank₃_castT_zmod_lt_iff" "theorem flatRank₁_castT_zmod_le" \
+  "theorem flatRank₂_castT_zmod_le" "theorem flatRank₃_castT_zmod_le" \
+  "theorem flatRank₁_castT_zmod_lt_iff_minorDvd" "theorem flatRank₂_castT_zmod_lt_iff_minorDvd" \
+  "theorem flatRank₃_castT_zmod_lt_iff_minorDvd" "theorem castT_zmod_pow" \
+  "theorem castT_zmod_natCast_mul" "theorem flatRank₁_castT_rat_mul" "theorem minorDvd_zero_ones" \
+  "theorem not_natCast_dvd_one" "def localDvdTensor" "theorem localDvdTensor_dvd" \
+  "theorem flatRank₁_castT_localDvdTensor" "theorem flatRank₁_localDvdTensor_eq" "def digitEncode" \
+  "theorem digitEncode_val" "theorem digitEncode_injective" "theorem digit_collision"; do
+  grep -nE "^$d( |$)" "$I"
+done
+
+echo "== TensorMultiplicity imports exactly ArithmeticTensorSpectrum and three Mathlib modules"
+test "$(grep -cE "^(public )?import " "$I")" -eq 4
+for m in ATNP.Tensor.ArithmeticTensorSpectrum Mathlib.Algebra.Field.ZMod Mathlib.FieldTheory.Finite.Basic \
+  Mathlib.Algebra.BigOperators.Fin; do
+  grep -nE "^public import ${m//./\\.}$" "$I"
+done
+
+echo "== no zeta / number-theory layer / Frobenius / Dwork / external code in $I (code after the docstring)"
+if sed '1,/^namespace ATNP$/d' "$I" | grep -nE "riemannZeta|LSeries|[Zz]eta|NumberTheory|PrimeExcess|Frobenius|frob|Dwork|ArtinHasse|ahCoeff|DivWeightGE|entropy|OAI|[Oo]pen[Aa][Ii]|openai"; then
+  echo "FAIL: forbidden reference"; exit 1
+fi
+
+echo "== no axiom / sorry / native_decide / structure / class in $I"
+if grep -nE "^axiom |\bsorry\b|native_decide|^(structure|class) " "$I"; then
+  echo "FAIL: forbidden construct"; exit 1
+fi
+
+echo "== boundaries stated in the TensorMultiplicity docstring"
+grep -n "No \`ATNP.NumberTheory.\*\`, no \`ζ\`, no Frobenius" "$I"
+grep -n "it does not go through Frobenius or Dwork" "$I"
+grep -n "Nothing here is a Strassen spectral point" "$I"
+grep -n "That is a reduction statement; it does not go through Frobenius" ATNP.lean
+
+echo "== week 03 (main line B): key declarations in $J"
+for d in "theorem logConv_invol_swap" "theorem mulConv_invol_swap" "theorem mulConv_invol_swap_one" \
+  "theorem poleCorrection_swap" "theorem primePowerTerm_swap" "theorem primePowerContribution_swap" \
+  "theorem archimedeanIntegrand_swap" "theorem archimedeanContribution_swap" \
+  "noncomputable def weilGram" "theorem weilGram_swap" "theorem weilGram_self_im" \
+  "theorem mulConv_invol_self_one" "theorem archimedeanConstant_pos" \
+  "theorem poleCorrection_mulConv_invol_self" "theorem archimedeanConstTerm_self_nonpos" \
+  "theorem weilGram_self_of_small_support"; do
+  grep -nE "^$d( |$)" "$J"
+done
+
+echo "== RestrictedGram imports exactly MulConvolution"
+test "$(grep -cE "^(public )?import " "$J")" -eq 1
+grep -nE "^public import ATNP\.Weil\.MulConvolution$" "$J"
+
+echo "== no zeta / tensor / external code, no explicit-formula hypothesis, no positivity in $J"
+if sed '1,/^namespace ATNP$/d' "$J" | grep -nE "riemannZeta|LSeries|[Zz]eta|PrimeExcess|Tensor|OAI|[Oo]pen[Aa][Ii]|openai|ExplicitFormulaStatement|RiemannHypothesis|weilQuadraticForm|PosSemidef|PosDef"; then
+  echo "FAIL: forbidden reference"; exit 1
+fi
+
+echo "== no axiom / sorry / native_decide / structure / class in $J"
+if grep -nE "^axiom |\bsorry\b|native_decide|^(structure|class) " "$J"; then
+  echo "FAIL: forbidden construct"; exit 1
+fi
+
+echo "== boundaries stated in the RestrictedGram docstring"
+grep -n "There is no positivity statement here" "$J"
+grep -n "is not proved or assumed. Weil positivity" "$J"
+grep -n "It proves no positivity, and the$" ATNP.lean
+
 echo "== no sorry / axiom in ATNP sources"
 if grep -rnE "\bsorry\b|^axiom " ATNP ATNP.lean; then
   echo "FAIL: sorry or axiom found"; exit 1
@@ -153,14 +237,14 @@ fi
 echo "== build"
 b="$(lake build 2>&1)"
 echo "$b" | tail -1
-for f in "$F" "$G" "$H"; do
+for f in "$F" "$G" "$H" "$I" "$J"; do
   if grep -q "$f:" <<<"$b"; then
     grep -A2 "$f:" <<<"$b"; echo "FAIL: lake build reports warnings in $f"; exit 1
   fi
 done
 lake env lean ATNP.lean
 echo "root module OK"
-for f in "$F" "$G" "$H"; do
+for f in "$F" "$G" "$H" "$I" "$J"; do
   w="$(lake env lean "$f" 2>&1)"
   if [[ -n "$w" ]]; then echo "$w"; echo "FAIL: $f has warnings or errors"; exit 1; fi
   echo "$f OK (no warnings under lake build or lake env lean)"
@@ -185,6 +269,8 @@ echo "$all"
 grep -q "module ATNP.NumberTheory.FrobeniusStructure: [1-9][0-9]* constants" <<<"$all" || { echo "FAIL: no constants scanned"; exit 1; }
 grep -q "module ATNP.NumberTheory.DworkDivisibility: [1-9][0-9]* constants" <<<"$all" || { echo "FAIL: no constants scanned"; exit 1; }
 grep -q "module ATNP.Weil.MulConvolution: [1-9][0-9]* constants" <<<"$all" || { echo "FAIL: no constants scanned"; exit 1; }
+grep -q "module ATNP.Tensor.TensorMultiplicity: [1-9][0-9]* constants" <<<"$all" || { echo "FAIL: no constants scanned"; exit 1; }
+grep -q "module ATNP.Weil.RestrictedGram: [1-9][0-9]* constants" <<<"$all" || { echo "FAIL: no constants scanned"; exit 1; }
 grep -q "with non-standard axioms: 0$" <<<"$all" || { echo "FAIL: non-standard axioms in Month 09 constants"; exit 1; }
 echo "all-constants axioms OK"
 
@@ -205,6 +291,18 @@ grep -q "$L layer 3 (proof dependencies): closure size [0-9]*; forbidden: 0" <<<
 grep -q "$L ATNP modules in the layer-3 closure (1): \[ATNP.NumberTheory.DworkDivisibility\]" <<<"$depflat" || { echo "FAIL: $L layer-3 modules"; exit 1; }
 grep -q "$L positive controls .* in the layer-3 closure: true" <<<"$depflat" || { echo "FAIL: $L positive controls"; exit 1; }
 L="Weil convolution"
+grep -q "$L layer 1 (file imports): [0-9]* modules; other ATNP modules: 0; L-series/zeta modules: [0-9]* (allowed); whitelisted ATNP imports: " <<<"$depflat" || { echo "FAIL: $L layer 1"; exit 1; }
+grep -q "$L layer 2 (declaration calls, proofs not followed): closure size [0-9]*; forbidden: 0" <<<"$depflat" || { echo "FAIL: $L layer 2"; exit 1; }
+grep -q "$L layer 3 (proof dependencies): closure size [0-9]*; forbidden: 0" <<<"$depflat" || { echo "FAIL: $L layer 3"; exit 1; }
+grep -q "$L ATNP modules outside the whitelist: 0" <<<"$depflat" || { echo "FAIL: $L layer-3 modules"; exit 1; }
+grep -q "$L positive controls .* in the layer-3 closure: true" <<<"$depflat" || { echo "FAIL: $L positive controls"; exit 1; }
+L="TensorMultiplicity layer"
+grep -q "$L layer 1 (file imports): [0-9]* modules; other ATNP modules: 0; L-series/zeta modules: 0; whitelisted ATNP imports: \[ATNP.Tensor.ArithmeticTensorSpectrum\]" <<<"$depflat" || { echo "FAIL: $L layer 1"; exit 1; }
+grep -q "$L layer 2 (declaration calls, proofs not followed): closure size [0-9]*; forbidden: 0" <<<"$depflat" || { echo "FAIL: $L layer 2"; exit 1; }
+grep -q "$L layer 3 (proof dependencies): closure size [0-9]*; forbidden: 0" <<<"$depflat" || { echo "FAIL: $L layer 3"; exit 1; }
+grep -q "$L ATNP modules in the layer-3 closure (2): \[ATNP.Tensor.ArithmeticTensorSpectrum, ATNP.Tensor.TensorMultiplicity\]" <<<"$depflat" || { echo "FAIL: $L layer-3 modules"; exit 1; }
+grep -q "$L positive controls .* in the layer-3 closure: true" <<<"$depflat" || { echo "FAIL: $L positive controls"; exit 1; }
+L="Weil Gram"
 grep -q "$L layer 1 (file imports): [0-9]* modules; other ATNP modules: 0; L-series/zeta modules: [0-9]* (allowed); whitelisted ATNP imports: " <<<"$depflat" || { echo "FAIL: $L layer 1"; exit 1; }
 grep -q "$L layer 2 (declaration calls, proofs not followed): closure size [0-9]*; forbidden: 0" <<<"$depflat" || { echo "FAIL: $L layer 2"; exit 1; }
 grep -q "$L layer 3 (proof dependencies): closure size [0-9]*; forbidden: 0" <<<"$depflat" || { echo "FAIL: $L layer 3"; exit 1; }
