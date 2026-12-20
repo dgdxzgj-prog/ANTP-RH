@@ -13,6 +13,8 @@
 | **外部声称** | `openai/math @ d8a83e95` 中的声明；本项目只读了陈述（「外部声明已读」）或核对了声明与证明文本的存在（「本项目机械核对」），均未做独立数学验证 |
 | **条件化** | 在列出的未证假设下成立 |
 
+**第 4 周审核后修订（2026-12-20，依据第 4 周审核 B+ 有条件通过）。** 引理 3.3 第 4 步改为 \(\ell=\min(\tau/\Lambda,L_1/2)\)，补端点分情形论证与逐步自查；命题 E′、S 按修订复查（结论不变）；补单项情形的有效常数与非有效性的影响；新增 §3.8 外部输入 H1(\(\mathbb Q\)) 与 `RoundStatement` 的核对。
+
 **第 4 周修订（2026-12-19，依据第 3 周审核 B+ 有条件通过）。** §2.4、§3 重写：原命题 E 的证明量词方向错误，已撤回（§3.7）；以固定尺度、对伸缩参数的块引理（§3.3）给出命题 E′（§3.4）与命题 S（§3.5，\(\mathbb Q\) 的 `Selects` 结论，条件化于 H1(\(\mathbb Q\))）；新增 §2.5 区分 Landau 与 Gaussian 两条路线。下方结论表已按修订更新。
 
 记号：\(\rho=\beta+i\gamma\) 为 \(\zeta\) 的非平凡零点，\(m_\rho\) 为其重数；\(T=\log X\)。
@@ -183,7 +185,7 @@ M_T(u)=2\sum_{z\in S^+}|a_z|\,e^{E_c(z)T+\lambda_zu}\cos\big(\gamma_zu-\theta_z(
 
 ### 3.3 块引理（手写证明，第 4 周新增）
 
-**引理 3.3（块引理）.** 设 \((\lambda_j,\gamma_j)_{j=1}^n\) 两两不同，\(\lambda_j\in\mathbb R\)，\(\gamma_j>0\)。则存在 \(L_1>0\)、\(\tau>0\)、\(\ell\in(0,L_1]\)，使对一切 \(b\in[0,1]^n\)（\(\max_jb_j=1\)）与一切 \(\theta\in\mathbb R^n\)，函数
+**引理 3.3（块引理）.** 设 \((\lambda_j,\gamma_j)_{j=1}^n\) 两两不同，\(\lambda_j\in\mathbb R\)，\(\gamma_j>0\)。则存在 \(L_1>0\)、\(\tau>0\)、\(\ell\in(0,L_1/2]\)，使对一切 \(b\in[0,1]^n\)（\(\max_jb_j=1\)）与一切 \(\theta\in\mathbb R^n\)，函数
 \[
 f_{b,\theta}(v)=\sum_{j=1}^nb_j\,e^{\lambda_jv}\cos(\gamma_jv-\theta_j)
 \]
@@ -194,12 +196,43 @@ f_{b,\theta}(v)=\sum_{j=1}^nb_j\,e^{\lambda_jv}\cos(\gamma_jv-\theta_j)
 1. **线性无关.** 令 \(V=\operatorname{span}_{\mathbb R}\{e^{\lambda_jv}\cos\gamma_jv,\ e^{\lambda_jv}\sin\gamma_jv\}_j\)。这 \(2n\) 个函数是 \(e^{(\lambda_j\pm i\gamma_j)v}\) 的实部与虚部；由于 \(\gamma_j>0\) 且数对两两不同，\(2n\) 个复指数 \(\lambda_j\pm i\gamma_j\) 两两不同，指数函数线性无关，故这 \(2n\) 个实函数线性无关。\(f_{b,\theta}\) 的坐标为 \((b_j\cos\theta_j,\,b_j\sin\theta_j)_j\)，因某个 \(b_j=1\) 而非零，所以 \(f_{b,\theta}\in V\setminus\{0\}\)。
 2. **\(V\) 中非零元在长区间上必取负值.** 断言：存在 \(L_1\)，使每个 \(\varphi\in V\setminus\{0\}\) 满足 \(\min_{[0,L_1]}\varphi<0\)。反设对每个 \(L\) 有坐标单位化的 \(\varphi_L\ge0\) 于 \([0,L]\)。取 \(L\to\infty\) 的子列，坐标收敛到单位向量，对应 \(\varphi\ne0\) 且 \(\varphi\ge0\) 于 \([0,\infty)\)（逐点极限）。令 \(\lambda^*\) 为 \(\varphi\) 中系数非零的最大 \(\lambda\)。则 \(e^{-\lambda^*v}\varphi(v)=P(v)+\varepsilon(v)\)，其中 \(P\) 是 \(\lambda_j=\lambda^*\) 那组项（各 \(\gamma_j\) 两两不同、均 \(>0\)）组成的非零三角多项式，\(|\varepsilon(v)|\le Ce^{-\mu v}\)，\(\mu>0\)。对 \(-P\) 用引理 3.2：在任意足够长的窗口中有 \(v\) 使 \(-P(v)\ge\tau_P>0\)。取窗口起点使 \(Ce^{-\mu v}<\tau_P/2\)，得 \(\varphi(v)<0\)，矛盾。
 3. **紧性.** \(K=\{b\in[0,1]^n:\max_jb_j=1\}\times(\mathbb R/2\pi\mathbb Z)^n\) 紧，\((b,\theta,v)\mapsto f_{b,\theta}(v)\) 连续，故 \(m(b,\theta)=\max_{[0,L_1]}f_{b,\theta}\) 在 \(K\) 上连续。对 \(\varphi=-f_{b,\theta}\in V\setminus\{0\}\) 用第 2 步：\(m(b,\theta)>0\)。所以 \(\min_Km=:2\tau>0\)。
-4. **Lipschitz.** 在 \([0,L_1]\) 上 \(|f_{b,\theta}'|\le\Lambda:=\sum_je^{|\lambda_j|L_1}(|\lambda_j|+\gamma_j)\)。取 \(v^*\) 使 \(f_{b,\theta}(v^*)=m(b,\theta)\)，\(\ell=\min(\tau/\Lambda,L_1)\)，区间取 \([v^*,v^*+\ell]\) 或 \([v^*-\ell,v^*]\)（取落在 \([0,L_1]\) 内的那个）。其上 \(f_{b,\theta}\ge2\tau-\Lambda\ell\ge\tau\)。∎
+4. **Lipschitz（第 4 周审核后修订）.** 对 \(v\in[0,L_1]\)，
+   \[
+   |f_{b,\theta}'(v)|=\Big|\sum_jb_je^{\lambda_jv}\big(\lambda_j\cos(\gamma_jv-\theta_j)-\gamma_j\sin(\gamma_jv-\theta_j)\big)\Big|\le\Lambda:=\sum_je^{|\lambda_j|L_1}(|\lambda_j|+\gamma_j),
+   \]
+   用到 \(0\le b_j\le1\) 与 \(e^{\lambda_jv}\le e^{|\lambda_j|L_1}\)。\(\Lambda\) 只依赖数对与 \(L_1\)。令
+   \[
+   \ell=\min\Big(\frac\tau\Lambda,\ \frac{L_1}2\Big).
+   \]
+   \(f_{b,\theta}\) 在紧区间 \([0,L_1]\) 上连续，取最大值点 \(v^*\in[0,L_1]\)，\(f_{b,\theta}(v^*)=m(b,\theta)\ge2\tau\)。分两种情形取闭区间 \(I\)：
+   - \(v^*\le L_1/2\)：\(I=[v^*,v^*+\ell]\)。左端 \(\ge0\)，右端 \(\le L_1/2+L_1/2=L_1\)。
+   - \(v^*>L_1/2\)：\(I=[v^*-\ell,v^*]\)。左端 \(>L_1/2-L_1/2=0\)，右端 \(\le L_1\)。
+
+   两种情形都有 \(I\subset[0,L_1]\)、\(|I|=\ell\)、\(v^*\in I\)。对 \(v\in I\)（含端点），由中值定理 \(|f_{b,\theta}(v)-f_{b,\theta}(v^*)|\le\Lambda|v-v^*|\le\Lambda\ell\le\tau\)，故 \(f_{b,\theta}(v)\ge2\tau-\tau=\tau\)。∎
+
+   *修订说明.* 原文取 \(\ell=\min(\tau/\Lambda,L_1)\)，并称两侧之一可容纳长度 \(\ell\) 的区间。这不总成立：例如 \(v^*=L_1/2\)、\(\ell=L_1\) 时两侧都只有 \(L_1/2\)。改为 \(\ell\le L_1/2\) 后，\(v^*\) 的两侧中较长的一侧长度 \(\ge L_1/2\ge\ell\)（第 4 周审核三）。
 
 **要点.**
 
 - 常数 \(L_1,\tau,\ell\) 只依赖数对 \((\lambda_j,\gamma_j)\)，对振幅比例 \(b\) 与相位 \(\theta\) **一致**。不同零点的增长速度 \(e^{\lambda_jv}\) 不同，这一点由「在每块内按最大振幅归一化、对一切比例 \(b\) 一致」吸收（§3.4）。
 - 常数**不有效**：第 2、3 步是紧性论证，不给出 \(L_1,\tau\) 的数值。
+
+**逐步自查（第 4 周审核后；本项目自查，不是独立审核）.**
+
+| 步 | 用到的事实 | 检查结果 |
+|---|---|---|
+| 1 | \(e^{\mu_kv}\)（\(\mu_k\) 两两不同的复数）在任意区间上线性无关；\(\gamma_j>0\) 与数对两两不同保证 \(2n\) 个 \(\lambda_j\pm i\gamma_j\) 两两不同 | 成立。\(\gamma_j=0\) 时 \(\sin\) 项恒为 0，结论失败（`GainComparison.md` §4.1 的数值检查有显式反例） |
+| 2 | 坐标单位球紧；逐点极限保持 \(\ge0\)（对固定 \(v\)，\(L\ge v\) 后 \(\varphi_L(v)\ge0\)）；最大 \(\lambda\) 组 \(P\not\equiv0\)（由 \(\lambda^*\) 的定义与第 1 步）；对 \(-P\) 用引理 3.2（同一 \(\lambda\)，振幅因子公共） | 成立。引理 3.2 对 \(-P\) 适用：\(-P\) 仍是频率两两不同、全为正的余弦和，只是相位平移 \(\pi\) |
+| 3 | \((b,\theta,v)\mapsto f\) 连续；\(m(b,\theta)=\max_{[0,L_1]}f\) 在紧集 \(K\) 上连续，最小值可达；第 2 步给出 \(m>0\) | 成立。\(\max b=1\) 的约束使 \(K\) 不含 \(b=0\)，这是 \(m>0\) 一致的关键 |
+| 4 | 导数界 \(\Lambda\)；最大值点存在；\(\ell\le L_1/2\) 时区间可放入 \([0,L_1]\)；闭区间端点 | 修订后成立（见上） |
+
+**常数的有效性.** 第 2、3 步是紧性论证，\(L_1,\tau\) 不给出数值，\(\ell\) 随之不有效。
+
+- 单项情形可以有效：\(n=1\)，\(f=e^{\lambda v}\cos(\gamma v-\theta)\)。取 \(L_1=2\pi/\gamma\)。在任一长度为一个周期的区间中，\(\{\cos(\gamma v-\theta)\ge\tfrac12\}\) 至少含一段长度 \(\ge\pi/(3\gamma)\) 的闭区间：该集合是长度 \(2\pi/(3\gamma)\) 的弧，被区间端点至多切成两段。在其上 \(f\ge\tfrac12e^{-|\lambda|L_1}\)。故可取 \(\tau=\tfrac12e^{-2\pi|\lambda|/\gamma}\)，\(\ell=\pi/(3\gamma)\le L_1/2\)。（手写证明。）
+- \(n\ge2\) 的有效版本需要「指数多项式在区间上的正值下界」的定量形式（例如 Turán–Nazarov 型不等式；文献，未核对），本项目没有做（P51）。
+- 对后续构造的影响：
+  - 外部 `Selects` 只断言常数存在（`∃ g c`）。抽象比较定理也只用「有界 / 任意大」。所以非有效常数不影响逻辑链条。
+  - 但非有效常数使任何数值核对都不可能，也使 \(J_0\)、\(c_H\) 无法显式给出。若后续需要显式的尺度门槛，这里是缺口。
 
 ### 3.4 命题 E′：固定尺度、对伸缩参数（条件化；取代命题 E）
 
@@ -222,6 +255,8 @@ f_{b,\theta}(v)=\sum_{j=1}^nb_j\,e^{\lambda_jv}\cos(\gamma_jv-\theta_j)
 M_T(kL_1+v)=2N_k\,f_{b^{(k)},\theta^{(k)}}(v),\quad N_k=\max_{z\in S^+}|a_z|e^{E_c(z)T+\lambda_zkL_1},\quad b^{(k)}_z=\frac{|a_z|e^{E_c(z)T+\lambda_zkL_1}}{N_k},\quad \theta^{(k)}_z=\theta_z(T)-\gamma_zkL_1 .
 \]
 \(b^{(k)}\in[0,1]^{S^+}\) 且最大分量为 1。引理 3.3 给出 \(I\subset[0,L_1]\)，\(|I|=\ell\)，其上 \(f\ge\tau\)；令 \(I_k=kL_1+I\)。由于 \(\lambda_{\rho_0}>0\)、\(k\ge0\)，\(N_k\ge a_*e^{E_0T}\)，故 \(I_k\) 上 \(M_T\ge2\tau a_*e^{E_0T}\)。又 \(|u|\le(k+1)L_1\le\delta T\)，H1 适用，且其误差项对这些 \(u\) 一致。最后一个不等式在 \(E_0>-\tfrac12+5\delta\) 下对大 \(T\) 成立。∎
+
+**第 4 周审核后复查.** 证明只用到引理 3.3 的结论「存在 \(I\subset[0,L_1]\)、\(|I|=\ell\)，其上 \(f\ge\tau\)」。修订只把 \(\ell\) 的上界从 \(L_1\) 收紧到 \(L_1/2\)，\(I\subset[0,L_1]\) 仍成立，故 \(I_k=kL_1+I\subset[kL_1,(k+1)L_1]\) 与 \(|u|\le(k+1)L_1\le\delta T\) 不变。测度估计 \(\ell\lfloor L/L_1\rfloor\ge\frac{\ell}{2L_1}L\)（\(L\ge L_1\) 时 \(\lfloor y\rfloor\ge y/2\)）不受影响。
 
 **审核八.1–八.2 的对照.**
 
@@ -266,6 +301,23 @@ M_T(kL_1+v)=2N_k\,f_{b^{(k)},\theta^{(k)}}(v),\quad N_k=\max_{z\in S^+}|a_z|e^{E
 - 外部 `RegularH` 是 Lean 版（去掉了论文中的部分正则条件）；论文 Definition `a:regular` 的完整条件本文未核对。
 - 引理 3.3 与命题 E′、S 都没有经过独立审核；常数不有效。
 
+**第 4 周审核后复查（命题 S 的区间数与正则性）.**
+
+| 条件 | 推导 | 检查结果 |
+|---|---|---|
+| 区间在 \([1/b,b]\) 内 | \(x_k\ge kL_1\ge0\)，\(x_k+\ell\le(k+1)L_1\le KL_1\le\log b\) | 成立 |
+| 非退化、端点为正 | \(\ell>0\)；\(e^{x_k}\ge1\) | 成立 |
+| 互不重叠（至多端点相接） | \(x_k+\ell\le(k+1)L_1\le x_{k+1}\) | 成立；\(\ell\le L_1/2\) 时仍可能端点相接（\(x_k=(k+1)L_1-\ell\)、\(x_{k+1}=(k+1)L_1\)），外部 `Band` 允许 |
+| 个数上界 \(K\le c_H^{-1}\log m\) | \(K\le\frac{\log b}{L_1}=\frac{\log m}{JL_1}\)；\(c_H\le JL_1\) | 成立 |
+| 个数下界 \(K\ge c_H\log m\) | \(y=\frac{\log b}{L_1}\ge1\) 时 \(\lfloor y\rfloor\ge y/2\)，故 \(K\ge\frac{\log m}{2JL_1}\)；\(c_H\le\frac1{2JL_1}\)。条件 \(b\ge e^{L_1}\)（原文写 \(e^{2L_1}\)，更强，也成立） | 成立 |
+| 每段对数长度 \(\ge c_H\) | 长度为 \(\ell\)；\(c_H\le\ell\) | 成立。修订后 \(\ell\) 变小，\(c_H\) 随之变小，四条不等式的方向不变 |
+| \(u=\log s\) 落在 E′ 的适用范围 | \(u\in I_k\subset[0,\log b]=[0,\delta T]\)，\(\delta=\kappa_J\) | 成立 |
+| 截断 | \(R=\frac{\log b}2=\frac{\delta T}2\ge\frac{\delta T}{10000}\) | 成立 |
+| 同一个 \(W\) 对 \(H\) 中一切 \(s\) | H1 中 \(W\) 只依赖 \(T\)（即 \(b\)），结论对一切 \(|u|\le\delta T\) 成立 | 成立 |
+| 接 `RoundStatement` 的额外前提 | 外部要求 \(J\ge100000\)、\(H\subset[1/b,b]\)、\(0\le w(p)\le\log p/p\)（§3.8）。取 \(J_0\ge10^5\)；权重条件就是本项目 Lean 已证的 `mertensWeight_nonneg`、`mertensWeight_le` | 成立（衔接条件；`RoundStatement` 本身未复核） |
+
+只依赖外部 `RegularH`、`Band` 的 Lean 版陈述（外部声明已读）；论文 Definition `a:regular` 的完整条件仍未核对。
+
 ### 3.6 与外部阈值的对照
 
 - 外部阈值：\(\frac{2b}m=2X^{-\frac12+51\kappa_J}\)，\(\kappa_J=\frac1{2J+100}\)。
@@ -284,6 +336,22 @@ M_T(kL_1+v)=2N_k\,f_{b^{(k)},\theta^{(k)}}(v),\quad N_k=\max_{z\in S^+}|a_z|e^{E
 - 指数 \(E^*\) 改为 \(E_0=E_c(\rho_0)\)；
 - 去掉 H2 与尾部估计；
 - H1 改为外部 `Explicit` 的确切形式。
+
+### 3.8 外部输入 H1(\(\mathbb Q\)) 与 `RoundStatement` 的核对（第 4 周审核后）
+
+只读副本 `openai/math @ d8a83e95`，路径前缀 `lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Primes/`。三级状态分开：
+
+| 输入 | 外部声明已读 | 本项目机械核对 | 独立数学验证 |
+|---|---|---|---|
+| H1：`Gaussian/Spec.lean :: Explicit` | 是。量词次序为 \(\delta\to\rho\to\forall^{\to0^+}c\to\exists S\to\forall b_E\to\exists A\to\forall^\infty T\to\exists W\to\forall u,R\)，与 §2.4 一致：\(S\) 在 \(T\) 之前选定，对 \(T\) 与 \(u\) 一致 | `Gaussian/Proof.lean :: explicit` 是定理（不是公理），前提为每个成员满足 `PrimeAnalytic`；证明中 \(c\) 取在 \((0,\delta^2/10^{12}]\)；目录 `Gaussian/` 文本扫描无 `sorry`、`axiom`、`native_decide` | 无 |
+| H1(\(\mathbb Q\)) 的前提：`Dirichlet.lean :: PrimeAnalytic` | 是。四个字段：`hasResidues`（\(\Re z>\tfrac12\) 上的亚纯延拓与留数 \(r\)）、`boundary`（\(\Re z=1\) 上 \(r(1)=1/d\)、其余为 0）、`nonneg`、`le`（\(w(p)\le\log p/p\)） | 外部由 `FrobHecke.lean :: frobAnalytic`（对一切 Galois 数域）给出。对 \(K=\mathbb Q\) 时 `primeWeight` 是否恰为 `dLog`（即 `mass = 1`）**未核对** | `nonneg`、`le`：本项目 Lean 已证（`ATNP/NumberTheory/PrimeExcess.lean :: mertensWeight_nonneg`、`mertensWeight_le`；`dLog` 与 `mertensWeight` 是同一个式子）。`hasResidues`、`boundary`：§1.3、§1.4 手写证明，未形式化 |
+| `Round/Statement.lean :: RoundStatement` | 是。对 \(q>1\)、\(J\ge10^5\)、最终的 \(b\)：任意 \(H\subset[1/b,b]\)、\(0\le w\le\log p/p\)、`Smoothed` ⇒ \(\exists\) `RegularL` 与 `BandExcess`。**不要求 `RegularH`** | `Round/Proof.lean :: round_statement` 是定理；目录 `Round/` 文本扫描无 `sorry`、`axiom`、`native_decide`；`Primes/Theorem.lean` 第 73 行使用它 | 无 |
+
+结论：
+
+- H1(\(\mathbb Q\)) 与 `RoundStatement` 在外部都有证明项。文本扫描干净，但这不是本项目的复核：没有构建外部仓库，也没有读证明。
+- 「外部证明是否成立」与「本项目是否已复核」是两个问题，本文只回答了后者：**未复核**。
+- 新发现的衔接事实：`RoundStatement` 对权重的两个前提正好是本项目已在 Lean 中证明的权重界。所以命题 S ⇒ `BandExcess`（\(\mathbb Q\)）这一步的**陈述层面**衔接是完整的，条件化于 `RoundStatement`。
 
 ## 4. 障碍与限度
 
