@@ -1,0 +1,864 @@
+commit: e5c98f3df0be976de0b0a8894e16661fae0245d6
+date: 2026-12-20T07:00:07Z
+== lake build
+✔ [8091/8095] Built ATNP.Weil.GramExpansion (4.2s)
+✔ [8093/8095] Built ATNP (2.6s)
+Build completed successfully (8095 jobs).
+lake build exit: 0
+== verify_month09.sh
+commit: e5c98f3df0be976de0b0a8894e16661fae0245d6
+== root import
+43:import ATNP.NumberTheory.FrobeniusStructure
+44:import ATNP.NumberTheory.DworkDivisibility
+55:import ATNP.Weil.MulConvolution
+56:import ATNP.Tensor.TensorMultiplicity
+57:import ATNP.Weil.RestrictedGram
+58:import ATNP.Tensor.KroneckerRank
+59:import ATNP.Tensor.LocalGlobalGain
+60:import ATNP.Weil.GramExpansion
+== month-07 freeze: 29 modules unchanged (scripts/Month07Final.sha256)
+ATNP/Physics/Padic.lean: OK
+ATNP/Physics/Adeles.lean: OK
+ATNP/Physics/AdelicMeasure.lean: OK
+ATNP/Physics/UnitaryDilation.lean: OK
+ATNP/Physics/StrongContinuity.lean: OK
+ATNP/Physics/StoneGenerator.lean: OK
+ATNP/Physics/MellinDynamics.lean: OK
+ATNP/Physics/AdelicScaling.lean: OK
+ATNP/Physics/BostConnes.lean: OK
+ATNP/Physics/ArithmeticHamiltonian.lean: OK
+ATNP/Physics/LocalScattering.lean: OK
+ATNP/Physics/PrimeScattering.lean: OK
+ATNP/Physics/GlobalScattering.lean: OK
+ATNP/Physics/ArchimedeanChannel.lean: OK
+ATNP/Physics/BostConnesAlgebra.lean: OK
+ATNP/Physics/BostConnesDynamics.lean: OK
+ATNP/Physics/ArithmeticSelfAdjoint.lean: OK
+ATNP/Physics/BostConnesKMS.lean: OK
+ATNP/Physics/BostConnesZeta.lean: OK
+ATNP/Physics/ScatteringRouteAudit.lean: OK
+ATNP/Tensor/DensityMatrix.lean: OK
+ATNP/Physics/BostConnesTruncation.lean: OK
+ATNP/Physics/ArithmeticResolvent.lean: OK
+ATNP/Tensor/ArithmeticTensorModel.lean: OK
+ATNP/Tensor/ArithmeticDivisibility.lean: OK
+ATNP/Tensor/SharedIndexNetwork.lean: OK
+ATNP/Tensor/InformationGain.lean: OK
+ATNP/Tensor/InformationLowerBound.lean: OK
+ATNP/Tensor/MainModelObstruction.lean: OK
+== month-08 freeze: 4 modules unchanged (scripts/Month08Final.sha256)
+ATNP/Tensor/ArithmeticTensorSpectrum.lean: OK
+ATNP/NumberTheory/PrimeExcess.lean: OK
+ATNP/Tensor/ArithmeticGain.lean: OK
+ATNP/Tensor/GainContradiction.lean: OK
+== week 01: key declarations in ATNP/NumberTheory/FrobeniusStructure.lean
+50:theorem isPeriodicPt_pow_iff {M : Type*} [Monoid M] (p d : ℕ) (x : M) :
+55:theorem card_fixed_pow_le {K : Type*} [CommRing K] [IsDomain K] [Finite K] {m : ℕ} (hm : 1 < m) :
+68:theorem pow_card_eq_self_of_card {p n : ℕ} (hK : Nat.card K = p ^ n) (x : K) : x ^ p ^ n = x := by
+73:theorem pow_pow_eq_self_iff_gcd {p n : ℕ} (hK : Nat.card K = p ^ n) (d : ℕ) (x : K) :
+85:theorem minimalPeriod_pow_dvd {p n : ℕ} (hK : Nat.card K = p ^ n) (x : K) :
+90:theorem card_fixed_pow_pow_le {p n : ℕ} (hp : p.Prime) (hn : n ≠ 0) (hK : Nat.card K = p ^ n)
+98:theorem exists_pow_ne_self {p n : ℕ} (hp : p.Prime) (hn : 2 ≤ n) (hK : Nat.card K = p ^ n) :
+108:theorem galoisField_two_two_exists_pow_ne_self : ∃ x : GaloisField 2 2, x ^ 2 ≠ x :=
+112:theorem galoisField_two_two_minimalPeriod :
+132:theorem zmod_natCast_pow_pred_ne_zero {r : ℕ} (hr : 1 ≤ r) :
+141:theorem zmod_pow_eq_zero_of_dvd {r k : ℕ} (hk : r ≤ k) (x : ZMod (p ^ r))
+149:theorem zmod_dvd_of_not_isUnit {r : ℕ} (hr : r ≠ 0) (x : ZMod (p ^ r)) (hx : ¬IsUnit x) :
+158:theorem le_prime_pow_pred (r : ℕ) (hr : r ≠ 0) : r ≤ p ^ (r - 1) := by
+165:theorem zmod_pow_not_injective {r : ℕ} (hr : 2 ≤ r) :
+180:theorem zmod_not_ringHom_pow {r : ℕ} (hr : 2 ≤ r) :
+192:theorem zmod_pow_pow_eq {r : ℕ} (hr : r ≠ 0) (x : ZMod (p ^ r)) :
+213:theorem zmod_pow_iterate_succ {r : ℕ} (hr : r ≠ 0) :
+220:theorem zmod_teichmuller_fixed {r : ℕ} (hr : r ≠ 0) (x : ZMod (p ^ r)) :
+226:theorem zmod_teichmuller_of_fixed {r : ℕ} {x : ZMod (p ^ r)} (hx : x ^ p = x) (k : ℕ) :
+232:theorem zmod_eq_zero_of_pow_eq_self {r : ℕ} (hr : r ≠ 0) {x : ZMod (p ^ r)} (hx : x ^ p = x)
+238:theorem zmod_pow_pred_eq_one {r : ℕ} {x : ZMod (p ^ r)} (hx : x ^ p = x) (hu : IsUnit x) :
+243:theorem zmod9_fixed_pow_three :
+247:theorem zmod9_image_pow_three : (Finset.univ.image fun x : ZMod 9 => x ^ 3) = {0, 1, 8} := by
+250:theorem zmod27_card_image_pow_three : (Finset.univ.image fun x : ZMod 27 => x ^ 3).card = 7 := by
+253:theorem zmod27_image_pow_nine : (Finset.univ.image fun x : ZMod 27 => x ^ 9) = {0, 1, 26} := by
+256:theorem zmod27_fixed_pow_three :
+268:theorem isArithFrobAt_id_iff (Q : Ideal S) [Q.IsPrime] [Finite (S ⧸ Q)] :
+297:noncomputable def frobClass (R : Type*) {S : Type*} [CommRing R] [CommRing S] [Algebra R S]
+304:theorem frobClass_eq (G : Type*) [Group G] [MulSemiringAction G S] [SMulCommClass G R S]
+315:def AuxPrimeCond (N B p : ℕ) : Prop :=
+318:theorem AuxPrimeCond.coprime {N B p : ℕ} (h : AuxPrimeCond N B p) : Nat.Coprime p N := by
+322:theorem AuxPrimeCond.not_dvd {N B p D : ℕ} (h : AuxPrimeCond N B p) (hD : D ≠ 0) (hDB : D ≤ B) :
+330:theorem exists_auxPrimes {N : ℕ} (hN : N ≠ 0) (B k : ℕ) :
+== FrobeniusStructure imports exactly four Mathlib modules
+3:public import Mathlib.FieldTheory.Finite.GaloisField
+4:public import Mathlib.RingTheory.Frobenius
+5:public import Mathlib.NumberTheory.PrimesCongruentOne
+6:public import Mathlib.Dynamics.PeriodicPts.Defs
+== no zeta / L-series / ATNP / tensor / Dirichlet / external code in ATNP/NumberTheory/FrobeniusStructure.lean (code after the module docstring)
+== no axiom / sorry / native_decide / structure / class in ATNP/NumberTheory/FrobeniusStructure.lean
+== boundaries stated in the week-01 docstring
+13:Number-theory layer. Imports Mathlib only; no `ζ`, no L-series, no `ATNP.NumberTheory.PrimeExcess`,
+16:arithmetic Frobenius elements (`arithFrobAt`, `isConj_arithFrobAt`); those are only used here.
+29:  onto the Frobenius-fixed points (`zmod_teichmuller_fixed`), so information is lost rather than
+38:  need Dirichlet's theorem, which is not used in this layer.
+40:Fermat's little theorem (`x ^ p = x` on `ℤ/p`) is the identity case and is not an amplification.
+41:None of these statements says anything about tensors.
+159:about tensors, and nothing there amplifies anything.
+== week 02: key declarations in ATNP/NumberTheory/DworkDivisibility.lean
+57:def ahCoeff (p : ℕ) : ℕ → ℚ
+63:theorem ahCoeff_zero (p : ℕ) : ahCoeff p 0 = 1 := by
+66:theorem ahCoeff_rec {p : ℕ} (hp : 0 < p) {n : ℕ} (hn : 0 < n) :
+81:theorem ahCoeff_rec_lt_sq {p : ℕ} (hp : 1 < p) {n : ℕ} (hn : 0 < n) (hnp : n < p ^ 2) :
+100:theorem ahCoeff_eq_inv_factorial {p : ℕ} (hp : 1 < p) {n : ℕ} (hn : n < p) :
+118:theorem ahCoeff_eq_coeff_exp {p : ℕ} (hp : 1 < p) {n : ℕ} (hn : n < p) :
+124:theorem ahCoeff_self {p : ℕ} (hp : 1 < p) :
+139:theorem ahCoeff_self_sub_coeff_exp {p : ℕ} (hp : 1 < p) :
+152:def IsPIntegral (p : ℕ) (q : ℚ) : Prop := ¬ p ∣ q.den
+158:theorem natCast (hp : p.Prime) (n : ℕ) : IsPIntegral p n := by
+161:theorem intCast (hp : p.Prime) (z : ℤ) : IsPIntegral p z := by
+164:theorem add (hp : p.Prime) {a b : ℚ} (ha : IsPIntegral p a) (hb : IsPIntegral p b) :
+168:theorem mul (hp : p.Prime) {a b : ℚ} (ha : IsPIntegral p a) (hb : IsPIntegral p b) :
+172:theorem neg {a : ℚ} (ha : IsPIntegral p a) : IsPIntegral p (-a) := by
+175:theorem sub (hp : p.Prime) {a b : ℚ} (ha : IsPIntegral p a) (hb : IsPIntegral p b) :
+179:theorem sum (hp : p.Prime) {ι : Type*} (s : Finset ι) {f : ι → ℚ}
+189:theorem inv_natCast {n : ℕ} (hn : ¬ p ∣ n) : IsPIntegral p (n : ℚ)⁻¹ := by
+194:theorem div_natCast (hp : p.Prime) {a : ℚ} (ha : IsPIntegral p a) {n : ℕ} (hn : ¬ p ∣ n) :
+201:theorem not_isPIntegral_inv_self {p : ℕ} (hp : p.Prime) : ¬ IsPIntegral p (p : ℚ)⁻¹ := by
+205:theorem not_isPIntegral_coeff_exp {p : ℕ} (hp : p.Prime) :
+211:theorem ahCoeff_self_isPIntegral {p : ℕ} (hp : p.Prime) : IsPIntegral p (ahCoeff p p) := by
+237:theorem ahCoeff_isPIntegral_of_not_dvd {p : ℕ} (hp : p.Prime) {n : ℕ} (hn : ¬ p ∣ n)
+252:theorem ahCoeff_isPIntegral_of_lt {p : ℕ} (hp : p.Prime) {n : ℕ} (hn : n < 2 * p) :
+267:theorem isPIntegral_iff_padicValRat {p : ℕ} [Fact p.Prime] {q : ℚ} (hq : q ≠ 0) :
+290:theorem isPIntegral_natCast_div {p : ℕ} (hp : p.Prime) (a : ℕ) {b : ℕ} (hb : ¬ p ∣ b) :
+296:theorem ahCoeff_two_isPIntegral {n : ℕ} (hn : n ≤ 8) : IsPIntegral 2 (ahCoeff 2 n) := by
+329:theorem ahCoeff_three_isPIntegral {n : ℕ} (hn : n ≤ 9) : IsPIntegral 3 (ahCoeff 3 n) := by
+365:theorem isPIntegral_pow_pred_div_factorial {p : ℕ} (hp : p.Prime) {n : ℕ} (hn : 1 ≤ n) :
+392:def DivWeightGE (p k : ℕ) (T : ι → ℤ) : Prop := ∀ i, (p : ℤ) ^ k ∣ T i
+394:theorem divWeightGE_zero (p : ℕ) (T : ι → ℤ) : DivWeightGE p 0 T := fun i => by simp
+396:theorem DivWeightGE.mono {p j k : ℕ} (hjk : j ≤ k) {T : ι → ℤ} (h : DivWeightGE p k T) :
+402:theorem DivWeightGE.mulVec [Fintype ι] {p a k : ℕ} {T : ι → ℤ} (h : DivWeightGE p k T)
+409:theorem DivWeightGE.mulVec_of_int [Fintype ι] {p k : ℕ} {T : ι → ℤ} (h : DivWeightGE p k T)
+414:def outerInt (T : ι → ℤ) (S : κ → ℤ) : ι × κ → ℤ := fun x => T x.1 * S x.2
+416:theorem DivWeightGE.outerInt {p j k : ℕ} {T : ι → ℤ} {S : κ → ℤ} (hT : DivWeightGE p j T)
+423:theorem not_divWeightGE_outerInt {p j k : ℕ} (hp : p.Prime) {T : ι → ℤ} {S : κ → ℤ}
+447:theorem pow_dvd_pow_pow_sub_pow_pow {R : Type*} [CommRing R] {p j : ℕ} (hj : 1 ≤ j) {a b : R}
+458:theorem DivWeightGE.pow_pow_sub {p j : ℕ} (hj : 1 ≤ j) {T S : ι → ℤ}
+465:theorem not_pow_dvd_pow_pow_sub_pow_pow {p j : ℕ} (hp : p.Prime) (hodd : Odd p) (hj : 1 ≤ j)
+476:theorem two_counterexample :
+== DworkDivisibility imports exactly eight Mathlib modules
+3:public import Mathlib.NumberTheory.Wilson
+4:public import Mathlib.RingTheory.PowerSeries.Exp
+5:public import Mathlib.Data.Rat.Lemmas
+6:public import Mathlib.Data.Nat.Prime.Factorial
+7:public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+8:public import Mathlib.Algebra.Ring.GeomSum
+9:public import Mathlib.NumberTheory.Multiplicity
+10:public import Mathlib.Data.Matrix.Mul
+== no zeta / L-series / ATNP / tensor / Dirichlet / external code in ATNP/NumberTheory/DworkDivisibility.lean (code after the module docstring)
+== no axiom / sorry / native_decide / structure / class in ATNP/NumberTheory/DworkDivisibility.lean
+== boundaries stated in the week-02 docstring
+17:Number-theory layer. Imports Mathlib only; no `ζ`, no L-series, no `ATNP.NumberTheory.PrimeExcess`,
+24:  with `exp(∑ₖ x^{pᵏ}/pᵏ)` as a power series is not formalised here. For `n < p`,
+38:  Integrality of all `aₙ` (Dwork's lemma) is **not** proved here.
+43:  multiplicativity of `v_p` and are elementary.
+50:None of these statements says anything about the rank of a tensor.
+163:ranges (`n < 2p` for every prime, and `p = 2, 3` a little further); Dwork's lemma, hence
+== week 02 (main line B): key declarations in ATNP/Weil/MulConvolution.lean
+42:noncomputable def expPush (F : ℝ → ℂ) (x : ℝ) : ℂ :=
+45:theorem expPush_exp (F : ℝ → ℂ) (u : ℝ) : expPush F (Real.exp u) = F u := by
+48:theorem support_expPush_subset {F : ℝ → ℂ} (hF : HasCompactSupport F) :
+63:theorem tsupport_expPush_subset {F : ℝ → ℂ} (hF : HasCompactSupport F) :
+68:theorem contDiff_expPush {F : ℝ → ℂ} (hF : ContDiff ℝ weilContDiffOrder F)
+82:noncomputable def WeilTestFunction.ofLog (F : ℝ → ℂ) (hF : ContDiff ℝ weilContDiffOrder F)
+95:theorem WeilTestFunction.ofLog_apply {F : ℝ → ℂ} (hF : ContDiff ℝ weilContDiffOrder F)
+99:theorem mellinLogPullback_ofLog {F : ℝ → ℂ} (hF : ContDiff ℝ weilContDiffOrder F)
+105:noncomputable def logConv (g h : WeilTestFunction) : ℝ → ℂ :=
+108:theorem logConv_apply (g h : WeilTestFunction) (u : ℝ) :
+111:theorem logConv_contDiff (g h : WeilTestFunction) :
+116:theorem logConv_hasCompactSupport (g h : WeilTestFunction) :
+123:noncomputable def mulConv (g h : WeilTestFunction) : WeilTestFunction :=
+126:theorem mellinLogPullback_mulConv (g h : WeilTestFunction) :
+131:noncomputable def mellinWeighted (g : WeilTestFunction) (s : ℂ) (u : ℝ) : ℂ :=
+134:theorem mellinWeighted_integrable (g : WeilTestFunction) (s : ℂ) :
+141:theorem integral_mellinWeighted (g : WeilTestFunction) (s : ℂ) :
+146:theorem mellinWeighted_logConv (g h : WeilTestFunction) (s : ℂ) (u : ℝ) :
+161:theorem testMellin_mulConv (g h : WeilTestFunction) (s : ℂ) :
+171:noncomputable def involLog (g : WeilTestFunction) (u : ℝ) : ℂ :=
+174:theorem involLog_contDiff (g : WeilTestFunction) :
+181:theorem involLog_hasCompactSupport (g : WeilTestFunction) :
+190:noncomputable def invol (g : WeilTestFunction) : WeilTestFunction :=
+193:theorem invol_apply {g : WeilTestFunction} {x : ℝ} (hx : 0 < x) :
+201:theorem testMellin_invol (g : WeilTestFunction) (s : ℂ) :
+216:theorem testMellin_mulConv_invol (g h : WeilTestFunction) (s : ℂ) :
+222:theorem mulConv_invol_support {g h : WeilTestFunction} {a b c d : ℝ} (ha : 0 < a)
+251:theorem primePowerContribution_mulConv_invol {g : WeilTestFunction} {a b : ℝ} (ha : 0 < a)
+277:theorem poleCorrection_mulConv_invol (g : WeilTestFunction) :
+== MulConvolution imports exactly two ATNP Weil modules and two Mathlib modules
+3:public import ATNP.Weil.MellinTransform
+4:public import ATNP.Weil.ExplicitFormula
+5:public import Mathlib.Analysis.Calculus.ContDiff.Convolution
+6:public import Mathlib.Analysis.Convolution
+== no zeta / tensor / prime-excess / external code, no explicit-formula hypothesis in ATNP/Weil/MulConvolution.lean
+== no axiom / sorry / native_decide / structure / class in ATNP/Weil/MulConvolution.lean
+== boundaries stated in the MulConvolution docstring
+32:Nothing here is a positivity statement. The explicit formula (`ExplicitFormulaStatement`)
+33:is not proved or assumed; Weil positivity and RH are not claimed.
+29:  (`primePowerContribution_mulConv_invol`). That family therefore carries no prime
+172:vanishes for supports `[a, b]` with `b < 2a`). It proves no positivity, and the explicit
+== week 03 (main line A): key declarations in ATNP/Tensor/TensorMultiplicity.lean
+52:theorem det_mul_eq_sum_fun {R : Type*} [CommRing R] [Fintype n] {r : ℕ}
+75:def MinorDvd (d : ℤ) (r : ℕ) (M : Matrix m n ℤ) : Prop :=
+78:theorem minorDvd_zero_iff {r : ℕ} {M : Matrix m n ℤ} :
+82:theorem minorDvd_size_zero_iff {d : ℤ} {M : Matrix m n ℤ} : MinorDvd d 0 M ↔ d ∣ 1 := by
+85:theorem minorDvd_of_card_lt [Fintype m] {d : ℤ} {r : ℕ} {M : Matrix m n ℤ}
+97:theorem MinorDvd.dvd {d e : ℤ} {r : ℕ} {M : Matrix m n ℤ} (h : MinorDvd d r M) (hed : e ∣ d) :
+101:theorem MinorDvd.submatrix {m' n' : Type*} {d : ℤ} {r : ℕ} {M : Matrix m n ℤ}
+106:theorem minorDvd_submatrix_equiv_iff {m' n' : Type*} {d : ℤ} {r : ℕ} {M : Matrix m n ℤ}
+113:theorem MinorDvd.succ {d : ℤ} {r : ℕ} {M : Matrix m n ℤ} (h : MinorDvd d r M) :
+120:theorem MinorDvd.mono {d : ℤ} {r s : ℕ} {M : Matrix m n ℤ} (h : MinorDvd d r M) (hrs : r ≤ s) :
+127:theorem minorDvd_zero_iff_forall_pow {p : ℕ} (hp : 1 < p) {r : ℕ} {M : Matrix m n ℤ} :
+137:theorem submatrix_mul_submatrix [Fintype n] (X : Matrix m n ℤ) (Y : Matrix n o ℤ)
+143:theorem MinorDvd.mul_right [Fintype n] {d : ℤ} {r : ℕ} {X : Matrix m n ℤ}
+149:theorem MinorDvd.transpose {d : ℤ} {r : ℕ} {M : Matrix m n ℤ} (h : MinorDvd d r M) :
+156:theorem MinorDvd.mul_left [Fintype n] {d : ℤ} {r : ℕ} {Y : Matrix n o ℤ}
+161:theorem MinorDvd.mul_mul [Fintype n] [Fintype o] {d : ℤ} {r : ℕ} {M : Matrix n o ℤ}
+167:theorem minorDvd_pow_of_dvd_entries {d : ℤ} {M : Matrix m n ℤ} (h : ∀ i j, d ∣ M i j) (r : ℕ) :
+180:theorem exists_linearIndependent_rows {K : Type*} [Field K] [Finite m] [Finite n]
+195:theorem le_rank_iff_exists_det_ne_zero {K : Type*} [Field K] [Finite m] [Finite n]
+216:theorem rank_lt_iff_det_eq_zero {K : Type*} [Field K] [Finite m] [Finite n]
+225:theorem rank_map_zmod_lt_iff [Finite m] [Finite n] (p : ℕ) [Fact p.Prime] (M : Matrix m n ℤ)
+233:theorem rank_map_rat_lt_iff [Finite m] [Finite n] (M : Matrix m n ℤ) (r : ℕ) :
+243:theorem rank_map_zmod_le_rank_map_rat [Finite m] [Finite n] (p : ℕ) [Fact p.Prime]
+252:theorem rank_map_zmod_lt_rank_map_rat_iff [Finite m] [Finite n] (p : ℕ) [Fact p.Prime]
+263:def iflat₁ (T : Tensor3 ℤ α β γ) : Matrix α (β × γ) ℤ := Matrix.of fun a q => T a q.1 q.2
+266:def iflat₂ (T : Tensor3 ℤ α β γ) : Matrix β (γ × α) ℤ := Matrix.of fun b q => T q.2 b q.1
+269:def iflat₃ (T : Tensor3 ℤ α β γ) : Matrix γ (α × β) ℤ := Matrix.of fun c q => T q.1 q.2 c
+272:def castT (K : Type*) [Field K] (T : Tensor3 ℤ α β γ) : Tensor3 K α β γ :=
+275:theorem flatRank₁_castT (K : Type*) [Field K] [Finite α] [Finite β] [Finite γ]
+279:theorem flatRank₂_castT (K : Type*) [Field K] [Finite α] [Finite β] [Finite γ]
+283:theorem flatRank₃_castT (K : Type*) [Field K] [Finite α] [Finite β] [Finite γ]
+288:def iRestrict [Fintype α] [Fintype β] [Fintype γ] (A : Matrix α' α ℤ) (B : Matrix β' β ℤ)
+293:def IntRestricts [Fintype α] [Fintype β] [Fintype γ] (S : Tensor3 ℤ α' β' γ')
+297:theorem iflat₁_iRestrict [Fintype α] [Fintype β] [Fintype γ] (A : Matrix α' α ℤ)
+310:theorem iflat₂_iRestrict [Fintype α] [Fintype β] [Fintype γ] (A : Matrix α' α ℤ)
+324:theorem iflat₃_iRestrict [Fintype α] [Fintype β] [Fintype γ] (A : Matrix α' α ℤ)
+334:theorem IntRestricts.minorDvd₁ [Fintype α] [Fintype β] [Fintype γ]
+342:theorem IntRestricts.minorDvd₂ [Fintype α] [Fintype β] [Fintype γ]
+350:theorem IntRestricts.minorDvd₃ [Fintype α] [Fintype β] [Fintype γ]
+364:theorem flatRank₁_castT_zmod_lt_iff (r : ℕ) :
+369:theorem flatRank₂_castT_zmod_lt_iff (r : ℕ) :
+374:theorem flatRank₃_castT_zmod_lt_iff (r : ℕ) :
+379:theorem flatRank₁_castT_zmod_le : flatRank₁ (castT (ZMod p) T) ≤ flatRank₁ (castT ℚ T) := by
+383:theorem flatRank₂_castT_zmod_le : flatRank₂ (castT (ZMod p) T) ≤ flatRank₂ (castT ℚ T) := by
+387:theorem flatRank₃_castT_zmod_le : flatRank₃ (castT (ZMod p) T) ≤ flatRank₃ (castT ℚ T) := by
+392:theorem flatRank₁_castT_zmod_lt_iff_minorDvd :
+397:theorem flatRank₂_castT_zmod_lt_iff_minorDvd :
+402:theorem flatRank₃_castT_zmod_lt_iff_minorDvd :
+412:theorem castT_zmod_pow (p : ℕ) [Fact p.Prime] (T : Tensor3 ℤ α β γ) :
+418:theorem castT_zmod_natCast_mul (p : ℕ) [Fact p.Prime] (T : Tensor3 ℤ α β γ) :
+424:theorem flatRank₁_castT_rat_mul [Finite α] [Finite β] [Finite γ] {k : ℤ}
+440:theorem minorDvd_zero_ones {r : ℕ} (hr : 2 ≤ r) :
+448:theorem not_natCast_dvd_one {p : ℕ} (hp : p.Prime) : ¬ (p : ℤ) ∣ 1 := by
+454:def localDvdTensor (p : ℕ) : Tensor3 ℤ (Fin 1) (Fin 1) (Fin 2) := fun _ _ c => ![(p : ℤ), 1] c
+456:theorem localDvdTensor_dvd (p : ℕ) : (p : ℤ) ∣ localDvdTensor p 0 0 0 := by
+459:theorem flatRank₁_castT_localDvdTensor (K : Type*) [Field K] (p : ℕ) :
+469:theorem flatRank₁_localDvdTensor_eq (p : ℕ) [Fact p.Prime] :
+476:def digitEncode (p r : ℕ) : (Fin (r + 1) → Fin p) ≃ Fin (p ^ (r + 1)) := finFunctionFinEquiv
+478:theorem digitEncode_val (p r : ℕ) (a : Fin (r + 1) → Fin p) :
+482:theorem digitEncode_injective (p r : ℕ) : Function.Injective (digitEncode p r) :=
+486:theorem digit_collision (p : ℕ) :
+== TensorMultiplicity imports exactly ArithmeticTensorSpectrum and three Mathlib modules
+3:public import ATNP.Tensor.ArithmeticTensorSpectrum
+4:public import Mathlib.Algebra.Field.ZMod
+5:public import Mathlib.FieldTheory.Finite.Basic
+6:public import Mathlib.Algebra.BigOperators.Fin
+== no zeta / number-theory layer / Frobenius / Dwork / external code in ATNP/Tensor/TensorMultiplicity.lean (code after the docstring)
+== no axiom / sorry / native_decide / structure / class in ATNP/Tensor/TensorMultiplicity.lean
+== boundaries stated in the TensorMultiplicity docstring
+14:Mathlib. No `ATNP.NumberTheory.*`, no `ζ`, no Frobenius, no Dwork / Artin–Hasse coefficients,
+33:  reduction-and-rank-drop statement; it does not go through Frobenius or Dwork.
+40:Nothing here is a Strassen spectral point, an asymptotic statement, or an entropy. No claim
+179:minors of size the rank over `ℚ`. That is a reduction statement; it does not go through Frobenius
+== week 03 (main line B): key declarations in ATNP/Weil/RestrictedGram.lean
+35:theorem logConv_invol_swap (g h : WeilTestFunction) (u : ℝ) :
+50:theorem mulConv_invol_swap (g h : WeilTestFunction) {x : ℝ} (hx : 0 < x) :
+58:theorem mulConv_invol_swap_one (g h : WeilTestFunction) :
+62:theorem poleCorrection_swap (g h : WeilTestFunction) :
+68:theorem primePowerTerm_swap (g h : WeilTestFunction) (n : ℕ) :
+81:theorem primePowerContribution_swap (g h : WeilTestFunction) :
+87:theorem archimedeanIntegrand_swap (g h : WeilTestFunction) {x : ℝ} (hx : 0 < x) :
+98:theorem archimedeanContribution_swap (g h : WeilTestFunction) :
+110:noncomputable def weilGram (g h : WeilTestFunction) : ℂ :=
+113:theorem weilGram_swap (g h : WeilTestFunction) : weilGram h g = conj (weilGram g h) := by
+118:theorem weilGram_self_im (g : WeilTestFunction) : (weilGram g g).im = 0 := by
+124:theorem mulConv_invol_self_one (g : WeilTestFunction) :
+135:theorem archimedeanConstant_pos : 0 < archimedeanConstant := by
+143:theorem poleCorrection_mulConv_invol_self (g : WeilTestFunction) :
+153:theorem archimedeanConstTerm_self_nonpos (g : WeilTestFunction) :
+165:theorem weilGram_self_of_small_support {g : WeilTestFunction} {a b : ℝ} (ha : 0 < a)
+== RestrictedGram imports exactly MulConvolution
+3:public import ATNP.Weil.MulConvolution
+== no zeta / tensor / external code, no explicit-formula hypothesis, no positivity in ATNP/Weil/RestrictedGram.lean
+== no axiom / sorry / native_decide / structure / class in ATNP/Weil/RestrictedGram.lean
+== boundaries stated in the RestrictedGram docstring
+25:There is no positivity statement here: nothing says `W(g, g) ≥ 0` or that a Gram matrix is
+26:positive semidefinite. `ExplicitFormulaStatement` is not proved or assumed. Weil positivity
+184:and computes the diagonal pole and constant Archimedean terms. It proves no positivity, and the
+== week 04 (main line A): key declarations in ATNP/Tensor/KroneckerRank.lean
+48:theorem exists_rank_factorization {K : Type*} [Field K] [Finite m] [Finite n]
+68:theorem rank_kronecker {K : Type*} [Field K] [Finite m] [Finite n] [Finite m'] [Finite n']
+93:theorem rank_fromBlocks_zero {K : Type*} [Field K] [Finite m] [Finite n] [Finite m']
+124:theorem det_kronecker_submatrix {R : Type*} [CommRing R] {r s : ℕ} (A : Matrix m n R)
+133:theorem map_kronecker {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) (A : Matrix m n R)
+140:theorem MinorDvd.dvd_of_kronecker {d : ℤ} {r s : ℕ} {M : Matrix m n ℤ} {N : Matrix m' n' ℤ}
+147:theorem dvd_det_kronecker_submatrix {d e : ℤ} {r s : ℕ} {M : Matrix m n ℤ}
+154:theorem MinorDvd.kronecker_one {d e : ℤ} {M : Matrix m n ℤ} {N : Matrix m' n' ℤ}
+164:theorem MinorDvd.kronecker_left [Finite m] [Finite n] [Fintype m'] [Finite n'] {p : ℕ}
+175:theorem minorDvd_mul_mul_iff [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n] {d : ℤ}
+187:theorem minorDvd_two_diag (p : ℤ) : MinorDvd p 2 (Matrix.diagonal ![1, p]) := by
+194:theorem not_minorDvd_two_diag_kronecker_one {p : ℤ} (hp : ¬ p ∣ 1) :
+207:def iTensorProd (T : Tensor3 ℤ α β γ) (S : Tensor3 ℤ α' β' γ') :
+211:theorem iflat₁_iTensorProd (T : Tensor3 ℤ α β γ) (S : Tensor3 ℤ α' β' γ') :
+215:theorem iflat₂_iTensorProd (T : Tensor3 ℤ α β γ) (S : Tensor3 ℤ α' β' γ') :
+219:theorem iflat₃_iTensorProd (T : Tensor3 ℤ α β γ) (S : Tensor3 ℤ α' β' γ') :
+228:theorem flatRank₁_castT_iTensorProd :
+233:theorem flatRank₂_castT_iTensorProd :
+238:theorem flatRank₃_castT_iTensorProd :
+245:theorem nat_mul_lt_mul_iff {r r' s s' : ℕ} (hs : s ≤ r) (hs' : s' ≤ r') :
+270:theorem flatRank₁_iTensorProd_drop_iff :
+279:theorem minorDvd_iflat₁_iTensorProd_iff :
+289:theorem flatRank₁_iTensorProd_deficiency :
+307:theorem flatRank₁_iTensorProd_not_drop_of_rank_zero (hS : flatRank₁ (castT ℚ S) = 0) :
+315:theorem iTensorProd_zero_right (T : Tensor3 ℤ α β γ) :
+321:theorem rank_eq_rank_submatrix_of_zero {K : Type*} [Field K] {o : Type*} [Finite m] [Finite n]
+346:def iTensorSum (T : Tensor3 ℤ α β γ) (S : Tensor3 ℤ α' β' γ') :
+353:def sumEmb (β γ β' γ' : Type*) : (β × γ) ⊕ (β' × γ') → (β ⊕ β') × (γ ⊕ γ') :=
+356:theorem sumEmb_injective : Function.Injective (sumEmb β γ β' γ') := by
+359:theorem mem_range_sumEmb_of {x : β ⊕ β'} {y : γ ⊕ γ'}
+370:theorem flatRank₁_castT_iTensorSum :
+381:theorem flatRank₂_castT_iTensorSum :
+392:theorem flatRank₃_castT_iTensorSum :
+411:theorem flatRank₁_iTensorSum_drop_iff :
+420:theorem minorDvd_iflat₁_iTensorSum_iff :
+== KroneckerRank imports exactly TensorMultiplicity and one Mathlib module
+3:public import ATNP.Tensor.TensorMultiplicity
+4:public import Mathlib.LinearAlgebra.Matrix.Kronecker
+== no zeta / number-theory layer / Frobenius / Dwork / external code in ATNP/Tensor/KroneckerRank.lean (code after the docstring)
+== no axiom / sorry / native_decide / structure / class in ATNP/Tensor/KroneckerRank.lean
+== boundaries stated in the KroneckerRank docstring
+12:No `ATNP.NumberTheory.*`, no `ζ`, no Frobenius, no Dwork coefficients, no external code.
+33:  `w^{(rs)}(M ⊗ N) = s w^{(r)}(M) + r w^{(s)}(N)` is false
+37:Nothing here is a Strassen spectral point, an asymptotic statement, or an entropy. No claim
+191:is false. Nothing there is a Strassen spectral point.
+== week 04 (bridge): key declarations in ATNP/Tensor/LocalGlobalGain.lean
+51:theorem minorDvd_natCast_iff (N r : ℕ) (M : Matrix m n ℤ) :
+62:theorem minorDvd_two_of_rows {d : ℤ} {M : Matrix (Fin 2) n ℤ} (h : ∀ i, d ∣ M 0 i - M 1 i) :
+83:def frobTensor (p r : ℕ) (u v : ι → ℤ) : Tensor3 ℤ (Fin 2) ι Unit :=
+87:theorem minorDvd_iflat₁_frobTensor {p j : ℕ} (hj : 1 ≤ j) {u v : ι → ℤ}
+94:def frobPair (p r : ℕ) (a b : ℤ) : Tensor3 ℤ (Fin 2) (Fin 2) Unit :=
+97:theorem det_frobPair_minor (p r : ℕ) (a b : ℤ) :
+109:theorem not_minorDvd_iflat₁_frobPair (r : ℕ) :
+116:theorem frobPair_rows : ∀ i, (p : ℤ) ^ j ∣ ![a, 1] i - ![b, 1] i := by
+121:theorem minorDvd_iflat₁_frobPair_iff (r k : ℕ) :
+133:theorem frobPair_precision_iff (r k : ℕ) :
+141:theorem flatRank₁_castT_rat_frobPair (r : ℕ) : flatRank₁ (castT ℚ (frobPair p r a b)) = 2 := by
+153:theorem flatRank₁_castT_zmod_frobPair [Fact p.Prime] (r : ℕ) :
+168:theorem minorDvd_iflat₁_iTensorProd_frobPair {α' β' γ' : Type*} [Finite α'] [Finite β']
+188:theorem prod_pow_le_natAbs_of_minorDvd {r : ℕ} {M : Matrix m n ℤ} (s : Finset ℕ)
+202:theorem prod_le_natAbs_of_rank_drop [Finite m] [Finite n] {M : Matrix m n ℤ} (s : Finset ℕ)
+== LocalGlobalGain imports exactly DworkDivisibility and KroneckerRank (plan C8 whitelist)
+3:public import ATNP.NumberTheory.DworkDivisibility
+4:public import ATNP.Tensor.KroneckerRank
+== no zeta / prime excess / Weil / external code / entropy / gain in ATNP/Tensor/LocalGlobalGain.lean (code after the docstring)
+== no axiom / sorry / native_decide / structure / class in ATNP/Tensor/LocalGlobalGain.lean
+== boundaries stated in the LocalGlobalGain docstring
+30:  iteration does not change any field rank. What grows with `r` is only the precision.
+37:  at most `|Δ|` (`prod_le_natAbs_of_rank_drop`). This uses only coprimality, no independence.
+39:No Strassen spectral point, no asymptotic statement, no entropy, no gain inequality of the
+197:not a gain inequality and does not use `ζ`.
+== week 04 (main line B): key declarations in ATNP/Weil/GramExpansion.lean
+40:theorem coe_add_weil (g h : WeilTestFunction) : ⇑(g + h) = ⇑g + ⇑h := rfl
+42:theorem coe_smul_weil (c : ℂ) (g : WeilTestFunction) : ⇑(c • g) = c • ⇑g := rfl
+44:theorem poleCorrection_add (g h : WeilTestFunction) :
+49:theorem poleCorrection_smul (c : ℂ) (g : WeilTestFunction) :
+54:theorem primePowerTerm_add (f f' : ℝ → ℂ) (n : ℕ) :
+59:theorem primePowerTerm_smul (c : ℂ) (f : ℝ → ℂ) (n : ℕ) :
+64:theorem primePowerContribution_add (g h : WeilTestFunction) :
+69:theorem primePowerContribution_smul (c : ℂ) (g : WeilTestFunction) :
+74:theorem archimedeanIntegrand_add (f f' : ℝ → ℂ) (x : ℝ) :
+80:theorem archimedeanIntegrand_smul (c : ℂ) (f : ℝ → ℂ) (x : ℝ) :
+86:theorem archimedeanContribution_add (g h : WeilTestFunction) :
+97:theorem archimedeanContribution_smul (c : ℂ) (g : WeilTestFunction) :
+107:theorem explicitFormulaRHS_add (g h : WeilTestFunction) :
+113:theorem explicitFormulaRHS_smul (c : ℂ) (g : WeilTestFunction) :
+121:theorem integrable_logConv_integrand (g h : WeilTestFunction) (u : ℝ) :
+128:theorem logConv_add_left (g g' h : WeilTestFunction) (u : ℝ) :
+136:theorem logConv_add_right (g h h' : WeilTestFunction) (u : ℝ) :
+144:theorem logConv_smul_left (c : ℂ) (g h : WeilTestFunction) (u : ℝ) :
+152:theorem logConv_smul_right (c : ℂ) (g h : WeilTestFunction) (u : ℝ) :
+160:theorem mulConv_apply (g h : WeilTestFunction) (x : ℝ) :
+163:theorem mulConv_add_left (g g' h : WeilTestFunction) :
+171:theorem mulConv_add_right (g h h' : WeilTestFunction) :
+179:theorem mulConv_smul_left (c : ℂ) (g h : WeilTestFunction) :
+187:theorem mulConv_smul_right (c : ℂ) (g h : WeilTestFunction) :
+195:theorem invol_add (g h : WeilTestFunction) : invol (g + h) = invol g + invol h := by
+202:theorem invol_smul (c : ℂ) (g : WeilTestFunction) : invol (c • g) = conj c • invol g := by
+211:theorem weilGram_add_left (g g' h : WeilTestFunction) :
+216:theorem weilGram_smul_left (c : ℂ) (g h : WeilTestFunction) :
+221:theorem weilGram_add_right (g h h' : WeilTestFunction) :
+226:theorem weilGram_smul_right (c : ℂ) (g h : WeilTestFunction) :
+232:noncomputable def weilGramₛₗ : WeilTestFunction →ₗ[ℂ] WeilTestFunction →ₗ⋆[ℂ] ℂ :=
+236:theorem weilGramₛₗ_apply (g h : WeilTestFunction) : weilGramₛₗ g h = weilGram g h := rfl
+239:theorem weilGram_sum_sum {ι : Type*} (s : Finset ι) (c : ι → ℂ) (g : ι → WeilTestFunction) :
+252:noncomputable def weilGramMatrix {ι : Type*} (g : ι → WeilTestFunction) : Matrix ι ι ℂ :=
+255:theorem isHermitian_weilGramMatrix {ι : Type*} (g : ι → WeilTestFunction) :
+263:theorem weilGramMatrix_quadForm {ι : Type*} (g : ι → WeilTestFunction) (x : ι →₀ ℂ) :
+274:theorem posSemidef_weilGramMatrix_iff {ι : Type*} (g : ι → WeilTestFunction) :
+== GramExpansion imports exactly RestrictedGram and one Mathlib module
+3:public import ATNP.Weil.RestrictedGram
+4:public import Mathlib.LinearAlgebra.Matrix.PosDef
+== no zeta / tensor / external code, no explicit-formula hypothesis, no positive definiteness in ATNP/Weil/GramExpansion.lean
+== no axiom / sorry / native_decide / structure / class in ATNP/Weil/GramExpansion.lean
+== boundaries stated in the GramExpansion docstring
+28:There is no positivity statement here: nothing says `W(g, g) ≥ 0` or that the Gram matrix is
+26:  (`posSemidef_weilGramMatrix_iff`). This is a reformulation, not a proof of either side.
+18:  (`archimedeanIntegrable`, Month 03). No explicit formula is used or assumed.
+201:matrix, and `W ≥ 0` on a span iff that matrix is positive semidefinite. It proves no positivity,
+== month-09 freeze: 8 modules (scripts/Month09Final.sha256)
+ATNP/NumberTheory/FrobeniusStructure.lean: OK
+ATNP/NumberTheory/DworkDivisibility.lean: OK
+ATNP/Weil/MulConvolution.lean: OK
+ATNP/Tensor/TensorMultiplicity.lean: OK
+ATNP/Weil/RestrictedGram.lean: OK
+ATNP/Tensor/KroneckerRank.lean: OK
+ATNP/Tensor/LocalGlobalGain.lean: OK
+ATNP/Weil/GramExpansion.lean: OK
+== no sorry / axiom in ATNP sources
+== build
+Build completed successfully (8095 jobs).
+root module OK
+ATNP/NumberTheory/FrobeniusStructure.lean OK (no warnings under lake build or lake env lean)
+ATNP/NumberTheory/DworkDivisibility.lean OK (no warnings under lake build or lake env lean)
+ATNP/Weil/MulConvolution.lean OK (no warnings under lake build or lake env lean)
+ATNP/Tensor/TensorMultiplicity.lean OK (no warnings under lake build or lake env lean)
+ATNP/Weil/RestrictedGram.lean OK (no warnings under lake build or lake env lean)
+ATNP/Tensor/KroneckerRank.lean OK (no warnings under lake build or lake env lean)
+ATNP/Tensor/LocalGlobalGain.lean OK (no warnings under lake build or lake env lean)
+ATNP/Weil/GramExpansion.lean OK (no warnings under lake build or lake env lean)
+== axioms
+'ATNP.isPeriodicPt_pow_iff' depends on axioms: [propext, Quot.sound]
+'ATNP.card_fixed_pow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.pow_card_eq_self_of_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.pow_pow_eq_self_iff_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.minimalPeriod_pow_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.card_fixed_pow_pow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.exists_pow_ne_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.galoisField_two_two_exists_pow_ne_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.galoisField_two_two_minimalPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.zmod_natCast_pow_pred_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.zmod_pow_eq_zero_of_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.zmod_dvd_of_not_isUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.le_prime_pow_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.zmod_pow_not_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.zmod_not_ringHom_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.zmod_pow_pow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.zmod_pow_iterate_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.zmod_teichmuller_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.zmod_teichmuller_of_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.zmod_eq_zero_of_pow_eq_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.zmod_pow_pred_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.zmod9_fixed_pow_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.zmod9_image_pow_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.zmod27_card_image_pow_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.zmod27_image_pow_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.zmod27_fixed_pow_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.isArithFrobAt_id_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.frobClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.frobClass_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.AuxPrimeCond' depends on axioms: [propext]
+'ATNP.AuxPrimeCond.coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.AuxPrimeCond.not_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.exists_auxPrimes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.ahCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.ahCoeff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.ahCoeff_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.ahCoeff_rec_lt_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.ahCoeff_eq_inv_factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.ahCoeff_eq_coeff_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.ahCoeff_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.ahCoeff_self_sub_coeff_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.IsPIntegral' does not depend on any axioms
+'ATNP.IsPIntegral.natCast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.IsPIntegral.intCast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.IsPIntegral.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.IsPIntegral.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.IsPIntegral.neg' does not depend on any axioms
+'ATNP.IsPIntegral.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.IsPIntegral.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.IsPIntegral.inv_natCast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.IsPIntegral.div_natCast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.not_isPIntegral_inv_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.not_isPIntegral_coeff_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.ahCoeff_self_isPIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.ahCoeff_isPIntegral_of_not_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.ahCoeff_isPIntegral_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.isPIntegral_iff_padicValRat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.isPIntegral_natCast_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.ahCoeff_two_isPIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.ahCoeff_three_isPIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.isPIntegral_pow_pred_div_factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.DivWeightGE' depends on axioms: [propext]
+'ATNP.divWeightGE_zero' depends on axioms: [propext]
+'ATNP.DivWeightGE.mono' depends on axioms: [propext]
+'ATNP.DivWeightGE.mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.DivWeightGE.mulVec_of_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.outerInt' does not depend on any axioms
+'ATNP.DivWeightGE.outerInt' depends on axioms: [propext]
+'ATNP.not_divWeightGE_outerInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.pow_dvd_pow_pow_sub_pow_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.DivWeightGE.pow_pow_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.not_pow_dvd_pow_pow_sub_pow_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.two_counterexample' depends on axioms: [propext]
+'ATNP.expPush' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.expPush_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.support_expPush_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.tsupport_expPush_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.contDiff_expPush' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.WeilTestFunction.ofLog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.WeilTestFunction.ofLog_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.mellinLogPullback_ofLog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.logConv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.logConv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.logConv_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.logConv_hasCompactSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.mulConv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.mellinLogPullback_mulConv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.mellinWeighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.mellinWeighted_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.integral_mellinWeighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.mellinWeighted_logConv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.testMellin_mulConv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.involLog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.involLog_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.involLog_hasCompactSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.invol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.invol_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.testMellin_invol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.testMellin_mulConv_invol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.mulConv_invol_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.primePowerContribution_mulConv_invol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.poleCorrection_mulConv_invol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.det_mul_eq_sum_fun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.MinorDvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.minorDvd_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.minorDvd_size_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.minorDvd_of_card_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.MinorDvd.dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.MinorDvd.submatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.minorDvd_submatrix_equiv_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.MinorDvd.succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.MinorDvd.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.minorDvd_zero_iff_forall_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.submatrix_mul_submatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.MinorDvd.mul_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.MinorDvd.transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.MinorDvd.mul_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.MinorDvd.mul_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.minorDvd_pow_of_dvd_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.exists_linearIndependent_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.le_rank_iff_exists_det_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.rank_lt_iff_det_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.rank_map_zmod_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.rank_map_rat_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.rank_map_zmod_le_rank_map_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.rank_map_zmod_lt_rank_map_rat_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.iflat₁' depends on axioms: [Quot.sound]
+'ATNP.iflat₂' depends on axioms: [Quot.sound]
+'ATNP.iflat₃' depends on axioms: [Quot.sound]
+'ATNP.castT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₁_castT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₂_castT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₃_castT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.iRestrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.IntRestricts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.iflat₁_iRestrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.iflat₂_iRestrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.iflat₃_iRestrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.IntRestricts.minorDvd₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.IntRestricts.minorDvd₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.IntRestricts.minorDvd₃' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₁_castT_zmod_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₂_castT_zmod_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₃_castT_zmod_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₁_castT_zmod_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₂_castT_zmod_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₃_castT_zmod_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₁_castT_zmod_lt_iff_minorDvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₂_castT_zmod_lt_iff_minorDvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₃_castT_zmod_lt_iff_minorDvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.castT_zmod_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.castT_zmod_natCast_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₁_castT_rat_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.minorDvd_zero_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.not_natCast_dvd_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.localDvdTensor' depends on axioms: [propext]
+'ATNP.localDvdTensor_dvd' depends on axioms: [propext]
+'ATNP.flatRank₁_castT_localDvdTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₁_localDvdTensor_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.digitEncode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.digitEncode_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.digitEncode_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.digit_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.logConv_invol_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.mulConv_invol_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.mulConv_invol_swap_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.poleCorrection_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.primePowerTerm_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.primePowerContribution_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.archimedeanIntegrand_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.archimedeanContribution_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.weilGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.weilGram_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.weilGram_self_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.mulConv_invol_self_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.archimedeanConstant_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.poleCorrection_mulConv_invol_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.archimedeanConstTerm_self_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.weilGram_self_of_small_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.exists_rank_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.rank_kronecker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.rank_fromBlocks_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.det_kronecker_submatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.map_kronecker' depends on axioms: [propext, Quot.sound]
+'ATNP.MinorDvd.dvd_of_kronecker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.dvd_det_kronecker_submatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.MinorDvd.kronecker_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.MinorDvd.kronecker_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.minorDvd_mul_mul_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.minorDvd_two_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.not_minorDvd_two_diag_kronecker_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.iTensorProd' does not depend on any axioms
+'ATNP.iflat₁_iTensorProd' depends on axioms: [Quot.sound]
+'ATNP.iflat₂_iTensorProd' depends on axioms: [Quot.sound]
+'ATNP.iflat₃_iTensorProd' depends on axioms: [Quot.sound]
+'ATNP.flatRank₁_castT_iTensorProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₂_castT_iTensorProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₃_castT_iTensorProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.nat_mul_lt_mul_iff' depends on axioms: [propext]
+'ATNP.flatRank₁_iTensorProd_drop_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.minorDvd_iflat₁_iTensorProd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₁_iTensorProd_deficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₁_iTensorProd_not_drop_of_rank_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.iTensorProd_zero_right' depends on axioms: [propext, Quot.sound]
+'ATNP.rank_eq_rank_submatrix_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.iTensorSum' depends on axioms: [propext, Classical.choice]
+'ATNP.sumEmb' does not depend on any axioms
+'ATNP.sumEmb_injective' depends on axioms: [propext]
+'ATNP.mem_range_sumEmb_of' depends on axioms: [propext]
+'ATNP.flatRank₁_castT_iTensorSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₂_castT_iTensorSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₃_castT_iTensorSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₁_iTensorSum_drop_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.minorDvd_iflat₁_iTensorSum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.minorDvd_natCast_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.minorDvd_two_of_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.frobTensor' depends on axioms: [propext]
+'ATNP.minorDvd_iflat₁_frobTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.frobPair' depends on axioms: [propext]
+'ATNP.det_frobPair_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.not_minorDvd_iflat₁_frobPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.frobPair_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.minorDvd_iflat₁_frobPair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.frobPair_precision_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₁_castT_rat_frobPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.flatRank₁_castT_zmod_frobPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.minorDvd_iflat₁_iTensorProd_frobPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.prod_pow_le_natAbs_of_minorDvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.prod_le_natAbs_of_rank_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.coe_add_weil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.coe_smul_weil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.poleCorrection_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.poleCorrection_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.primePowerTerm_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.primePowerTerm_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.primePowerContribution_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.primePowerContribution_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.archimedeanIntegrand_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.archimedeanIntegrand_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.archimedeanContribution_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.archimedeanContribution_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.explicitFormulaRHS_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.explicitFormulaRHS_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.integrable_logConv_integrand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.logConv_add_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.logConv_add_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.logConv_smul_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.logConv_smul_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.mulConv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.mulConv_add_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.mulConv_add_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.mulConv_smul_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.mulConv_smul_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.invol_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.invol_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.weilGram_add_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.weilGram_smul_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.weilGram_add_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.weilGram_smul_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.weilGramₛₗ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.weilGramₛₗ_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.weilGram_sum_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.weilGramMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.isHermitian_weilGramMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.weilGramMatrix_quadForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATNP.posSemidef_weilGramMatrix_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+axioms OK (261 within the standard three, 5 with none; 266 declarations)
+== all constants of the Month 09 modules (collectAxioms)
+module ATNP.NumberTheory.FrobeniusStructure: 54 constants
+module ATNP.NumberTheory.DworkDivisibility: 88 constants
+module ATNP.Weil.MulConvolution: 40 constants
+module ATNP.Tensor.TensorMultiplicity: 73 constants
+module ATNP.Weil.RestrictedGram: 36 constants
+module ATNP.Tensor.KroneckerRank: 59 constants
+module ATNP.Tensor.LocalGlobalGain: 20 constants
+module ATNP.Weil.GramExpansion: 41 constants
+constants scanned: 411; with non-standard axioms: 0
+all-constants axioms OK
+== dependency layers: file imports, declaration calls, proof dependencies
+Frobenius layer layer 1 (file imports): 4805 modules; other ATNP modules: 0; L-series/zeta modules: 0; whitelisted ATNP imports: []
+Frobenius layer constants: 54
+Frobenius layer layer 2 (declaration calls, proofs not followed): closure size 2886; forbidden: 0
+Frobenius layer layer 3 (proof dependencies): closure size 34831; forbidden: 0
+Frobenius layer ATNP modules in the layer-3 closure (1): [ATNP.NumberTheory.FrobeniusStructure]
+Frobenius layer ATNP modules outside the whitelist: 0
+Frobenius layer positive controls [Function.IsPeriodicPt.gcd,
+ ZMod.pow_totient,
+ RingHom.ext_zmod,
+ Polynomial.card_le_degree_of_subset_roots,
+ Nat.exists_prime_gt_modEq_one,
+ isConj_arithFrobAt] in the layer-3 closure: true
+Dwork layer layer 1 (file imports): 4028 modules; other ATNP modules: 0; L-series/zeta modules: 0; whitelisted ATNP imports: []
+Dwork layer constants: 88
+Dwork layer layer 2 (declaration calls, proofs not followed): closure size 1250; forbidden: 0
+Dwork layer layer 3 (proof dependencies): closure size 11682; forbidden: 0
+Dwork layer ATNP modules in the layer-3 closure (1): [ATNP.NumberTheory.DworkDivisibility]
+Dwork layer ATNP modules outside the whitelist: 0
+Dwork layer positive controls [ZMod.wilsons_lemma,
+ PowerSeries.coeff_exp,
+ Rat.add_den_dvd,
+ dvd_geom_sum₂_self,
+ Int.emultiplicity_pow_sub_pow,
+ multiplicity_factorial_lt_of_ne_zero] in the layer-3 closure: true
+Weil convolution layer 1 (file imports): 5550 modules; other ATNP modules: 0; L-series/zeta modules: 20 (allowed); whitelisted ATNP imports: [ATNP.Weil.ExplicitFormula,
+ ATNP.Analysis.CompletedZeta,
+ ATNP.Weil.ZeroSumConvergence,
+ ATNP.Weil.ZeroSymmetry,
+ ATNP.Weil.ZeroSum,
+ ATNP.Weil.QuadraticForm,
+ ATNP.Weil.TestFunctions,
+ ATNP.Basic.Definitions,
+ ATNP.Weil.MellinTransform]
+Weil convolution constants: 40
+Weil convolution layer 2 (declaration calls, proofs not followed): closure size 5011; forbidden: 0
+Weil convolution layer 3 (proof dependencies): closure size 48338; forbidden: 0
+Weil convolution ATNP modules in the layer-3 closure (4): [ATNP.Weil.ExplicitFormula,
+ ATNP.Weil.MellinTransform,
+ ATNP.Weil.MulConvolution,
+ ATNP.Weil.TestFunctions]
+Weil convolution ATNP modules outside the whitelist: 0
+Weil convolution positive controls [HasCompactSupport.contDiff_convolution_left,
+ MeasureTheory.integral_convolution,
+ MeasureTheory.support_convolution_subset,
+ ATNP.testMellin_eq_logIntegral] in the layer-3 closure: true
+TensorMultiplicity layer layer 1 (file imports): 3794 modules; other ATNP modules: 0; L-series/zeta modules: 0; whitelisted ATNP imports: [ATNP.Tensor.ArithmeticTensorSpectrum]
+TensorMultiplicity layer constants: 73
+TensorMultiplicity layer layer 2 (declaration calls, proofs not followed): closure size 2509; forbidden: 0
+TensorMultiplicity layer layer 3 (proof dependencies): closure size 20808; forbidden: 0
+TensorMultiplicity layer ATNP modules in the layer-3 closure (2): [ATNP.Tensor.ArithmeticTensorSpectrum,
+ ATNP.Tensor.TensorMultiplicity]
+TensorMultiplicity layer ATNP modules outside the whitelist: 0
+TensorMultiplicity layer positive controls [Matrix.detRowAlternating,
+ Matrix.rank_submatrix_le,
+ ZMod.intCast_zmod_eq_zero_iff_dvd,
+ exists_linearIndependent',
+ ATNP.flatRank₁] in the layer-3 closure: true
+Weil Gram layer 1 (file imports): 5551 modules; other ATNP modules: 0; L-series/zeta modules: 20 (allowed); whitelisted ATNP imports: [ATNP.Weil.ExplicitFormula,
+ ATNP.Analysis.CompletedZeta,
+ ATNP.Weil.ZeroSumConvergence,
+ ATNP.Weil.ZeroSymmetry,
+ ATNP.Weil.ZeroSum,
+ ATNP.Weil.QuadraticForm,
+ ATNP.Weil.TestFunctions,
+ ATNP.Basic.Definitions,
+ ATNP.Weil.MellinTransform,
+ ATNP.Weil.MulConvolution]
+Weil Gram constants: 36
+Weil Gram layer 2 (declaration calls, proofs not followed): closure size 5038; forbidden: 0
+Weil Gram layer 3 (proof dependencies): closure size 48422; forbidden: 0
+Weil Gram ATNP modules in the layer-3 closure (5): [ATNP.Weil.ExplicitFormula,
+ ATNP.Weil.MellinTransform,
+ ATNP.Weil.MulConvolution,
+ ATNP.Weil.RestrictedGram,
+ ATNP.Weil.TestFunctions]
+Weil Gram ATNP modules outside the whitelist: 0
+Weil Gram positive controls [Complex.conj_tsum,
+ Real.one_half_lt_eulerMascheroniConstant,
+ ATNP.primePowerContribution_mulConv_invol,
+ ATNP.testMellin_mulConv_invol] in the layer-3 closure: true
+KroneckerRank layer layer 1 (file imports): 3795 modules; other ATNP modules: 0; L-series/zeta modules: 0; whitelisted ATNP imports: [ATNP.Tensor.TensorMultiplicity,
+ ATNP.Tensor.ArithmeticTensorSpectrum]
+KroneckerRank layer constants: 59
+KroneckerRank layer layer 2 (declaration calls, proofs not followed): closure size 2488; forbidden: 0
+KroneckerRank layer layer 3 (proof dependencies): closure size 20706; forbidden: 0
+KroneckerRank layer ATNP modules in the layer-3 closure (3): [ATNP.Tensor.ArithmeticTensorSpectrum,
+ ATNP.Tensor.KroneckerRank,
+ ATNP.Tensor.TensorMultiplicity]
+KroneckerRank layer ATNP modules outside the whitelist: 0
+KroneckerRank layer positive controls [Matrix.det_kronecker,
+ Matrix.mul_kronecker_mul,
+ Matrix.det_fromBlocks_zero₂₁,
+ Submodule.mem_span_range_iff_exists_fun,
+ ATNP.le_rank_iff_exists_det_ne_zero] in the layer-3 closure: true
+LocalGlobalGain bridge layer 1 (file imports): 4041 modules; other ATNP modules: 0; L-series/zeta modules: 0; whitelisted ATNP imports: [ATNP.Tensor.TensorMultiplicity,
+ ATNP.Tensor.ArithmeticTensorSpectrum,
+ ATNP.Tensor.KroneckerRank,
+ ATNP.NumberTheory.DworkDivisibility]
+LocalGlobalGain bridge constants: 20
+LocalGlobalGain bridge layer 2 (declaration calls, proofs not followed): closure size 2411; forbidden: 0
+LocalGlobalGain bridge layer 3 (proof dependencies): closure size 21227; forbidden: 0
+LocalGlobalGain bridge ATNP modules in the layer-3 closure (5): [ATNP.NumberTheory.DworkDivisibility,
+ ATNP.Tensor.ArithmeticTensorSpectrum,
+ ATNP.Tensor.KroneckerRank,
+ ATNP.Tensor.LocalGlobalGain,
+ ATNP.Tensor.TensorMultiplicity]
+LocalGlobalGain bridge ATNP modules outside the whitelist: 0
+LocalGlobalGain bridge positive controls [ATNP.pow_dvd_pow_pow_sub_pow_pow,
+ ATNP.not_pow_dvd_pow_pow_sub_pow_pow,
+ ATNP.rank_map_zmod_lt_iff,
+ ATNP.minorDvd_iflat₁_iTensorProd_iff,
+ Finset.prod_dvd_of_coprime] in the layer-3 closure: true
+LocalGlobalGain bridge Artin–Hasse / p-integrality constants in the layer-3 closure: 0
+Weil Gram expansion layer 1 (file imports): 5552 modules; other ATNP modules: 0; L-series/zeta modules: 20 (allowed); whitelisted ATNP imports: [ATNP.Weil.ExplicitFormula,
+ ATNP.Analysis.CompletedZeta,
+ ATNP.Weil.RestrictedGram,
+ ATNP.Weil.ZeroSumConvergence,
+ ATNP.Weil.ZeroSymmetry,
+ ATNP.Weil.ZeroSum,
+ ATNP.Weil.QuadraticForm,
+ ATNP.Weil.TestFunctions,
+ ATNP.Basic.Definitions,
+ ATNP.Weil.MellinTransform,
+ ATNP.Weil.MulConvolution]
+Weil Gram expansion constants: 41
+Weil Gram expansion layer 2 (declaration calls, proofs not followed): closure size 5133; forbidden: 0
+Weil Gram expansion layer 3 (proof dependencies): closure size 49553; forbidden: 0
+Weil Gram expansion ATNP modules in the layer-3 closure (6): [ATNP.Weil.ExplicitFormula,
+ ATNP.Weil.GramExpansion,
+ ATNP.Weil.MellinTransform,
+ ATNP.Weil.MulConvolution,
+ ATNP.Weil.RestrictedGram,
+ ATNP.Weil.TestFunctions]
+Weil Gram expansion ATNP modules outside the whitelist: 0
+Weil Gram expansion positive controls [ATNP.archimedeanIntegrable,
+ ATNP.summable_primePowerTerm,
+ ATNP.testMellin_add,
+ ATNP.weilGram_swap,
+ LinearMap.mk₂'ₛₗ] in the layer-3 closure: true
+dependency audit OK
+verify_month09 exit: 0

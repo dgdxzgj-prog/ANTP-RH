@@ -125,7 +125,7 @@ P37 展平部分解决（Strassen 部分保留，并入 P39）；P58 直和 / �
 
 ## 10. 补记（提交后）
 
-（待填：代码提交 SHA、CI run、独立 worktree 日志 `Week04-verify.log`。）
+代码提交 `e5c98f3` 的 CI [run 50593863775](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50593863775) success（含 Month 03–09 七个 verify 步骤：Month 03–08 在本机同步运行全部 exit 0，Month 09 见下）；独立 worktree 日志 [`Week04-verify.log`](Week04-verify.log)（首行 `commit: e5c98f3…`，在该提交的独立 git worktree 上复制 `.lake/packages` 后 `lake build` 8095 jobs 成功，再运行 `verify_month09.sh` exit 0、依赖审计 OK）。本补记提交只改文档与日志。
 
 ## 11. 下一步
 
