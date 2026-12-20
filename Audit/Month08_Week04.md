@@ -93,3 +93,26 @@
 | 建议 2 | §3.3 补单项情形（\(n=1\)）的有效常数：\(L_1=2\pi/\gamma\)、\(\tau=\tfrac12e^{-2\pi|\lambda|/\gamma}\)、\(\ell=\pi/(3\gamma)\)（手写证明）；\(n\ge2\) 未做，登记 P51；写明非有效性不影响逻辑链条，但使显式门槛不可得 |
 | 建议 3 | `PrimeExcess.md` 新增 §3.8：按三级状态核对 H1(\(\mathbb Q\))、`PrimeAnalytic`、`RoundStatement`。外部都有证明项（`explicit`、`frobAnalytic`、`round_statement`），目录文本扫描无 `sorry`/`axiom`/`native_decide`；本项目未复核。新发现：`RoundStatement` 的权重前提正是本项目 Lean 已证的 `mertensWeight_nonneg`、`mertensWeight_le` |
 | 第九个月 | 不启动 |
+
+## 八、复审（2026-12-20）
+
+复审对象：文档提交 `8c76020`（CI [run 50569898915](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50569898915) success）中按 §七 修订的 `PrimeExcess.md`、`Week04.md`、`OpenProblems.md`、`Audit/Month08.md`。Lean 文件自 `53837f9` 起未改动。
+
+**最终验收：A−，修改后通过。** 复审意见指出的唯一文本问题是：`PrimeExcess.md` 中块引理 3.3、命题 E′、命题 S 仍被标为「待审核」。本次归档已统一改为「经第 4 周复审通过（审核者阅读复核，未形式化）」。
+
+| 复审项目 | 结论 |
+|---|---|
+| 块引理 3.3 前三步（紧性、下确界为正、一致性） | 通过 |
+| 块引理 3.3 第 4 步（\(\ell=\min(\tau/\Lambda,L_1/2)\)，按 \(v^*\le L_1/2\) 与 \(v^*>L_1/2\) 两种情形取区间，端点核对） | 通过 |
+| 命题 E′（分块归一化、主导项下界、量词次序） | 手写证明通过；**条件化**于 H1(\(\mathbb Q\)) |
+| 命题 S（区间范围、非退化、端点、个数上下界、长度、\(u\) 的范围、截断、\(W\) 的一致性） | 手写证明通过；**条件化**于 H1(\(\mathbb Q\)) |
+| H1(\(\mathbb Q\))、`PrimeAnalytic`、`RoundStatement` | 外部有证明项，本项目只做了文本扫描与前提比对（「外部声明已读」+ 部分「本项目机械核对」），**尚未独立验证** |
+| 外部 `primeWeight` 在 \(K=\mathbb Q\) 时是否恰为 `dLog` | **仍需核实**。本项目 Lean 已证的 `mertensWeight_nonneg`、`mertensWeight_le` 只说明权重满足 `RoundStatement` 的数值前提，不能自动说明两个权重对象相同（P42） |
+
+**逻辑链条（归档时的状态）。** H1(\(\mathbb Q\)) ⇒ 命题 E′ ⇒ 命题 S（手写，复审通过）；S ⇒ `BandExcess` 条件化于外部 `RoundStatement`（外部声称，本项目未复核）；`BandExcess` ⇒ 频繁超额、素数超额 ⇒ 增益上界，均**未完成**。本项目 Lean 中的上界/下界矛盾定理（`ATNP/Tensor/GainContradiction.lean`）是抽象逻辑，不含任何具体价格函数。
+
+**保留的开放问题。** P42（H1(\(\mathbb Q\)) 与 `primeWeight`=`dLog` 的核实）、P46（素数超额 ⇒ 增益上界的具体桥梁）、P50（外部 `Admissible` 是否排除 \(n=0\) 与退化配置）、P51（\(n\ge2\) 的有效常数）保留到第八个月之后；P43 已关闭（见 `Research/OpenProblems.md`）。
+
+**对第九个月的建议（记录，不执行）。** 以 P42、P46 与具体增益桥梁为主要对象，不再扩张抽象形式化层。第九个月不自行启动，是否启动由用户决定。
+
+**审计边界。** 复审是阅读复核；审核者没有重跑 Lean，工程证据（编译、公理审计、依赖审计、哈希清单、CI）是本项目自己的。块引理与命题 E′、S 未形式化，独立数学证明审计仍需第三方完成。外部 `openai/math` 的内容均为「外部声称，本项目未复核」，外部 gain 是几何张量价格之差，不是 von Neumann 熵。RH 未由本项目证明。

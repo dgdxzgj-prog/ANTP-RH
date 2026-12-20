@@ -14,8 +14,8 @@
 |---|---|---|---|
 | 1 | 外部证明结构与关键命题审计（不写 Lean） | `Overview.md`、`ProofArchitecture.md`、`ClaimInventory.md`、`IndependentVerification.md` | A−，有条件通过（[`Audit/Month08_Week01.md`](Month08_Week01.md)）；条件由第 2 周前置核验满足 |
 | 2 | Strassen 张量谱的有限模型 | `TensorSpectrum.md`；`ATNP/Tensor/ArithmeticTensorSpectrum.lean` | A−，有条件通过（[`Audit/Month08_Week02.md`](Month08_Week02.md)）；有限维定义域已在第 3 周开始时修正 |
-| 3 | 非临界零点与素数超额（\(K=\mathbb Q\)） | `PrimeExcess.md`；`ATNP/NumberTheory/PrimeExcess.lean` | B+，有条件通过（[`Audit/Month08_Week03.md`](Month08_Week03.md)）；原命题 E 撤回，第 4 周修订为命题 E′、S（待审核） |
-| 4 | 抽象增益与矛盾定理；月末审计 | `GainComparison.md`；`ATNP/Tensor/ArithmeticGain.lean`、`ATNP/Tensor/GainContradiction.lean`；本文件 | B+，有条件通过，修改后归档（[`Audit/Month08_Week04.md`](Month08_Week04.md)）；块引理第 4 步已修订（§11） |
+| 3 | 非临界零点与素数超额（\(K=\mathbb Q\)） | `PrimeExcess.md`；`ATNP/NumberTheory/PrimeExcess.lean` | B+，有条件通过（[`Audit/Month08_Week03.md`](Month08_Week03.md)）；原命题 E 撤回，第 4 周修订为命题 E′、S（经第 4 周复审通过，条件化） |
+| 4 | 抽象增益与矛盾定理；月末审计 | `GainComparison.md`；`ATNP/Tensor/ArithmeticGain.lean`、`ATNP/Tensor/GainContradiction.lean`；本文件 首轮 B+ 有条件通过；修订后复审 **A−，修改后通过**（[`Audit/Month08_Week04.md`](Month08_Week04.md)；§11、§12） |
 
 ## 2. 证据
 
@@ -27,7 +27,7 @@
 | 独立 worktree 构建 | 每周在独立 worktree 检出提交后运行 `scripts/verify_month08.sh`，日志首行为 `commit: <sha>`：`Week02-verify.log`、`Week03-verify.log`、`Week04-verify.log` |
 | CI | 第 2 周 [run 50495067678](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50495067678)、第 3 周 [run 50500095257](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50500095257) success；第 4 周 [run 50508440339](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50508440339) success（`53837f9`） |
 | Python 有限样本 | 第 4 周块引理抽样（`Research/Experiments/Month08/Week04/`）；不构成证明 |
-| 手写证明 | 第 3 周 §1.3、§1.4；第 4 周修订的引理 3.2、3.3，命题 E′、S。**未经审核** |
+| 手写证明 | 第 3 周 §1.3、§1.4；第 4 周修订的引理 3.2、3.3，命题 E′、S。引理 3.3、命题 E′、S 经第 4 周复审通过（阅读复核，未形式化）；§1.3、§1.4 未单独审核 |
 | 外部材料 | 「外部声明已读」与「本项目机械核对」，没有任何一项达到「独立数学验证」 |
 | 第三方审计 | 每周有独立审核（审核文本）。**审核者没有重跑 Lean 构建、SHA256 检查或依赖闭包脚本**；上面几类工程证据都是本项目自己的 |
 
@@ -68,7 +68,7 @@ ATNP/Tensor/GainContradiction.lean
 | M08-03 | 关键命题清单 | **通过** | `ClaimInventory.md`：20 条命题，含定义、前提、结论、状态 | 无一达到「已验证」 |
 | M08-04 | 张量谱基础 | **通过**（限有限模型） | `TensorSpectrum.md`：限制预序、单位张量、张量秩、展平秩的定义与结构性质 | 展平秩只是部分公理函数；乘法性与直和可加未形式化（P37） |
 | M08-05 | 张量谱 Lean 模型 | **通过** | `ArithmeticTensorSpectrum.lean`；`Week02-verify.log`；CI run 50495067678 | 有限维定义域修正后以 `Month08Week02.sha256` 锁定 |
-| M08-06 | 素数超额研究 | **通过**（条件化） | `PrimeExcess.md`：命题 E′、S 的量词与参数完整，条件化于 H1(\(\mathbb Q\)) | 第 3 周命题 E 已撤回；修订版经第 4 周审核为「有条件通过」（初步审核），块引理第 4 步已按审核修订，待复审。验收要求的是「条件完整的命题」，不是无条件证明 |
+| M08-06 | 素数超额研究 | **通过**（条件化） | `PrimeExcess.md`：命题 E′、S 的量词与参数完整，条件化于 H1(\(\mathbb Q\)) | 第 3 周命题 E 已撤回；修订版（块引理第 4 步按审核修订）经第 4 周复审通过，仍条件化于 H1(\(\mathbb Q\))。验收要求的是「条件完整的命题」，不是无条件证明 |
 | M08-07 | 素数超额 Lean 接口 | **通过** | `PrimeExcess.lean`；`Week03-verify.log`；CI run 50500095257 | 已证（初等步骤）与未证（`LandauOscillationStatement`）分开；第 3 周审核：工程通过 |
 | M08-08 | 增益定义 | **通过**（抽象） | `GainComparison.md` §1；`ArithmeticGain.lean :: configGain` | 只有形状，没有具体价格 |
 | M08-09 | 抽象上下界接口 | **通过** | `GainComparison.md` §2、§3；`GainContradiction.lean :: UpperBound`、`LowerBound` | 完整的假设清单与量词结构；与外部比较定理逐步对应 |
@@ -80,7 +80,7 @@ ATNP/Tensor/GainContradiction.lean
 
 | Gate | V2.0 要求 | 本月判定 | 理由 |
 |---|---|---|---|
-| A 素数超额 | 非临界零点在明确条件下推出可利用的素数计数异常（稳定、足够强） | **未通过** | 只有两类结果：频繁振荡（Landau 路线，文献，未核对）；条件化于 H1(\(\mathbb Q\)) 的逐尺度超额（命题 E′、S，手写，待审核）。V2.0 §10：没有带零点的显式公式时，Gate A 只能以条件化 `Prop` 达到「陈述完整」，不能以「已证」通过 |
+| A 素数超额 | 非临界零点在明确条件下推出可利用的素数计数异常（稳定、足够强） | **未通过** | 只有两类结果：频繁振荡（Landau 路线，文献，未核对）；条件化于 H1(\(\mathbb Q\)) 的逐尺度超额（命题 E′、S，手写，经复审通过）。V2.0 §10：没有带零点的显式公式时，Gate A 只能以条件化 `Prop` 达到「陈述完整」，不能以「已证」通过 |
 | B 张量谱测量 | 测量具有所需的张量积、直和、局部映射单调性等性质 | **未通过** | 已证的只有零、限制单调、\(\langle r\rangle\mapsto r\)、\(\le\mathrm R\)；乘法性与直和可加只有手写证明（P37）。按 V2.0，展平秩不得称为已建立的 Strassen 谱测量 |
 | C Frobenius / Dwork | — | **未到达** | 不在本月范围 |
 | D 独立上下界 | 同一对象、参数与假设一致、量词相容、下界不依赖待排除的结论 | **未到达** | 抽象接口满足全部四条（第 4 周，Lean 实例验证每一条的必要性）；但没有具体上界或下界，计划 §5.3 规定此时标「未到达」。不得组合为矛盾 |
@@ -115,9 +115,9 @@ ATNP/Tensor/GainContradiction.lean
 |---|---|
 | 外部审计 | P34（上界内部均匀性）、P35（局部比较与 `[ACH]` A.1）、P36（tag 测试）、P40（价格 ⇒ 谱点的独立验证） |
 | 张量谱 | P37（乘法性、直和可加）、P38（\(\mathrm R(W)=3\)）、P39（边界秩等，未定义） |
-| 素数超额 | P41（Landau–Ingham）、P42（H1(\(\mathbb Q\))）、P43（H2，已被引理 3.3 取代，待审核）、P44（引理 3.2、3.3 的 Lean 化）、P45（\(\neg\)RH ⇒ 非临界零点；无实零点）、P46（`Smoothed` ⇒ `BandExcess`，`RoundStatement`） |
+| 素数超额 | P41（Landau–Ingham）、P42（H1(\(\mathbb Q\))）、P43（H2，已被引理 3.3 取代；复审通过后关闭）、P44（引理 3.2、3.3 的 Lean 化）、P45（\(\neg\)RH ⇒ 非临界零点；无实零点）、P46（`Smoothed` ⇒ `BandExcess`，`RoundStatement`） |
 | 增益 | P47（具体价格对）、P48（具体上界 / 桥梁）、P49（构造下界）、P50（外部 `Admissible` 的 \(n\ge1\) 与退化配置约定） |
-| 审核 | 第 4 周审核 B+ 有条件通过；修订后的引理 3.3、命题 E′、S 待复审；块引理的独立数学证明审计未完成 |
+| 审核 | 第 4 周复审 A−，修改后通过；块引理的 Lean 化未做（P44） |
 | 有效常数 | P51（块引理 \(n\ge2\) 的有效 \(L_1,\tau,\ell\)） |
 | 用户决定 | C5（`UnresolvedProblems.md`）；第七个月月末最终验收；R20（`ATNP/Core.lean`）；第九个月方向 |
 
@@ -175,4 +175,43 @@ ATNP/Tensor/GainContradiction.lean
 **第九个月**：按审核意见不启动。审核建议的三个关键问题与 §6 一致：H1 验证、`RoundStatement` 验证、增益桥梁（具体价格 \(H,J\)）；其中增益桥梁决定路线能否继续。是否启动、方向如何，由用户决定。
 
 黎曼猜想未由本项目证明。
+
+## 12. 第八个月最终归档（2026-12-20）
+
+**第 4 周最终验收：A−，修改后通过**（[`Audit/Month08_Week04.md`](Month08_Week04.md) §八）。复审逐步检查了块引理 3.3 的四步、命题 E′ 的三个环节（分块归一化、主导项下界、量词次序）与命题 S 的八项构造条件，均通过；E′、S 是条件化的手写证明。
+
+**各周最终状态：**
+
+| 周 | 最终状态 |
+|---|---|
+| 1 | A−，有条件通过；条件由第 2 周前置核验满足 |
+| 2 | A−，有条件通过；有限维定义域已修正并以 `scripts/Month08Week02.sha256` 锁定 |
+| 3 | B+，有条件通过；原命题 E 撤回，由第 4 周的命题 E′、S 取代 |
+| 4 | A−，修改后通过 |
+
+**本月判定（不变）：**
+
+- M08-01–12 如 §3。M08-06 的依据由「待复审」改为「复审通过，条件化」。
+- Gate A、B 未通过；Gate C、D、E 未到达。
+- D8-A、D8-B、D8-C 均为部分通过。
+
+**冻结。** 本月冻结清单 `scripts/Month08Final.sha256`（4 个 Lean 模块）自 `53837f9` 起未变；第七个月的 29 个冻结模块未改动。审核后的修订只改文档。
+
+**证据纪律（复审评价）。** 本月区分了五类内容：数学上已证明的、Lean 内核已检查的、依赖外部定理的、只是研究假设的、仍然缺失的桥梁。本月的证据链如下：
+
+| 环节 | 状态 |
+|---|---|
+| H1(\(\mathbb Q\)) | 外部有证明项（本项目机械核对），**未独立验证**；外部 `primeWeight` 在 \(\mathbb Q\) 时是否恰为 `dLog` 未核实 |
+| H1(\(\mathbb Q\)) ⇒ E′ ⇒ S | 手写证明，复审通过 |
+| S ⇒ `BandExcess` | 条件化于外部 `RoundStatement`（外部有证明项，**未独立验证**） |
+| `BandExcess` ⇒ 频繁超额 | 未做 |
+| 频繁超额 ⇒ 增益上界（桥梁） | 未做；没有具体价格 |
+| 增益下界 | 未做 |
+| 抽象比较 ⇒ 矛盾 | Lean 已证（逻辑接口） |
+
+**保留的未解决问题**（复审指定）：P42（独立验证 H1(\(\mathbb Q\))，尤其是权重实例化）、P46（独立验证 `RoundStatement`）、P50（外部 `Admissible` 的 \(n\ge1\) 与退化配置约定）、P51（块引理的有效常数，多项情形）。其余见 §7。
+
+**第九个月。** 本归档不启动第九个月。复审建议：以 P42、P46 与具体算术增益桥梁为主要对象，不再扩张没有具体算术内容的抽象形式化层。是否启动、何时启动，由用户决定。
+
+**第八个月归档完成。** 黎曼猜想未由本项目证明。
 
