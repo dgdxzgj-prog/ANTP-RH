@@ -27,3 +27,5 @@ jobs:
         run: ./scripts/verify_month07.sh
       - name: Root module, sources, and axiom audit (Month 08)
         run: ./scripts/verify_month08.sh
+      - name: Root module, sources, and axiom audit (Month 09)
+        run: ./scripts/verify_month09.sh

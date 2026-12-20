@@ -138,8 +138,8 @@ gain H J V lows y = (J.center (V.withFinal lows y) − H.center V − charge low
 | # | 检查项 | 结论 | 证据 |
 |---|---|---|---|
 | 1 | \(G\) 是否可能为负 | **可以**。\(n>0\) 时 \(G<0\iff J(T^+)<H(T)+B\)。比较定理不需要符号：上界的 \(B\) 可为任意实数 | `normalizedGain_neg_iff` |
-| 2 | \(n=0\) | Lean 约定下 \(G=0\)。这样的配置在 \(R>0\) 时不能作为下界的见证；若被上界量化，只迫使 \(B\ge0\)。但「\(G\le U\iff j-h-B\le nU\)」要求 \(n>0\)。外部 `Admissible` 是否蕴含 \(n\ge1\)：**未核对**（P50） | `normalizedGain_zero_outputs`、`normalizedGain_le_iff` |
-| 3 | 空张量、退化张量 | 外部零张量的价格为 \(\bot\)，`center` 记 0（外部声明已读）。此时 \(G=(J(T^+)-B)/n\)。退化配置是否被 `Admissible` 排除：未核对（P50） | `ClaimInventory.md` TS-4 |
+| 2 | \(n=0\) | Lean 约定下 \(G=0\)。这样的配置在 \(R>0\) 时不能作为下界的见证；若被上界量化，只迫使 \(B\ge0\)。但「\(G\le U\iff j-h-B\le nU\)」要求 \(n>0\)。外部 `Admissible` 不蕴含 \(n\ge1\)，但外部上下界都在量词中要求 `[NeZero n]`（第九个月第 1 周机械核对，§4.2） | `normalizedGain_zero_outputs`、`normalizedGain_le_iff` |
+| 3 | 空张量、退化张量 | 外部零张量的价格为 \(\bot\)，`center` 记 0（外部声明已读）。此时 \(G=(J(T^+)-B)/n\)。`Admissible` 不排除退化输出；两个界都要求 \(E\) 非空（第九个月第 1 周机械核对，§4.2） | `ClaimInventory.md` TS-4 |
 | 4 | \(q\) 是否必须为素数 | 抽象定理不涉及 \(q\)。外部：\(J\) 定义在 `ZMod Q.q` 上，价格要求域，故 \(q\) 为素数；上界还需要 `DigitPrime` 的分裂与主理想条件，下界需要 \(q\ge10^6\) | 机械核对（阈值） |
 | 5 | 测量不定义 | 价格取值于 `WithBot ℝ`；外部声称只有零张量取 \(\bot\)。本项目抽象取 \(\mathbb R\) 值，即采用 `center` 的约定 | 外部声明已读 |
 | 6 | 量词次序（\(c\) 与 \(R\)） | 交换后三个假设可同时成立，矛盾消失 | `swappedLower_consistent` |
@@ -151,6 +151,21 @@ gain H J V lows y = (J.center (V.withFinal lows y) − H.center V − charge low
 | 12 | 滤子的非平凡性 | 「频繁」在 \(\bot\) 上为假，故 \(\exists^F E\) 自动推出 \(F\ne\bot\)，不需要额外假设；不用超额的版本显式要求 `F.NeBot` | `gain_contradiction`、`not_unconditionalUpper_and_lower` |
 | 13 | 参数增长是否相容 | 抽象版本只需「有界」对「任意大」。论文版本：上界 \(o(1)\)，下界 \(\asymp\frac{\Delta\log q}{100}\sqrt{\log m}\)，在同一尺度族上比较（外部声称）。第七个月已证 \(\sqrt{\log m}\) 增长在 von Neumann 熵模型中不可能（`ATNP/Tensor/MainModelObstruction.lean :: not_sqrt_log_lower_bound_primeMod`）；外部增长发生在几何价格中，二者不矛盾，也不互相支持 | `ClaimInventory.md` GB-2 |
 | 14 | 超额谓词与第 3 周结论的关系 | 抽象 \(E\) 是不透明谓词。外部的 \(E\) 是 `s.Excess g`（带状超额）。第 3 周的命题 E′ 与命题 S 条件化于 H1(ℚ)，最远只到外部 `Smoothed`，到 `BandExcess` 还需要外部 `RoundStatement`（未复核）。**命题 E′ 不作为本周任何上界或下界的输入** | `PrimeExcess.md` §3.4、§3.5 |
+
+### 4.2 P50 审查（第九个月第 1 周，2026-12-20）
+
+在只读副本 `d8a83e9` 中按声明名逐字段读了 `ERH/Comparison/Gain.lean :: Admissible`、`gain`、`UnboundedGain`、`GainLowerBound`，`ERH/Activation/Statement.lean :: ArithmeticBound`，`ERH/Price/View/Cost.lean :: Price.center`，`ERH/Price/View/Defs.lean :: View.center`。第九个月计划 C1：上游 `25d68c0` 的 ERH 目录与 `d8a83e9` 逐字节相同，结论对两版都适用。状态：**本项目机械核对**（逐字读定义与量词），不是独立数学验证。
+
+| 问题 | 结论 | 依据（声明名） |
+|---|---|---|
+| `Admissible` 是否要求 \(n\ge1\)、\(E\) 非空 | **不要求**。`Admissible Q s C V lows y` 只有三个字段：`low`（低位信号条件）、`height`（每个输出的宽度 \(\le s.m\cdot Q.c+C\sqrt{\log s.m}\)）、`tag`（标签测试）。其文档写明「We always use finite nonempty `E`, positive `n`, though not needed as parameters in the definition itself」 | `Admissible` |
+| 上界是否只量化 \(n\ge1\)、\(E\) 非空的配置 | **是**。`ArithmeticBound` 的最内层量词是 `∀ {E} [Finite E] [Nonempty E] {ι} [Fintype ι] {n} [NeZero n] …, Admissible … → gain … ≤ B` | `ArithmeticBound` |
+| 下界的见证是否满足 \(n\ge1\)、\(E\) 非空 | **是**。`UnboundedGain` 的存在量词显式给出 `(_ : Nonempty E)`、`(_ : NeZero n)` | `UnboundedGain` |
+| `center` 何时取约定值 0 | `Price.center V := (p.cost V.center 1).unbotD 0`：在中心化视图上、系数全为 1 的张量的价格；文档称「A real number when X nonempty; we use the dummy real value 0 if X empty」。两个界都要求 \(E\) 非空，故在比较中用到 `H.center V` 时，按外部文档不会落到约定值。`V.withFinal lows y` 的标签类型同为 \(E\)。「\(X\) 非空时价格不是 \(\bot\)」是外部文档的说法，本项目未核对其证明 | `Price.center`、`View.center` |
+| 是否排除零张量、退化配置 | `center` 用的是全 1 系数，\(E\) 非空时张量不为零（定义层面）。`Admissible` **不**排除输出 \(y\equiv0\)、单个输出、单点 \(E\) 等退化配置；`height` 对 \(y=0\) 自动成立。这些配置被上界一并量化，不影响上界的逻辑形状；它们能否作为下界见证取决于其增益，属于外部构造（未核对） | `Admissible`、`gain` |
+| 上界证明中 `div_le_iff₀` 一步的前提 | 需要 \(0<n\)，由 `[NeZero n]` 提供；与本项目 `normalizedGain_le_iff`（要求 \(0<n\)）一致。本项目 `normalizedGain_zero_outputs`（\(n=0\) 时为 0）在外部两个界中都不会被触发 | `ArithmeticBound`；`ATNP/Tensor/ArithmeticGain.lean` |
+
+**P50 处理**：定义与量词部分关闭（本项目机械核对）。剩余部分——`cost` 只在空标签时为 \(\bot\) 的证明、退化配置能否成为下界见证——属于外部价格理论与外部构造，并入 P47、P49，不单独保留。上表第 2 行改写了本节表格第 2、3 项中的「未核对」。
 
 ### 4.1 数值合理性检查（可选项，标准库）
 

@@ -40,6 +40,7 @@ import ATNP.Tensor.ArithmeticTensorSpectrum
 import ATNP.NumberTheory.PrimeExcess
 import ATNP.Tensor.ArithmeticGain
 import ATNP.Tensor.GainContradiction
+import ATNP.NumberTheory.FrobeniusStructure
 import ATNP.Weil.TestFunctions
 import ATNP.Weil.MellinTransform
 import ATNP.Weil.QuadraticForm
@@ -54,7 +55,7 @@ import ATNP.Weil.HilbertRepresentation
 /-!
 # ATNP
 
-Root import for the month-1–8 library.
+Root import for the month-1–9 library.
 The Weil imports do not assert positivity, the Riemann Hypothesis, or the explicit formula.
 The Month 04 adelic imports do not define the adele class space `𝔸_ℚ / ℚ^×` or any measure on it;
 the unitary dilation group lives on `L²((0, ∞), dx/x)` only.
@@ -142,4 +143,11 @@ logical interfaces: the normalized gain `(J - H - B) / n` (with `n = 0` giving `
 abstract comparison `UpperBound`, `LowerBound`, frequent excess ⇒ `False`, together with concrete
 instances showing that weaker quantifier orders do not yield a contradiction. They construct no
 price, no tensor, no upper bound and no lower bound; nothing there is an arithmetic statement.
+
+The Month 09 Week 01 import `FrobeniusStructure` (number-theory layer, no `ζ`, no L-series, no
+other `ATNP` module) is about Frobenius maps only: fixed points and orbit lengths of Frobenius
+powers on finite fields, the failure of finite-field properties on `ℤ/p^r` (non-injective, not a
+ring map, iterates stabilise after `r - 1` steps), the identity as an arithmetic Frobenius iff the
+residue degree is `1`, and the existence of auxiliary primes `≡ 1` modulo `N`. Nothing there is
+about tensors, and nothing there amplifies anything.
 -/

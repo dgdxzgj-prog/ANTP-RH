@@ -355,6 +355,28 @@ M_T(kL_1+v)=2N_k\,f_{b^{(k)},\theta^{(k)}}(v),\quad N_k=\max_{z\in S^+}|a_z|e^{E
 - 「外部证明是否成立」与「本项目是否已复核」是两个问题，本文只回答了后者：**未复核**。
 - 新发现的衔接事实：`RoundStatement` 对权重的两个前提正好是本项目已在 Lean 中证明的权重界。所以命题 S ⇒ `BandExcess`（\(\mathbb Q\)）这一步的**陈述层面**衔接是完整的，条件化于 `RoundStatement`。
 
+### 3.9 P42：外部 `primeWeight` 与 `dLog`（第九个月第 1 周，2026-12-20）
+
+只读副本 `d8a83e95`（与上游 `25d68c0` 在 ERH 目录逐字节相同），前缀同 §3.8。只读定义与 `primeTarget` 的证明结构，未构建外部仓库。
+
+**(a) 外部路线不在 \(K=\mathbb Q\) 上实例化（本项目机械核对：读证明文本）。** `Primes/Theorem.lean :: primeTarget` 从 \(\neg\)`CriticalLine`（对**一切**数域的陈述）出发：`violating_field` 给出**某个**数域 \(k\) 与右半带零点；`exists_top_field` 取 \(K=\) `normalClosure ℚ k ℂ`（`IntermediateField ℚ ℂ`）；`excess_of_zero` 对这个 \(K\) 与某个 \(g\in\mathrm{Gal}(K/\mathbb Q)\) 产生超额。`Main.lean :: riemannHypothesis` 只在最后一步取 `CriticalLine` 的 \(\mathbb Q\) 实例。所以外部证明**从不需要**「\(K=\mathbb Q\) 时 `primeWeight` 等于 `dLog`」；本项目 §3.5 的 \(\mathbb Q\) 专用路线是自己的选择，与外部路线在这里分叉。
+
+**(b) 若 \(K\) 是 \(\mathbb Q\) 的次数 1 的正规闭包（外部声明已读，按定义手写展开，未在 Lean 中核对）。**
+
+| 层 | 外部定义 | \([K:\mathbb Q]=1\) 时 |
+|---|---|---|
+| `Primes/Dirichlet.lean :: dLog` | \(\frac{p-1}{p^2}\log p\) | 与本项目 `ATNP/NumberTheory/PrimeExcess.lean :: mertensWeight` 同一式子（定义域不同：`Nat.Primes` 对 `ℕ`） |
+| `Primes/Frob.lean :: primeWeight g p` | `mass g p * dLog p` | \(\mathrm{Gal}(K/\mathbb Q)\) 平凡，只有 \(g=1\) |
+| `mass g p` | \(\sum_{v\in\texttt{frobPlaces}\,g\,p}\) `v.place.weight` | 见下两行 |
+| `frobPlaces g p` | \(p\) 上满足 `IsFrob v g` 的有限位 | \(\mathcal O_K\cong\mathbb Z\)，\(p\) 上恰一个有限位；`IsFrob v 1` 要求 `v.e = 1` 与 \(x-x^p\in v\)，后者即费马小定理 |
+| `Transcendence/Arith/Place/Defs.lean :: weight` | `deg / finrank ℚ K`，`deg = e * f` | \(1/1=1\) |
+
+所以手写展开给出 `primeWeight 1 p = dLog p`。这一步依赖的事实（\(\mathcal O_K\cong\mathbb Z\)、唯一位、\(e=f=1\)）都是标准的，但**本项目没有在 Lean 中核对**外部定义的展开，也没有构建外部仓库。
+
+**(c) 附带发现。** `excess_of_zero` 的符号选取（`hsum`）调用 \(\mathbb Q\) 的连续延拓与 `riemannZeta_real_ne_zero`（\(\zeta\) 在 \((\tfrac12,1)\) 中无实零点），对应本项目 §1.4 的手写证明（P45，未形式化）。
+
+**P42 状态**：问题本身部分改写，没有关闭。外部路线不需要 \(\mathbb Q\) 实例化，(a) 为本项目机械核对；\(\mathbb Q\) 情形的等式是外部声明已读加手写展开，不是独立数学验证。剩余部分是 H1(\(\mathbb Q\)) 本身，即对 \(\mathbb Q\) 的 Gaussian 显式公式，未复核。
+
 ## 4. 障碍与限度
 
 1. **指定伸缩不可控**：命题 E′ 只保证每个块中**某个**长度 \(\ell\) 的区间有超额；任何指定的 \(u\)（例如 \(u=0\)，即指定的 \(X\)）都可能是负超额。若后续构造需要指定尺度或指定伸缩，本结论不够。
