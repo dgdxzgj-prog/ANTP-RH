@@ -69,8 +69,8 @@
 | 冻结清单 | `Month07Final.sha256`（29 个）、`Month08Final.sha256`（4 个）校验通过 |
 | 旧月份 | `verify_month03.sh` 至 `verify_month08.sh` 在新根导入下全部 exit 0 |
 | `verify_month09.sh` | exit 0 |
-| CI | 见 §10 补记 |
-| 独立 worktree | 见 §10 补记 |
+| CI | 代码提交 `e588f24`：[run 50587174246](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50587174246) success（含 Month 03–09 七个 verify 步骤） |
+| 独立 worktree | 在 `e588f24` 的独立 git worktree 上 `lake build` 后运行 `verify_month09.sh`，两者 exit 0；日志 [`Week03-verify.log`](Week03-verify.log)（首行 `commit: e588f24…`） |
 
 ## 6. 第 3 周验收（计划 §4.4）
 
@@ -113,7 +113,7 @@ P55 的剩余项本周完成，建议关闭（待审核确认）；P56 主体完
 
 ## 10. 补记（提交后）
 
-（提交后填写 CI 与独立 worktree 日志。）
+代码提交 `e588f24` 的 CI [run 50587174246](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50587174246) success；独立 worktree 日志 [`Week03-verify.log`](Week03-verify.log) 已加入仓库（本补记提交只改文档与日志）。
 
 ## 11. 下一步
 
