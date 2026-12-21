@@ -4,6 +4,8 @@
 
 **图例.** 冻结：所在文件属于哪个冻结清单（空 = 未冻结）。封闭 `Prop` 陈述：不带参数、值为 `Prop` 的 `def`，即**未证陈述**（如 `RHStatement`、`ExplicitFormulaStatement`），不是定理；谓词定义：带参数、值为 `Prop` 的 `def`（如 `IsPositive`），只是定义；名字以 `Statement` 结尾的带参数 `Prop` 定义（如 `ExplicitFormulaStatement g`）单列为带参数未证陈述。判据是文本层面的（`:= ` 前是否有绑定括号），不是类型检查。本附录不判断数学意义，只供 `StageAudit.md` 引用。
 
+**局限.** 这是文本扫描，不是 Lean 语法解析或内核确认：声明计数依赖行首正则；`Prop` 陈述分类依赖声明后六行的文本模式；宏或 `variable` 生成的声明不计入。数字应读作「机械扫描统计」，不是 Lean 环境中的声明总量。
+
 RH 未由本项目证明。
 
 ## 汇总
@@ -1984,3 +1986,69 @@ R7（饱和斜率）、R8（零点入口框架）没有 Lean 模块。
 | `ATNP/Tensor/TensorMultiplicity.lean :: digitEncode_injective` | theorem | 482 |
 | `ATNP/Tensor/TensorMultiplicity.lean :: digit_collision` | theorem | 486 |
 
+## 生成元数据
+
+- 生成时的 Git commit：`47b9ce1a0fe3e3dbe76d84044825fc25c182a37e`（工作区中以下路径有未提交改动：Experiments/Month11/stage_audit_decls.py）
+- 脚本 `Experiments/Month11/stage_audit_decls.py` SHA-256：`70e32a7836bc8ba82b6179c37b7df7485937ea9dff4cc367d0b68a8cb78bec17`
+- `ATNP/` 下 `.lean` 文件总数：58
+
+| 文件 | SHA-256 |
+|---|---|
+| `ATNP/Analysis/CompletedZeta.lean` | `036ee62caf90439f68626abc92480fa13476580c55ab19969226c07f544a1866` |
+| `ATNP/Analysis/ZetaBasics.lean` | `b1c6eb196a5b7011018c7da439f95cfa8a88b31d8f2a6044336b8c3203782cd1` |
+| `ATNP/Basic/Definitions.lean` | `24baa42af660604ee949186783b58e489f8f9b5f291817aee88759dad8337e7e` |
+| `ATNP/Basic/LeanBasics.lean` | `4785e1b6303a7d8e8dae3f7693d7bc58724e58256bf0e5c3dbf74ddc893b4051` |
+| `ATNP/Basic/RHStatement.lean` | `41f038c64beb041db92b5f00cca6501c3157319d96f16d9b0eacb592b905ab6d` |
+| `ATNP/NumberTheory/DworkDivisibility.lean` | `0809d17bb0cc14f98368fc03c81f80c59d7818b6a75aa88e5ac8ce2443cd08dd` |
+| `ATNP/NumberTheory/FrobeniusStructure.lean` | `43ed3296b4f19cf93bd04dab7f76445398a3be23032f4d7bb11cd1dfbf3ac56a` |
+| `ATNP/NumberTheory/PrimeExcess.lean` | `0fb24d399cbfad0d928a95dd59b40c5f06ee9cebaa780c83d8d8dd8cfc95d56b` |
+| `ATNP/Physics/Adeles.lean` | `79080aa17a2df5c4897407fe80e2eed812f3d1c852fd0fd689f09c80a0f069a5` |
+| `ATNP/Physics/AdelicMeasure.lean` | `4f18f23ac6c34faad9ac7d1774107b35180654ec0ec283a2ff4d33286926b63b` |
+| `ATNP/Physics/AdelicScaling.lean` | `17cd8e791661d385306703c224edde300cc62cf444d5ba37d2e1e2cfa8f2b763` |
+| `ATNP/Physics/ArchimedeanChannel.lean` | `c41b06981a7f0ba6847faf79ef967253fb86422687a064094b752df023bf0b10` |
+| `ATNP/Physics/ArithmeticHamiltonian.lean` | `98800a36ac218d9ce5ca4573029d9b7a86500af302662eb732d7a4612a4c2b4b` |
+| `ATNP/Physics/ArithmeticResolvent.lean` | `7ca0dd01d952c7b5fa56af4d195618bd96588f6f456457ebaf1fe34086cd36ee` |
+| `ATNP/Physics/ArithmeticSelfAdjoint.lean` | `8389484d2bd0138a393e569e4ec74b59867bedd2404551bf790f2717700cda59` |
+| `ATNP/Physics/BostConnes.lean` | `9a1705926353f5aee313dcabfb38ba0db18ee6ef29a3306675e013cd7d5a0191` |
+| `ATNP/Physics/BostConnesAlgebra.lean` | `56dce03e6ad6f52bd5fc03e003adada0aa0573aa0d34f796e8474f740ab27729` |
+| `ATNP/Physics/BostConnesDynamics.lean` | `5ba2ccdb8cbeb07c6395f3267b322ac70ca4015edce78ace17194dc3608a82b4` |
+| `ATNP/Physics/BostConnesKMS.lean` | `506a1736e7e34383b9f96dd79af699844c61ad7ea3bb60f5d6e39e6bc7164c97` |
+| `ATNP/Physics/BostConnesTruncation.lean` | `ffd708bd37e85da38dc85c62aa7be4633e589406e20552b1348a663c31ceda2c` |
+| `ATNP/Physics/BostConnesZeta.lean` | `1a5699958fbaee7c94538b620b4bd866b2b045ce0e090ddf75b012e419118d18` |
+| `ATNP/Physics/GlobalScattering.lean` | `83d5fd6b385c54d798c934582e28f8e94af78bf0113eae6a306779916ab7b8b9` |
+| `ATNP/Physics/HilbertSpace.lean` | `30f6421b8d4ca49686aeb881a1212e193ed59be31679ab41859e55574b4d5385` |
+| `ATNP/Physics/LocalScattering.lean` | `6af4c7d155a0bbfc204f0df7afdd57579e87e553ae29b6d3f3d689eb341ec3b8` |
+| `ATNP/Physics/MellinDynamics.lean` | `3f7e642e4e0e0d5fbd4eaed43a7e0678e595aacbc20d30f976d9bede6e2e1126` |
+| `ATNP/Physics/Padic.lean` | `515781cf443b38d212d353ad9af306c6dca215453bc3923487fdb5f7c50abfe7` |
+| `ATNP/Physics/PrimeScattering.lean` | `ff2cd81607522ab4cd6f295c68ad0d992661d69fb97752d96a1fa813119f9565` |
+| `ATNP/Physics/ScatteringRouteAudit.lean` | `1b2aba9ee53574b90fb9f83da6a804984f843b13b21fcf1046d74124d2e9b16d` |
+| `ATNP/Physics/StoneGenerator.lean` | `3b3323486b857e2e58f53c11069751330eb845a4bea410694da832d09093a34c` |
+| `ATNP/Physics/StrongContinuity.lean` | `1fae649d97eb3905d19ff661596ad841ea5507d63f41ca1862199ab0addb4b39` |
+| `ATNP/Physics/UnitaryDilation.lean` | `66ecd92701f531507699843a47abef1aa06c23d55a8add7e4c37ee9aa235d5e3` |
+| `ATNP/Physics/UnitaryFlow.lean` | `10404e0b8e35d2bdadd6018cd102fdfef85663f7ec3f2856ae9a708d0fda352c` |
+| `ATNP/Tensor/ArithmeticDivisibility.lean` | `2593ea1c7ebb7f24ec58039f1d89dcfc9ecf587e72bf9a66a3eb1456cf129e0b` |
+| `ATNP/Tensor/ArithmeticGain.lean` | `b3ea206f58023779278cc1934652fa47ca1d89184a039705081d52a8c2dd7bc0` |
+| `ATNP/Tensor/ArithmeticTensorModel.lean` | `9bc367702d07ccd694ded0e72b05c28a7031a701498bb5044010c1e451ac0bef` |
+| `ATNP/Tensor/ArithmeticTensorSpectrum.lean` | `4e4c3395f9815d1370c2d38d2f5f31e38bef16cc1055c9bb9196d8bd5fd849a8` |
+| `ATNP/Tensor/DensityMatrix.lean` | `64e9a2cc1df00b576648928190a283e64f0db9fcc56c54314cf7bf3291d75ea7` |
+| `ATNP/Tensor/GainContradiction.lean` | `a4eb2d6f8e3e8b11cabd2a87eeafb10a0dbe4352e351471a2813e51889d9a6af` |
+| `ATNP/Tensor/InformationGain.lean` | `0991f1ac440f97efade9915ac7b9d91ed8176e5a979eccc20e2f4681ad3b43e8` |
+| `ATNP/Tensor/InformationLowerBound.lean` | `9bfc75234a124f711ced198938d81664a57229ddcb8dcedb7385871717515684` |
+| `ATNP/Tensor/KroneckerRank.lean` | `0ef554b1933be60dfba0219f4a23386e7791fb24cca1140070c6854bb508ada0` |
+| `ATNP/Tensor/LocalGlobalGain.lean` | `2d80151740fb7ead5101efc05a43195d3ec2de5c97736575353ee765d003a9a6` |
+| `ATNP/Tensor/MainModelObstruction.lean` | `31bca636078a16d44215e2e2fe749260d126947f4f739391b1e356c3db55e600` |
+| `ATNP/Tensor/SharedIndexNetwork.lean` | `f490ab9a61948b352615e1e95e7619e76ee943b3352644234ecff0c727c96f8c` |
+| `ATNP/Tensor/TensorMultiplicity.lean` | `1106d820fbdaf71356493d3755f96bf695225883643e1c19fdb8589ed92a8bf6` |
+| `ATNP/Weil/ExplicitFormula.lean` | `3d1c8a27576428d28abc2dba43bbdeb577adca46ef9dbcbc156727b70da43839` |
+| `ATNP/Weil/GramExpansion.lean` | `a3a1e03c748f916609ec52eb052daa6e293e0b7bc099bfd8b56b35c4b7f1e15d` |
+| `ATNP/Weil/HilbertRepresentation.lean` | `663fac04e418d7d839bd8577e446d018a63b52a9813b030a12197fdf0f61fe58` |
+| `ATNP/Weil/MellinTransform.lean` | `5e50a320e06b982749fddaeceaa8cd95a3a2b3541c0aa6d64e8baa27010a244c` |
+| `ATNP/Weil/MulConvolution.lean` | `e1e9026a962f2e16c332b273ba8a8c85a8a096444eee3947ef1b6148fdd2295b` |
+| `ATNP/Weil/Positivity.lean` | `9e0ac3e1f22a377a3cfce7792dfd8dc87c479e7e8d664859aa47e2ff7d34ada4` |
+| `ATNP/Weil/QuadraticForm.lean` | `33264be25a434f51eb055f938d528c00568a2e3ac68a61e93d1550d62296c5ba` |
+| `ATNP/Weil/RestrictedGram.lean` | `fd4a24e2071266132e009febd3705ae2be37f0a21edd28df7fe003b138cf13d8` |
+| `ATNP/Weil/TestFunctions.lean` | `cdb3bcd8683a94d2778922564944eafcc2c74dfdaefe95f1f2a085da41d82889` |
+| `ATNP/Weil/WeilQuadraticForm.lean` | `9f3cba100e42cd92d91c08232a159c1ff6727ac64f8bac47c0e56cd52af3b83c` |
+| `ATNP/Weil/ZeroSum.lean` | `0e37c1df6873a728450a5b37cde06d3fa254bce695d797fba826c3da6ed2d4b0` |
+| `ATNP/Weil/ZeroSumConvergence.lean` | `27fb97b44602e547447fe61d130342cab3747cd5f6000fa2e73c67eb424a94a4` |
+| `ATNP/Weil/ZeroSymmetry.lean` | `133e845a5761c91f97a5d9e79fd1309c06d90a403afe175523468ec8745092c5` |

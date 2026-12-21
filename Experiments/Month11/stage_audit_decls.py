@@ -6,10 +6,19 @@ R0-R6 and writes a Markdown appendix listing every top-level declaration as
 `Prop`-valued statement (an unproved statement, not a theorem).
 
 Usage: python3 Experiments/Month11/stage_audit_decls.py > Research/MonthlyPlans/Month11/StageAudit_Declarations.md
+
+Week 3 revision: comments are removed by a nesting-aware scanner (Lean block
+comments nest; string literals are skipped so "--" or "/-" inside strings is
+kept), `axiom` is counted from the same declaration regex as everything else
+(so modifiers such as `private axiom` are seen), and the appendix records the
+file list with SHA-256, the script's own SHA-256 and the Git commit it was run
+on. This is still a text scan, not a Lean parser.
 """
 
+import hashlib
 import os
 import re
+import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -66,9 +75,65 @@ def frozen_files():
     return out
 
 
+def strip_comments(src):
+    """Remove Lean comments, keeping newlines. Block comments nest."""
+    out = []
+    i, n, depth = 0, len(src), 0
+    while i < n:
+        two = src[i:i + 2]
+        if depth > 0:
+            if two == "/-":
+                depth += 1
+                i += 2
+            elif two == "-/":
+                depth -= 1
+                i += 2
+            else:
+                if src[i] == "\n":
+                    out.append("\n")
+                i += 1
+            continue
+        if two == "/-":
+            depth = 1
+            i += 2
+        elif two == "--":
+            j = src.find("\n", i)
+            i = n if j < 0 else j
+        elif src[i] == '"' and (i == 0 or src[i - 1] != "'"):
+            j = i + 1
+            while j < n and src[j] != '"':
+                j += 2 if src[j] == "\\" else 1
+            out.append(src[i:j + 1])
+            i = j + 1
+        else:
+            out.append(src[i])
+            i += 1
+    return "".join(out)
+
+
+def sha(path):
+    return hashlib.sha256(open(path, "rb").read()).hexdigest()
+
+
+def git_head():
+    try:
+        return subprocess.run(["git", "-C", ROOT, "rev-parse", "HEAD"], capture_output=True,
+                              text=True, check=True).stdout.strip()
+    except Exception:
+        return "unknown"
+
+
+def git_dirty(paths):
+    try:
+        out = subprocess.run(["git", "-C", ROOT, "status", "--porcelain", "--"] + paths,
+                             capture_output=True, text=True, check=True).stdout
+        return [l[3:] for l in out.splitlines() if l.strip()]
+    except Exception:
+        return ["unknown"]
+
+
 def scan(path):
-    text = open(os.path.join(ROOT, path)).read()
-    text = re.sub(r"/-.*?-/", lambda m: "\n" * m.group(0).count("\n"), text, flags=re.S)
+    text = strip_comments(open(os.path.join(ROOT, path)).read())
     lines = text.split("\n")
     ns = []
     decls = []
@@ -99,7 +164,7 @@ def scan(path):
             else:
                 is_prop = "pred"
         decls.append((kind, name, private, is_prop, i + 1))
-    return decls, len(re.findall(r"\bsorry\b", text)), len(re.findall(r"^\s*axiom\s", text, re.M))
+    return decls, len(re.findall(r"\bsorry\b", text)), sum(1 for d in decls if d[0] == "axiom")
 
 
 def main():
@@ -119,6 +184,9 @@ def main():
     w("**图例.** 冻结：所在文件属于哪个冻结清单（空 = 未冻结）。封闭 `Prop` 陈述：不带参数、值为 `Prop` 的 `def`，"
       "即**未证陈述**（如 `RHStatement`、`ExplicitFormulaStatement`），不是定理；谓词定义：带参数、值为 `Prop` 的 `def`（如 `IsPositive`），"
       "只是定义；名字以 `Statement` 结尾的带参数 `Prop` 定义（如 `ExplicitFormulaStatement g`）单列为带参数未证陈述。判据是文本层面的（`:= ` 前是否有绑定括号），不是类型检查。本附录不判断数学意义，只供 `StageAudit.md` 引用。\n\n")
+    w("**局限.** 这是文本扫描，不是 Lean 语法解析或内核确认：声明计数依赖行首正则；"
+      "`Prop` 陈述分类依赖声明后六行的文本模式；宏或 `variable` 生成的声明不计入。"
+      "数字应读作「机械扫描统计」，不是 Lean 环境中的声明总量。\n\n")
     w("RH 未由本项目证明。\n\n")
     total = {"files": 0, "decls": 0, "thm": 0, "prop": 0, "pred": 0, "sorry": 0, "axiom": 0}
     summary = []
@@ -160,6 +228,16 @@ def main():
       f"冻结清单中不在 `ATNP/` 的条目：{', '.join(sorted(k for k in frozen if k not in files)) or '无'}。\n\n")
     w("R7（饱和斜率）、R8（零点入口框架）没有 Lean 模块。\n\n")
     w("".join(body))
+    script = os.path.relpath(os.path.abspath(__file__), ROOT)
+    dirty = git_dirty(["ATNP", script])
+    w("## 生成元数据\n\n")
+    w(f"- 生成时的 Git commit：`{git_head()}`"
+      + (f"（工作区中以下路径有未提交改动：{', '.join(dirty)}）" if dirty else "（`ATNP/` 与脚本无未提交改动）") + "\n")
+    w(f"- 脚本 `{script}` SHA-256：`{sha(os.path.abspath(__file__))}`\n")
+    w(f"- `ATNP/` 下 `.lean` 文件总数：{len(files)}\n\n")
+    w("| 文件 | SHA-256 |\n|---|---|\n")
+    for f in files:
+        w(f"| `{f}` | `{sha(os.path.join(ROOT, f))}` |\n")
 
 
 if __name__ == "__main__":

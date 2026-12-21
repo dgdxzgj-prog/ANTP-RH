@@ -1,0 +1,118 @@
+# 第十一个月停止报告（底稿，第三周；第四周定稿）
+
+| 项 | 内容 |
+|---|---|
+| 状态 | **底稿**。第四周定稿；最终结论以审核为准 |
+| 依据 | [`Month11.md`](Month11.md) V1.1「Gate 不通过」条款；第二周审核 [`Audit/Month11_Week02.md`](../../Audit/Month11_Week02.md) §五 任务三；第三周任务单 [`Month11/Week03_Tasks.md`](Month11/Week03_Tasks.md) T3 |
+| 输入 | [`StageAudit.md`](Month11/StageAudit.md)（R0–R8 五栏）；[`Month11_MechanismAudit.md`](../External/OpenAIMath/Month11_MechanismAudit.md)（A1–A4）；[`Month11_H1Review.md`](../External/OpenAIMath/Month11_H1Review.md)；[`Month11_RoundStatement.md`](../External/OpenAIMath/Month11_RoundStatement.md)；[`Gate_M11.md`](Month11/Gate_M11.md) |
+
+**边界.** 这是停止报告，不是新路线。外部 gain 是几何张量价格之差，不是 von Neumann 熵。不声称 RH、Weil 正性或「谱 = 零点」。\(Z(\beta)=\operatorname{tr}e^{-\beta H}=\zeta(\beta)\) 不意味着谱含零点信息。**RH 未由本项目证明。**
+
+## 1. 成果分类（五类）
+
+一项成果可以属于多类。「手写」指本项目写出的完整证明，括号内注明审核状态；Lean 声明均在冻结文件中，计数见 `StageAudit_Declarations.md`（机械扫描统计）。
+
+### 1.1 已有独立数学成果（手写证明）
+
+| 成果 | 依据 | 审核状态 |
+|---|---|---|
+| 小支撑 Weil 正性的显式常数：\(\ell\le0.08\) 时 \(W(g)\ge0.068\|g\|^2\)；\(\ell\le0.085\) 为正 | `Research/WeeklyReports/Month10/TrackB-Week01.md` 定理 3.2 | 第十个月 A−；机制与 Yoshida Lemma 2 相同，独立部分是显式常数 |
+| 饱和斜率 \(\iota\)：张量积可加、直和平均、限制下不减、\(g_2\le0\)、`configGain` 等式 | `Research/Definitions/Month10_SaturatedSlope.md` 定理 2.1–7.2 | 第十个月 A− |
+| B-1 框架：成功 ⇔ \(\neg\mathcal H\)；无条件对象无 \(\mathcal H\) 入口；Artin–Hasse 级数非有理 | `Research/Definitions/Month10_B1_Excess.md` 命题 1.1–1.3、定理 2.2 | 第十个月 A− |
+| 只经 \(\psi(n)\)、边际线性的乘积公式论证对 RH 无区分力 | `Research/Definitions/Month10_DirectionC_Gate.md` 命题 4.1、推论 4.2 | 第十个月 A−（第 4 周修订后） |
+| \(\mathbb Q\) 上非临界零点 ⇒ 有限零点集贡献在一族伸缩区间上的正下界（块引理 3.3、命题 E′、S） | `Research/External/OpenAIMath/PrimeExcess.md`；`Month11_MechanismAudit.md` §4.1 | 第八个月复审 A−；第十一个月第二周复核通过 |
+| H1(\(\mathbb Q\))：Gaussian 显式公式下界 | `Month11_MechanismAudit.md` §4.2；逐项审核 `Month11_H1Review.md` | 第二周审核暂缓；第三周审核后**待审核** |
+| `RoundStatement`（`Smoothed` ⇒ `BandExcess`） | `Month11_RoundStatement.md` | 第三周补齐缺口，**待审核** |
+| A1 的校准推论：Gaussian 光滑层次的超额在 RH 下不出现、¬RH 下在一切大尺度出现 | `Month11_MechanismAudit.md` §1.2 | 第二周审核通过（限于 Gaussian 光滑层次） |
+| 精度增长的高度代价（Frobenius–Dwork 方向） | `Audit/Month09.md` §1 障碍 2 | 第九个月 |
+
+### 1.2 已有 Lean 形式化成果
+
+| 路线 | 代表声明（`文件 :: 声明`） | 性质 |
+|---|---|---|
+| R1 | `ATNP/Weil/GramExpansion.lean :: posSemidef_weilGramMatrix_iff`；`ATNP/Weil/RestrictedGram.lean :: weilGram_self_of_small_support` | 无条件；不含零点信息 |
+| R2 | `ATNP/Physics/Adeles.lean`（数的乘积公式）等 10 个文件 | 工具 |
+| R3 | `ATNP/Physics/ArithmeticSelfAdjoint.lean`（\(H=M_{\log n}\) 自伴）；`ATNP/Physics/ScatteringRouteAudit.lean` | 谱为 \(\{\log n\}\)；散射停止的依据 |
+| R4 | `ATNP/Tensor/MainModelObstruction.lean :: not_sqrt_log_lower_bound_primeMod` | 已证障碍 |
+| R5 | `ATNP/NumberTheory/PrimeExcess.lean :: not_isBigO_of_psiExcess`；`ATNP/Tensor/GainContradiction.lean :: gain_contradiction` | 条件化 / 抽象形状 |
+| R6 | `ATNP/Tensor/TensorMultiplicity.lean :: flatRank₁_castT_zmod_lt_iff_minorDvd`；`ATNP/Tensor/LocalGlobalGain.lean :: prod_le_natAbs_of_rank_drop` | 初等局部—整体不等式 |
+
+六个未证 `Prop` 陈述（`RHStatement` 等）只作前提，从未被当作已证（`StageAudit.md` §1）。
+
+### 1.3 仅有实验支持
+
+| 内容 | 依据 |
+|---|---|
+| 阶梯函数下 \(\ell\le0.5\) 的 Weil 正性 | `scripts/month10_trackB_p62.py` |
+| Smith 形核对 7920 例 | `scripts/month09_smith_check.py` |
+| B-0、B-1、方向 C 的数值核对 | `scripts/month10_b0_checks.py`、`month10_b1_checks.py`、`month10_w3_c_checks.py` |
+| `RoundStatement` 参数条件的数值抽查 | `Experiments/Month11/round_params_check.py` |
+| Yoshida Theorem 1 最后的矩阵检验 | 外部计算机辅助结果，原文无数值与误差控制，**本项目未复现** |
+
+### 1.4 已证明存在障碍
+
+| 障碍 | 依据 | 证据形式 |
+|---|---|---|
+| 熵模型中 \(\sqrt{\log m}\) 型下界不可能 | `ATNP/Tensor/MainModelObstruction.lean :: not_sqrt_log_lower_bound_primeMod` | Lean |
+| 饱和斜率的超额恒不为正（\(g_2^S\le g_2\le0\)） | `Month10_SaturatedSlope.md` §8 | 手写 |
+| 算术 Hamiltonian 的谱不含零点信息 | `ArithmeticSelfAdjoint.lean`；R3 | Lean + 手写 |
+| Cayley 散射模型的乘积不收敛 | `ScatteringRouteAudit.lean` | Lean |
+| 只经 \(\psi\) 的线性边际论证无 RH 区分力 | 命题 4.1、推论 4.2 | 手写 |
+| Frobenius–Dwork 方向：Gate C 未通过 | `Audit/Month09.md` | 审计结论（非定理） |
+
+### 1.5 仍缺乏数学入口
+
+| 问题 | 缺什么 |
+|---|---|
+| 把素数项带入且不等价于 RH 的可证 Weil 正性陈述（R1） | 没有候选陈述 |
+| 谱与零点相关、不把零点放进定义的算子（R3） | 没有构造 |
+| 能看见 \(p^k\) 精度的张量测量（R6，P61） | 没有候选 |
+| 价格型泛函给出可证正半定的核（G-α） | 没有对象定义 |
+| **不经外部价格，由带状素数超额直接得到「高度 < 局部整除」的非零整数对象**（R8、G-δ） | 没有构造；见 §3 |
+
+## 2. 链条状态（两段分列）
+
+**第一段：非临界零点 ⇒ Gaussian 素数超额 ⇒ `BandExcess`（\(K=\mathbb Q\)）.**
+
+| 环 | 状态 | 证据 |
+|---|---|---|
+| 非临界零点 ⇒ H1(\(\mathbb Q\)) | 手写证明，经一次逐项审核（第三周），待审核 | `Month11_H1Review.md` |
+| ⇒ 一族伸缩上的正超额 ⇒ `Smoothed` | 手写，第八个月复审 A−，第十一个月复核 | `PrimeExcess.md`；审计 §4.1 |
+| `Smoothed` ⇒ `BandExcess` | 手写证明（第三周补齐缺口），待审核 | `Month11_RoundStatement.md` |
+| `BandExcess` ⇒ `Excess` | 打包，机械核对 | 审计 §4.4 |
+
+审核通过后，第一段在 \(\mathbb Q\) 上成为**本项目独立的手写证明**。它是对外部路线零点端的重建：证明结构、参数与外部相同（验证，不是创新）。一般数域（PE-6、Chebotarev）未做。
+
+**第二段：素数超额 ⇒ 几何价格激活与最终矛盾.**
+
+| 环 | 状态 | 证据 |
+|---|---|---|
+| `Excess` 的唯一使用点 | 定位到 `Activation/High/Seed.lean :: seed_surplus` 的 `enough` 字段 | 审计 §2（机械核对 + 手写解释） |
+| 激活机制 | Liouville / 乘积公式型：主项精确相消，低阶超额补足高度预算与局部整除预算之间的缺口 | 审计 §2.2（手写解释，不是外部证明的复核） |
+| 价格的存在性与乘积公式（TS-2）、Dwork 局部整除（LD-1、LD-2）、几何下界（GB-4） | **外部声称，本项目未复核**；本项目没有独立对应物 | 审计 §3；`StageAudit.md` §3 |
+
+第二段是当前真正的核心难题（第二周审核 §五）。本项目在这一段没有独立成果。
+
+## 3. 下一阶段的一个研究问题（候选，第四周定稿，由审核决定是否采用）
+
+**问题.** 在 \(K=\mathbb Q\) 上，能否不借助外部价格体系，由带状素数超额直接构造一个非零整数对象 \(N\)，使其阿基米德高度上界小于它在 core 素数上的局部整除量？（对 \(\mathbb Q\)，乘积公式就是 \(\log|N|=\sum_pv_p(N)\log p\)，所以这样的 \(N\) 不存在，矛盾即来自于此。）
+
+**为什么只能是多维对象.** 外部的权重是 \(m\,w(p)\approx m/p\)，而 \(p\asymp X\gg m\)，单个整数的赋值 \(v_p(N)\in\mathbb Z\) 无法实现这种分数量级；只有行列式、插值行列式一类的多维对象才能在平均意义上实现。这与第十个月方向 C（插值行列式 / 乘积公式）同一方向；第十个月它因「对零点 / 素数相关对象没有具体行列式」而未启动（`Month10_DirectionC_Gate.md`）。
+
+**可检验的第一步.** 对一个具体候选族（例如以 band 中的点为节点的插值行列式），只计算两侧的**主项**：阿基米德高度的主项与 core 素数上局部整除量的主项是否**精确相等**（\(\mu=0\)）。这是手写可判定的计算，不需要任何外部结论。
+
+**停止条件.**
+1. 主项不精确相消：低阶超额（相对尺度 \(X^{-1/2+o(1)}\)）不可能被看见，该族停止（推论 4.2）。
+2. 主项相消，但误差项（例如 Hadamard 亏量）在 \(b/m\) 尺度之上发散：该族停止（第十个月 B-1 的 P2 Kummer 矩阵即此情形）。
+3. 两个候选族都停止：问题记为「仍缺乏数学入口」，不扩大候选族。
+
+这不是证明路线；它只是把第二段中本项目唯一可以独立检验的一个子问题写成可判定的形式。
+
+## 4. 第四周定稿事项
+
+1. H1(\(\mathbb Q\)) 与 `RoundStatement` 的审核结论写入 §1.1、§2。
+2. 月末验收 M11-01–08 逐条；计划周期、实际执行日期、提前完成原因、验证时间是否压缩，分别列出（第二周审核 §四）。
+3. §3 的研究问题由审核决定是否采用；不采用则只保留 §1、§2。
+4. 不启动 Lean，不启动新路线。
+
+RH 未由本项目证明。

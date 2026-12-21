@@ -126,7 +126,7 @@ h+\mathrm{gain}=m\frac{\log q}d+\big(C\sqrt{\log m}+8\log m\big)\ \le\ m\frac{\l
 
 ### 2.4 一个量级观察（推断，不是结论）
 
-Lean 版阶段 1 只需 \(m\cdot\text{余量}\ge C\sqrt{\log m}+8\log m\)；`BandExcess` 提供的是 \(m\cdot\frac bm=b=m^{1/J}\)。也就是说，**就 `Seed` 而言**，余量 \(\asymp\frac{\log m}m\)（相对 \(X^{-1/2}\log X\)）就够了，远小于 \(b/m\)。这个推断只基于 `Seed.lean` 与 `ScheduleProof.lean` 的结构，没有核对其余参数（如 `hnew` 中的 \(b^2\)）是否另有依赖。若属实，它说明外部路线对 RH 的区分**不来自阈值的幂次大小**（相对 \(X^{-1/2}\log X\) 仍在 RH 的 von Koch 上界 \(X^{-1/2}\log^2X\) 之内），而来自 GB-3 + GB-4 的比较本身。本文不据此下任何结论。
+Lean 版阶段 1 只需 \(m\cdot\text{余量}\ge C\sqrt{\log m}+8\log m\)；`BandExcess` 提供的是 \(m\cdot\frac bm=b=m^{1/J}\)。也就是说，**就 `Seed` 而言**，余量 \(\asymp\frac{\log m}m\)（相对 \(X^{-1/2}\log X\)）就够了，远小于 \(b/m\)。这个推断只基于 `Seed.lean` 与 `ScheduleProof.lean` 的结构，没有核对其余参数（如 `hnew` 中的 \(b^2\)）是否另有依赖。若属实，它说明外部路线对 RH 的区分**不来自阈值的幂次大小**（相对 \(X^{-1/2}\log X\) 仍在 RH 的 von Koch 上界 \(X^{-1/2}\log^2X\) 之内），而来自 GB-3 + GB-4 的比较本身。本文不据此下任何结论（第二周审核确认：保留为推断，不升级为普遍结论）。
 
 ---
 
@@ -178,9 +178,11 @@ Lean 版阶段 1 只需 \(m\cdot\text{余量}\ge C\sqrt{\log m}+8\log m\)；`Ban
 
 ### 3.3 结论与局限
 
-- **区分「存在」与「使用」**：两张清单里，9 个结构字段**都在闭包中出现**；没有一个字段可以确定为「未使用」。唯一可靠的差别是**乘积公式**：GB-3 使用（构造与上界都用），GB-4 不可达。
+**三级用语（第二周审核后统一）.** 本节只用三种说法，不混用：(i) **import 闭包可达**——声明所在文件在根的传递 import 闭包中；(ii) **证明项中实际调用**——声明出现在根的证明项（展开后）的常量集合中；(iii) **逻辑上不可删除**——去掉它根定理不再可证。本周的证据只到 (i) 与声明级文本 BFS（介于 (i)、(ii) 之间的近似，不是 (ii)）；(ii) 需要外部工具链构建后收集常量，(iii) 需要消融实验，本周都没有做。上面两张表中的「是」一律读作「声明级文本 BFS 可达」。
+
+- **区分「存在」与「使用」**：两张清单里，9 个结构字段**都在声明级文本 BFS 闭包中出现**；没有一个字段可以确定为「未在证明项中调用」。唯一可靠的差别是**乘积公式**：GB-3 中它在证明项中被调用（`Theorem.lean` 中 `hPF` 的出现位置本人逐行确认，属 (ii) 的局部核对）；GB-4 中它 **import 闭包不可达**，因此不可能被调用（(i) 层面的可靠否定）。乘积公式对 GB-3 是否**逻辑上不可删除**，本周未判定。
 - 与 §2 一致：GB-3 的激活（Liouville 型）正是乘积公式起作用的地方；GB-4 是纯几何构造，不碰乘积公式。
-- 局限：声明级追踪是文本 BFS，「可达」不等于「逻辑必需」，可能多收也可能漏收（`simp` 集、类型类实例、结构投影）。确定的答案需要外部工具链构建后用 `#print axioms` / 常量收集，本周未做。只有「乘积公式不在 GB-4 的 import 闭包中」这一条否定结论是可靠的。
+- 局限：声明级追踪是文本 BFS，「可达」不等于「逻辑必需」，可能多收也可能漏收（`simp` 集、类型类实例、结构投影）。确定的答案需要外部工具链构建后用 `#print axioms` / 常量收集，本周未做。只有「乘积公式不在 GB-4 的 import 闭包中」这一条否定结论是可靠的。**本节不是完整的公理消融证明**（第二周审核 §一）。
 
 ---
 
@@ -213,6 +215,8 @@ Lean 版阶段 1 只需 \(m\cdot\text{余量}\ge C\sqrt{\log m}+8\log m\)；`Ban
 
 ### 4.2 PE-4b：H1(\(\mathbb Q\)) 的手写证明
 
+> **审核状态（2026-12-21，`Audit/Month11_Week02.md` §二）：暂缓最终通过，P42 不关闭。** 第三周逐项审核（同一组参数下的边界常数、留数集合完整性、素数截断的一致性、误差吸收与量词顺序、文献出处）见 [`Month11_H1Review.md`](Month11_H1Review.md)；本节正文保持第二周提交时的版本。
+
 **陈述**（外部 `ERH/Primes/Gaussian/Spec.lean :: Explicit` 对 \(\mathbb Q\) 单元素族的实例；外部声明已读）。记 \(w(p)=(1-\frac1p)\frac{\log p}p\)，\(r\) 为 \(D(z)=\sum_pw(p)p^{1-z}\) 的留数函数（\(r(1)=1\)，\(r(\rho)=-m_\rho\)，其余为 0）。对一切 \(\delta\in(0,\tfrac1{1000})\)、一切 \(\rho\)（\(\tfrac12+10\delta<\Re\rho<1\)，\(r(\rho)\ne0\)），对一切 \(c\in(0,\delta^2/10^{12}]\)：存在有限集 \(S\ni\rho\)（共轭封闭，\(S\subset\{\tfrac12<\Re z<1\}\)，\(S\) 上 \(r\ne0\)），使对每个 \(b_E>0\) 存在 \(A\)（\(S\) 上 \(A\ne0\)，\(A(\bar z)=\overline{A(z)}\)，实点处 \(A>0\)），并且对一切充分大的 \(T\) 存在 \(W\ge0\)（1-Lipschitz，沿 \(b_E\) 平移和 \(\le1\)），使对一切 \(|u|\le\delta T\)、\(R\ge\delta T/10000\)：
 \[
 b_E+\sum_{z\in S}\Re\Big(r(z)A(z)\,e^{(z-1)(T-u)+\frac{cT}2(z-1)^2}\Big)-e^{(-\frac12+5\delta)T}\ \le\ \sum_{p:\ |\log p-T+u|\le R}w(p)\,W(\log p-T+u).
@@ -244,6 +248,8 @@ b_E+\sum_{z\in S}\Re\Big(r(z)A(z)\,e^{(z-1)(T-u)+\frac{cT}2(z-1)^2}\Big)-e^{(-\f
 **PE-4b 结论.** H1(\(\mathbb Q\)) **可以独立证明**，本周写出手写证明（待审核）。仍依赖的输入只有经典结果 C1–C6，**没有外部未核验输入，没有卡点**。不需要零点计数、\(\zeta'/\zeta\) 在横线上的增长估计（Titchmarsh 类）、零点密度估计：固定高度矩形的横边由 Gaussian 因子 \(e^{-\frac{cT}2y^2}\) 压制（\(cH^2\ge32\)）。这一结构与外部 `Gaussian/Proof.lean`、`Contour.lean` 相同（外部声明已读）；本文是对 \(\mathbb Q\) 情形的逐步验证，不是新方法。P42 的数学部分可在审核确认后关闭。
 
 ### 4.3 PE-4c：`Smoothed` ⇒ `BandExcess`（`RoundStatement`）
+
+> **审核状态（2026-12-21）：完整证明未通过，缺口识别通过。** 第三周补缺口（最后一格、周期回绕）与 `Fits` 十六条逐项对照见 [`Month11_RoundStatement.md`](Month11_RoundStatement.md)；本节正文保持第二周提交时的版本。
 
 **陈述**（外部声明已读，`ERH/Primes/Round/Statement.lean :: RoundStatement`；量词与假设的机械核对见 `PrimeExcess.md` §3.10）：\(\forall q>1,\ J\ge10^5\)，\(\forall^\infty b\)（\(m=b^J\)），\(\forall H\subset[1/b,b]\)、\(d\)、\(0\le w(p)\le\log p/p\)：`Smoothed b m q H d w` ⇒ \(\exists L,\mathrm{core}\)：`RegularL b m q L core` ∧ `BandExcess b m q H core d w`。
 

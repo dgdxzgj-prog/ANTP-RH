@@ -27,6 +27,7 @@
 
 - 冻结文件 41 = 29（`Month07Final`）+ 4（`Month08Final`）+ 8（`Month09Final`），全部在 `ATNP/` 中；本周 `sha256sum -c` 三个清单全部 OK（见 `Progress_Week02.md`）。
 - 文本扫描：`sorry` 0 处，`axiom` 声明 0 个。各月的 `#print axioms` 审计见 `scripts/Month0{3..9}Axioms*.lean`（各月 CI 已跑）。
+- **数字的性质（第二周审核后补记）.** 上表是**机械扫描统计**，不是 Lean 环境中经内核确认的声明总量：脚本是文本扫描，不是 Lean 语法解析器；`Prop` 陈述的分类依赖声明后六行的文本模式。第三周脚本改进：嵌套块注释用计深度的扫描器剔除（字符串字面量跳过）；`axiom` 改用与其他声明相同的正则计数（能识别 `private axiom` 等带修饰符的形式）；附录末尾写入生成时的 Git commit、脚本 SHA-256、58 个文件的路径与 SHA-256。改进后重新生成，**全部数字与逐条声明清单同第二周版本一致**；原因已核对：`ATNP/` 中没有嵌套块注释（58 个文件逐一计深度，最大深度 1），没有带修饰符的 `axiom`，两种注释剔除方式得到的文本逐行相同。与 Lean 语法解析或环境常量收集的对照本月没有做（审核同意本月不重建解析器）；工程证据仍以各月 `#print axioms` 审计与 CI 为主，本表只作盘点。
 - 6 个未证 `Prop` 陈述：`ATNP/Basic/Definitions.lean :: RHStatement`；`ATNP/Weil/ExplicitFormula.lean :: ExplicitFormulaStatement`（P6）；`ATNP/Weil/WeilQuadraticForm.lean :: MultiplicityOneSubConjInvariant`；`ATNP/Weil/ZeroSymmetry.lean :: RiemannVonMangoldtStatement`；`ATNP/Physics/StoneGenerator.lean :: StoneGeneratorStatement`；`ATNP/NumberTheory/PrimeExcess.lean :: LandauOscillationStatement`（P41）。它们只作为条件化定理的前提出现，任何地方都没有被当作已证。
 - 月末审计引用的模块与现存文件逐一比对：第三至第十个月审计引用的 `ATNP/*.lean` 全部存在，唯一例外 `ATNP/Core.lean`。它只在 `Audit/Month06.md`、`Month07.md`（R20）、`Month08.md` 中作为「根入口拆分」**方案**出现，待用户决定，从未创建。这不是文件缺失。
 
@@ -142,6 +143,8 @@
 | DP-1 数字素数存在 | R6 `FrobeniusStructure.lean :: exists_auxPrimes`（辅助素数） | 不同类（R6 只是 \(p\equiv1\bmod k\) 的存在） | \(\mathbb Q\) 情形平凡 |
 
 **汇总.** 同类 9 条（CMP-2、PE-1–5、LD-1、LD-2、GB-3）；不同类 6 条（TS-1–4、GB-2、DP-1）；无关 5 条（CMP-1、PE-6、LD-3、GB-1、GB-4）。同类的 9 条中，本项目能独立做到手写证明的只有零点端（PE-1 的 \(\mathbb Q\) 情形、PE-3、PE-4、PE-5 要点）；比较端（GB-3）只做到机制识别，LD-1、LD-2 只有初等版本。
+
+**第三周更新（待审核）.** PE-3（\(\mathbb Q\)）经逐项审核（`Month11_H1Review.md`）；PE-5 的缺口补齐，`RoundStatement` 手写证明完整（`Month11_RoundStatement.md`）。R5 第 (1) 栏「只剩 `RoundStatement` 的细节缺口」相应更新为「待审核」。成果的五类归档见停止报告底稿 `Research/MonthlyPlans/Month11_Conclusion.md`。
 
 ## 4. 特别检查（计划 §三 任务 2）
 
