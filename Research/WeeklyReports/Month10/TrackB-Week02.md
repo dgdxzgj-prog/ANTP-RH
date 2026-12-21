@@ -23,7 +23,7 @@
 |---|---|---|---|
 | Bombieri (2000) Theorem 12 | \(F\) 支撑在长度 \(|I|<\log2\) 的区间内时，\(T[F*\overline{F(-\cdot)}]\ge\big(\log\frac1{|I|}-\log^+\log\frac1{|I|}-O(1)\big)\|F\|^2\)。证明在 Fourier 侧：\(\mathrm{Re}\,\psi(\tfrac14+\tfrac{iv}2)=\log^+|v|+O(1)\)，再用支撑估计低频部分 | 与本项目定理 3.2 **同形**（主项 \(\log(1/\ell)\)），但 \(O(1)\) 不显式，只对「充分小」的 \(|I|\) 给出正性 | 外部声明已读；证明步骤 (12.3)–(12.9) 已读，未逐行验证 |
 | Bombieri (2000) 摘要 | 二次泛函在支撑于 \([-t,t]\) 的 \(L^2\) 函数单位球上取到最小值；重新证明 Yoshida 的小支撑正定性 | 若成立，与正定性合起来给出 Rayleigh 商下确界为正（不只是逐点为正） | 外部声明已读 |
-| Yoshida (1992)，Adv. Stud. Pure Math. 21, 281–325，Theorem 1 | 形式在 \(K(a)\)（\([-a,a]\) 上光滑 \(2a\) 周期函数的限制）上正定，\(a=\tfrac12\log2\)，即支撑长度 \(\log2\)；方法是把正性归约为有限计算 | 若成立，P62 在 \(b/a\le2\)（Yoshida 的函数空间）上肯定回答 | 外部声明已读：只读到 DOI 页摘要与 Bombieri 的转述，**未读原文** |
+| Yoshida (1992)，Adv. Stud. Pure Math. 21, 281–325，Theorem 1 | 形式在 \(K(a)\)（\([-a,a]\) 上光滑 \(2a\) 周期函数的限制）上正定，\(a=(\log 2)/2\)，即支撑长度 \(\log2\)；方法是把正性归约为有限计算 | 若成立，P62 在 \(b/a\le2\)（Yoshida 的函数空间）上肯定回答 | 外部声明已读：只读到 DOI 页摘要与 Bombieri 的转述，**未读原文** |
 | Connes–Consani (2021)，Selecta Math. 27，arXiv:2006.13771，Theorem 1 | \(g\in C_c^\infty\) 支撑在 \([2^{-1/2},2^{1/2}]\)，Fourier 变换在 \(\tfrac i2\) 与 0 处为零时，\(W_\infty(g*g^*)\ge\mathrm{Tr}(\vartheta(g)\mathbf S\vartheta(g)^*)\ge0\)（\(\mathbf S\) 为 Sonin 空间投影）；Theorem 6.11 去掉 0 处条件，代价 \(-c|\hat g(0)|^2\)，\(13<c<17\) | 支撑长度同为 \(\log2\)（以 1 为中心，平移不变故不失一般性），但**附加了消去极点项的条件**（\(\hat g(\pm\tfrac i2)=0\)），研究的是 \(W_\infty\)，与 P62 中「极点项 + 阿基米德项」的形式不同 | 外部声明已读（arXiv 文本） |
 
 **规范差异须注意.** Connes–Consani 的 \(W_\infty\) 与本项目的 \(W\) 差极点项；他们的条件 \(\hat g(\tfrac i2)=0\) 在本项目坐标中对应 \(\hat g\) 在 \(s=0\) 或 \(s=1\) 处为零（取决于 \(\tfrac i2\) 对应的 Mellin 变量约定，本文未逐式换算），不能把他们的结论直接当作 P62 的回答。Yoshida 的函数空间 \(K(a)\) 是周期函数的限制，不要求在端点为零，比 \(C_c^\infty\) 大；正定性对子空间仍成立。
