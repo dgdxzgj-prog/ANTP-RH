@@ -319,3 +319,7 @@ Week03 审核 <https://chatgpt.com/s/t_6b24de0a3170819180c83d5e68994b1a> 评 **A
 ## 2026-12-21 · 第十一个月研发计划 V1.0
 
 按用户审核意见写正式计划 `Research/MonthlyPlans/Month11.md`，提案 `Month11_Proposal.md` 保留为决策记录。三处关键调整按用户意见落实：先审计后创新（前两周审计与阶段总审，第二周末 Gate，第三周不自动启动）；Yoshida 核查限时一周，取不到原文如实记未核验；Lean 延后且有条件。制定时核对：外部只读副本仍在 `d8a83e95`；ClaimInventory 编号齐全；Yoshida Theorem 2 的说法目前只来自用户报告与 Suzuki 转述；A4 的候选子引理须在读外部证明之前写定。补记 `c6b9da6` CI run 50717302794 success。无 Lean 改动。RH 未由本项目证明。
+
+## 2026-12-21 · 第十一个月第一周：Yoshida 原文核查
+
+用户把原文 PDF 放在 `Research/External/Yoshida/`（加 `.gitignore` 排除 PDF）。文字层是 OCR，公式不可靠，改为逐页渲染图像核对。Y1：本项目 \(W(g)\) 与 Yoshida \(\langle\varphi,\varphi\rangle\) 在 \(\varphi(t)=e^{t/2}g(e^t)\) 下四项一致，阿基米德项经原文式 (1.4) 手算，常数合计 \(-(\log4\pi+\gamma)\)。Y2：原文 \(C(a)\) 为闭区间，P62 族直接属于 \(C(a)\subseteq K(a)\)。Y3：Theorem 1（p. 310）严格正定、无附加条件、无一致下界；Theorem 2（p. 321）是完备化空间上「对一切 \(a\) 非退化 ⟺ RH」。Y4：最后的 10×10、200×200 矩阵检验是计算机辅助，原文没有数值与误差控制，本项目未复现；标量常数用 mpmath 抽查一致，发现 \(t_1=700\) 应为 800（印出的 \(C=5.9914=\mathrm{Re}\,\psi(\tfrac14+400i)\)）与 \(K_{10,\rm even}\) 应为 \(K_{199,\rm even}\) 两处笔误，不影响结论。P62 建议改记「文献已回答（原文已核对，矩阵检验未复现）；本项目独立 \(\ell\le0.085\)」，并注明本项目定理 3.2 与 Yoshida Lemma 2 机制相同。阶段总审底稿按八条路线五栏列出。补记 `4e17efd` CI run 50719443392 success。无 Lean 改动。RH 未由本项目证明。
