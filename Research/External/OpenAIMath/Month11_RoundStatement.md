@@ -20,6 +20,8 @@
 
 **自评.** R-a、R-b 写出了完整论证，R1–R7 整理成下面一份连续的证明。`RoundStatement` 的**手写证明完整（待审核）**；P46 中「`Smoothed` ⇒ `BandExcess`」一环的缺口按本文关闭的建议由审核决定。
 
+**审核状态（第三周审核 `Audit/Month11_Week03.md`，2026-12-21）.** 原则上通过；按审核要求在 §4 第 8 步补严格量词说明后，P46 中「`Smoothed` ⇒ `BandExcess`」一环关闭。**已审核、未形式化**：手写证明，非 Lean；§6 的有限参数抽查不是证明。这不是对外部 `Round/Statement.lean`、`Round/Mesh.lean` 证明的复核。
+
 ---
 
 ## 1. 陈述与记号
@@ -138,6 +140,25 @@ U:=Xb^2,\quad M:=\frac{b^3}X,\quad n:=Xb^4=m^2b^{104},\quad \delta':=m^{-32}.
 \sum_{p:\ (s/X)p\in\mathrm{core}}w(p)\ \ge\ \mathrm{Score}(\tau')-\frac{2\log b}BM\ \ge\ \frac{\log q}d+\frac{2b}m-\frac b{2m}-\Big(\frac{2\log b}BM+UM\frac{2B}n\Big)\ \ge\ \frac{\log q}d+\frac bm
 \]
 （最后一步 (F12)）。这就是 `BandExcess`。∎
+
+**第 8 步：量词与依赖（第三周审核后补充）.** 按陈述的量词次序 \(\forall q,J\ \forall^\infty b\ \forall H,d,w\ [\text{假设}]\ \exists L,\mathrm{core}\ \forall s\in H\)，逐层写明每个对象依赖什么。
+
+| 层 | 对象 | 只依赖 | 依据 |
+|---|---|---|---|
+| 1 | 门槛 \(b_0\) | \((q,J)\) | (P) 各条只含 \(B=\log q\)、\(J\)、\(b\)（\(m,X,U,M,n,\delta'\) 都是 \(b,J\) 的函数），每条在 \(b\ge b_0(q,J)\) 时成立（§6） |
+| 2 | \(X,U,M,n,\delta'\)；相关素数集 \(\mathcal R\) | \((J,b)\) | \(\mathcal R\) 由 \(X\) 与 \(b\) 决定 |
+| 2 | 格宽 \(\eta\)、网格 M、切点集合 \(\mathcal C\)、可用提升 \(\mathcal K\) | \((q,J,b)\) | 引理 D 对 \(\mathcal R\) 中**一切**有序对取 \(\eta\)，在 \(H,d,w\) 给出之前选定 |
+| 3 | `Smoothed` 的见证 \(W\) | \((H,d,w)\)（假设给出） | `Smoothed` 中 \(\exists W\) 在 \(\forall s\in H\) 之前 |
+| 3 | \((a_j)\) 的分布 | \(W\) 与网格 | 第 2 步 |
+| 3 | 网 \(\mathcal N\) | \(H\) | 第 6 步 |
+| 3 | 选定的 \((a_j)\)，从而 \(L\)、core | \((H,d,w,W)\) 与第 2 层 | 第 6 步的存在性；**不依赖 \(s\)** |
+| 4 | \(s\in H\) 处的不等式 | 以上全部 | 第 7 步对一切 \(s\in H\) 成立 |
+
+补充说明：
+1. **\(d\) 的取值不被使用.** \(\frac{\log q}d\) 只作为同一个实数项从 `Smoothed` 搬到 `BandExcess`，证明中没有以 \(d\) 作除数，也没有用 \(d>0\)。\(d=0\) 时按 Lean 实数除法的约定该项为 0，证明不变。
+2. **\(H\) 可以为空.** 此时 `BandExcess` 空真；`RegularL` 由第 4 步对任意 \((a_j)\) 成立（例如全取 0），网为空，第 6 步不需要。
+3. **概率空间有限.** \((a_j)\) 取值于有限集 \(\mathcal K^n\)，概率是有限加权和。「并集界 \(<1\) ⇒ 存在一组取值」是有限和的初等推论，不用测度论。引理 D 只用到有限个区间的长度次可加性。
+4. **经典输入.** 有界独立变量的 Hoeffding 不等式（W. Hoeffding, *J. Amer. Statist. Assoc.* 58 (1963)，未核对定理编号与页码）。本文不重证；它是关于有限概率空间的初等经典结果，不涉及素数或 \(\zeta\)。其余只用初等不等式（\(\log(1+x)\ge\frac x{1+x}\)、\(|\log y-\log x|\le\frac{|y-x|}{\min(x,y)}\)、\(\sum_{1\le|i|\le n-1}\frac1{|i|}\le2(1+\log n)\)）。
 
 ## 5. R-c：外部 `Fits` 十六条逐项对照
 

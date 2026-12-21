@@ -55,7 +55,7 @@
 | 提交 | 内容 | CI |
 |---|---|---|
 | `47b9ce1` | 第二周交付物 | [run 50726129091](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50726129091) success（本周补记于 `Progress_Week02.md`） |
-| 本周提交 | 第二周审核归档、补正与第三周交付物 | 提交后补记 |
+| `4f02bb1` | 第二周审核归档、补正与第三周交付物 | [run 50742873142](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50742873142)（#105）success，4 分 51 秒（第四周补记；提交时写作「提交后补记」，审核指出该次 CI 已成功） |
 
 - 冻结清单：`sha256sum -c` 三个清单 29 + 4 + 8 = 41 项全部 OK。本周无 `.lean` 改动。
 - 声明扫描脚本 `Experiments/Month11/stage_audit_decls.py` 的改进：
