@@ -4,7 +4,9 @@ Checks the three inequalities used in Research/MonthlyPlans/Month11/R8A_MainTerm
   (a) sum_{k<D} log k! >= ((D-1)^2/2)(log(D-1) - 3/2) + 3/4, and the sorted-node bound
       log|Delta| >= sum_{k<D} log k! on random integer node sets;
   (b) sum_{y <= p <= z} log p / p <= log 4 * (1 + log(z/y)) for y >= 1;
-  (c) v_p(Delta) >= sum_r C(n_r, 2) >= D^2/(2p) - D/2 on random integer node sets.
+  (c) v_p(Delta) >= sum_r C(n_r, 2) >= D^2/(2p) - D/2 on random integer node sets;
+  (d) the uniform pigeonhole value m_p(D) (balanced residue counts) is 0 iff D <= p and
+      lies in [D^2/(2p) - D/2, D^2/(2p) + D/2].
 Reads and writes no repository files.
 """
 
@@ -78,14 +80,26 @@ def check_c(failures, ps):
                 failures.append(("c-pigeonhole", D, p, v, pairs))
 
 
+def check_d(failures, ps):
+    for p in [q for q in ps if q < 300]:
+        for D in range(2, 301):
+            base, extra = divmod(D, p)
+            m = extra * (base + 1) * base // 2 + (p - extra) * base * (base - 1) // 2
+            lo = D * D / (2 * p) - D / 2
+            hi = D * D / (2 * p) + D / 2
+            if (m == 0) != (D <= p) or m < lo - 1e-9 or m > hi + 1e-9:
+                failures.append(("d-uniform", D, p, m, lo, hi))
+
+
 def main():
     ps = primes_upto(2 * 10 ** 6)
     failures = []
     check_a(failures)
     check_b(failures, ps)
     check_c(failures, ps)
+    check_d(failures, ps)
     print("checks: (a) D=2..3000 and 200 random node sets; (b) Chebyshev bound grid; "
-          "(c) 300 random node sets x primes < 60")
+          "(c) 300 random node sets x primes < 60; (d) uniform pigeonhole D, p < 300")
     print("failures:", len(failures))
     for f in failures[:10]:
         print(f)
