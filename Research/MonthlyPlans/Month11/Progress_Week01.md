@@ -26,6 +26,12 @@
 
 **P62 建议状态**（月度审核决定是否关闭）：文献已回答（Yoshida Theorem 1，原文已核对；其证明的最后一步是原文未给出数值与误差控制的计算机辅助矩阵检验，本项目未复现）；本项目独立完成的结果为 \(\ell\le0.085\)，其中 \(\ell\le0.08\) 时 \(W(g)\ge0.068\|g\|^2\)。
 
+**审核后修订（2026-12-21，`Audit/Month11_Week01.md`，A− 有条件通过）.** 上面的建议措辞把文献结论与独立验证区分得不够，按审核收紧为：
+
+> 外部文献已给出回答（Yoshida 1992，Theorem 1 陈述及适用范围已核对；证明最后的有限维矩阵检验缺乏原文数值及误差控制，本项目未复现，因此未完成独立验证）；本项目独立完成的定量结果为 \(\ell\le0.085\)，其中 \(\ell\le0.08\) 时 \(W(g)\ge0.068\|g\|^2\)（与 Yoshida Lemma 2 机制相同，独立部分是显式常数）。
+
+审核原则上同意关闭 P62 支线，保留历史记录；正式关闭在月末审核中确认。
+
 **定位修正.** 本项目定理 3.2 与 Yoshida Lemma 2（p. 289）机制相同（窄支撑上 \(\mathrm{Re}\,\psi\) 增长压过常数）；本项目的独立部分只是显式常数，不是新方法。
 
 **P62 权重.** 核查已完成，按计划从下周起降到 10% 以下，释放的时间并入阶段总审；不扩展 P62 范围，不复现 Yoshida 的矩阵检验（除非用户另行批准）。
@@ -44,7 +50,7 @@
 1. 原文目录为 `Research/External/Yoshida/`（用户放置），不是计划 〇 S4 的 `Yoshida1992/`；`Verification.md` 相应放在该目录。目录内 `.gitignore` 排除 `*.pdf`，已用 `git check-ignore` 确认 PDF 不会被提交。
 2. 第一周在一天内完成，不提前启动第二周（每周经审核通过后才启动下一周）。
 
-## 5. 第二周开工前需要用户决定
+## 5. 第二周开工前需要用户决定（审核后：A4 改为 PE-4a–c，见 `Week02_Tasks.md`）
 
 **A4 候选子引理的预先写定**（计划 〇 S6：在读外部证明之前写定，避免事后挑选）。建议：
 
@@ -59,8 +65,20 @@
 |---|---|---|
 | `c6b9da6` | 提案 §9（Yoshida 文献核查后调整） | [run 50717302794](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50717302794) success |
 | `4e17efd` | 第十一个月计划 V1.0 | [run 50719443392](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50719443392) success |
-| 本周提交 | 第一周交付物 | 提交后记录，于第二周进度补记 |
+| `662f720` | 第一周交付物 | [run 50721396421](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50721396421) success（job `build` success；`headSha` = `662f720b853635eeea23785a23f2d5771e76595b`） |
 
-冻结清单（`Month07Final.sha256` 29、`Month08Final.sha256` 4、`Month09Final.sha256` 8）未动；本周无 `.lean` 改动。
+冻结清单（`Month07Final.sha256` 29、`Month08Final.sha256` 4、`Month09Final.sha256` 8）未动（`sha256sum -c` 通过）；本周无 `.lean` 改动。
+
+**交付物版本（审核补正 3；`git ls-tree 662f720`）.**
+
+| 文件 | blob |
+|---|---|
+| `Research/External/Yoshida/Verification.md` | `d5a1cc79d316367722959badf30c4c139bc62841` |
+| `Research/MonthlyPlans/Month11/StageAudit_Draft.md` | `cb4c4e60ba25b9dd231832f1d7f00368ca5182df` |
+| `Research/MonthlyPlans/Month11/Progress_Week01.md` | `9c9cf15c9e36c528770928231e576059cd2489c1` |
+| `Research/External/Yoshida/.gitignore`（内容 `*.pdf`） | `a1363379944a5745ceb49c0e493d80eb9335c79a` |
+| `Experiments/Month11/yoshida_constants.py` / `.out` | `aea40452…` / `5a1dc951…` |
+
+**PDF 未提交的证据.** `git check-ignore -v Research/External/Yoshida/Yoshida.pdf` 输出 `Research/External/Yoshida/.gitignore:1:*.pdf`；`git ls-files` 中无任何 `.pdf`；`git ls-tree 662f720 Research/External/Yoshida/` 只有 `.gitignore` 与 `Verification.md`。本机 PDF 的 SHA-256 为 `aa1d3d5c0af8124d0ad38ceaacac0574e338f983d91cb5e6541d21f591c5e82b`（记录所核对的版本，文件本身不提交）。
 
 RH 未由本项目证明。

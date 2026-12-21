@@ -4,7 +4,7 @@
 
 | 项 | 内容 |
 |---|---|
-| 计划版本 | V1.0 |
+| 计划版本 | V1.1（V1.0 2026-12-21；V1.1 同日按第一周审核修订 〇 S6：A4 拆为 PE-4a–c） |
 | 制定日期 | 2026-12-21 |
 | 依据 | 用户审核意见与计划正文（2026-12-21，「第十一个月研发计划：关键机制审计与独立突破方向设计」）；决策记录 [`Month11_Proposal.md`](Month11_Proposal.md)（保留原文，不覆盖）；第十个月月末审计 [`Audit/Month10.md`](../../Audit/Month10.md) 与审核归档 [`Audit/Month10_Week04.md`](../../Audit/Month10_Week04.md)；外部审计记录 `Research/External/OpenAIMath/`（第七至第九个月） |
 | 计划周期 | 2026-12-21 至 2027-01-19（用户指定的实际日期；第一至第四周为 12-21—12-27、12-28—01-03、01-04—01-10、01-11—01-17，01-18—01-19 为月末审核与收尾） |
@@ -38,7 +38,7 @@
 | S3 | Yoshida Theorem 2 | 「完备化空间非退化性与 RH 的关系」一说目前只来自用户报告与 Suzuki (arXiv:2606.09096) 的转述，是**外部声明已读**；Y3 时与 Theorem 1 分开核对，不混用 |
 | S4 | PDF 存放 | 原文放在本机 `Research/External/Yoshida1992/`；第一周开工时先在该目录加 `.gitignore`（忽略 `*.pdf`），再放文件，只提交 `Verification.md` |
 | S5 | 已有的 \(K=\mathbb Q\) 材料 | 第八个月 `Research/External/OpenAIMath/PrimeExcess.md` 有 \(K=\mathbb Q\) 的条件化结果，A1 从这里接续，不重读陈述层 |
-| S6 | A4 的候选子引理 | 在第二周开工前写定一个，优先 PE-3（Gaussian 光滑显式公式，有限族）、PE-4（加权超额）或 PE-5（舍入）在 \(K=\mathbb Q\) 下的情形；在读其外部证明之前写定，避免按难易事后挑选 |
+| S6 | A4 的候选子引理 | 在第二周开工前写定一个，优先 PE-3（Gaussian 光滑显式公式，有限族）、PE-4（加权超额）或 PE-5（舍入）在 \(K=\mathbb Q\) 下的情形；在读其外部证明之前写定，避免按难易事后挑选。**V1.1（2026-12-21，第一周审核 `Audit/Month11_Week01.md` §四）**：A4 定为 PE-4，拆为 PE-4a（有限零点集贡献在一族伸缩区间上的正下界）、PE-4b（H1(\(\mathbb Q\)) 能否独立证明，或精确列出外部输入）、PE-4c（光滑超额 ⇒ `BandExcess`，`RoundStatement` 的独立证明缺口）；不要求一个月内独立完成整个 PE-4 |
 | S7 | 与第十个月 Gate 准则的关系 | 本计划 §三 的 Gate 七条覆盖第十个月 G1–G5（对象、入口、验收与停止、新输入、红线）并增加「候选定理」与「与 A1–A3 的关系」两条；第十个月 N1–N5 中 N5（独立算术来源、研究动机、可检验后果）在 Gate 第 4、5 条中一并检查 |
 | S8 | 方向三的已知陷阱 | Suzuki 文中 screw function 的核 \(g(t-u)-g(t)-g(-u)+g(0)\) 非负与 RH 等价（外部声称；提案 §9.6）。候选命题若蕴含该核非负，即为 RH 级别难题，按 §四 方向三处理 |
 | S9 | 交付物位置 | 按用户指定：进度与审计文件放在 `Research/MonthlyPlans/Month11/`；数值脚本与结果放在 `Experiments/Month11/`（目录已有 `Experiments/FiniteNetworks/` 先例）。每周进度文件同时记录 CI run 编号 |
