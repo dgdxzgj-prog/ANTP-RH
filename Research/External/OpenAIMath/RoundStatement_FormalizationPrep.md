@@ -5,7 +5,7 @@
 | 依据 | [`Month12.md`](../../MonthlyPlans/Month12.md) V1.0 §五；第十一个月月末审核（`RoundStatement` 为下一阶段优先形式化候选） |
 | 被形式化的证明 | [`Month11_RoundStatement.md`](Month11_RoundStatement.md)（手写，已审核、未形式化） |
 | 本月范围 | **只做准备，不写 `.lean`**（D3）。本文件是文档，不是形式化成果 |
-| 进度 | 第一周：§1 陈述冻结、§2 定义清单、§5 Mathlib 声明核对。§3 依赖表、§4 中间引理清单、§6 模块拆分与风险、§7 不做事项留到第二、三周 |
+| 进度 | 第一周：§1 陈述冻结、§2 定义清单、§5 Mathlib 声明核对（审核通过）。第二周：§3 Mathlib 依赖表、§4 中间引理清单（待审核）。§6 模块拆分与风险、§7 不做事项留到第三周 |
 | 工具链 | Lean `v4.37.0`；mathlib `b19a33db3379b26e9dd8e640ee93c4f0548fca0a` |
 
 **边界.** `RoundStatement` 是纯组合 / 概率引理，不涉及 \(\zeta\)、L 函数或素数定理。它不是 RH 的证明，也不是证据。外部代码只读，不复制、不导入；外部定义只用于对照（外部声明已读）。**RH 未由本项目证明。**
@@ -59,6 +59,88 @@
 - 相关素数集 \(\mathcal R\)；
 - 可用提升 \(\mathcal K\)；
 - 得分 \(\mathrm{Score}(\tau)\)。
+
+## 3. Mathlib 依赖表（第二周）
+
+逐步对应 `Month11_RoundStatement.md` 的证明。声明名均在仓库外临时文件中 `#check` 过（mathlib `b19a33db`）；「缺口」指 Mathlib 中没有现成对应、须本项目自写的部分。§4 的引理编号写在第一列。
+
+| 证明位置 | 引理（§4） | 用到的 Mathlib 声明 | 缺口 |
+|---|---|---|---|
+| (P) 参数条件 | RS-P | `Filter.eventually_ge_atTop`、`Filter.Eventually.and`；`Real.log_le_log`、`Real.log_lt_log`、`Real.log_le_log_iff`、`Real.exp_le_exp`、`Real.exp_lt_exp`；`Real.isLittleO_log_id_atTop`、`Real.isLittleO_pow_log_id_atTop`、`Real.tendsto_log_atTop`；`Real.log_two_gt_d9`、`Real.log_two_lt_d9` | **G1**：十二条「\(b\) 充分大」的单项式比较没有现成自动化，须逐条取对数手工证明；(F11′) 含 \(e^{-b^{92}/2}\)，须先取对数 |
+| R1.1 \(\lvert\mathcal R\rvert\le U\) | RS-R1 | `Finset.card_le_card` | 无 |
+| R1.2 对数间隔 \(\ge1/U\) | RS-R1 | `Real.one_sub_inv_le_log_of_pos`（\(\log(p'/p)\ge1-p/p'\)） | 无 |
+| R1.3 权重 \(\le M\) | RS-R1 | `Real.log_le_log` | 无 |
+| 构造 M（格宽） | RS-M | 实数线性运算（`linarith`、`nlinarith` 级别） | 无 |
+| 格划分 \(\mathbb R\)、每格至多一个相关素数 | RS-Part、RS-One | `Int.floor`、`Int.fract`、`Int.fract_nonneg`、`Int.fract_lt_one`、`Int.floor_le`、`Nat.floor_le` | **G2**：格指标函数（模 \(B\) 的余数与最后一格的处理）须自写，并证明它给出划分 |
+| 引理 D（测度比较选 \(\eta\)） | RS-D | `MeasureTheory.measure_biUnion_finset_le`、`Real.volume_Icc`、`MeasureTheory.le_measure_sdiff`、`MeasureTheory.nonempty_of_measure_ne_zero`、`harmonic_le_one_add_log` | 无实质缺口；另有有限网格替代（§4 RS-D 注） |
+| 推论 D′（近切点计数） | RS-D′ | `Finset.card_le_card`、`Finset.sum_le_card_nsmul` | 计数论证须自写 |
+| 第 1 步 可用提升 \(\mathcal K\) | RS-K | 实数运算 | 无 |
+| 第 2 步 提升的分布 | RS-Dist | `PMF.ofFintype`（要求 \(\sum=1\)，取值 `ENNReal`）；`PMF.toMeasure`、`PMF.toMeasure.isProbabilityMeasure`、`PMF.toMeasure_apply_singleton` | **G3**：`ENNReal` 与 `ℝ` 的换算（\(W\ge0\) 与周期和 \(\le1\) 推出各项与剩余质量都在 \([0,1]\)） |
+| 第 3、4 步 \(L\)、core、`RegularL` | RS-L、RS-RegL | 有限区间族的初等性质 | **G4**：band 的数据结构（区间列表）、对数长度为各段之和（定义）、两两至多端点接触 须自写；Mathlib 无「有限个闭区间之并」的现成结构 |
+| 第 5 步 \(Z_j\) 的独立性与取值 | RS-Score | `MeasureTheory.Measure.pi`、`MeasureTheory.Measure.pi.instIsProbabilityMeasure`、`ProbabilityTheory.iIndepFun_pi`、`ProbabilityTheory.iIndepFun.comp`、`Measurable.of_discrete`、`measurable_from_top`、`MeasureTheory.ae_of_all` | 离散 σ-代数实例（\(\mathcal K\) 有限）须声明 |
+| 第 5 步 期望下界 | RS-E | `MeasureTheory.integral_finsetSum`、`PMF.integral_eq_sum`、`MeasureTheory.integral_fintype`、`MeasureTheory.Measure.pi_map_eval`、`MeasureTheory.integral_map` | **G5**：单坐标函数对 `Measure.pi` 的积分化为该坐标 `PMF` 上的有限和，须组合上述声明；`Lipschitz` 一步为初等不等式 |
+| 第 6 步 Hoeffding（下尾） | RS-H | `ProbabilityTheory.hasSubgaussianMGF_of_mem_Icc`、`ProbabilityTheory.HasSubgaussianMGF.neg`、`ProbabilityTheory.HasSubgaussianMGF.measure_sum_ge_le_of_iIndepFun`、`Real.exp_neg` | 严格 / 非严格的集合包含与中心化变量的和（§5.4） |
+| 第 6 步 网 | RS-Net | `Nat.floor`、选择函数 | **G6**：\(\log H\) 的 \(\delta'\)-网须自构造（见 RS-Net） |
+| 第 6 步 并集界 ⇒ 存在 | RS-Union | `MeasureTheory.measure_biUnion_finset_le`、`MeasureTheory.measure_univ`、`MeasureTheory.prob_compl_eq_one_sub`、`MeasureTheory.nonempty_of_measure_ne_zero` | 无 |
+| 第 7 步 网点到一切 \(s\) | RS-Cont | 实数运算；`Finset.sum_le_sum` | `BandExcess` 的和取有限支撑（**G7**：外部用 `tsum`，本项目拟用有限和，须证明支撑有限并与定义一致） |
+| 第 8 步 量词 | RS-Main | 无 | 量词次序在陈述中固定（§1） |
+
+**替代路线（有限加权计数，不用测度论）所需声明.** 概率空间是有限乘积，期望与概率都可写成有限加权和：
+- 乘积分布的展开：`Finset.prod_univ_sum`（\(\prod_i\sum_{j\in t_i}f_i(j)=\sum_{x\in\text{piFinset}\,t}\prod_if_i(x_i)\)）；
+- 指数矩的乘积分解：由上式直接得到，或用测度版 `ProbabilityTheory.iIndepFun.mgf_sum`；
+- 抽屉 / 平均论证「加权平均 \(<1\) ⇒ 存在一点」：`Finset.exists_le_of_sum_le`；
+- **缺口 G8**：单变量 Hoeffding 引理 \(\mathbb E\,e^{\lambda(Y-\mathbb EY)}\le e^{\lambda^2M^2/8}\) 在有限加权和形式下没有现成声明，须从测度版（`hasSubgaussianMGF_of_mem_Icc` 作用于 `PMF.toMeasure`）转回，或自证（凸性 + 二阶导数界）。
+
+两条路线的取舍放在 §6（第三周）。初步判断：测度路线的缺口集中在 G5（积分化为有限和），有限路线的缺口集中在 G8（Hoeffding 引理）；G8 自证的工作量大于 G5 的组合。
+
+## 4. 中间引理清单（第二周）
+
+每条写前提、结论、上游引理、Mathlib 声明（见 §3）。记号同 `Month11_RoundStatement.md` §1–§2。所有引理都在固定的 \((q,J)\)、\(b\ge b_0(q,J)\) 下陈述，除非另说明。上游一栏的「(P)」指 RS-P 给出的参数条件。
+
+| 编号 | 前提 | 结论 | 上游 | 对应手写位置 |
+|---|---|---|---|---|
+| RS-P | \(q\ge2\)，\(J\ge10^5\) | 存在 \(b_0(q,J)\)，\(b\ge b_0\) 时 (F5)、(F6)、(F7)、(F8′)、(F9′)、(F11′)、(F12)、(F13)、(F14)、(F15)、(F16) 全部成立 | — | §2 (P)、§6 |
+| RS-R1 | (P) | (1) \(\mathcal R\subseteq\{p\le U\}\)，\(\lvert\mathcal R\rvert\le U\)；(2) \(p<p'\le U\) ⇒ \(\log p'-\log p\ge\frac1U\)；(3) \(p\in\mathcal R\) ⇒ \(w(p)\le M\)；(4) \(p,p'\in\mathcal R\) ⇒ \(\lvert x_p-x_{p'}\rvert\le3\log b\) | RS-P（(F5)） | R1 |
+| RS-M | \(\eta\in I=[\frac Bn,\frac Bn+\frac B{2n^2}]\) | 切点 \(\theta_0<\dots<\theta_n=B\)，每格宽 \(\in[\frac B{2n},\frac{2B}n]\) | — | 构造 M |
+| RS-Part | RS-M | \(\{I_{j,k}\}\) 划分 \(\mathbb R\)；存在函数 \(y\mapsto(j(y),k(y))\) 使 \(y\in I_{j(y),k(y)}\)，且唯一 | RS-M | 构造 M「提升」 |
+| RS-One | (P)，RS-R1(2)，RS-M | 对任意 \(\tau\)，每个 \(I_{j,k}\) 至多含一个 \(y_p(\tau)\)（\(p\in\mathcal R\)） | RS-P（(F7)），RS-R1，RS-M | 构造 M「提升」 |
+| RS-D | (P)，RS-R1(1)(4) | 存在 \(\eta\in I\)：对一切 \(p\ne p'\in\mathcal R\)、\(1\le\lvert i\rvert\le n-1\)、\(k\in\mathbb Z\)，\(\lvert(x_p-x_{p'})-i\eta-kB\rvert>4\delta'\) | RS-P（(F6)、(F9′)），RS-R1 | 引理 D |
+| RS-D′ | RS-D 的 \(\eta\)；(P) | 对任意 \(\tau\)，\(\lvert N(\tau)\rvert\le\frac{2\log b}B\) | RS-D，RS-R1(2)，RS-P（(F6)、(F8′)） | 推论 D′ |
+| RS-K | (P) | \(0\in\mathcal K\)；\(\lvert y\rvert\le\frac{\log b}2\) 且 \(y\in I_{j,k}\) ⇒ \(k\in\mathcal K\) | RS-P（(F6)），RS-Part | 第 1 步 |
+| RS-Dist | `PeriodicSubprob B W` | 对每格 \(j\)，\(\pi_j(k):=W(\theta_j+kB)\)（\(k\ne0\)）、\(\pi_j(0):=1-\sum_{k\ne0}\) 是 \(\mathcal K\) 上的概率分布，且 \(\pi_j(k)\ge W(\theta_j+kB)\) | RS-K | 第 2 步 |
+| RS-L | 任意 \((a_j)\in\mathcal K^n\) | \(L\)、core 是 band，各 \(n\) 段；core 段非退化 | RS-M，RS-P（(F14)） | 第 3 步、第 4 步首条 |
+| RS-RegL | 任意 \((a_j)\in\mathcal K^n\) | `RegularL b m q L core` | RS-L，RS-K，RS-P（(F13)、(F15)、(F16)） | 第 4 步 |
+| RS-Score | RS-Dist 的乘积分布；RS-One | \(\mathrm{Score}(\tau)=\sum_jZ_j(\tau)\)；\(Z_j\) 只依赖第 \(j\) 个坐标，取值于 \([0,M]\)；\((Z_j)_j\) 独立 | RS-One，RS-R1(3)，RS-K | 第 5 步前半 |
+| RS-E | `Smoothed` 在 \(\tau=\log s\)（\(s\in H\)）处；RS-Score | \(\mathbb E\,\mathrm{Score}(\tau)\ge\frac Bd+\frac{2b}m-UM\frac{2B}n\) | RS-Dist，RS-Score，RS-M（格宽 \(\le\frac{2B}n\)），RS-R1(1)(3)，RS-K | 第 5 步后半 |
+| RS-H | RS-Score | 对任意 \(\tau\)：\(\Pr\big[\mathrm{Score}(\tau)<\mathbb E\,\mathrm{Score}(\tau)-\frac b{2m}\big]\le e^{-b^{92}/2}\) | RS-Score；Hoeffding（§5） | 第 6 步 |
+| RS-Net | \(\log H\subseteq[-\log b,\log b]\) | 存在有限 \(\mathcal N\subseteq\log H\)，\(\lvert\mathcal N\rvert\le\frac{2\log b}{\delta'}+1\)，每个 \(\tau\in\log H\) 距 \(\mathcal N\) 不超过 \(\delta'\) | — | 第 6 步 |
+| RS-Union | RS-E、RS-H 对 \(\tau'\in\mathcal N\)；RS-Net；(F11′) | 存在 \((a_j)\)：对一切 \(\tau'\in\mathcal N\)，\(\mathrm{Score}(\tau')\ge\frac Bd+\frac{2b}m-UM\frac{2B}n-\frac b{2m}\) | RS-E，RS-H，RS-Net，RS-P | 第 6 步 |
+| RS-Cont | RS-Union 的 \((a_j)\)；RS-D′ | 对一切 \(s\in H\)：`BandExcess` 在 \(s\) 处成立 | RS-Union，RS-D′，RS-Net，RS-P（(F12)） | 第 7 步 |
+| RS-Main | 陈述 §1 | `RoundStatement`（本项目独立命名） | RS-P，RS-D（\(\eta\) 在 \(H\) 之前选定），RS-RegL，RS-Cont | 第 8 步 |
+
+**依赖链（拓扑序）.** RS-P → RS-R1 → RS-M → RS-Part → RS-One → RS-D → RS-D′ → RS-K → RS-Dist → RS-L → RS-RegL → RS-Score → RS-E → RS-H → RS-Net → RS-Union → RS-Cont → RS-Main。没有循环；RS-D 不依赖 \(H,d,w\)（第 8 步表中「格宽在 \(H\) 给出之前选定」），RS-RegL 对任意 \((a_j)\) 成立（\(H=\varnothing\) 时直接用），RS-Union 是唯一用到概率的存在性步骤。
+
+**`Month12.md` §五 第 4 条要求的七项对照.**
+
+| 要求 | 引理 |
+|---|---|
+| 有限个随机提升的独立性与取值范围（第 2、5 步） | RS-Dist、RS-Score |
+| Hoeffding 型概率上界（第 6 步） | RS-H |
+| 有限网上的联合界与存在一组取值（第 6 步） | RS-Net、RS-Union |
+| 引理 D 与推论 D′ | RS-D、RS-D′ |
+| 网点到连续参数 \(s\) 的误差控制（第 7 步） | RS-Cont |
+| `RegularL` 的逐项验证（第 4 步） | RS-L、RS-RegL |
+| 最终 `BandExcess` 结论与 (P) 参数条件 | RS-Main、RS-P |
+
+**逐条说明（形式化时的注意点）.**
+- **RS-P.** 手写 §6 对每条给出对数形式。形式化时宜先把 \(m,X,U,M,n,\delta'\) 都写成 \(b\) 的幂（\(\log\) 为 \(\ell=\log b\) 的线性函数），再把每条化为「\(\alpha\ell+\beta\log\ell+\gamma<\alpha'\ell+\dots\)」，用 `Real.isLittleO_log_id_atTop` 统一处理。(F9′) 含 \(\log(1+\log n)\)，(F11′) 含 \(e^{-b^{92}/2}\)，各需一步单独处理。
+- **RS-Part.** 余数 \(r=y-B\lfloor y/B\rfloor\in[0,B)\)；格指标 \(j=\min(\lfloor r/\eta\rfloor,n-1)\)。最后一格的 \(\min\) 是唯一非平凡处：\(r\in[(n-1)\eta,B)\) 时 \(j=n-1\)。
+- **RS-D.** 测度论证用到坏集合是有限个闭区间之并，测度 \(\le\sum\) 长度。**有限替代**：在 \(I\) 中取间距 \(h\) 的网格点，每个坏区间至多含 \(\frac{\text{长度}}h+1\) 个网格点；取 \(h<(\lvert I\rvert-\text{坏总长})/(\text{坏区间个数})\) 即有好网格点。这样可以完全不用测度，代价是要数坏区间的个数（\(\le U^2\cdot\frac{9\log b}B\cdot2n\)）。
+- **RS-Net.** 不必取「极大分离子集」：把 \([-\log b,\log b]\) 分成长度 \(\delta'\) 的小段，对每个与 \(\log H\) 相交的小段选一个属于 \(\log H\) 的点（选择函数）。点数 \(\le\frac{2\log b}{\delta'}+1\)，覆盖半径 \(\le\delta'\)。这比手写的极大分离子集更易形式化，且给出相同的界。
+- **RS-H.** 用 §5.4 的对应：\(X_j:=-(Z_j-\mathbb EZ_j)\)，`hasSubgaussianMGF_of_mem_Icc` 给出参数 \((M/2)^2\)，取负保持参数，`measure_sum_ge_le_of_iIndepFun` 给上尾；集合包含 \(\{\mathrm{Score}<\mathbb E-\varepsilon\}\subseteq\{\varepsilon\le\sum_jX_j\}\)。
+- **RS-Cont.** 手写第 7 步把计入 \(\mathrm{Score}(\tau')\) 的素数分为「距切点 \(\ge2\delta'\)」与 \(N(\tau')\) 两类。形式化时要把 `BandExcess` 的和（对 core）与 \(\mathrm{Score}\) 的和（对相关素数、选中的格）放在同一个有限集上比较，G7 在这里出现。
+
+**本节不改手写证明**（`Month12.md` §五 第 7 条）。RS-Net 与 RS-D 的「有限替代」是形式化时的等价改写建议，不是对已审核证明的修改；采用与否在 §6 决定，若采用须登记。
 
 ## 5. Mathlib 声明的完整核对（第一周）
 
@@ -151,8 +233,8 @@
 
 **替代路线**（`Month12.md` §五 第 3 条）。概率空间有限，可以不用测度论，直接对加权有限和做 Chernoff 型计数：对 \(\lambda>0\)，\(\sum_\omega\Pr(\omega)e^{\lambda\sum_jY_j(\omega)}=\prod_j\mathbb E\,e^{\lambda Y_j}\)。乘积分解在有限乘积分布下是 `Finset.prod_sum` 型的代数恒等式；Hoeffding 引理的单变量部分 \(\mathbb E\,e^{\lambda Y}\le e^{\lambda^2M^2/8}\) 仍需证明或引用。两条路线的取舍放在 §6。
 
-## 3、4、6、7（第二、三周）
+## 6、7（第三周）
 
-待写。
+待写：模块拆分与规模估计（含测度路线与有限路线的取舍、G1–G8 的工作量）、风险清单、不做事项。
 
 RH 未由本项目证明。
