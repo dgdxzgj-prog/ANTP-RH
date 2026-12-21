@@ -5,7 +5,7 @@
 | 依据 | [`Month12.md`](../../MonthlyPlans/Month12.md) V1.0 §五；第十一个月月末审核（`RoundStatement` 为下一阶段优先形式化候选） |
 | 被形式化的证明 | [`Month11_RoundStatement.md`](Month11_RoundStatement.md)（手写，已审核、未形式化） |
 | 本月范围 | **只做准备，不写 `.lean`**（D3）。本文件是文档，不是形式化成果 |
-| 进度 | 第一周：§1 陈述冻结、§2 定义清单、§5 Mathlib 声明核对（审核通过）。第二周：§3 Mathlib 依赖表、§4 中间引理清单（待审核）。§6 模块拆分与风险、§7 不做事项留到第三周 |
+| 进度 | 第一周：§1 陈述冻结、§2 定义清单、§5 Mathlib 声明核对（审核通过）。第二周：§3 Mathlib 依赖表、§4 中间引理清单（审核：路线决定为有限计数主线，`Audit/Month12_Week02.md` §二）。第三周：§6 有限路线等价性论证、引理—假设—结论—Lean 目标—依赖表、模块拆分与风险，§7 不做事项（待审核） |
 | 工具链 | Lean `v4.37.0`；mathlib `b19a33db3379b26e9dd8e640ee93c4f0548fca0a` |
 
 **边界.** `RoundStatement` 是纯组合 / 概率引理，不涉及 \(\zeta\)、L 函数或素数定理。它不是 RH 的证明，也不是证据。外部代码只读，不复制、不导入；外部定义只用于对照（外部声明已读）。**RH 未由本项目证明。**
@@ -37,7 +37,7 @@
 2. \(H\) 可以为空；
 3. 概率空间有限。
 
-**冻结后的修改记录.** 无。
+**冻结后的修改记录.** 无。第三周的有限计数路线（§6.2）不改变本陈述。
 
 ## 2. 定义清单（本项目独立命名，未写代码）
 
@@ -91,7 +91,7 @@
 - 抽屉 / 平均论证「加权平均 \(<1\) ⇒ 存在一点」：`Finset.exists_le_of_sum_le`；
 - **缺口 G8**：单变量 Hoeffding 引理 \(\mathbb E\,e^{\lambda(Y-\mathbb EY)}\le e^{\lambda^2M^2/8}\) 在有限加权和形式下没有现成声明，须从测度版（`hasSubgaussianMGF_of_mem_Icc` 作用于 `PMF.toMeasure`）转回，或自证（凸性 + 二阶导数界）。
 
-两条路线的取舍放在 §6（第三周）。初步判断：测度路线的缺口集中在 G5（积分化为有限和），有限路线的缺口集中在 G8（Hoeffding 引理）；G8 自证的工作量大于 G5 的组合。
+两条路线的取舍放在 §6（第三周；审核已决定有限路线为主线，§6.1）。初步判断：测度路线的缺口集中在 G5（积分化为有限和），有限路线的缺口集中在 G8（Hoeffding 引理）；G8 自证的工作量大于 G5 的组合。
 
 ## 4. 中间引理清单（第二周）
 
@@ -233,8 +233,176 @@
 
 **替代路线**（`Month12.md` §五 第 3 条）。概率空间有限，可以不用测度论，直接对加权有限和做 Chernoff 型计数：对 \(\lambda>0\)，\(\sum_\omega\Pr(\omega)e^{\lambda\sum_jY_j(\omega)}=\prod_j\mathbb E\,e^{\lambda Y_j}\)。乘积分解在有限乘积分布下是 `Finset.prod_sum` 型的代数恒等式；Hoeffding 引理的单变量部分 \(\mathbb E\,e^{\lambda Y}\le e^{\lambda^2M^2/8}\) 仍需证明或引用。两条路线的取舍放在 §6。
 
-## 6、7（第三周）
+## 6. 路线、等价性、引理表、模块拆分与风险（第三周）
 
-待写：模块拆分与规模估计（含测度路线与有限路线的取舍、G1–G8 的工作量）、风险清单、不做事项。
+### 6.1 路线决定
+
+第二周审核（`Audit/Month12_Week02.md` §二 第 3 条）：**有限计数路线为 Lean 主路线**，测度路线（§3、§5）保留为数学解释与交叉检查。条件：严格保留原证明的概率权重、独立性、Hoeffding 参数与尾概率；不得通过离散化改变概率模型或放宽误差；若有额外网格误差，须列入原误差预算。
+
+本节 6.2 逐项说明有限版本与已审核手写证明（`Month11_RoundStatement.md`）的关系。**结论：有限版本不改变概率模型、不改变任何参数、不引入新的误差项，(P) 各条不变。**这是形式化时的等价改写，不修改已审核手写证明（§7）。
+
+### 6.2 有限计数路线的等价性论证
+
+记 \(\mathcal K\) 为第 1 步的可用提升（有限），\(\Omega:=\mathcal K^n\)（Lean：`Fintype.piFinset (fun _ => K)`）。
+
+**F-0 概率模型（与第 2 步相同）.** \(\pi_j(k)\) 照第 2 步定义：\(\pi_j(k)=W(\theta_j+kB)\)（\(k\ne0\)），\(\pi_j(0)=1-\sum_{k\in\mathcal K\setminus\{0\}}W(\theta_j+kB)\)。由 `PeriodicSubprob`，\(\pi_j(k)\ge0\)、\(\sum_k\pi_j(k)=1\)，且对一切 \(k\in\mathcal K\)（含 \(k=0\)：\(\pi_j(0)\ge W(\theta_j)\) 等价于 \(\sum_{k\in\mathcal K}W(\theta_j+kB)\le1\)）有 \(\pi_j(k)\ge W(\theta_j+kB)\)。取
+\[
+P(a):=\prod_{j<n}\pi_j(a_j),\qquad \mathbb E f:=\sum_{a\in\Omega}P(a)f(a),\qquad \Pr[E]:=\sum_{a\in E}P(a).
+\]
+\(P\ge0\)，\(\sum_aP(a)=\prod_j\sum_k\pi_j(k)=1\)（`Finset.prod_univ_sum`）。这正是 §5.4 中 `Measure.pi` 在有限集上的取值（\(\mu\{a\}=\prod_j\pi_j(a_j)\)），**权重逐点相同**。权重是实数（\(W\) 的值），不是均匀计数；「有限计数」指有限加权和。
+
+**F-1 独立性（以乘积分解表达）.** 对任意 \(g_j:\mathcal K\to\mathbb R\)：
+\[
+\sum_{a\in\Omega}P(a)\prod_jg_j(a_j)=\prod_j\sum_{k\in\mathcal K}\pi_j(k)g_j(k)\qquad(\text{`Finset.prod\_univ\_sum`}).
+\]
+测度证明中独立性只在两处使用：指数矩的乘积分解（Hoeffding 不等式内部）与边缘期望 \(\mathbb EZ_j=\sum_k\pi_j(k)Z_j(k)\)。前者是上式取 \(g_j=e^{\lambda X_j}\)；后者取 \(g_i\equiv1\)（\(i\ne j\)）。没有用到独立性的其他推论。
+
+**F-2 单变量 Hoeffding 引理（缺口 G8）.** 设 \(\pi\) 是有限集 \(\mathcal K\) 上的概率权重，\(Y:\mathcal K\to[0,M]\)，\(\bar Y=\sum_k\pi(k)Y(k)\)。则对一切实数 \(t\)：\(\sum_k\pi(k)e^{t(Y(k)-\bar Y)}\le e^{M^2t^2/8}\)。参数 \(M^2/4=((M-0)/2)^2\) 与 §5.4 的 \(c_j\) 相同。两种证法：
+- **HL-a（建议）**：把 \(\pi\) 作为 `PMF.ofFintype`，对 `toMeasure` 应用 Mathlib `ProbabilityTheory.mgf_le_of_mem_Icc_of_integral_eq_zero`（`t>0`；`t<0` 对 \(-Y\)；`t=0` 平凡，同 Mathlib `hasSubgaussianMGF_of_mem_Icc_of_integral_eq_zero` 的证明）作用于 \(Y-\bar Y\)，再用 `PMF.integral_eq_sum` 把积分化为有限和。**陈述是有限和，测度只出现在这一条引理的证明内部**；缺口 G3（`ENNReal` 换算）也只在这里出现一次。
+- **HL-b（备选，完全不用测度）**：凸性 \(e^{ty}\le(1-\frac yM)+\frac yMe^{tM}\)（`convexOn_exp`），得 \(\sum\pi e^{tY}\le1-\theta+\theta e^{tM}\)，\(\theta=\bar Y/M\)；再证 \(\varphi(h)=-h\theta+\log(1-\theta+\theta e^h)\le h^2/8\)（\(\varphi(0)=\varphi'(0)=0\)，\(\varphi''\le\frac14\)，`taylor_mean_remainder_lagrange`）。工作量明显大于 HL-a。
+
+两种证法给出同一不等式、同一参数，选择不影响 6.2 其余各项。
+
+**F-3 Chernoff 型尾界（替代测度版 RS-H）.** 令 \(X_j:=-(Z_j-\mathbb EZ_j)\)（只依赖 \(a_j\)），\(\varepsilon>0\)，\(\lambda>0\)。逐点 \(\mathbf 1[\sum_jX_j\ge\varepsilon]\le e^{\lambda(\sum_jX_j-\varepsilon)}\)，乘 \(P(a)\) 求和，再用 F-1 与 F-2：
+\[
+\Pr\Big[\sum_jX_j\ge\varepsilon\Big]\le e^{-\lambda\varepsilon}\prod_j\sum_k\pi_j(k)e^{\lambda X_j(k)}\le\exp\Big(-\lambda\varepsilon+\frac{\lambda^2nM^2}8\Big).
+\]
+取 \(\lambda=\frac{4\varepsilon}{nM^2}\)，得 \(\exp\big(-\frac{2\varepsilon^2}{nM^2}\big)\)。这与 Mathlib `measure_sum_ge_le_of_iIndepFun` 在参数 \(\sum_jc_j=\frac{nM^2}4\) 下的界 \(\exp\big(-\frac{\varepsilon^2}{2\cdot nM^2/4}\big)\) **完全相同**。取 \(\varepsilon=\frac b{2m}\)，\(nM^2=b^{-90}m^{-2}\)，得 \(e^{-b^{92}/2}\)，与第 6 步相同。集合包含 \(\{\mathrm{Score}(\tau)<\mathbb E\,\mathrm{Score}(\tau)-\varepsilon\}\subseteq\{\sum_jX_j\ge\varepsilon\}\) 同 §5.4（\(\mathbb E\,\mathrm{Score}=\sum_j\mathbb EZ_j\) 是有限和的线性）。
+
+**F-4 并集界与存在性.** 对网 \(\mathcal N\)（F-6），令 \(\mathrm{Bad}_{\tau'}:=\{a:\mathrm{Score}_a(\tau')<\mathbb E\,\mathrm{Score}(\tau')-\varepsilon\}\)。
+\[
+\sum_aP(a)\,\mathbf 1\Big[a\in\bigcup_{\tau'}\mathrm{Bad}_{\tau'}\Big]\le\sum_{\tau'\in\mathcal N}\Pr[\mathrm{Bad}_{\tau'}]\le\lvert\mathcal N\rvert e^{-b^{92}/2}<1=\sum_aP(a)
+\]
+（最后一个 \(<\) 是 (F11′) 与 \(\lvert\mathcal N\rvert\le\frac{2\log b}{\delta'}+1\)）。由 `Finset.exists_lt_of_sum_lt` 存在 \(a\) 使 \(P(a)\mathbf 1[\cdots]<P(a)\)，即 \(a\notin\bigcup\mathrm{Bad}_{\tau'}\)。结论与第 6 步相同。
+
+**F-5 引理 D 的有限替代（RS-D）.** 审核的五项前提逐条对照：
+
+| 前提 | 处理 |
+|---|---|
+| (1) 结论与原引理 D 完全一致 | 结论逐字相同：存在 \(\eta\in I\)，对一切 \(p\ne p'\in\mathcal R\)、\(1\le\lvert i\rvert\le n-1\)、\(k\in\mathbb Z\)，\(\lvert(x_p-x_{p'})-i\eta-kB\rvert>4\delta'\)。找到的 \(\eta\) 是 \(I\) 中的一个精确点，不等式在该点严格成立，不是近似 |
+| (2) 网格覆盖半径 | 网格 \(G=\{\frac Bn+rh:\ 0\le r\le R\}\)，\(R=\lfloor\lvert I\rvert/h\rfloor\)，\(G\subseteq I\)，\(\lvert G\rvert=R+1>\lvert I\rvert/h\)；相邻点间距 \(h\)。网格只用于**找一个好点**，不用于近似任何连续量 |
+| (3) 连续参数到网格点的映射 | 不需要：引理 D 是存在性陈述，后续（推论 D′、第 4、7 步）只用选定的这一个 \(\eta\)，没有「对一切 \(\eta\)」的结论需要从网格推到连续 |
+| (4) Lipschitz 误差 | 无：选定的 \(\eta\) 满足原结论本身，推论 D′ 的计数与 (F8′)、(F6) 的使用不变 |
+| (5) 网格大小与预算 | 不进入尾概率预算（引理 D 不涉及概率）。网格间距由 (F9′) 的余量**定义**，不新增参数条件（见下） |
+
+*证明.* 第 1 步（\(k\) 的范围）不变：坏的 \((p,p',i,k)\) 组成有限集 \(T\)，\(\lvert T\rvert\le T_0:=U^2\cdot\frac{9\log b}B\cdot2(n-1)\)。每个 \(t\in T\) 的坏集是闭区间 \(J_t\)，长度 \(\frac{8\delta'}{\lvert i\rvert}\)（第 2 步）。总长 \(\Lambda:=\sum_t\lvert J_t\rvert\le\Lambda^+:=\frac{144U^2\delta'\log b(1+\log n)}B<\lvert I\rvert\)（第 3 步与 (F9′)，同原证明）。令 \(h:=\frac{\lvert I\rvert-\Lambda^+}{T_0+1}>0\)。长度 \(\ell\) 的闭区间至多含 \(\lfloor\ell/h\rfloor+1\) 个 \(G\) 中的点。坏网格点个数 \(\le\sum_t(\lvert J_t\rvert/h+1)\le\Lambda^+/h+T_0\)。又
+\[
+\frac{\Lambda^+}h+T_0\le\frac{\lvert I\rvert}h\iff T_0h\le\lvert I\rvert-\Lambda^+\iff\frac{T_0}{T_0+1}\le1,
+\]
+成立；而 \(\lvert G\rvert>\lvert I\rvert/h\)。故坏网格点少于 \(\lvert G\rvert\)，存在好网格点 \(\eta\in G\subseteq I\)。∎
+测度路线用到的「有限个区间之并的测度 \(\le\) 长度和」换成了「区间内网格点计数」，后者只用 `Nat.floor` 与有限集基数。
+
+**F-6 网的有限构造（RS-Net）.** \(\log H\subseteq[-\log b,\log b]\)（由 \(H\subseteq[1/b,b]\)）。令 \(K_N:=\lceil2\log b/\delta'\rceil\ge1\)，闭小段 \(S_i:=[-\log b+i\delta',\ -\log b+(i+1)\delta']\)（\(0\le i<K_N\)）。对每个与 \(\log H\) 相交的 \(S_i\) 选一点 \(\tau'_i\in S_i\cap\log H\)，\(\mathcal N:=\{\tau'_i\}\subseteq\log H\)。
+
+| 前提 | 处理 |
+|---|---|
+| 覆盖半径 | \(\delta'\)，与原证明相同 |
+| 连续参数到网点的映射 | \(\tau\in\log H\) ↦ \(i(\tau):=\min\big(\lfloor(\tau+\log b)/\delta'\rfloor,\ K_N-1\big)\)。若取 floor 的一支，\(\tau\in S_{i(\tau)}\) 由 floor 的定义；若取 \(K_N-1\)，则 \(\tau+\log b\ge K_N\delta'\ge2\log b\)，故 \(\tau=\log b\)，而 \((K_N-1)\delta'<2\log b\le K_N\delta'\) 给出 \(\log b\in S_{K_N-1}\)。于是 \(S_{i(\tau)}\cap\log H\ne\varnothing\)，\(\tau':=\tau'_{i(\tau)}\in\mathcal N\)，两点同在长 \(\delta'\) 的闭段中，\(\lvert\tau-\tau'\rvert\le\delta'\) |
+| 点数与尾概率预算 | \(\lvert\mathcal N\rvert\le K_N\le\frac{2\log b}{\delta'}+1\)，与原证明的界相同，(F11′) 不变 |
+| Lipschitz 误差 | 第 7 步只用 \(\lvert\tau-\tau'\rvert\le\delta'\)（core 的 \(\delta'\) 缓冲与「距切点 \(\ge2\delta'\)」）与推论 D′；半径相同，误差项 \(\frac{2\log b}BM\) 与 (F12) 不变，没有新项 |
+
+\(H=\varnothing\) 时 \(\mathcal N=\varnothing\)，F-4 的和为 0，仍给出存在性（与 §1 第 2 点一致）。原证明用「极大 \(\delta'\)-分离子集」，有限构造用「每段选一点」；两者的覆盖半径与点数界相同，第 7 步只用这两条性质。
+
+**F-7 期望下界（RS-E）.** \(\mathbb EZ_j=\sum_k\pi_j(k)Z_j(k)\ge\sum_kW(\theta_j+kB)\,w(p_{j,k})\)（F-0 的 \(\pi_j\ge W\)，\(w\ge0\)），其余同第 5 步。
+
+**F-8 汇总.**
+
+| 项 | 原证明 | 有限版本 | 参数 / 误差变化 |
+|---|---|---|---|
+| 概率模型 | `Measure.pi` of `PMF.toMeasure` | \(P(a)=\prod_j\pi_j(a_j)\) | 无（逐点相同） |
+| 独立性 | `iIndepFun_pi` | 乘积分解恒等式 F-1 | 无 |
+| Hoeffding 参数 | \(c_j=M^2/4\) | F-2，同一参数 | 无 |
+| 尾概率 | \(e^{-b^{92}/2}\) | F-3，同一界 | 无 |
+| 并集界 | `measure_biUnion_finset_le` | 有限和 F-4 | 无 |
+| 引理 D | 测度比较 | 网格计数 F-5 | 无；\(h\) 由 (F9′) 余量定义 |
+| 网 | 极大分离子集 | 每段选一点 F-6 | 无；半径与点数界相同 |
+| 可测性、可积性 | 须声明 | 不出现（HL-a 内部除外） | — |
+
+缺口变化：G3、G5 在主线中消失（G3 只留在 HL-a 内部一次）；G8 由 F-2 处理；G1、G2、G4、G6（已由 F-6 给出构造）、G7 不变。
+
+### 6.3 引理—假设—结论—Lean 目标—依赖表
+
+「Lean 目标」是拟定陈述的文字 / 伪类型形式，**未编译、未写入任何 `.lean` 文件**，名称为本项目独立命名，形式化时可能调整。公共记号：`P` 为参数包 \((q,J,b)\) 及其导出量 \(B,m,X,U,M,n,\delta'\)；`R` 为相关素数集（`Finset ℕ`）；`K` 为可用提升（`Finset ℤ`）；`Ω := Fintype.piFinset (fun _ : Fin n => K)`。
+
+| 编号 | 假设 | 结论 | Lean 目标（拟定，未编译） | 依赖 |
+|---|---|---|---|---|
+| RS-P | \(q>1\)，\(J\ge10^5\) | 充分大的 \(b\) 满足 (F5)–(F16) | `∀ q J, 1 < q → 10^5 ≤ J → ∀ᶠ b in atTop, ParamConds q J b`（`ParamConds` 为 11 条实数不等式的合取） | — |
+| RS-R1 | `ParamConds` | \(\lvert\mathcal R\rvert\le U\)；对数间隔 \(\ge1/U\)；\(w(p)\le M\)；\(\lvert x_p-x_{p'}\rvert\le3\log b\) | `ParamConds P → (R.card ≤ U) ∧ (∀ p p' ∈ R, p < p' → 1/U ≤ log p' - log p) ∧ (∀ w, (∀ p, 0 ≤ w p ≤ log p / p) → ∀ p ∈ R, w p ≤ M) ∧ …` | RS-P |
+| RS-M | \(\eta\in I\) | 切点严格递增，每格宽 \(\in[\frac B{2n},\frac{2B}n]\) | `η ∈ Icc (B/n) (B/n + B/(2n^2)) → ∀ j : Fin n, B/(2n) ≤ θ (j+1) - θ j ∧ θ (j+1) - θ j ≤ 2B/n` | — |
+| RS-Part | RS-M | 提升格划分 \(\mathbb R\) | `∀ y : ℝ, ∃! c : Fin n × ℤ, y ∈ cell η c`（`cell` 半开） | RS-M |
+| RS-One | `ParamConds`，RS-M | 每格至多一个相关素数 | `∀ τ c, (R.filter (fun p => y p τ ∈ cell η c)).card ≤ 1` | RS-P，RS-R1，RS-M |
+| RS-D | `ParamConds` | 引理 D（结论逐字同原文） | `∃ η ∈ I, ∀ p ∈ R, ∀ p' ∈ R, p ≠ p' → ∀ i : ℤ, 1 ≤ |i| → |i| ≤ n - 1 → ∀ k : ℤ, 4δ' < |x p - x p' - i*η - k*B|`；证明走 F-5 | RS-P，RS-R1 |
+| RS-D′ | RS-D 的 \(\eta\) | \(\lvert N(\tau)\rvert\le\frac{2\log b}B\) | `∀ τ, ((nearCut η τ).card : ℝ) ≤ 2 * log b / B` | RS-D，RS-R1，RS-P |
+| RS-K | `ParamConds` | \(0\in\mathcal K\)；可用提升覆盖 \(\lvert y\rvert\le\frac{\log b}2\) | `0 ∈ K ∧ ∀ y c, |y| ≤ log b / 2 → y ∈ cell η c → c.2 ∈ K` | RS-P，RS-Part |
+| RS-FinProb | `PeriodicSubprob B W` | F-0、F-1：\(\pi_j\) 为概率权重且 \(\ge W\)；\(\sum_aP(a)=1\)；乘积分解 | `(∀ j, ∑ k ∈ K, π j k = 1 ∧ ∀ k ∈ K, 0 ≤ π j k ∧ W (θ j + k*B) ≤ π j k) ∧ ∑ a ∈ Ω, Pw a = 1 ∧ ∀ g, ∑ a ∈ Ω, Pw a * ∏ j, g j (a j) = ∏ j, ∑ k ∈ K, π j k * g j k` | RS-K |
+| RS-L | \((a_j)\in\Omega\) | \(L\)、core 是 band，各 \(n\) 段，core 段非退化 | `∀ a ∈ Ω, IsBand (Lof a) ∧ IsBand (coreOf a) ∧ (Lof a).card = n` | RS-M，RS-P |
+| RS-RegL | \((a_j)\in\Omega\) | `RegularL` | `∀ a ∈ Ω, RegularL b m q (Lof a) (coreOf a)` | RS-L，RS-K，RS-P |
+| RS-Score | RS-One | \(\mathrm{Score}=\sum_jZ_j\)，\(Z_j\) 只依赖 \(a_j\)，取值 \([0,M]\) | `∀ a τ, Score a τ = ∑ j, Z j (a j) τ` ∧ `∀ j k τ, 0 ≤ Z j k τ ∧ Z j k τ ≤ M` | RS-One，RS-R1，RS-K |
+| RS-E | `Smoothed` 在 \(\tau=\log s\) | \(\mathbb E\,\mathrm{Score}(\tau)\ge\frac Bd+\frac{2b}m-UM\frac{2B}n\) | `SmoothedAt W τ → log q / d + 2b/m - U*M*(2B/n) ≤ ∑ a ∈ Ω, Pw a * Score a τ` | RS-FinProb，RS-Score，RS-M，RS-R1 |
+| RS-HL | 有限概率权重 \(\pi\)，\(Y\in[0,M]\) | F-2 | `(∑ k ∈ K, π k = 1) → (∀ k ∈ K, 0 ≤ π k) → (∀ k ∈ K, Y k ∈ Icc 0 M) → ∀ t, ∑ k ∈ K, π k * exp (t * (Y k - Ybar)) ≤ exp (M^2 * t^2 / 8)` | 无（HL-a 用 Mathlib Hoeffding 引理） |
+| RS-H | RS-Score，RS-FinProb，RS-HL | F-3：\(\Pr[\mathrm{Score}(\tau)<\mathbb E-\varepsilon]\le e^{-2\varepsilon^2/(nM^2)}\) | `0 < ε → ∑ a ∈ Ω.filter (fun a => Score a τ < E τ - ε), Pw a ≤ exp (-2 * ε^2 / (n * M^2))` | RS-FinProb，RS-Score，RS-HL |
+| RS-Net | \(\log H\subseteq[-\log b,\log b]\) | F-6 | `∃ N : Finset ℝ, ↑N ⊆ logH ∧ (N.card : ℝ) ≤ 2 * log b / δ' + 1 ∧ ∀ τ ∈ logH, ∃ τ' ∈ N, |τ - τ'| ≤ δ'` | — |
+| RS-Union | RS-E、RS-H 对网点；RS-Net；(F11′) | F-4：存在 \(a\in\Omega\) 使一切网点得分达标 | `∃ a ∈ Ω, ∀ τ' ∈ N, log q / d + 2b/m - U*M*(2B/n) - b/(2m) ≤ Score a τ'` | RS-E，RS-H，RS-Net，RS-P，RS-FinProb |
+| RS-Cont | RS-Union 的 \(a\)；RS-D′ | 一切 \(s\in H\) 处 `BandExcess` | `∀ s ∈ H, log q / d + b/m ≤ ∑ p ∈ R.filter (fun p => (s/X)*p ∈ coreOf a), w p` | RS-Union，RS-D′，RS-Net，RS-P（(F12)） |
+| RS-Main | §1 陈述 | `RoundStatement` | §1 的陈述（量词次序照录） | RS-P，RS-D，RS-RegL，RS-Cont |
+
+拓扑序：RS-P → RS-R1 → RS-M → RS-Part → RS-One → RS-D → RS-D′ → RS-K → RS-FinProb → RS-L → RS-RegL → RS-Score → RS-E → RS-HL → RS-H → RS-Net → RS-Union → RS-Cont → RS-Main（19 条；与 §4 相比 RS-Dist 改为 RS-FinProb，新增 RS-HL，RS-H 改为有限形式）。无循环。
+
+**未完整陈述的部分（如实登记）.** 表中 `ParamConds`、`cell`、`nearCut`、`Lof`、`coreOf`、`Score`、`Z`、`IsBand` 只给出数学定义（§1、§2、`Month11_RoundStatement.md`），未写成类型精确的定义；RS-R1 的 Lean 目标只列了前三项。因此本表是「每条引理有明确的数学陈述与拟定形式」，**不是**「每条引理已有可直接编译的完整陈述」。
+
+### 6.4 模块拆分与规模估计
+
+拟用目录 `ATNP/Round/`（**未创建**）；只导入 Mathlib，不导入 `ATNP/Weil/*` 以外的本项目模块，不触及冻结模块。
+
+| 模块（拟） | 内容 | 缺口 | 规模估计（行，粗估） |
+|---|---|---|---|
+| `Params` | `ParamConds`；RS-P | G1 | 400–900 |
+| `Band` | `Band`、`logLength`、`IsFundamentalBand`、`RegularL`、`PeriodicSubprob`、`Smoothed`、`BandExcess` | G4、G7 | 250–500 |
+| `Grid` | 构造 M、`cell`；RS-M、RS-Part、RS-One、RS-K | G2 | 300–600 |
+| `Dispersion` | RS-D（F-5）、RS-D′ | — | 300–600 |
+| `FinProb` | RS-FinProb 中与数论无关的部分、RS-HL、通用 Chernoff 与并集界 | G8（HL-a 时含 G3） | 200–450（HL-b 另加 200–400） |
+| `Net` | RS-Net | G6 | 100–200 |
+| `Construction` | `Lof`、`coreOf`；RS-L、RS-RegL | G4 | 300–600 |
+| `Score` | RS-Score、RS-E、RS-H（实例化） | — | 250–500 |
+| `Main` | RS-Union、RS-Cont、RS-Main | G7 | 200–400 |
+
+合计约 2300–4750 行。这是按引理条数与每条的证明步数做的粗估，未用历史数据校准；**不是承诺**，参数条件（G1）的不确定性最大。
+
+**缺口处理方案.**
+
+| 缺口 | 方案 |
+|---|---|
+| G1 参数比较 | 统一写成 \(\ell=\log b\) 的线性 / 对数项比较；先证一条通用引理「\(\alpha\ell+\beta\log\ell+\gamma<\alpha'\ell\) 对充分大的 \(\ell\) 成立（\(\alpha<\alpha'\)）」，再逐条实例化；(F9′)、(F11′) 单独处理 |
+| G2 格指标 | RS-Part 用 `Int.floor` 与 `min` 显式定义指标函数，最后一格单独证明 |
+| G3 `ENNReal` | 只在 HL-a 内出现；HL-b 时消失 |
+| G4 band 结构 | 区间列表 + 非退化 + 两两至多端点接触；对数长度为和（定义）。不复制外部 `Band.lean`（外部声明已读） |
+| G5 积分化为有限和 | 有限路线主线中消失 |
+| G6 网 | F-6 的显式构造 |
+| G7 `tsum` 与有限和 | 本项目定义直接用有限和（对 `R` 求和），另证「非零项只出现在 `R` 中」作为与外部定义的对照引理；不依赖外部定义 |
+| G8 Hoeffding 引理 | F-2：HL-a 优先，HL-b 备选 |
+
+### 6.5 风险清单
+
+| 编号 | 风险 | 影响 | 缓解 |
+|---|---|---|---|
+| K-1 | (P) 十一条参数条件的机械验证量大（G1），`Filter.Eventually` 的合取与指数 / 对数换算易出错 | 规模超估计 | 先做 `Params` 作为可行性试点；通用比较引理 |
+| K-2 | 量词展开：\(\eta\) 须在 \(H,d,w\) 之前选定，\((a_j)\) 不依赖 \(s\) | 陈述与已审核证明不符 | RS-Main 的证明结构按 §1 层次表逐层引入对象；审阅时逐层对照 |
+| K-3 | 边界情形：最后一格、网的最后一段、\(\tau=\log b\)、\(H=\varnothing\)、\(d=0\) | 隐蔽漏洞 | 6.2 已逐一写出；形式化时作为单独引理 |
+| K-4 | 严格 / 非严格不等式 | 证明断裂 | §5.4、F-3 已写出集合包含方向 |
+| K-5 | HL-a 的桥接涉及 `PMF`、`ENNReal`、可测结构实例 | 单条引理拖延 | 隔离在 `FinProb`；不行则转 HL-b |
+| K-6 | band 定义与外部的差异（buffer 因子 2，§2） | 「独立形式化」与外部陈述不完全一致 | 本项目只形式化本项目的陈述（§1），差异在报告中保留，不声称复核外部 |
+| K-7 | 为方便形式化而改动已审核手写证明 | 违反 §7 | 任何偏离先登记、报审核；6.2 的改写已逐项说明等价 |
+| K-8 | 规模估计偏低 | 时间超出 | 按模块分批申请；每批独立 CI |
+| K-9 | 把 Lean 通过误读为数学进展 | 口径错误 | `RoundStatement` 是纯组合 / 概率引理，形式化不涉及 \(\zeta\)；不是 RH 的证明或证据 |
+
+## 7. 不做事项
+
+- 本月不写 `.lean` 文件；6.3 的「Lean 目标」只是文字形式。形式化须另行批准。
+- 不启动 H1(\(\mathbb Q\)) 的形式化（等待第二位独立读者）。
+- 不为形式化修改已审核手写证明；6.2 是形式化时的等价改写，若审核认为任何一项改变了证明内容，按修改登记。
+- 不复制、不导入外部 `openai/math` 代码；外部定义只用于对照（外部声明已读，本项目未复核）。
+- 不以测度路线为主线；测度路线只作数学解释与交叉检查。
+- 不修改冻结模块；`ATNP/Weil/*` 只导入（本形式化也不需要导入）。
+- 不把形式化成果表述为 RH 的进展。
 
 RH 未由本项目证明。

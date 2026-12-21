@@ -14,6 +14,12 @@ sum and the closed-form tail bound used in Lemma M (Python decimal,
 (e) Lemma 8.1 (pigeonhole Siegel): for random index-Q sublattices of Z^M given by
     F(n0) = 0 mod Q, a nonzero vector with sup-norm <= Q^{1/M} exists (search).
 (f) Legendre formula vs. direct valuation of n!.
+(g) Lemma M step 5' (added after week-2 review): exact rational recomputation
+    (fractions.Fraction, no rounding) of the six series upper bounds
+    Sigma_K(u) + R_K(u) for log((1+u)/(1-u)), the rational upper bounds
+    l_2..l_13, c^+ = 2120355253/2145000000 < 0.9886, and 1 + c^+ + 2 l_2 < 3.38.
+    This mechanically re-checks the hand rational computation; it does not
+    replace it.  Item (a) is kept as a cross-check only.
 """
 
 import bisect
@@ -165,6 +171,43 @@ for n in range(1, 300):
         if leg != vp(f, p):
             bad += 1
 report(bad == 0, f"(f) Legendre formula for n<300, 8 primes ({bad} bad)")
+
+# (g)
+from fractions import Fraction as Fr
+
+
+def series_up(u, K):
+    head = sum(2 * u ** (2 * k + 1) / (2 * k + 1) for k in range(K))
+    return head + 2 * u ** (2 * K + 1) / ((2 * K + 1) * (1 - u * u))
+
+
+rows = [  # (u, K, claimed decimal upper bound) for log((1+u)/(1-u))
+    (Fr(1, 3), 4, Fr("0.693148")),   # log 2
+    (Fr(1, 5), 2, Fr("0.405469")),   # log 3/2
+    (Fr(1, 9), 2, Fr("0.223144")),   # log 5/4
+    (Fr(1, 13), 2, Fr("0.154151")),  # log 7/6
+    (Fr(1, 21), 1, Fr("0.095311")),  # log 11/10
+    (Fr(1, 25), 1, Fr("0.080043")),  # log 13/12
+]
+ok_rows = all(series_up(u, K) <= d for u, K, d in rows)
+# the series bound really is an upper bound of the true log (cross-check, float)
+ok_true = all(math.log((1 + u) / (1 - u)) < float(series_up(u, K)) for u, K, _ in rows)
+a2, a32, a54, a76, a1110, a1312 = (d for _, _, d in rows)
+l2 = a2
+l3 = l2 + a32
+l5 = 2 * l2 + a54
+l7 = l2 + l3 + a76
+l11 = l2 + l5 + a1110
+l13 = 2 * l2 + l3 + a1312
+claimed = [Fr("1.098617"), Fr("1.609440"), Fr("1.945916"), Fr("2.397899"), Fr("2.564956")]
+ok_l = [l3, l5, l7, l11, l13] == claimed
+cplus = l2 / 2 + l3 / 6 + l5 / 20 + l7 / 42 + l11 / 110 + l13 / 156 + l13 / 12 + a1312
+ok_c = cplus == Fr(2120355253, 2145000000) and cplus < Fr("0.9886")
+win = 1 + cplus + 2 * l2
+ok_w = win == Fr(7238960173, 2145000000) and win < Fr("3.38")
+report(ok_rows and ok_true and ok_l and ok_c and ok_w,
+       f"(g) Lemma M step 5' exact rationals: c+ = {cplus} = {float(cplus):.8f} < 0.9886, "
+       f"window {float(win):.6f} < 3.38")
 
 print()
 print(f"failures: {failures}")
