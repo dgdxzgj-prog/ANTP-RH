@@ -83,7 +83,7 @@
 | `47b9ce1` | 第二周 | [run 50726129091](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50726129091) success |
 | `4f02bb1` | 第二周审核归档与第三周 | [run 50742873142](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50742873142)（#105）success |
 | `5369ad1` | 第三周审核归档、第四周与月末审计 | [run 50747269649](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50747269649) success（审核后补记） |
-| 本次提交 | 第四周审核归档与 R8-A 边界补正 | 提交后报告，下一次提交补记；补齐前 M11-08 保持有条件通过 |
+| `7dff501` | 第四周审核归档与 R8-A 边界补正 | [run 50753779858](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50753779858) success（下一次提交补记）。M11-08 所缺的最终提交 CI 证据至此补齐 |
 
 - 冻结清单：`scripts/Month07Final.sha256`（29）、`Month08Final.sha256`（4）、`Month09Final.sha256`（8），本周 `sha256sum -c` 41 项全部 OK。本月无 `.lean` 改动；`ATNP/Weil/*` 未动。
 - CI 运行第三至第九个月验证脚本；冻结清单哈希核对是另一项证据，不代替 CI。

@@ -56,7 +56,7 @@
 |---|---|---|
 | `4f02bb1` | 第二周审核归档与第三周交付物 | [run 50742873142](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50742873142) success（本周补记） |
 | `5369ad1` | 第三周审核归档、第四周交付物与月末审计 | [run 50747269649](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50747269649) success（审核后补记） |
-| 审核后修订提交 | 第四周审核归档与 R8-A 边界补正 | 提交后报告，下一次提交补记 |
+| `7dff501` | 第四周审核归档与 R8-A 边界补正 | [run 50753779858](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50753779858) success（第十二个月预案提交时补记） |
 
 - 冻结清单：`sha256sum -c` 三个清单 29 + 4 + 8 = 41 项全部 OK。本周无 `.lean` 改动。
 - 新脚本 `Experiments/Month11/r8a_vandermonde_check.py`：只做数值比较，不读写仓库文件。
