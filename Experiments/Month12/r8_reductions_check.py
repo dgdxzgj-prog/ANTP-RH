@@ -190,6 +190,13 @@ rows = [  # (u, K, claimed decimal upper bound) for log((1+u)/(1-u))
     (Fr(1, 25), 1, Fr("0.080043")),  # log 13/12
 ]
 ok_rows = all(series_up(u, K) <= d for u, K, d in rows)
+print("    (g) exact Sigma_K(u)+R_K(u) = p/q vs claimed bound r/s (reduced); check p*s <= r*q:")
+for u, K, d in rows:
+    v = series_up(u, K)
+    lhs = v.numerator * d.denominator
+    rhs = d.numerator * v.denominator
+    print(f"      u={u}, K={K}: {v.numerator}/{v.denominator} <= {d.numerator}/{d.denominator}"
+          f"  [{lhs} <= {rhs}: {lhs <= rhs}]")
 # the series bound really is an upper bound of the true log (cross-check, float)
 ok_true = all(math.log((1 + u) / (1 - u)) < float(series_up(u, K)) for u, K, _ in rows)
 a2, a32, a54, a76, a1110, a1312 = (d for _, _, d in rows)

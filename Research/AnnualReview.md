@@ -1,0 +1,163 @@
+# 年度报告：第一至第十二个月（第十二个月第四周）
+
+| 项 | 内容 |
+|---|---|
+| 依据 | [`Research/MonthlyPlans/Month12.md`](MonthlyPlans/Month12.md) V1.0 §七；`研发方案V2.0.md` §四（年度结论四选一）、§五（Gate A–E）、§八（禁止的结论）；`研发方案.md` 第 704–738 行（L0–L4）；第三周审核 [`Audit/Month12_Week03.md`](../Audit/Month12_Week03.md) §六 |
+| 底稿 | [`AnnualReview_Prep.md`](MonthlyPlans/Month12/AnnualReview_Prep.md)（含第四周修订）；第十一个月阶段总审 [`StageAudit.md`](MonthlyPlans/Month11/StageAudit.md) |
+| 配套 | [`UnresolvedProblems.md`](UnresolvedProblems.md)（每个问题的唯一当前状态）；[`EngineeringAudit.md`](MonthlyPlans/Month12/EngineeringAudit.md)（本地构建、脚本运行、冻结与扫描） |
+| 性质 | **项目方年度报告（待审核）**。Gate 的年度状态与四选一结论都是项目方建议，由审核决定 |
+| 日期 | 2026-12-21 |
+
+**RH 未由本项目证明。** 「Z(β)=tr e^{-βH}=ζ(β) 不意味着谱含零点信息」：\(Z(\beta)=\operatorname{tr}e^{-\beta H}=\zeta(\beta)\) 只说明配分函数等于 \(\zeta\)，谱 \(\{\log n\}\) 不含零点信息。外部 `openai/math` 的内容凡未经本项目机械核对或独立数学验证，一律标「外部声称，本项目未复核」；外部 gain 是几何张量价格之差，不是 von Neumann 熵。
+
+---
+
+## 0. 结论摘要
+
+1. **年度结论（建议）：第 (4) 类——关键路线遇到障碍，需要重新设计。** 依据见 §5。
+2. **Gate A–E（建议）**：A 未通过，B 未通过，C 未通过，D 未到达，E 未通过。没有一个 Gate 通过。A 与 E 各有一处须审核明确裁定的地方（§4）。
+3. **证明级别**：Lean 定理最高到 L2（局部验证）；手写证明最高到 L1（已审核、未形式化）；本报告不把任何成果列为 L3，L4 没有（`RHStatement` 未证）。
+4. **工程**：在 `82662ea` 上本地清除构建产物后重建，退出码 0；7 个 verify 脚本与 19 个 Python 脚本全部实际运行；冻结哈希 29 + 4 + 8 全部 OK；`sorry`、`axiom`、`native_decide` 为 0。工程合格**不提升**任何数学结论的级别。
+
+## 1. 分级规则（本报告的用法）
+
+| 级别 | 定义（`研发方案.md`） | 本报告的判据 |
+|---|---|---|
+| L0 研究猜想 | 尚未严格证明的想法 | 候选、猜测、数值观察、冻结问题 |
+| L1 非形式化证明 | 完整数学论证，尚未转换为 Lean | 手写证明，且有审核归档记录其状态；只有项目自述、没有审核裁定的不算 |
+| L2 Lean 局部验证 | 单个定理通过 Lean 检查 | 在根模块 `ATNP` 中、经本地构建与 CI、公理审计只出现标准三公理的定理 |
+| L3 独立审计 | 依赖、假设、对象与结论已经独立检查 | 需要项目外的独立检查（第二位独立人类读者、独立复现）。项目内的月度审核与机械依赖审计**不算**。本年度没有成果满足 |
+| L4 完整证明链 | 所有关键定理与最终目标都通过机器检查 | 最终目标 `ATNP/Basic/Definitions.lean :: RHStatement` 未证。**没有** |
+
+不因工作量、CI 成功、形式化准备充分或审核评级高而上调级别。
+
+## 2. Lean 成果（L2）
+
+数据来自 `Experiments/Month11/stage_audit_decls.py` 本周重跑（与第十一个月 `StageAudit_Declarations.md` 数字一致）：58 个文件，1555 个顶层声明，其中 theorem/lemma 1231 个；41 个文件冻结。公理与依赖闭包证据见 `EngineeringAudit.md` §2、§5。
+
+| 路线 | 文件数 | theorem/lemma | 代表性已证声明（`文件 :: 声明`） | 这些定理**不**说明的事 |
+|---|---|---|---|---|
+| R0 基础设施 | 3 | 15 | `ATNP/Basic/Definitions.lean :: RHStatement`（定义；**未证**） | — |
+| R1 Weil 显式公式与二次型 | 15 | 287 | `ATNP/Weil/ExplicitFormula.lean :: archimedeanIntegrable`；`ATNP/Weil/RestrictedGram.lean :: weilGram_self_of_small_support`；`ATNP/Weil/GramExpansion.lean :: weilGram_sum_sum`、`posSemidef_weilGramMatrix_iff` | 有限维 Gram 正性不等于完整 Weil 正性；显式公式本身（P6）未证 |
+| R2 阿代尔与缩放动力学 | 10 | 118 | `ATNP/Physics/Adeles.lean`（乘积公式等）；`ATNP/Physics/UnitaryDilation.lean`、`StrongContinuity.lean` | 没有零点入口；Stone 定理（P8）是未证 `Prop` |
+| R3 Bost–Connes、Hamiltonian、散射 | 14 | 418 | `ATNP/Physics/ArithmeticHamiltonian.lean :: tendsto_partitionFn_riemannZeta`；`ATNP/Physics/ArithmeticSelfAdjoint.lean :: multOp_adjoint`；`ATNP/Physics/GlobalScattering.lean :: tendsto_orderedProd_unitary`；`ATNP/Physics/BostConnesTruncation.lean :: tendsto_truncError` | \(H=M_{\log n}\) 的谱是 \(\{\log n\}\)；配分函数等于 \(\zeta(\beta)\) 不意味着谱含零点信息 |
+| R4 熵型张量模型 | 7 | 148 | `ATNP/Tensor/InformationLowerBound.lean :: not_sqrt_log_lower_bound`；`ATNP/Tensor/MainModelObstruction.lean :: not_sqrt_log_lower_bound_primeMod`（**已证障碍**） | 障碍只针对本项目的 von Neumann 熵模型，不推出外部任何结论不成立 |
+| R5 外部路线的有限模型 | 4 | 81 | `ATNP/NumberTheory/PrimeExcess.lean :: not_isBigO_of_psiExcess`；`thetaOscillation_of_landau`（**条件化于未证的 `LandauOscillationStatement`**）；`ATNP/Tensor/GainContradiction.lean :: gain_contradiction`（抽象形状） | 抽象矛盾定理没有具体上下界；展平秩有限模型不是 Strassen 谱点 |
+| R6 Frobenius–Dwork 与子式整除 | 5 | 164 | `ATNP/Tensor/TensorMultiplicity.lean :: flatRank₁_castT_zmod_lt_iff_minorDvd`；`ATNP/Tensor/LocalGlobalGain.lean :: prod_le_natAbs_of_rank_drop`、`minorDvd_iflat₁_frobPair_iff`；`ATNP/Tensor/KroneckerRank.lean`（Kronecker 秩乘性、直和可加） | 主要是经典线性代数的形式化；Gate C 未通过 |
+| R7、R8 | 0 | 0 | 无（按计划未写 Lean） | — |
+
+**6 个未证 `Prop` 陈述**（只作为条件化定理的前提出现，任何地方都未被当作已证）：`ATNP/Basic/Definitions.lean :: RHStatement`；`ATNP/Weil/ExplicitFormula.lean :: ExplicitFormulaStatement`；`ATNP/Weil/WeilQuadraticForm.lean :: MultiplicityOneSubConjInvariant`；`ATNP/Weil/ZeroSymmetry.lean :: RiemannVonMangoldtStatement`；`ATNP/Physics/StoneGenerator.lean :: StoneGeneratorStatement`；`ATNP/NumberTheory/PrimeExcess.lean :: LandauOscillationStatement`。
+
+第十、十一、十二个月没有新增 Lean。
+
+## 3. 手写证明（L1；与 Lean 分表）
+
+「审核状态」只取审核归档的裁定，不取进度文件的自述。全部**未形式化**。
+
+| 结果 | 位置 | 审核状态 | 备注 |
+|---|---|---|---|
+| 块引理 3.3、命题 E′、命题 S（PE-4a，\(K=\mathbb Q\)） | `Research/External/OpenAIMath/PrimeExcess.md` | 第八个月复审 A−；第十一个月复核（`Audit/Month11.md` §3） | 常数不有效（P51）；外部 PE-4 的 \(\mathbb Q\) 情形重建：验证，不是创新 |
+| H1(\(\mathbb Q\))：非临界零点 ⇒ Gaussian 显式公式下界（PE-4b） | `Research/External/OpenAIMath/Month11_MechanismAudit.md` §4.2；`Month11_H1Review.md` | 第十一个月第三周审核通过；一次独立 AI 逐项审核；**无第二位独立人类读者**（第十二个月 M12-06：未取得） | P42 数学部分关闭；阅读指南 `H1_ReaderGuide.md` 已备 |
+| `RoundStatement`：`Smoothed` ⇒ `BandExcess`（PE-4c） | `Research/External/OpenAIMath/Month11_RoundStatement.md` | 第十一个月第三周原则上通过，第四周补量词说明 | P46 一环关闭；第十二个月第二、三周通过有限计数形式化路线（**设计，不是 Lean 结果**），见 `RoundStatement_FormalizationPrep.md` |
+| 饱和斜率 \(\iota\) 理论（B-0） | `Research/Definitions/Month10_SaturatedSlope.md` 定理 2.1–7.2 | 第十个月审核：B-0 理论整理通过 | \(\iota\) 不是谱点，单调方向与外部价格相反 |
+| B-1 否定性结果 | `Research/Definitions/Month10_B1_Excess.md` 命题 1.1–1.3、定理 2.2、3.1、3.2、4.1 | 第十个月审核：B-1 未通过，失败报告达到验收要求 | 方向 B 停止的数学原因 |
+| 方向 C 框架 | `Research/Definitions/Month10_DirectionC_Gate.md` 命题 4.1（修订后）、推论 4.2 | 第十个月审核 | 方向 C 未启动 |
+| 小支撑族正性（P62） | `Research/WeeklyReports/Month10/TrackB-Week01.md`、`TrackB-Week04.md`；`Research/External/Yoshida/Verification.md` | 第十个月「部分达到」；第十一个月月末关闭支线 | \(\ell\le0.08\)：\(W(g)\ge0.068\lVert g\rVert^2\)；\(\ell\le0.085\) 初等下界为正。**素数项为 0**，不是完整 Weil 正性；Yoshida 1992 Theorem 1 的矩阵检验本项目未复现 |
+| 精度增长的高度代价 | `Audit/Month09.md` §1 障碍 2 | 第九个月审核 | Gate C 未通过的依据之一 |
+| R8 入口与归约：引理 1、推论 2′、命题 4、命题 7(a)(b)、命题 9 | `Research/MonthlyPlans/Month12/R8_Intake.md`、`R8_Reductions.md` | 第十二个月第一、二周审核：通过（命题 9 适用范围有限） | 搜索结果与数学结果分开记录 |
+| 命题 2（短 \(H\) 上 `BandExcess` 无条件构造） | `R8_Reductions.md`（K1 引理 M 第 5′ 步） | 第三周审核：**关闭** | 有理上界 \(c^+=\frac{2120355253}{2145000000}<0.9886\)；假设与参数范围保留 |
+| 命题 3（\(d\ne1\) 无条件成立） | `R8_Reductions.md` | 第二周审核：通过，门槛 \(b_3(q,J)\) 不显式可接受 | 不得当作已知数值使用 |
+| 命题 8（Siegel 型抽屉） | `R8_Reductions.md` | 第三周审核：**关闭** | 不意味着 Siegel 路线解决 R8；非零性机制仍缺失 |
+| 推论 5（RH 下长 \(H\) 上 `BandExcess` 不成立） | `R8_Reductions.md` | 第二周审核：**条件性通过** | 以 RH 为**假设**；von Koch 型估计取自 Schoenfeld 1976 Theorem 10——外部文献输入，本项目未复核 |
+| 注 6（R8 渐近目标与 RH 的强度关系） | `R8_Reductions.md` | 第二周审核：通过 | 在 H1(\(\mathbb Q\))、命题 S、`RoundStatement` 三份手写证明的前提下，R8 渐近目标与 RH 等价。**强度定位，不是 RH 证明**；说明 R8 本身是 RH 强度的问题 |
+
+第一至第七个月的手写论证与 Lean 同步（见 `StageAudit.md` §2 各路线第 (1) 栏），不单列。
+
+**L0（猜想、候选与冻结项）**：不在此重复，以 [`UnresolvedProblems.md`](UnresolvedProblems.md) 为准；其中 P63（中等长度 \(H\)）**冻结，不是解决**；R8 记为「数学入口仍然缺失」。
+
+**外部材料**：本项目对 `openai/math` 的工作按三级记录（外部声明已读 / 本项目机械核对 / 独立数学验证），汇总见 `StageAudit.md` §3。达到「独立数学验证」的只有 \(K=\mathbb Q\) 上的零点端（上表前三行，L1）；比较端（GB-3、GB-4、TS-2、LD-1、LD-2）为「外部声称，本项目未复核」或只做到机制识别。外部代码可以编译，不意味着本项目完成了独立证明。
+
+## 4. Gate A–E 年度状态（建议，由审核决定）
+
+| Gate | 必须证明（V2.0 §五） | 月度记录 | 年度状态（建议） | 依据 |
+|---|---|---|---|---|
+| A 素数超额 | 非临界零点在明确条件下推出可利用的素数计数异常（稳定、足够强） | 第八月未通过（`Audit/Month08.md` §4）；第九月未通过，连续两月（`Audit/Month09.md` §7 判定表、§8 第 4 条）；第十月暂停（`Audit/Month10.md` 第 102 行）；第十一月零点端 \(\mathbb Q\) 手写重建，未作 Gate 裁定 | **未通过** | 见下方「须审核裁定 1」 |
+| B 张量谱测量 | 测量具有张量积、直和、局部映射单调性等所需性质 | 第八、九月未通过（`Audit/Month08.md` §4、`Month09.md` §7） | **未通过** | 第九月后无新输入；展平秩的乘法性与直和可加已在 Lean 中（经典事实的形式化），测量仍是普通秩；Strassen 谱（P39）未定义 |
+| C Frobenius / Dwork | 局部同余与整除权重实际产生全局测量的增益或约束 | 第九月未通过（`Audit/Month09.md` §1） | **未通过** | 第十月方向 B 停止、方向 C 未启动；第十一、十二月未研究；P61 开放 |
+| D 独立上下界 | 上下界作用于同一对象、参数与量词相容、下界不依赖待排除的结论 | 第八、九月未到达（`Audit/Month08.md` §4、`Month09.md` §2、§7） | **未到达** | 始终没有具体的上界或下界；抽象接口不能组合为矛盾 |
+| E Weil 正性与谱连接 | Weil 正性有独立于 RH 的来源（限定函数类上），或算术谱系统严格产生所需 \(\Xi\) | 第八月未到达；第九月未通过（首次实质尝试，`Audit/Month09.md` §7）；第十、十一月 P62 支线 | **未通过** | 见下方「须审核裁定 2」；de Branges 接口按计划审核 D1 未做（未到达） |
+
+**须审核裁定 1（Gate A）.** 第十一个月在 \(K=\mathbb Q\) 上得到了「非临界零点 ⇒ `BandExcess`」的完整手写链（PE-4a + H1(\(\mathbb Q\)) + `RoundStatement`，均已审核、L1）。项目方仍建议记为「未通过」，理由：
+1. V2.0 §10.2：没有带零点的显式公式时，Gate A 在 Lean 中只能以条件化 `Prop` 达到「陈述完整」，不能以「已证」通过；Lean 中的 `thetaOscillation_of_landau` 仍条件化于未证的 `LandauOscillationStatement`。
+2. 「可利用」没有实现：本年度没有任何结论使用这个超额。R8 入口缺失，Gate D 未到达，注 6 表明利用它的 R8 渐近目标本身是 RH 强度。
+3. 这条链是外部路线的重建（`Audit/Month11.md` §4：验证，不是创新），一般数域未做，H1 无第二位独立人类读者。
+
+如果审核认为「可利用的素数计数异常」只要求超额本身的形状，那么数学端的手写部分可能被视为达到。本报告**不作**这一判定。
+
+**须审核裁定 2（Gate E）.** 小支撑族上的正性（\(\ell\le0.085\)，手写；文献 Yoshida 1992 Theorem 1）**字面上**符合「限定函数类上、独立于 RH 的 Weil 正性来源」。项目方仍建议记为「未通过」：这个函数类上素数项为 0（第十个月审核：不是完整 Weil 正性，不是 RH 的证据），因此它不是 Gate E 所需的那种来源；带素数项的正性没有候选。算术谱系统一侧，主线 C 的结论是否定性的。请审核明确字面条件与所需来源之间以哪个为准。
+
+## 5. 年度结论（四选一，建议）
+
+**选 (4)：关键路线遇到障碍，需要重新设计。**
+
+每条主线都有记录在案、并有证据支持的障碍：
+
+| 路线 | 障碍 | 证据级别 |
+|---|---|---|
+| R3 算术谱 | 谱为 \(\{\log n\}\)，不含零点信息 | L2（Lean 定理）+ 审核结论 |
+| R4 熵型张量 | \(\sqrt{\log m}\) 型下界不可能 | L2（`not_sqrt_log_lower_bound_primeMod`） |
+| R6 Frobenius 放大 | Gate C 未通过；精度增长有高度代价；`frobPair` 族域秩对迭代不变 | L2 + L1 |
+| R7 饱和斜率 | \(g_2\le0\) 恒成立，反证路线在任何整数矩阵上都不能成功 | L1（第十个月审核） |
+| R8 零点入口 | 三类经典小性来源都没有给出对象（Gate M12-E 无候选）；在三份手写证明的前提下，R8 渐近目标与 RH 等价 | L1 |
+| R1 Weil 正性 | 只有素数项为 0 的小支撑族；带素数项的正性与 RH 强度相当 | L1 + 文献 |
+
+Gate A–E 无一通过（§4）。
+
+**为什么不是其他三项：**
+- **(1) 已形成部分严格证明链**：V2.0 §九 的目标链是「非临界零点 ⇒ 素数超额 ⇒ 算术张量约束 ⇒ 独立上下界冲突」。本项目只有第一个箭头在 \(K=\mathbb Q\) 上有手写证明（L1，外部路线的重建，未形式化，无第二位人类读者）；后面的箭头没有任何本项目结果，注 6 还表明接下去的一步是 RH 强度的。一个 L1 箭头加上缺失的入口，不构成「部分严格证明链」。
+- **(2) 已形成条件化结论**：Lean 中有条件化定理（如 `thetaOscillation_of_landau`），但没有一条以显式前提推出临界线结论的条件化定理；V2.0 第十个月计划的 `ConditionalCriticalLine.lean` 未创建。注 6 是一个条件下的**等价**（强度定位），它说明的是障碍，不是向 RH 推进的条件化结论。
+- **(3) 新的数学定理，尚未连接 RH**：部分符合。本年度有新的、规模不大的定理（熵模型障碍定理，L2；饱和斜率理论与 R8 命题 2、3、4、8，L1），但多数 Lean 成果是经典事实的形式化，而新定理的主要作用正是确认路线受阻。选 (3) 会掩盖「所有主线都已停止或暂停」这一年度最重要的事实。
+
+这一结论不因工程审计全部通过、`RoundStatement` 形式化准备充分或月度评级而改变。
+
+## 6. 工程证据（摘要）
+
+详见 [`EngineeringAudit.md`](MonthlyPlans/Month12/EngineeringAudit.md)。下表把本地结果与 CI 分开列出。
+
+| 项 | 本地（本周实际运行） | CI |
+|---|---|---|
+| `lake build` | `82662ea`，Lean 4.37.0（8ace68f），mathlib `b19a33db`；清除项目产物后重建，退出码 0，8095 个任务，7 条 linter 警告 | `82662ea`：run 50775125652 success |
+| verify 03–09 | 7 个全部退出码 0；只出现标准三公理；白名单外模块 0 | 每次推送运行 |
+| Python 脚本 | 19 个全部运行到结束；12 个自检通过，7 个只打印数值；1 个补环境依赖后重跑 | 只有显式公式数值检查（经 `verify_month03.sh`） |
+| 冻结哈希 | 29 + 4 + 8 全部 OK | — |
+| 扫描 | `sorry` / `axiom` / `native_decide` 均为 0 | — |
+
+## 7. 下一阶段建议
+
+**有具体对象、可以继续的（都不改变与 RH 的距离）：**
+1. **`RoundStatement` 的 Lean 形式化**：形式化申请已获批准（第三周审核 §三）；先过**类型冻结与最小编译 Gate**，顺序为：`Band`、`ParamConds`、`PeriodicSubprob` → `cell`、`Score`、有限权重与归一化 → RS-HL 完整类型并单独编译 → 有限乘积分布归一化与乘积分解恒等式 → 有限网端点覆盖引理 → 最后才是 RS-D、RS-Union、RS-Main。HL-a 的三个实施条件照第三周审核执行。成功后 P46 一环从 L1 升到 L2，仅此而已。
+2. **H1(\(\mathbb Q\)) 的第二位独立人类读者**：阅读指南已备，读者由用户安排。取得前 H1 保持 L1，不考虑形式化。
+3. **管理性事项**：P55、P56 的关闭建议请审核裁定。
+
+**暂停（没有对象；重启所需输入见 [`UnresolvedProblems.md`](UnresolvedProblems.md) §3）：**
+- R8 / 方向 C：把带状素数超额变成非零整数局部整除、且阿基米德高度更小的具体对象（满足 E1–E7）。
+- Gate C / P61、P32、P33：能看见 \(p^k\) 精度、不受有界维数障碍约束的张量测量。
+- Gate B / P39：Strassen 谱点的定义与可计算性质。
+- Gate D / P47–P50：具体价格对、算术上界与构造下界。
+- R1 / Gate E / P12：含素数项、且不等价于 RH 的可证正性陈述。
+- R3 主线 C / P9、P22–P24：谱与零点相关、且不把零点放进定义的算子。
+- 方向 B：独立的算术小性来源。
+- de Branges 接口：独立构造的 canonical system，以及严格推出 \(A=\Xi\) 的论证。
+- P63：冻结，解除需审核决定。
+
+**不建议**：在没有新数学输入的情况下扩大 Lean 代码规模、重新包装已停止的形状，或把 `RoundStatement` 的形式化当成 RH 进展。
+
+## 8. 边界
+
+- 不声称 RH、Weil 正性、显式公式或「谱 = 零点」。
+- 「Z(β)=tr e^{-βH}=ζ(β) 不意味着谱含零点信息」。
+- 条件化定理不写成无条件定理；推论 5 以 RH 为假设，不是 RH 的证据；注 6 是强度定位。
+- 外部 `openai/math` 的内容未复制、未导入；未复核的内容标「外部声称，本项目未复核」。外部 gain 是几何张量价格之差，不是 von Neumann 熵。
+- 数值脚本是检验，不是证明。
+
+**RH 未由本项目证明。**

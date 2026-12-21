@@ -5,6 +5,7 @@
 | 依据 | [`Month12.md`](../Month12.md) V1.0 §七；第二周审核 [`Audit/Month12_Week02.md`](../../../Audit/Month12_Week02.md) §二 第 4 条（批准转入）；任务单 [`Week03_Tasks.md`](Week03_Tasks.md) T3 |
 | 性质 | **准备材料**：取材位置、审计清单、初步分类。不给年度结论，不给 Gate 通过与否的年度判定，不写 `AnnualReview.md` 正文（第四周） |
 | 日期 | 2026-12-21 |
+| 第四周修订 | 第三周审核 [`Audit/Month12_Week03.md`](../../../Audit/Month12_Week03.md) §四：底稿通过，四项修订——(1) CI 同步到 `82662ea` / run 50775125652（§3.1）；(2) 来源清单纳入第三周材料（§2 第 12 月行）；(3) 冻结 ≠ 解决，P55/P56 核对审核归档，唯一状态见 [`UnresolvedProblems.md`](../../UnresolvedProblems.md)（§4）；(4) 脚本区分存在 / 语法检查 / 实际运行（§3.2）。原第三周文字保留，修订处标「第四周修订」 |
 
 RH 未由本项目证明。
 
@@ -31,7 +32,7 @@ Lean 定理与手写证明分表取材（`Month12.md` §七 第 1 条）。下�
 | 9 | `Audit/Month09.md`、`Month09_Week01–04.md` | `verify_month09.sh`、`Month09Final.sha256`（8） | `Research/Definitions/Month09/`、`Research/WeeklyReports/Month09/`；P52–P60 |
 | 10 | `Audit/Month10.md`、`Month10_Week01–04.md` | 无新增 Lean | `Research/WeeklyReports/Month10/`；`scripts/month10_*.py`；P61、P62 |
 | 11 | `Audit/Month11.md`、`Month11_Week01–04.md` | 无新增 Lean | `StageAudit.md`、`Gate_M11.md`、`Month11_RoundStatement.md`、H1(\(\mathbb Q\)) 证明；P42、P46、P62 |
-| 12 | `Audit/Month12_PlanReview.md`、`Month12_Week01–02.md`（第三、四周待审） | 无新增 Lean | `R8_Intake.md`、`R8_Reductions.md`、`RoundStatement_FormalizationPrep.md`、`H1_ReaderGuide.md`；P63 |
+| 12 | `Audit/Month12_PlanReview.md`、`Month12_Week01–03.md`（第三周审核已归档；第四周与月末待审） | 无新增 Lean | `R8_Intake.md`、`R8_Reductions.md`、`RoundStatement_FormalizationPrep.md`、`H1_ReaderGuide.md`、`Progress_Week01–03.md`；第四周（**未审核，不得视为已验收**）：`Week04_Tasks.md`、`EngineeringAudit.md`、`Progress_Week04.md`、`Research/UnresolvedProblems.md`、`Research/AnnualReview.md`、`Audit/Month12.md`；P63（冻结） |
 
 第四周须逐月核对：手写证明的审核状态以对应 `Audit/` 文件为准，不以进度文件的自述为准。
 
@@ -41,6 +42,8 @@ Lean 定理与手写证明分表取材（`Month12.md` §七 第 1 条）。下�
 
 - **执行方案**：第四周在本地对当时的 HEAD 运行 `lake build`，记录退出码、`lean --version`、`lake-manifest.json` 中的 mathlib 提交、Git commit，并与该提交的 CI run 对照。
 - **现状（取证位置）**：CI 工作流 `.github/workflows/lean_action_ci.yml` 每次推送运行 `leanprover/lean-action@v1`（默认含 `lake build`）与 `scripts/verify_month03.sh`–`verify_month09.sh`。最近一次：`07636bc` 的 run 50770998619 success。CI 成功是构建证据，不是本地全量构建记录的替代，两者分列。
+- **第四周修订（CI 同步）**：最新 CI 为 `82662ea` 的 [run 50775125652](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50775125652) success（09:57:22Z–10:03:03Z，约 5 分 41 秒）。上一条 `07636bc` / run 50770998619 及更早的 run 作为历史记录保留。
+- **第四周修订（本地构建已执行）**：在 `82662ea` 工作树（无 `.lean` 改动）上清除项目构建产物后重建，退出码 0，59 个 ATNP 模块重编，Mathlib 用本地已有产物。详见 [`EngineeringAudit.md`](EngineeringAudit.md) §1。
 
 ### 3.2 脚本清单
 
@@ -57,6 +60,15 @@ Lean 定理与手写证明分表取材（`Month12.md` §七 第 1 条）。下�
 | 11 | `Experiments/Month11/r8a_vandermonde_check.py`、`round_params_check.py`、`stage_audit_decls.py`、`yoshida_constants.py` | R8-A、(P) 参数、全仓扫描、Yoshida 常数 | 运行；`stage_audit_decls.py` 用于 `sorry` / `axiom` / `native_decide` 扫描 |
 | 12 | `Experiments/Month12/r8_intake_check.py`、`r8_reductions_check.py` | 本月 | 运行 |
 | 其他 | `scripts/explicit_formula_numeric_check.py`、`Experiments/FiniteNetworks/compute_entropy.py` | 早期数值 | 第四周确认是否仍有验收用途 |
+
+**第四周修订（三态区分）.** 上表「第三周」状态只是**存在 + 语法检查**，不是运行。第四周状态（详见 [`EngineeringAudit.md`](EngineeringAudit.md) §0、§2、§3）：
+
+| 类别 | 存在 | 语法检查 | 实际运行（本地） | CI |
+|---|---|---|---|---|
+| 7 个 verify 脚本 | 是 | — | 全部运行，退出码 0 | 每次推送运行 |
+| 19 个 Python 脚本 | 是 | 第三周全部通过 | 全部运行到结束；12 个自带判定且通过，7 个只打印数值（无判定）；`yoshida_constants.py` 首次因环境缺 `mpmath` 失败，补环境后重跑成功 | 只有 `explicit_formula_numeric_check.py` 经 `verify_month03.sh` 在 CI 中运行 |
+
+`py_compile` 通过不是数值实验通过；「无判定」的脚本跑完不等于数值被核对过。
 
 ### 3.3 冻结清单与扫描
 
@@ -75,6 +87,11 @@ Lean 定理与手写证明分表取材（`Month12.md` §七 第 1 条）。下�
 | 缺文献核对 / 外部未复核 | P4、P23（文献记录）、P34、P35、P36、P40、P38（文献未核对） |
 | 已关闭 / 已回答（不进入未解决清单，只在年度报告中引用） | P1、P2、P3、P5、P25、P43、P59、P62；部分关闭：P37（展平部分）、P42（数学部分）、P46（一环）、P50（定义与量词部分） |
 | 状态待确认 | P55、P56（最后记录为「可关闭（待审核确认）」，第四周查对应审核归档确认） |
+
+**第四周修订（冻结 ≠ 解决；唯一状态）.**
+- 上表「缺证明」行中的 P63 应读作**冻结**：本月不研究，**不是已解决**，也不是已有证明待形式化。
+- P55、P56：查 `Audit/Month09_Week03.md`（§二只写「结构任务通过」）与 `Audit/Month09_Week04.md`（无对 P55、P56 的裁定），两者都没有关闭。当前唯一状态记为「开放（关闭建议待确认）」，请审核裁定。
+- 上表允许一条多类；年度报告只用 [`Research/UnresolvedProblems.md`](../../UnresolvedProblems.md) 给出的**唯一当前状态**。两者冲突时以后者为准。
 
 ## 5. Gate A–E 的取证位置（不给年度判定）
 
