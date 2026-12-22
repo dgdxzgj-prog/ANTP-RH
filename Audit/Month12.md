@@ -61,7 +61,8 @@
 | `07636bc` | 第一周审核归档与第二周 | [run 50770998619](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50770998619)（#111）success |
 | `82662ea` | 第二周审核归档与第三周 | [run 50775125652](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50775125652)（#112）success，约 5 分 41 秒 |
 | `3e63ce4` | 第三周审核归档、第四周与月末审计 | [run 50832573112](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50832573112)（#113）success，约 6 分 04 秒（审核后补记） |
-| 本次提交 | 第四周审核归档与补正 | 提交后报告，下一次提交补记；补齐前不推定成功 |
+| `73ecfb2` | 第四周审核归档与补正 | [run 50951180160](https://github.com/dgdxzgj-prog/ANTP-RH/actions/runs/50951180160)（#114）success，约 6 分 17 秒（封存提交补记） |
+| 本次提交 | 项目暂停封存（§10） | 提交后报告；项目暂停期间不再追加提交，结果记入本文件之外的会话报告，重启时补记 |
 
 - **本地全量审计**（与 CI 分列）：`82662ea` 工作树上移走项目 `.lake/build` 后 `lake build` 退出码 0（重建 59 个 ATNP 模块；Mathlib 等依赖复用本机已有产物，不是全依赖冷启动构建；`3e63ce4` 未改 Lean 文件，本地构建覆盖相同 Lean 源码，`3e63ce4` 的 CI 是针对最终提交的独立证据）；项目扫描没有发现新增公理或占位证明，定理依赖只涉及标准三公理或无公理；7 个 verify 脚本退出码 0；19 个 Python 脚本全部运行到结束（`yoshida_constants.py` 首次因环境缺 `mpmath` 失败，补环境后重跑成功，脚本未改）；见 `EngineeringAudit.md`。
 - 冻结清单 41 项全部 OK；本月无 `.lean` 改动；`ATNP/Weil/*` 未动。
@@ -106,5 +107,22 @@
 | 下一阶段只批准两件事 | `AnnualReview.md` §7：`RoundStatement` Lean 形式化（按类型冻结 → 最小编译 Gate → … → RS-Main 的顺序，不按行数估算全面铺开）；H1 第二位独立人类读者（取得前维持 L1） |
 
 R8、Gate B–D 相关路线、带素数项的 Weil 正性、算术谱、方向 B、de Branges 接口继续暂停；P63 维持冻结。
+
+RH 未由本项目证明。
+
+## 10. 项目暂停封存（2026-12-22）
+
+用户决定：**ANTP-RH 暂时搁置**，另行启动新项目 ATG-PM（Arithmetic Tensor Geometry and Mathematical Physics）。本节只记录 ANTP-RH 一侧的封存状态，不评价新项目。
+
+| 项 | 封存状态 |
+|---|---|
+| 最后一次审核 | 第十二个月第四周审核（[`Month12_Week04.md`](Month12_Week04.md)）：第四周 B+，有条件通过；月度 B+，建议通过 |
+| 最后 CI | `73ecfb2` CI #114（run 50951180160）success（§5）；本次封存提交的 CI 不在本仓库补记，重启时补记 |
+| 下一阶段两项获批事项 | **延期，不是放弃，均未开始**：`RoundStatement` Lean 形式化（按类型冻结 Gate 顺序）；H1(\(\mathbb Q\)) 第二位独立人类读者。重启时按 `Research/AnnualReview.md` §7 原顺序执行 |
+| 冻结清单 | 29 + 4 + 8 不变；`ATNP/Weil/*` 未动；本次无 `.lean` 改动 |
+| 未解决问题 | 统计维持 已关闭 9、部分关闭 6、开放 41、暂停 6、冻结 1；各问题状态与重启条件见 `Research/UnresolvedProblems.md` |
+| 证明级别 | Lean 最高 L2，手写最高 L1，无 L3、L4；`ATNP/Basic/Definitions.lean :: RHStatement` 未证 |
+
+新项目若引用本项目成果，按 `文件路径 :: 声明名` 引用并保留原证明级别；本项目的成果不因被新项目引用而升级。外部 `openai/math` 的内容在新项目中同样标「外部声称，本项目未复核」；外部 gain 是几何张量价格之差，不是 von Neumann 熵。「Z(β)=tr e^{-βH}=ζ(β) 不意味着谱含零点信息」。
 
 RH 未由本项目证明。

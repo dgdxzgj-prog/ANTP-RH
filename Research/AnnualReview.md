@@ -146,6 +146,8 @@ Gate 状态（§4，审核裁定）：只有 Gate E 窄范围通过，其余未�
 1. **`RoundStatement` 的 Lean 形式化**：按第三周审核顺序——类型冻结（`Band`、`ParamConds`、`PeriodicSubprob`、`cell`、`Score`、有限权重）→ 最小编译 Gate → 有限权重和归一化与乘积分解恒等式 → Hoeffding 引理（RS-HL，HL-a 三个实施条件）→ 有限网端点覆盖 → 最后才是 RS-D、RS-Union、RS-Main。不得按 2300–4750 行估算全面铺开；不得把完成这一形式化说成 RH 的实质性推进。成功后 P46 一环从 L1 升到 L2，仅此而已。
 2. **H1(\(\mathbb Q\)) 的第二位独立人类读者**：阅读指南已备，读者由用户安排。取得审阅之前 H1 维持 L1，不升 L3。
 
+**项目暂停（2026-12-22，用户决定）**：ANTP-RH 暂时搁置，以上两项**延期**（未开始，不是放弃），重启时按原顺序执行。封存状态见 [`Audit/Month12.md`](../Audit/Month12.md) §10。
+
 P55、P56 已由第四周审核裁定（P55 关闭；P56 部分关闭，剩余并入 P58、P60），见 `UnresolvedProblems.md`。
 
 **暂停（没有对象；重启所需输入见 [`UnresolvedProblems.md`](UnresolvedProblems.md) §3）：**
